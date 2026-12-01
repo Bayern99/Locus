@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "he"
+  ],
+  "evidence": [
+    "he-denominator",
+    "he-hearth",
+    "he-relative"
+  ],
+  "places": [
+    "inventory",
+    "table"
+  ],
+  "auditFiles": [
+    "audit.md",
+    "sources/he-2019-fig2.jpg",
+    "sources/he-2019-fig3.jpg",
+    "sources/tu-1987-p37.pdf"
+  ],
+  "draftChanged": true
+}

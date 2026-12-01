@@ -1,0 +1,16 @@
+.DS_Store
+.cache/
+.lock
+*.lock
+__pycache__/
+*.pyc
+locus.local.json
+study/runs/
+palace/personal/
+palace/works/memory/wiki.json
+palace/works/music/wiki.json
+topics/**/baselines/*.zip
+topics/**/sources/
+topics/**/leaves/
+topics/**/audit/sources/
+bench/**/*.zip

@@ -1,0 +1,113 @@
+{
+  "release": "afcb089ad5b2780301c7",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "viewport": [
+    1410,
+    1066,
+    2
+  ],
+  "engineeringOnly": true,
+  "initialNavigationMs": [
+    {
+      "mode": "visual",
+      "firstPaintMs": 36.60000002384186
+    },
+    {
+      "mode": "text",
+      "firstPaintMs": 46.39999997615814
+    }
+  ],
+  "completeExplanation": {
+    "n": 200,
+    "median_ms": 1043.15,
+    "p95_ms": 2014,
+    "max_ms": 2029.6,
+    "over_1000": 162
+  },
+  "preheat": {
+    "n": 40,
+    "median_ms": 1026.05,
+    "p95_ms": 2008.7,
+    "max_ms": 2016.5,
+    "over_1000": 29
+  },
+  "standaloneSourceRecord": {
+    "n": 36,
+    "median_ms": 63.25,
+    "p95_ms": 1044.2,
+    "max_ms": 1047.6,
+    "over_1000": 6
+  },
+  "decodedOriginalPage": {
+    "n": 78,
+    "median_ms": 62.6,
+    "p95_ms": 1060.9,
+    "max_ms": 1066.2,
+    "over_1000": 8
+  },
+  "distinctPageImages": 25,
+  "identicalStationContent": 4,
+  "byMode": {
+    "visual": {
+      "n": 100,
+      "median_ms": 1042.4,
+      "p95_ms": 2015,
+      "max_ms": 2029.6,
+      "over_1000": 80
+    },
+    "text": {
+      "n": 100,
+      "median_ms": 1044.35,
+      "p95_ms": 2012.4,
+      "max_ms": 2018.4,
+      "over_1000": 82
+    }
+  },
+  "allSamplesVisible": true,
+  "allSamplesFocused": true,
+  "baselineAgent": {
+    "complete": true,
+    "elapsed_s": 341.449,
+    "before_first_tool_s": 24.841,
+    "first_to_last_tool_event_s": 187.276,
+    "last_tool_to_last_text_s": 124.241,
+    "last_text_to_exit_s": 5.091,
+    "command_starts": 25,
+    "usage": {
+      "input_tokens": 799844,
+      "cached_input_tokens": 722176,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9085,
+      "reasoning_output_tokens": 4788
+    }
+  },
+  "publishedAgent": {
+    "complete": true,
+    "elapsed_s": 329.027,
+    "before_first_tool_s": 14.172,
+    "first_to_last_tool_event_s": 279.012,
+    "last_tool_to_last_text_s": 31.405,
+    "last_text_to_exit_s": 4.438,
+    "command_starts": 25,
+    "usage": {
+      "input_tokens": 777264,
+      "cached_input_tokens": 705664,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8853,
+      "reasoning_output_tokens": 6348
+    }
+  },
+  "oneAgentTimeRatio": 1.0378,
+  "v1Build": 0.1575,
+  "v2Build": 0.1623,
+  "v1PageWarm": {
+    "pages": 25,
+    "bytes": 7596959,
+    "seconds": 0.4801
+  },
+  "v2PageWarm": {
+    "pages": 25,
+    "bytes": 7596959,
+    "seconds": 0.0027
+  }
+}

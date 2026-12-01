@@ -1,0 +1,82 @@
+--- a/study/PROTOCOL.md
++++ b/study/PROTOCOL.md
+@@ -28,7 +28,7 @@
+ 
+ - 查找每题六项全中且无关键错误为成功。依据完整度为题键第 1、2、3、5 项的得分 / 4，分别考核双书定位、具体记录或语境、来源依赖。以所有分配的题为分母。失败、超时、缺答在查找时长指标计 1,200 秒；保留实际查找、材料等待与提交耗时。成功题用最后一次定位标记，未标记则用提交时间。质量守门项为成功率与证据完整度的差均 ≥ 0。
+ - 达标卷须至少 5/6，同时第 1、2、3、5 项均得分、无关键错误，涵盖准确的教学推理、条件与区分其他解释的证据；新材料须未见且闭卷作答。首次通过卷的提交是实际可观测上界；前一次未达标报告区间下界。主要人类成本是累计学习秒数加截至该卷提交的全部测验秒数；另列纯材料学习、作答秒数和从第一阶段开始至首次达标提交的连续墙钟时间（含读说明和间歇）。三卷都未达标、流失计 2,880 秒封顶。2 倍与 10 倍均须同时保持达标率、七日无辅助重建分和七日新材料迁移分不下降。单列失败者，可成功者敏感性分析。个人取用、进度和机制诊断不计为正式输入。
+-- 定时队列每人 2 题 × 2 项关键错误，共 4 次机会。逐项显式错误率与保守错误率并报。漏答、超时、曾见／不能确定未见、报告查答、明显中断的定时学习（重载、自报中断、材料自动关闭比 480 秒晚超过 2 秒）按最差值进入主分析，故沉默和退组不会形成“更少错误”。另报仅完成且未污染者。基线错误率为零时相对降幅不可识别，报告绝对差。
++- 定时队列每人 2 题 × 2 项关键错误，共 4 次机会。逐项显式错误率与保守错误率并报。每卡两次判别机会。第一项须正确指出具体观察及其支持关系（第 1、2 锚）；第二项须交代限制，并给出替代或判别材料（第 3 及第 4 或 5 锚）。某次机会既没有得到解释、也未出现显式错误，则记为未处理，在保守率分子中加一。能用依据说明为何暂缓判断可以得分。错误减半还须全卷证据与推理总分比例不下降。漏答、超时、曾见／不能确定未见、报告查答、明显中断的定时学习（重载、自报中断、材料自动关闭比 480 秒晚超过 2 秒）按最差值进入主分析，故沉默和退组不会形成“更少错误”。另报仅完成且未污染者。基线错误率为零时相对降幅不可识别，报告绝对差。
+ - 延迟重建与迁移分分别为六个锚点总分 / 6。按期无辅助、未重学才进入有效分；过窗、缺答或借助提示在主分析计零，另报有效完成者和实际延迟。参加者提交前的自报在原始记录中。尚未到回访窗口为待收集，队列不作完成宣称。
+ 
+ 每个独立队列先报告分配人数、实际完成、有效样本、原始时长及失败原因，再按同一先验层、区组和题序配对。主要比例为基线均值 / 视觉均值；错误降幅为 1 − 视觉错误率 / 基线错误率。文字对视觉使用完全同样的计算并同时报告绝对差。另报基线对文字。按先验层整块有放回重采样 2,000 次，95% 百分位区间，种子固定为 241105。只在完整匹配的分配块、足够的两名审阅评分以及严格守门项的区间下限均达到预定阈值时标记“达到”；点估计单列。保持与迁移的零下降界值相当严格。可行性阶段每层每队列先用一整块（共 36 人），估计和分歧均为试点。正式计划是每层每队列四块（共 144 人）；这是预定的停止规则，未做基于真实方差的把握度估算。到齐或记录失访后锁库。按配对单元缺失、不同先验层、真实认识过题材、器材或模型变化分别解释。个人和诊断数据不混入这些比较。
+--- a/study/analyse.py
++++ b/study/analyse.py
+@@ -79,13 +79,18 @@
+             valid_window=(phase.get("outcome")=="budget-ended" and phase.get("elapsedMs")==480000 and
+                           phase.get("readyAt") is not None and phase.get("wallMs",0)-max(0,phase["readyAt"]-phase["start"])<=482000 and not phase.get("reloaded") and
+                           not any(x.get("action")=="interruption" for x in phase.get("notes",[])))
+-            err=0;explicit=0;valid_items=0;clean_errors=0;earned=0
++            err=0;explicit=0;valid_items=0;clean_errors=0;earned=0;omitted=0
+             for i in s[:2]:
+                 a,v,valid=exam(i);observed=sum(v[6:]);explicit+=observed
+                 if valid and valid_window:
+-                    err+=observed;valid_items+=1;clean_errors+=observed;earned+=sum(v[:6])
++                    # A claim can be qualified or withheld with reasoning. Silence earns no error advantage.
++                    addressed=(bool(v[0] and v[1]),bool(v[2] and (v[3] or v[4])))
++                    missed=sum(not addressed[j] and not v[6+j] for j in range(2))
++                    err+=observed+missed;omitted+=missed;valid_items+=1;clean_errors+=observed;earned+=sum(v[:6])
++                    timing[-1].update(unaddressedDecisions=missed)
++                    if missed: failures.append({"item":i,"outcome":"unaddressed-inference","count":missed})
+                 else: err+=2
+-            result.update(fixed_error=err/4,explicit_errors=explicit,fixed_valid_items=valid_items,
++            result.update(fixed_error=err/4,explicit_errors=explicit,fixed_valid_items=valid_items,unaddressed_decisions=omitted,
+                           completed_error=(clean_errors/(2*valid_items) if valid_items else None),
+                           fixed_points=earned/12,fixed_study_wall_sec=phase.get("wallMs",0)/1000,
+                           fixed_initial_load_sec=((phase["readyAt"]-phase["start"])/1000 if phase.get("readyAt") is not None else None),fixed_time_valid=int(bool(valid_window)))
+@@ -121,7 +126,7 @@
+         return {"time_ratio":ratio("criterion_sec"),"success_diff":delta("criterion_pass"),
+                 "recall_diff":delta("delayed_recall"),"transfer_diff":delta("delayed_transfer")}
+     base=val(reference,"fixed_error");treat=val(other,"fixed_error")
+-    return {"error_reduction":1-treat/base if base and treat is not None else None,"error_diff":delta("fixed_error")}
++    return {"error_reduction":1-treat/base if base and treat is not None else None,"error_diff":delta("fixed_error"),"evidence_reasoning_diff":delta("fixed_points")}
+ 
+ def percentile(xs,q):
+     xs=sorted(xs)
+@@ -159,7 +164,7 @@
+                 return all(intervals[k][0]>=minimum for k,minimum in limits.items())
+             if cohort=="lookup": gates={"100x":passes({"time_ratio":100,"success_diff":0,"evidence_diff":0})}
+             elif cohort=="criterion":gates={f"{n}x":passes({"time_ratio":n,"success_diff":0,"recall_diff":0,"transfer_diff":0}) for n in (2,10)}
+-            else:gates={"error_halved":passes({"error_reduction":.5})}
++            else:gates={"error_halved":passes({"error_reduction":.5,"evidence_reasoning_diff":0})}
+             report.append({"cohort":cohort,"reference":ref,"other":other,"recorded":len(group),
+               "matchedParticipants":len(all_rows),"completeBlocks":len(blocks),"fullPlannedSample":full,
+               "estimate":vals,"percentile95":intervals,"prespecifiedGates":gates})
+--- a/study/checks.py
++++ b/study/checks.py
+@@ -29,6 +29,9 @@
+         person,_,_=metricset(r,scores,base+10000)
+         self.assertEqual(person["fixed_error"],.5)
+         self.assertIsNone(person["delayed_transfer"])
++        scores["x","fixed-a"]=[0]*8
++        person,_,_=metricset(r,scores,base+10000)
++        self.assertEqual((person["fixed_error"],person["unaddressed_decisions"],person["explicit_errors"]),(1,2,0))
+         phase["wallMs"]=500000
+         person,_,_=metricset(r,scores,base+200*3600000)
+         self.assertEqual(person["fixed_error"],1)
+@@ -43,6 +46,16 @@
+         p,_,_=metricset(r,scores,9000)
+         self.assertEqual((p["criterion_lower_sec"],p["criterion_sec"],p["material_to_pass_sec"]),(90,235,160))
+ 
++    def test_full_sample_uses_accuracy_guard_for_halving(self):
++        # All eight complete blocks report half the error rate but weaker supporting reasoning.
++        rows=[dict(cohort="fixed",kind="formal",arm=arm,prior=band,block=block,order=order,
++                   fixed_error=.5 if arm=="baseline" else .25,fixed_points=1 if arm=="baseline" else .5)
++              for band in ("初识","熟悉") for block in range(1,5) for arm in ("baseline","text","visual") for order in "AB"]
++        result=next(c for c in compare(rows) if c["cohort"]=="fixed" and c["reference"]=="baseline" and c["other"]=="visual")
++        self.assertTrue(result["fullPlannedSample"])
++        self.assertEqual(result["percentile95"]["error_reduction"],[.5,.5])
++        self.assertFalse(result["prespecifiedGates"]["error_halved"])
++
+     def test_incomplete_blocks_and_zero_base(self):
+         rows=[dict(cohort="fixed",kind="formal",arm=a,prior="初识",block=1,order=o,fixed_error=0)
+               for a in ("baseline","text","visual") for o in "AB"]

@@ -1,0 +1,178 @@
+"""Read the real deep-reading checkpoint format and address evidence in its edition."""
+from collections import Counter
+from functools import lru_cache
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+HOME = Path(__file__).resolve().parents[1]
+WORKSPACE = HOME.parent
+SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\Z")
+PAGE = re.compile(r"^<!--\s*pdf-page:\s*(\d+)(?:\s+via=[^>]*)?\s*-->[ \t]*(?:\n|$)", re.M)
+SPAN = re.compile(r"PDF\s+(?:pp?\.?\s*)?(\d+)(?:\s*[-–—]\s*(\d+))?", re.I)
+READ = {"read", "targeted-read"}
+
+
+def safe_id(value):
+    if not isinstance(value, str) or not SAFE_ID.fullmatch(value):
+        raise ValueError(f"无效标识 {value!r}")
+    return value
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def hash_file(path):
+    hash_ = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            hash_.update(chunk)
+    return hash_.hexdigest()
+
+
+def roots():
+    value = os.environ.get("PALACE_READINGS", "")
+    return [Path(s).expanduser().resolve() for s in value.split(os.pathsep) if s] or [WORKSPACE / "deep-reading"]
+
+
+def archive_dirs():
+    found = {}
+    for root in roots():
+        for p in sorted(root.glob("*/checkpoint.json")):
+            if p.parent.name in found and p.parent.resolve() != found[p.parent.name]:
+                raise ValueError(f"档案目录名重复 {p.parent.name}，请分别指定 PALACE_READINGS")
+            found[p.parent.name] = p.parent.resolve()
+    return found
+
+
+def ranges(span):
+    return [(int(m[1]), int(m[2] or m[1])) for m in SPAN.finditer(span)]
+
+
+@lru_cache(maxsize=24)
+def page_text(path, size, mtime):
+    return split_pages(Path(path).read_text(encoding="utf-8"))
+
+
+def split_pages(content):
+    marks = list(PAGE.finditer(content))
+    return {int(m[1]): content[m.end(): marks[i+1].start() if i+1 < len(marks) else len(content)]
+            for i, m in enumerate(marks)}
+
+
+def pages_for(path):
+    s = path.stat()
+    return page_text(str(path), s.st_size, s.st_mtime_ns)
+
+
+class Archive:
+    def __init__(self, root):
+        self.root = root
+        state = read_json(root / "checkpoint.json")
+        if str(state.get("schema_version")) != "2":
+            raise ValueError(f"不支持的 checkpoint 版本 {root.name}")
+        self.meta = state["source"]
+        self.sections = state["reading_plan"]["section_order"]
+        self.unreadable = set(state.get("extraction", {}).get("unreadable_pages", []))
+        self.progress = state.get("progress", {})
+        self.notes = {}
+        for path in sorted((root / "sections").glob("*.md")):
+            if path.name.startswith("."):
+                continue
+            stem = path.stem
+            # Section IDs vary across books. Prefer longest matching ID.
+            ids = [s["section_id"] for s in self.sections if stem == s["section_id"] or stem.startswith(s["section_id"] + "-")]
+            if ids:
+                key = max(ids, key=len)
+                if key in self.notes:
+                    raise ValueError(f"同一节有多份笔记 {root.name}/{key}")
+                self.notes[key] = path
+        for s in self.sections:
+            declared = s.get("note_path")
+            if declared:
+                path = (root / declared).resolve()
+                if path.is_relative_to(root) and path.is_file():
+                    self.notes[s["section_id"]] = path
+
+    def original(self):
+        raw = self.meta.get("path_or_url")
+        if not raw or "://" in raw:
+            return None
+        p = Path(raw).expanduser()
+        candidates = [p] if p.is_absolute() else [self.root.parent.parent / p, self.root / p, WORKSPACE / p]
+        if p.is_absolute() and not p.is_file():
+            candidates.append(self.root.parent.parent / "research" / p.name)
+        return next((c.resolve() for c in candidates if c.is_file()), None)
+
+    def descriptor(self):
+        return {"archive": self.root.name, "title": self.meta["title"], "creator": "、".join(self.meta.get("creators", [])),
+                "edition": self.meta.get("edition", ""), "sourceId": self.meta["source_id"],
+                "format": self.meta.get("format"), "coverage": dict(Counter(s["status"] for s in self.sections)),
+                "sourcePresent": self.original() is not None, "next": self.progress.get("next_section_id")}
+
+    def supporting_sections(self, pages, ids):
+        by_id = {s["section_id"]: s for s in self.sections}
+        unknown = set(ids) - by_id.keys()
+        if unknown:
+            raise ValueError(f"{self.root.name} 找不到节 {sorted(unknown)}")
+        if ids:
+            matched = [by_id[i] for i in ids]
+        else:
+            matched = [s for s in self.sections if any(lo <= p <= hi for lo, hi in ranges(s["source_span"]) for p in pages)]
+        good = [s for s in matched if s.get("status") in READ and s["section_id"] in self.notes]
+        if ids and len(good) != len(matched):
+            raise ValueError(f"{self.root.name} 有指定节未经阅读或缺少对应笔记")
+        if not good:
+            raise ValueError(f"{self.root.name} 所引位置没有可用的 read/targeted-read 节笔记")
+        for p in pages:
+            if p in self.unreadable or not any(lo <= p <= hi for s in good for lo, hi in ranges(s["source_span"])):
+                raise ValueError(f"{self.root.name} PDF {p} 超出已读且有节笔记的范围")
+        return good
+
+
+def load_archives(topic):
+    dirs = archive_dirs()
+    names = {s["archive"] for s in topic["sources"] if s.get("archive")}
+    missing = names - dirs.keys()
+    if missing:
+        raise ValueError(f"找不到精读档案 {sorted(missing)}；检查 PALACE_READINGS")
+    return {k: Archive(dirs[k]) for k in names}
+
+
+def upstream_file(topic_dir, source):
+    if not source.get("file"):
+        return None
+    path = (topic_dir / source["file"]).resolve()
+    if not path.is_relative_to(topic_dir.resolve()) or not path.is_file():
+        raise ValueError(f"原件路径无效 {source['id']}")
+    return path
+
+
+def make_link(path, label, kind, study=False):
+    return {"url": path, "label": label, "kind": kind, "study": study}
+
+
+def note_link(archive, path):
+    rel = path.relative_to(archive.root).as_posix()
+    return "/note/" + quote(archive.root.name, safe="") + "/" + quote(rel)
+
+
+def allowed_notes(archive):
+    files = list(archive.notes.values()) + sorted((archive.root / "chapters").glob("*.md"))
+    for name in ("synthesis.md", "contradictions.md", "argument-map.md", "reading-map.md", "source.md"):
+        f = archive.root / name
+        if f.is_file():
+            files.append(f)
+    return {f.relative_to(archive.root).as_posix(): f for f in files if not f.name.startswith(".")}

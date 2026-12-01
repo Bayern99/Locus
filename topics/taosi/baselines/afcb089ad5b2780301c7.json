@@ -1,0 +1,24 @@
+{
+  "topic": "taosi",
+  "release": "afcb089ad5b2780301c7",
+  "books": {
+    "social-memory-state-formation": {
+      "source": "li",
+      "title": "Social Memory and State Formation in Early China",
+      "edition": "Cambridge University Press，2018 年首版，ISBN 978-1-107-14145-2",
+      "format": "pdf",
+      "originalSHA256": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "notesSHA256": "3d5b51856bb1dd833dc77a9494cb229d2f7f9d7d95c8083598608c023e1da8e5",
+      "entries": 119
+    },
+    "music-political-authority-early-china-japan": {
+      "source": "stromberg",
+      "title": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+      "edition": "UCLA 考古学博士论文，2023 年，eScholarship 0f53b61j",
+      "format": "pdf",
+      "originalSHA256": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "notesSHA256": "d55fce521df5e71cbeaa9e83c7aac2b3519fc1d0f2ca2b01d53bda1561312de5",
+      "entries": 52
+    }
+  }
+}

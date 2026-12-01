@@ -1,0 +1,68 @@
+{
+  "release": "afcb089ad5b2780301c7",
+  "human": false,
+  "rows": [
+    {
+      "question": "五座墓各存几种乐器，缺件可以补作一整套吗？",
+      "target": "inventory",
+      "returned": [
+        "inventory",
+        "foot"
+      ],
+      "expectedRecord": "register",
+      "allParentsPresent": true,
+      "bytes": 27797,
+      "passed": true,
+      "elapsed_ms": 84.31
+    },
+    {
+      "question": "M3002 的陶鼓碎片能放在墓主脚外吗？",
+      "target": "foot",
+      "returned": [
+        "foot",
+        "seat"
+      ],
+      "expectedRecord": "foot-3002",
+      "allParentsPresent": true,
+      "bytes": 23288,
+      "passed": true,
+      "elapsed_ms": 86.27
+    },
+    {
+      "question": "去掉乐器作为判据后，墓主身份差别还站得住吗？",
+      "target": "table",
+      "returned": [
+        "table",
+        "seat"
+      ],
+      "expectedRecord": "rank",
+      "allParentsPresent": true,
+      "bytes": 31280,
+      "passed": true,
+      "elapsed_ms": 85.83
+    },
+    {
+      "question": "两面鼓和石磬若要同时演奏，墓主就是鼓手吗？",
+      "target": "seat",
+      "returned": [
+        "seat",
+        "inventory"
+      ],
+      "expectedRecord": "cast",
+      "allParentsPresent": true,
+      "bytes": 32223,
+      "passed": true,
+      "elapsed_ms": 85.73
+    },
+    {
+      "question": "冰川下的月球水冰雷达反射谱",
+      "target": null,
+      "returned": [],
+      "expectedRecord": null,
+      "allParentsPresent": true,
+      "bytes": 169,
+      "passed": true,
+      "elapsed_ms": 85.27
+    }
+  ]
+}

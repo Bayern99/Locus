@@ -1,0 +1,2491 @@
+{
+  "date": "2026-12-01T12:16:01.335Z",
+  "base": "http://127.0.0.1:8428/",
+  "modeLoads": [
+    {
+      "mode": "visual",
+      "firstPaintMs": 36.60000002384186
+    },
+    {
+      "mode": "text",
+      "firstPaintMs": 46.39999997615814
+    }
+  ],
+  "feedback": [
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1042.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1026.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1078.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1994.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1026.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 38.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1012.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1043.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1042.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 2012.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 54.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1011.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1050.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 2023.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 56.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1044.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1042.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1047.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1041.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1043.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 2010.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 43.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1076.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1075.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1045.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1036.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 2011.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 39.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1994.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 62.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 2027.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 42.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 2009.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 59.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1046.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1043.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1008,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1032.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 2006.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1027.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 75.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1042.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1048.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1993.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 91.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1044.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1041.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1036.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1047.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1039.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 2018.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 58.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 2013,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 56.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1043.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1043.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1076.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1046.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1039.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1041.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1051.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1023.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1043.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 2012.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1012.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1006.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 40.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1045.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 2026,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 41,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1042.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 2007.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1080.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 71.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1039.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 60,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1041.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1044.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 2029.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1039,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 57.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1042.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1027.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1997.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1025.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 40.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1041.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1043.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1043.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1027.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 2015,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 39,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 2014.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 66.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1044.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1042,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1047.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1040.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1041.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1010.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1047,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1063.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 2001.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 44.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 2017.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1039.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 59.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1044.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1047.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1012.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1045.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1046.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1045.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1061.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1012.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1045.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1048.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1026.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1064,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1028.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1053.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1037.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 2010.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1045.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1029.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1996.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 57.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1048.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 2013.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 55,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1997.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 60.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1043.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1047.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1040.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 2011,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1023.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 57.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1999,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 75.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1996,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 40.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1044.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1048.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1995.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 54.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1024.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 2014.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 76.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1039.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1010.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1046.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1028.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1046.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1013,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 2018.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 40,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1994.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1058.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 23.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 67.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1044.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1043.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1045.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1029.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 2012.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 45.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1027.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1046.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 2012.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1063.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 41.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1045.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1048.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1043.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1040.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1049,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1057.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1025.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1997.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1027.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1010.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 42.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 2014,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 43.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1047.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1061.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1043.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1011.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1012.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1027.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1011.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1046.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1045.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1995.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1024.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 76.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1010.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1029.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1995.9,
+      "focused": true,
+      "visible": "visible"
+    }
+  ],
+  "warmup": [
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 58.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 2015.9,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 66.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1030.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "ms": 1045,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1022.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1010.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1006.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 1021.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "ms": 47.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1040.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 65.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1990.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 42.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "ms": 1037.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1025.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 40.8,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1060.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 1041.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "ms": 2008.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 36.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 62.2,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1033.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1027.7,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "ms": 1012.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 2016.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1024.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 25.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1046.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "ms": 1046.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1026.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1025.4,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 39.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1043.6,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "ms": 1046.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1005.1,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 46,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1044.5,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1047.3,
+      "focused": true,
+      "visible": "visible"
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "ms": 1030.1,
+      "focused": true,
+      "visible": "visible"
+    }
+  ],
+  "evidence": [
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "id": "field-series",
+      "ms": 1038.2
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "id": "he-hearth",
+      "ms": 64.3
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "id": "photo-3002",
+      "ms": 1047.6
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "id": "field-series",
+      "ms": 64.1
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "id": "plan-1983",
+      "ms": 58.7
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "id": "skin",
+      "ms": 65.8
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "id": "field-series",
+      "ms": 1044.2
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "id": "plan-1983",
+      "ms": 62.4
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "id": "skin",
+      "ms": 60.7
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "id": "he-hearth",
+      "ms": 66.4
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "id": "rank",
+      "ms": 59.5
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "foot-3002",
+      "ms": 1028.8
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "m3016",
+      "ms": 65.5
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "m3015",
+      "ms": 61.4
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "photo-3002",
+      "ms": 80.1
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "field-series",
+      "ms": 63.3
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "plan-1983",
+      "ms": 62.4
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "id": "skin",
+      "ms": 68.7
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "id": "field-series",
+      "ms": 41.4
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "id": "he-hearth",
+      "ms": 62.5
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "id": "photo-3002",
+      "ms": 1011.2
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "id": "field-series",
+      "ms": 51.2
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "id": "plan-1983",
+      "ms": 59.7
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "id": "skin",
+      "ms": 63.2
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "id": "field-series",
+      "ms": 1009.8
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "id": "plan-1983",
+      "ms": 66.1
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "id": "skin",
+      "ms": 62.6
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "id": "he-hearth",
+      "ms": 59.8
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "id": "rank",
+      "ms": 63.4
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "foot-3002",
+      "ms": 59.2
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "m3016",
+      "ms": 62
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "m3015",
+      "ms": 63.2
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "photo-3002",
+      "ms": 66.6
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "field-series",
+      "ms": 56.2
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "plan-1983",
+      "ms": 62.7
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "id": "skin",
+      "ms": 67.3
+    }
+  ],
+  "pageImages": [
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/97",
+      "ms": 60.5,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/98",
+      "ms": 61.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/116",
+      "ms": 62,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/li/137",
+      "ms": 64.9,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/99",
+      "ms": 62.9,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/100",
+      "ms": 55.9,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/102",
+      "ms": 62.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/103",
+      "ms": 61.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/95",
+      "ms": 59.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/109",
+      "ms": 61.2,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/110",
+      "ms": 62.4,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/111",
+      "ms": 1066.2,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/li/138",
+      "ms": 72.7,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/104",
+      "ms": 63.1,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/105",
+      "ms": 62.1,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/tu/37",
+      "ms": 84.8,
+      "width": 1217
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 56.3,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 60.9,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/133",
+      "ms": 1058.6,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/134",
+      "ms": 74,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/135",
+      "ms": 64.2,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/137",
+      "ms": 62.1,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/stromberg/98",
+      "ms": 59.1,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/132",
+      "ms": 60.4,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/li/501",
+      "ms": 60,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 61.5,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "table",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 60.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/116",
+      "ms": 58.9,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/119",
+      "ms": 63.2,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/120",
+      "ms": 64.9,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/109",
+      "ms": 62.7,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/110",
+      "ms": 63.4,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/li/138",
+      "ms": 1060.9,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 45,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 61.8,
+      "width": 1314
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/li/133",
+      "ms": 63.9,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/li/134",
+      "ms": 60.1,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/li/135",
+      "ms": 63.7,
+      "width": 1190
+    },
+    {
+      "mode": "visual",
+      "place": "seat",
+      "path": "/page/taosi/li/137",
+      "ms": 63.3,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/97",
+      "ms": 62.4,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/98",
+      "ms": 61.3,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/116",
+      "ms": 59.8,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/li/137",
+      "ms": 1043.8,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/99",
+      "ms": 64.2,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/100",
+      "ms": 61.2,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/102",
+      "ms": 62.4,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/103",
+      "ms": 61.8,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "inventory",
+      "path": "/page/taosi/stromberg/95",
+      "ms": 64.2,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/109",
+      "ms": 96.2,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/110",
+      "ms": 61.3,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/111",
+      "ms": 67.5,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/li/138",
+      "ms": 57.2,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/104",
+      "ms": 62,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/105",
+      "ms": 62.8,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/tu/37",
+      "ms": 78.6,
+      "width": 1217
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 1060.9,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "foot",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 59.6,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/133",
+      "ms": 62.3,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/134",
+      "ms": 63.7,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/135",
+      "ms": 61.6,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/137",
+      "ms": 64.5,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/stromberg/98",
+      "ms": 63.8,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/132",
+      "ms": 62.7,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/li/501",
+      "ms": 61.3,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 63.3,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "table",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 1064.4,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/116",
+      "ms": 1056.6,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/119",
+      "ms": 49.7,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/120",
+      "ms": 113.4,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/109",
+      "ms": 54.8,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/110",
+      "ms": 65,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/li/138",
+      "ms": 62,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/106",
+      "ms": 63.6,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/stromberg/107",
+      "ms": 64.6,
+      "width": 1314
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/li/133",
+      "ms": 1026.1,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/li/134",
+      "ms": 83.8,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/li/135",
+      "ms": 62.5,
+      "width": 1190
+    },
+    {
+      "mode": "text",
+      "place": "seat",
+      "path": "/page/taosi/li/137",
+      "ms": 62.5,
+      "width": 1190
+    }
+  ],
+  "comparison": {
+    "inventory": {
+      "visual": "79ef7dc04e68997cd13ff60761b1199f5fe105dc18e4eeae4758a7a2b44af31b",
+      "text": "79ef7dc04e68997cd13ff60761b1199f5fe105dc18e4eeae4758a7a2b44af31b"
+    },
+    "foot": {
+      "visual": "13c76e9e920927142c48100d57b0099d42dfae3648b3494f931b50e683707081",
+      "text": "13c76e9e920927142c48100d57b0099d42dfae3648b3494f931b50e683707081"
+    },
+    "table": {
+      "visual": "8b7d16893bedf841325769ba735d672767e90d01ea773028cfd309e8692027ef",
+      "text": "8b7d16893bedf841325769ba735d672767e90d01ea773028cfd309e8692027ef"
+    },
+    "seat": {
+      "visual": "a084290f71db0ea9c9309c768c24067cb4db591794612cb841a34fe256f9d3bb",
+      "text": "a084290f71db0ea9c9309c768c24067cb4db591794612cb841a34fe256f9d3bb"
+    }
+  },
+  "failed": [],
+  "release": "afcb089ad5b2780301c7",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "viewport": [
+    1410,
+    1066,
+    2
+  ],
+  "completed": true
+}
