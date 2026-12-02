@@ -1,0 +1,196 @@
+{
+  "chapters": {
+    "intro": [
+      "从制作音乐入手",
+      "把出土物、社会组织与古代音乐思想放到同一问题里。谁能发声，谁能组织别人发声？"
+    ],
+    "ch01": [
+      "把八音还原成问题",
+      "追查八音怎样在文献中逐步成形，留下一个更宽的问法。材质本身能让人做出怎样的声音？"
+    ],
+    "ch02": [
+      "骨能发声吗",
+      "把骨堆与摇响、刮奏、悬挂的实例对读。类比打开了问题，有些动作还可查磨痕。"
+    ],
+    "ch03": [
+      "从鼓磬推演观演位置",
+      "改用器组、尺寸和墓中相对位置推想协作与观看。晚期贴身单铃给这条推论设了界限。"
+    ],
+    "ch04": [
+      "同模铜铎连接了谁",
+      "从墓内转向各地的埋藏。铸痕能追到同模器，社群是否借声音想象彼此的亲属关系仍是解释。"
+    ],
+    "ch05": [
+      "从筝箱追到坐姿",
+      "器身、共鸣构造与陶俑分别提供音量潜力和演奏姿态的线索，由此追问谁有机会被听见。"
+    ],
+    "ch06": [
+      "用反例重读三阶段",
+      "由身体参与、展演到专门观演分工，作者概括器组扩大、乐舞分化和精英逐渐退出亲演的趋势，各地时间与顺序有别。"
+    ]
+  },
+  "edges": [
+    {
+      "id": "absence",
+      "label": "下颌骨",
+      "kind": "抵触",
+      "title": "哪些墓里没有下颌骨？",
+      "from": {
+        "p": 80,
+        "q": "Mandibles are never associated with the highest status burials",
+        "why": "第 2 章排除了猪下颌骨与最高等级鼓磬墓共出的情况。"
+      },
+      "to": {
+        "p": 110,
+        "q": "Scattered pig bones and a set of 8 mandibles",
+        "why": "M3002 的逐墓叙述同时记录了一组八件下颌骨和鼓磬。"
+      },
+      "result": "先收回“从不共出”。第 3 章说明因前章已讨论而省去下颌骨。编目上的省略、入葬时的缺席、演奏时的缺席，须分别查证。共出本身也不能证明骨曾发声。",
+      "ask": "回原发掘记录核查这组骨的层位与扰动。若来自后扰坑，应怎样重算共出的墓？"
+    },
+    {
+      "id": "boundary",
+      "label": "贴身铃",
+      "kind": "限定",
+      "title": "一颗腰铃怎样改变分期？",
+      "from": {
+        "p": 121,
+        "q": "the development of the Chinese ritual musical ensemble was not linear",
+        "why": "晚陶寺出现近身单铃，与早期多器组合有别。"
+      },
+      "to": {
+        "p": 210,
+        "q": "in Japan this transition occurs during the Kofun, *before*",
+        "why": "观演分工在日本国家形成前已有线索，在中国作者把清楚的证据放到国家形成之后。"
+      },
+      "result": "一地内的反复、两地间的错时，分别限制“总向同一路径发展”和“都在国家形成时分工”。寻找分工出现的时间，还要考察何时开始有机会留下能认出分工的材料。",
+      "ask": "假如安阳以前很少保留表演图像，怎样用场地安排或非图像记录检验较早的分工？"
+    },
+    {
+      "id": "scale",
+      "label": "器组尺度",
+      "kind": "转向",
+      "title": "同模铎分布得更广，能推知一场演出的规模吗？",
+      "from": {
+        "p": 159,
+        "q": "70% of known type II dōtaku have siblings",
+        "why": "第 4 章比较同模铸造，同模者可埋在异地。比例的分母是已知 II 型铜铎。"
+      },
+      "to": {
+        "p": 205,
+        "q": "Increase in the size, number, and diversity of instruments in an assemblage",
+        "why": "结论讨论同一组合内乐器尺寸、件数和类型的变化。"
+      },
+      "result": "把同模的器物连起来，可以看到共用铸模的成品散见多远。要找出交换方向，还需要作坊与流通的证据。改按每处出土组合分组，才会看见各自聚集的规模。一批器物散得很远，各处仍可能只有一件。",
+      "ask": "若同一铸模的成品散见多地，各处只出一枚，什么材料还能支持共同的演奏规矩？"
+    },
+    {
+      "id": "outside",
+      "label": "八音",
+      "kind": "展开",
+      "title": "八音为何带出了八音之外的骨？",
+      "from": {
+        "p": 42,
+        "q": "They have a voice of their own, independent from form.",
+        "why": "作者从后出的八音论取出“材质有声音”这一观念。"
+      },
+      "to": {
+        "p": 47,
+        "q": "Bone is not one of the eight sonorous substances",
+        "why": "骨不在名单里，却是极早能保存下来的制乐材料。"
+      },
+      "result": "把后来的分类当成一种提问方式，才能看见名单排除的骨。把它当成史前分类表，反而会漏掉材料。可保存性还会左右我们以为哪种声音最早出现。",
+      "ask": "若木器比骨器更易腐，能否用留下的附件或痕迹检验“最早只用骨”？"
+    },
+    {
+      "id": "promise",
+      "label": "观演距离",
+      "kind": "转向",
+      "title": "预告的观演距离去了哪里？",
+      "from": {
+        "p": 121,
+        "q": "In Chapter 4, I will discuss how increase in instrument size alone",
+        "why": "第 3 章预告第 4 章将用尺寸讨论观演距离。"
+      },
+      "to": {
+        "p": 122,
+        "q": "roughly a millennium after small metal objects such as the Taosi M3296 copper bell",
+        "why": "第 4 章开头再提 M3296，用它标定两地早期金属器的相对年代。"
+      },
+      "result": "同一个例子回来了，所答的问题却变了。开篇这次回引给出年代比较。要追演奏空间，还要到第 5 章把器身与扩音条件连起来。",
+      "ask": "跨章追一个观点时，能否为每次回引标出它实际支持的那句话？"
+    },
+    {
+      "id": "size-and-sound",
+      "label": "大型乐器",
+      "kind": "限定",
+      "title": "大器是更响，还是更显眼？",
+      "from": {
+        "p": 126,
+        "q": "By the late Yayoi, dōtaku show no evidence of having been used as musical instruments or sound makers.",
+        "why": "第 4 章讨论铜铎增大，也把早期的使用痕迹与晚弥生铜铎比较。"
+      },
+      "to": {
+        "p": 196,
+        "q": "The development of zithers with integral resonators and figural decoration on side panels",
+        "why": "第 5 章并读筝的增大、共鸣箱和图饰，讨论远处观者如何看见和听见演奏。"
+      },
+      "result": "铜铎和木筝都出现了更大的器物。晚期铜铎可能逐渐以展示为主，木筝则多了一种可能提高可听度的构造。把器物尺寸用作观演线索时，先查可见和可闻各自留下了什么证据。",
+      "ask": "如果一件新出的大铎保留了与早期铎相似的铃舌和反复撞击的痕迹，你会怎样修订对晚期展示的判断？"
+    },
+    {
+      "id": "bodies",
+      "label": "谁的身体",
+      "kind": "转向",
+      "title": "乐器始终贴身，精英仍可能退出亲演吗？",
+      "from": {
+        "p": 121,
+        "q": "the small bell below the pelvis of the occupant",
+        "why": "墓图给的是死者和铃的位置。死者生前是否亲自摇铃，还要推断。"
+      },
+      "to": {
+        "p": 193,
+        "q": "The majority of *haniwa* zither musicians are depicted seated with the instrument placed across the lap",
+        "why": "陶俑给的是奏者和筝的位置。奏者是否也是主持仪式的人，还要推断。"
+      },
+      "result": "靠近乐器的是哪一个人，决定了距离能说明什么。专职者把筝放在膝上，与精英坐在别处听，可以同时成立。重读末章，要追的是谁有权安排演奏、谁亲自动手，以及两种身份何时分开。",
+      "ask": "如果一幅画只画奏者，能否从同一批丧葬图像中找到主持者的独立标志，再看两种身份有没有重合？"
+    },
+    {
+      "id": "audience",
+      "label": "组织演出",
+      "kind": "展开",
+      "title": "谁有能力让自己的声音被听见？",
+      "from": {
+        "p": 196,
+        "q": "one or several voices might be allowed to rise above the rest",
+        "why": "第 5 章把扩音与少数声音可以突出联系起来。"
+      },
+      "to": {
+        "p": 209,
+        "q": "coordinate the musicians, dancers, and an audience into a coherent event",
+        "why": "第 6 章把组织演奏者、舞者和观众视作领导者的本领。"
+      },
+      "result": "更响给人一个被听见的机会。要推到权力，还缺一步，谁能安排别人发声、规定谁在场？这使“演得好”和“有权组织演出”成为两个可分别研究的问题。",
+      "ask": "如果持器者和调配演奏者的人不同，哪种席位、铭辞或反复出现的图像能把两人分开？"
+    },
+    {
+      "id": "scope",
+      "label": "因果方向",
+      "kind": "回扣",
+      "title": "音乐促成国家，还是制度改造音乐？",
+      "from": {
+        "p": 21,
+        "q": "the physical, material, embodied making of music",
+        "why": "引言先限定所研究的是实际制作音乐的活动。"
+      },
+      "to": {
+        "p": 203,
+        "q": "my priority is correlating the material remains of musical practice with major shifts",
+        "why": "结论仍以制度变化与音乐实践的对应为研究目标。"
+      },
+      "result": "材料能把制度变化落到制作、持握、观看和调配的具体活动。活动和制度一起变化时，因果方向仍然开放。",
+      "ask": "若同模铸造的减少早于新模具流行，先后次序能排除哪一种技术解释？还要检查什么共同原因？"
+    }
+  ]
+}

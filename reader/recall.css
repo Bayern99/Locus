@@ -1,0 +1,255 @@
+.recall {
+  box-sizing: border-box;
+  width: min(850px, calc(100% - 28px));
+  max-height: calc(100dvh - 42px);
+  padding: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: var(--ink, #1c2529);
+  background: var(--paper, #fbfaf6);
+  border: 1px solid var(--line, #dbdcd5);
+  border-radius: 9px;
+  box-shadow: 0 20px 75px #111f2844;
+}
+
+.recall::backdrop {
+  background: #17282cb3;
+}
+.recall[data-screen="answer"]::backdrop {
+  background: #17282c;
+}
+
+.recall > header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem clamp(1rem, 3vw, 2.3rem);
+  background: var(--paper, #fbfaf6);
+  border-bottom: 1px solid var(--line, #dbdcd5);
+}
+
+.recall h2,
+.recall h3 {
+  margin: 0;
+  font-family: var(--serif, "Songti SC", serif);
+  line-height: 1.25;
+}
+
+.recall h2 {
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+}
+
+.recall h3 {
+  margin-bottom: .9rem;
+  font-size: 1.25rem;
+}
+
+.recall h4 {
+  margin: 0 0 .4rem;
+  font-size: .88rem;
+  color: var(--accent, #105f65);
+}
+
+.recall button {
+  padding: .45rem .7rem;
+  border: 1px solid var(--line, #dbdcd5);
+  border-radius: 4px;
+  color: var(--ink, #1c2529);
+  background: transparent;
+  font: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.recall button:hover:not(:disabled) {
+  border-color: var(--accent, #105f65);
+}
+
+.recall button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.recall button.recall-primary {
+  border-color: var(--accent, #105f65);
+  background: var(--accent, #105f65);
+  color: white;
+}
+
+.recall :is(summary, textarea, input, button):focus-visible {
+  outline: 2px solid var(--accent, #105f65);
+  outline-offset: 3px;
+}
+
+.recall-inner {
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.3rem);
+  line-height: 1.65;
+}
+
+.recall .recall-lead {
+  max-width: 46em;
+  margin: 0 0 1.2rem;
+  color: var(--muted, #5e686e);
+}
+
+.recall .recall-modes {
+  margin-top: 1.1rem;
+}
+
+.recall :is(.recall-modes, .recall-checks) summary {
+  color: var(--accent, #105f65);
+  cursor: pointer;
+}
+
+.recall .recall-mode,
+.recall .recall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.recall .recall-mode {
+  margin-top: .45rem;
+}
+
+.recall :is(.recall-mode span, .recall-clock, .recall-muted) {
+  color: var(--muted, #5e686e);
+  font-size: .92rem;
+}
+
+.recall .recall-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.recall-inner > .recall-actions {
+  margin-top: 1.15rem;
+}
+
+.recall[data-screen="study"] {
+  width: min(1330px, calc(100% - 28px));
+  height: calc(100dvh - 42px);
+}
+
+.recall-study {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 111px);
+}
+
+.recall-study > .recall-actions {
+  padding: .58rem clamp(1rem, 3vw, 2.3rem);
+  border-bottom: 1px solid var(--line, #dbdcd5);
+}
+
+.recall-study iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  background: var(--paper, #fbfaf6);
+}
+
+.recall-question {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line, #dbdcd5);
+}
+
+.recall-question label > :is(strong, span),
+.recall-revision > strong {
+  display: block;
+}
+
+.recall-question label > strong,
+.recall-revision > strong {
+  margin-bottom: .35rem;
+}
+
+.recall textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: .65rem 0 0;
+  padding: .7rem;
+  border: 1px solid var(--line, #dbdcd5);
+  border-radius: 4px;
+  color: var(--ink, #1c2529);
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}
+
+.recall-review {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin-bottom: .85rem;
+}
+
+.recall-review > section {
+  padding: .9rem;
+  border: 1px solid var(--line, #dbdcd5);
+  border-radius: 4px;
+}
+
+.recall-review > section:last-child {
+  background: #f0f5ef;
+}
+
+.recall-review p {
+  margin: 0;
+}
+
+.recall-response {
+  white-space: pre-wrap;
+}
+
+.recall-review .recall-actions {
+  margin-top: .75rem;
+}
+
+.recall-review button {
+  font-size: .85rem;
+}
+
+.recall-checks h4 {
+  margin-top: .6rem;
+}
+
+.recall-check {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.recall-check input {
+  margin: 0;
+  accent-color: var(--accent, #105f65);
+}
+
+.recall-score {
+  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.recall-warning {
+  margin: 0;
+  padding: .6rem 1rem;
+  color: #663016;
+  background: #ffeddb;
+}
+
+@media (max-width: 600px) {
+  .recall-review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recall :is(button, summary) {
+    min-height: 38px;
+  }
+}

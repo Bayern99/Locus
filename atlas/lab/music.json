@@ -1,0 +1,66 @@
+{
+  "type": "cast",
+  "edge": "scale",
+  "title": "同一件铜铎怎样连向三种不同的关系？",
+  "thread": "materials",
+  "case": "dotaku",
+  "intro": "从松帆 4 号开始。图中高度采用论文表 6 的记录。逐层查看入藏时谁和它套在一起，谁的铎身与它同模，谁的铃舌与它同模。",
+  "insight": "松帆 4 号入藏时套合 3 号，铎身与 2 号同模，铃舌却与 7 号同模。把器物的制作、配件和埋藏分别记下来，才有办法追问哪些关系可能产生于奏乐。原有配件是否在不同铎之间流动，还须查铃舌的磨痕、尺寸与悬挂方式。",
+  "focus": 4,
+  "bells": [
+    {"id": 1, "type": "I-2", "height": 26.7},
+    {"id": 2, "type": "II-1", "height": 22.4},
+    {"id": 3, "type": "II-1", "height": 31.3},
+    {"id": 4, "type": "II-1", "height": 22.5},
+    {"id": 5, "type": "II-1", "height": 23.5, "condition": "以碎片出土"},
+    {"id": 6, "type": "II-1", "height": 32.2},
+    {"id": 7, "type": "II-1", "height": 22.1}
+  ],
+  "layers": [
+    {
+      "id": "nest",
+      "label": "入藏套合",
+      "pairs": [[1, 2], [3, 4], [6, 7]],
+      "empty": "无套合记录",
+      "note": "三组套合记的是入藏状态。5 号分开出土。"
+    },
+    {
+      "id": "body",
+      "label": "铎身同模",
+      "pairs": [[2, 4]],
+      "external": [
+        {"bells": [2, 4], "label": "Keino Nakanomidō 1 号"},
+        {"bells": [3], "label": "加茂岩仓 27 号"},
+        {"bells": [7], "label": "Nakamura"}
+      ],
+      "empty": "该口径下无配对记录",
+      "note": "铎身同模可追查共用模具。异地配对也可在器物栏查看。"
+    },
+    {
+      "id": "tongue",
+      "label": "铃舌同模",
+      "pairs": [[4, 7]],
+      "empty": "原页未列同模对象",
+      "note": "七件都记录了青铜铃舌，正文只点明 4 号与 7 号同模。"
+    }
+  ],
+  "conflict": {
+    "label": "荒神谷 6 号",
+    "intro": "保留表 6 的其他直接配对，只改荒神谷 6 号的松帆伙伴。有异地同模器的松帆铎，会增加一件吗？",
+    "pending": "器号仍待核查。可将原报告的器号、铎身纹样和重复铸痕并列检查。",
+    "variants": [
+      {"bell": 5, "label": "按表 6 与表 7", "ref": "table", "detail": "两张表把荒神谷 6 号连到松帆 5 号。第 151 页的正文也写作 5 号。"},
+      {"bell": 4, "label": "按第 141 页正文", "ref": "first", "detail": "松帆一节的正文写作 4 号。若采用这项记录，4 号除了本组与其他地点的联系，还会连向荒神谷。"},
+      {"bell": 3, "label": "按第 143 页正文", "ref": "second", "detail": "荒神谷一节的正文写作 3 号。同页表 7 却写作 5 号。"}
+    ]
+  },
+  "refs": [
+    {"p": 138, "q": "deposited intentionally in nested pairs (nos. 1- 2, 3-4, and 6-7; fig. 36)", "why": "三组套合，5 号分开", "use": "nest"},
+    {"p": 140, "q": "|4|II-1|22.5|3|Matsuho (Hyōgo) 2", "why": "表 6 高度、套合、铎身", "use": "sizes"},
+    {"p": 141, "q": "clappers #4 and #7 were also cast from the same mold", "why": "同模的零件是铃舌", "use": "tongue"},
+    {"p": 143, "q": "|6|II-1|23.7|Matsuho (Hyōgo) 5", "why": "表 7 写松帆 5 号", "use": "table"},
+    {"p": 141, "q": "Matsuho #4 = Kōjindani #6", "why": "正文写松帆 4 号", "use": "first"},
+    {"p": 143, "q": "Kōjindani #6*=* Matsuho #3", "why": "同页正文写松帆 3 号", "use": "second"},
+    {"p": 151, "q": "Kōjindani #6 = Matusho #5", "why": "后文再写松帆 5 号", "use": "later"}
+  ]
+}

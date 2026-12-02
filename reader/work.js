@@ -2,6 +2,9 @@ const bar = document.getElementById("bar");
 const outline = document.getElementById("outline");
 const reading = document.getElementById("reading");
 const embedded = window.parent !== window;
+const baseline = new URLSearchParams(location.search).has("baseline");
+const atlases = embedded || baseline ? Promise.resolve([]) :
+  fetch("/api/atlases").then(r => r.ok ? r.json() : []).catch(() => []);
 const names = {
   "synthesis.md": "全书综合", "argument-map.md": "论证脉络", "reading-map.md": "精读地图",
   "contradictions.md": "疑点与异文", "source.md": "原文",
@@ -214,6 +217,14 @@ function renderHeader() {
   const back = button("← 返回", () => history.back());
   back.hidden = !history.state?.depth;
   bar.replaceChildren(back, toc, chooser);
+  atlases.then(items => {
+    const found = items.find(item => item.book === book);
+    if (!found || !chooser.isConnected) return;
+    const params = new URLSearchParams({id:found.id});
+    if (page) params.set("page",page);
+    else if (group) params.set("chapter",group.key);
+    chooser.after(link("视觉研读 ↗","/atlas?" + params));
+  });
   if (!embedded) bar.append(link("推理研读 ↗","/inquiry"));
 }
 function unitLink(u, p) {
@@ -308,6 +319,11 @@ function lineMenu(lines) {
   return disclosure("本篇精读栏目", node("div","menu", ...heads));
 }
 function contextLinks(ctx) {
+  if (unit?.id.startsWith("ch")) atlases.then(items => {
+    if (!ctx.isConnected || !items.some(i => i.book === book && i.id === "memory")) return;
+    const args = new URLSearchParams({id:"memory",view:"diagram",section:unit.id});
+    ctx.prepend(link("从本节生成图读 ↗", "/atlas?" + args));
+  });
   if (group?.doc && (doc !== group.doc || page)) ctx.append(toDoc(group.doc,chName(group) + "综合"));
   for (const key of ["argument-map.md","synthesis.md"]) {
     if (data.files.includes(key) && (key !== doc || page)) ctx.append(toDoc(key,names[key]));

@@ -4,14 +4,16 @@ import json
 from threading import Lock
 from urllib.parse import urlsplit, parse_qs
 
-from . import continuation, inquiries
+from . import atlas, continuation, diagrams, inquiries
 from .catalog import HOME, canonical
 from .service import Handler, live, APP_ID
 from .work_reader import handle_work
 
 MODEL_LOCK = Lock()
 ASSETS = {"/reader/"+name for name in ("app.js","style.css","bridge.js","bridge.css",
-                                         "inquiry.css","inquiry.js","journal.js")}
+                                         "inquiry.css","inquiry.js","journal.js",
+                                         "atlas.js","atlas.css","plates.js","connections.js","recall.js","recall.css",
+                                         "cast.js","cast.css","roles.js","diagrams.js","diagrams.css")}
 IMPORTS = ('<script type="importmap">{"scopes":{"/web/palace.js":'
            '{"/web/catalog.js":"/reader/bridge.js"}}}</script>')
 
@@ -36,11 +38,17 @@ class Reader(Handler):
         qs = parse_qs(u.query)
         try:
             if u.path == "/health":
-                return self.send_json({"app":APP_ID, "root":str(HOME), "inquiries":1})
+                return self.send_json({"app":APP_ID, "root":str(HOME), "inquiries":1, "atlas":1, "diagrams":1})
             if u.path in ASSETS:
                 return self.send_file(HOME / u.path.lstrip("/"))
             if u.path == "/inquiry":
                 return self.send_file(HOME / "reader/inquiry.html")
+            if u.path == "/atlas":
+                return self.send_file(HOME / "reader/atlas.html")
+            if u.path == "/api/atlases":
+                return self.send_json(atlas.catalog())
+            if u.path == "/api/atlas":
+                return self.send_json(atlas.load(qs["id"][0]))
             if u.path == "/api/inquiries":
                 return self.send_json(inquiries.catalog())
             if u.path == "/api/inquiry":
@@ -67,7 +75,8 @@ class Reader(Handler):
                 or self.headers.get("Origin") != "http://" + host
                 or self.headers.get_content_type() != "application/json"):
             return self.send_error(403)
-        if self.path not in ("/api/continue/prepare", "/api/continue/supply", "/api/continue/run"):
+        if self.path not in ("/api/continue/prepare", "/api/continue/supply", "/api/continue/run",
+                             "/api/atlas/passage", "/api/diagram/list","/api/diagram/start","/api/diagram/status"):
             return self.send_error(404)
         mode = self.path.split("/")[-1]
         try:
@@ -75,6 +84,14 @@ class Reader(Handler):
             if not 0 < size <= 128000:
                 raise ValueError("请求过大或为空")
             request = json.loads(self.rfile.read(size))
+            if mode == "list":
+                return self.send_json(diagrams.listing(request))
+            if mode == "start":
+                return self.send_json(diagrams.start(request,MODEL_LOCK))
+            if mode == "status":
+                return self.send_json(diagrams.status(request))
+            if mode == "passage":
+                return self.send_json(atlas.passage(atlas.current(request),request))
             if mode == "run" and not MODEL_LOCK.acquire(blocking=False):
                 return self.send_bytes("已有一个续问正在处理".encode(), "text/plain; charset=utf-8",409)
             try:

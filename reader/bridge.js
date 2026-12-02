@@ -115,7 +115,7 @@ function mount(topic, c) {
   const fixed = new URLSearchParams(location.search).has("release");
   if (!fixed) {
     document.querySelector(".catalog").insertAdjacentHTML("beforeend",
-      '<a href="/inquiry">推理研读</a><a href="/works">作品阅读</a>');
+      '<a href="/atlas">视觉研读</a><a href="/inquiry">推理研读</a><a href="/works">作品阅读</a>');
     related(topic.id).catch(() => {}); // The topic works independently of optional inquiries.
   }
   const sheet = document.querySelector("#sheet");

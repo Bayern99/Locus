@@ -24,6 +24,9 @@ role（这条依据支持、限制或反驳哪一步，为什么）。不要把�
 
 
 def prepare(request):
+    if request.get("scope") == "atlas":
+        from .atlas import packet
+        return packet(request)
     row = inquiries.inspect(request["id"])
     if row["changed"] or row["release"] != request["release"]:
         raise ValueError("依据或版本变动，请回到当前版重新核对")
@@ -66,6 +69,11 @@ def check(packet, answer):
         required(link["role"])
         offsets.append(anchors({"ref":ref, "text":materials[ref]}, {"excerpts":[link["quote"]]})[0])
         texts.append(materials[ref])
+        if "work" in packet:
+            # Single-work references (e.g. p190) also match the specimen ID pattern.
+            texts.append(ref)
+    if "work" in packet and {r["ref"] for r in answer["basis"]} != set(materials):
+        raise ValueError("两处原页中有一处未给出判断依据")
     guard_numbers(" ".join([answer["reason"], answer["gain"], answer["reread"],
                             *(s["role"] for s in answer["basis"])]), " ".join(texts), "候选推理")
     return dict(answer=answer, offsets=offsets, input=digest(packet), release=packet["release"])

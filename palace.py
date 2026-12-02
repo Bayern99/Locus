@@ -18,7 +18,7 @@ from engine.releases import assemble, edit_lock, folder, impact, publish, releas
 from engine.service import APP_ID, listed_topics, warm_pages
 from engine.reader import serve
 from engine import synthesis
-from engine import inquiries
+from engine import atlas, diagrams, inquiries
 
 DEFAULT_PORT = 8427
 
@@ -98,11 +98,12 @@ def launch(port, show):
             time.sleep(.1)
         if not url:
             raise ValueError(f"启动未成功，见 {logs / 'server.log'}")
-    if any(inquiries.ROOT.glob("*/current")):
+    route = "atlas" if atlas.catalog() else "inquiry" if any(inquiries.ROOT.glob("*/current")) else ""
+    if route:
         with urllib.request.urlopen(url + "health", timeout=2) as response:
-            if not json.load(response).get("inquiries"):
+            if not json.load(response).get("diagrams" if route == "atlas" else "inquiries"):
                 raise ValueError("此端口正在运行旧版。请重启服务或使用 launch --open --port 8428。")
-        url += "inquiry"
+        url += route
     print(url)
     if show:
         webbrowser.open(url)
@@ -114,6 +115,7 @@ def main():
     group.add_parser("scan", help="列出真实档案、版本和阅读范围")
     group.add_parser("topics", help="列出可学习的已发布专题")
     group.add_parser("inquiries", help="列出已核查的推理研读及关联原页")
+    group.add_parser("atlas-check", help="核查图读版次、篇章、引句、图框及所有页码").add_argument("ident", nargs="?")
     dev = group.add_parser("develop", help="从专题或精读的疑点与联系准备下一项推导")
     dev.add_argument("ident")
     scope = dev.add_mutually_exclusive_group(required=True)
@@ -183,6 +185,20 @@ def main():
         out([Archive(path).descriptor() for path in archive_dirs().values()])
     elif args.action == "inquiries":
         out(inquiries.catalog())
+    elif args.action == "atlas-check":
+        ids = [args.ident] if args.ident else [p.stem for p in sorted(atlas.ROOT.glob("*.json"))]
+        for ident in ids:
+            record = atlas.load(ident)
+            work = record["work"]
+            result = dict(id=ident, release=record["release"], chapters=len(work["chapters"]),
+                          connections=len(work["edges"]), pages=len(record["pages"]),
+                          anchors=len({ref["key"] for ref in atlas.references(work)}))
+            if ident == "memory":
+                result["diagrams"] = {
+                    f.stem: diagrams.inspect(result, read_json(f))["version"]
+                    for f in sorted(diagrams.EXAMPLES.glob("*.json"))
+                }
+            out(result)
     elif args.action == "develop":
         from engine.inquiry_seed import seed
         out(seed(args.ident, topic=args.topic, book=args.book, question=args.question,
