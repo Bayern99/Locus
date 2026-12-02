@@ -18,7 +18,7 @@ from engine.releases import assemble, edit_lock, folder, impact, publish, releas
 from engine.service import APP_ID, listed_topics, warm_pages
 from engine.reader import serve
 from engine import synthesis
-from engine import atlas, diagrams, inquiries
+from engine import atlas, diagrams, inquiries, reasons
 
 DEFAULT_PORT = 8427
 
@@ -101,7 +101,7 @@ def launch(port, show):
     route = "atlas" if atlas.catalog() else "inquiry" if any(inquiries.ROOT.glob("*/current")) else ""
     if route:
         with urllib.request.urlopen(url + "health", timeout=2) as response:
-            if not json.load(response).get("diagrams" if route == "atlas" else "inquiries"):
+            if not json.load(response).get("reasons" if route == "atlas" else "inquiries"):
                 raise ValueError("此端口正在运行旧版。请重启服务或使用 launch --open --port 8428。")
         url += route
     print(url)
@@ -198,6 +198,14 @@ def main():
                     f.stem: diagrams.inspect(result, read_json(f))["version"]
                     for f in sorted(diagrams.EXAMPLES.glob("*.json"))
                 }
+            result["reasons"] = {
+                entry["id"]: reasons.status(dict(result, key=entry["id"]))["version"]
+                for entry in reasons.listing(result)["examples"]
+            }
+            for path in sorted((reasons.EXAMPLES / "drafts").glob("*.json")):
+                record = read_json(path)
+                if record["work"] == ident:
+                    result["reasons"][path.stem] = reasons.inspect(result, record)["version"]
             out(result)
     elif args.action == "develop":
         from engine.inquiry_seed import seed

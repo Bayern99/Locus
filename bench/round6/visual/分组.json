@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-02T13:25:44.387504+00:00",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "timeout": 150,
+  "cli": "codex-cli 0.173.0",
+  "assignment": {
+    "V-1": "transcription",
+    "V-2": "new",
+    "V-3": "visual"
+  },
+  "pages": [
+    149,
+    207,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    389,
+    390,
+    391
+  ],
+  "snapshots": [
+    {
+      "view": "暂停凤雏接触的推法",
+      "image": ".cache/round6/s1.png",
+      "imageSha256": "294a15e0f0aded463241b07e76016a8dbe834684d6041730ac51a3aac4a27f91",
+      "pixels": [
+        1280,
+        1430
+      ],
+      "textSha256": "87c52a79d7f26aca555942496a65cd825902128fafdba9736809618a7b81db5a"
+    },
+    {
+      "view": "武丁是年代还是当事人",
+      "image": ".cache/round6/s2.png",
+      "imageSha256": "82783b334391013d138b18c680b5d0942173ae40d74dee83f6af5fecd0403b6e",
+      "pixels": [
+        1280,
+        1430
+      ],
+      "textSha256": "5cad33b30c37046f70e33afcb0eb5893259f15db26f2bcbd2803376e61fee296"
+    },
+    {
+      "view": "《无逸》怎样使用沉默",
+      "image": ".cache/round6/s3.png",
+      "imageSha256": "d974c037719004d389eb63dd6a4f2987e9506eff09c614fadde179ab2c22e4a5",
+      "pixels": [
+        1280,
+        1430
+      ],
+      "textSha256": "92091deec538cd08d5601ba3bbba80e9b12c61e0d52f4c6ee5a980ce4058cb2a"
+    }
+  ],
+  "questionSha256": "eade30a4d21ddaeb4ca443401e35c47e07eab3e2f73631954c91acc94cfac2ae",
+  "protocolSha256": "a1eb785b79269402510dcd6f6fd53f7548f4439107fb94bcff4b19425867b06a",
+  "transferRunnerSha256": "67f086b3a15d804671bed1812d1ff81d68b5b11f7dbb4145ff37bfcd9a04d57d",
+  "runnerSha256": "b090cc43075e0043629031fb8ac68dc4105baad85acc5666eb939f356d7479c5",
+  "pagesSha256": "5ea3934e13ff465f68f88c5b743abce2c480364c1db396fc59b85830b9dbadb6",
+  "commonSha256": "166fc9c4b9e820bd337a665e74afd5c1c414db3af22db0a86157397cbb3beca6",
+  "currentVersionSha256": "d0c3fbd3c8d4a16304ebc8e1ab79878c6bfcf2cb03dd330736898d9d0ea01b74",
+  "version": "ff44e9485f235e04be48",
+  "transcriptionSha256": "1e31a3f8501c156953ce6d6056681b37090f8d8e04a2cfd398fa37bc0a43b6b3",
+  "promptSha256": {
+    "V-1": "fd20281712cb913602384dd7fffd9ea8f7e3311a33b1fc16c24f6a9153b5564a",
+    "V-2": "166fc9c4b9e820bd337a665e74afd5c1c414db3af22db0a86157397cbb3beca6",
+    "V-3": "166fc9c4b9e820bd337a665e74afd5c1c414db3af22db0a86157397cbb3beca6"
+  }
+}

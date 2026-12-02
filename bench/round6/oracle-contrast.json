@@ -1,0 +1,53 @@
+{
+  "contrast": {
+    "common": "在两个假想世界里，最后可见的都是凤雏的一片旧甲骨和一位微史史官任内写的札记。两者记载同一桩旧事，连一处罕见的重字都相同。札记未注明抄自何处。",
+    "favors": "a",
+    "names": [
+      "亲阅原片",
+      "转抄副本"
+    ],
+    "question": "能分辨史官是亲阅原片还是转抄副本吗？",
+    "reason": "重字在副本抄成前就有，两条途径都能把它传给史官。缺字却与后来才出现的裂口吻合。亲阅原片可以解释史官为何恰好漏掉这两个字。若只照早先的副本抄写，就还得解释这次巧合。史官也可能用过别人照破损原片另抄的副本，所以仍不能断定他亲眼见过原片。",
+    "reveal": "再加一项虚构发现。札记有两处各空一字，恰好对应原片裂口两侧各损失的一个字。已知裂口形成于副本抄成之后、札记写成之前。这两处空白能帮你分辨史官读过哪一份吗？",
+    "stages": [
+      {
+        "a": "凤雏保管者逐字抄全旧辞，保留重字",
+        "b": "凤雏保管者逐字抄全旧辞，保留重字",
+        "name": "副本如何抄成"
+      },
+      {
+        "a": "保管者准许史官在凤雏查阅原片",
+        "b": "保管者只准史官在凤雏查阅副本",
+        "name": "史官获准读什么"
+      },
+      {
+        "a": "史官照原片写札记，保留重字",
+        "b": "史官照副本写札记，保留重字",
+        "name": "札记据何写成"
+      }
+    ],
+    "target": "access"
+  },
+  "contrastStats": {
+    "at": "2026-12-02T12:56:19.870710+00:00",
+    "ok": true,
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "timeoutSeconds": 420,
+    "usage": {
+      "input_tokens": 17984,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 515,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 5747,
+    "promptSha256": "0c3b9490608502e94d2ae932132a29ff6efddad50c48d680c054cb4dbb792902",
+    "responseChars": 720,
+    "elapsedSeconds": 68.548
+  }
+}

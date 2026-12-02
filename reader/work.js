@@ -320,7 +320,10 @@ function lineMenu(lines) {
 }
 function contextLinks(ctx) {
   if (unit?.id.startsWith("ch")) atlases.then(items => {
-    if (!ctx.isConnected || !items.some(i => i.book === book && i.id === "memory")) return;
+    const current = items.find(i => i.book === book);
+    if (!ctx.isConnected || !current) return;
+    ctx.prepend(link("用本节检验解释 ↗", "/atlas?" + new URLSearchParams({id:current.id,view:"reason",section:unit.id})));
+    if (current.id !== "memory") return;
     const args = new URLSearchParams({id:"memory",view:"diagram",section:unit.id});
     ctx.prepend(link("从本节生成图读 ↗", "/atlas?" + args));
   });

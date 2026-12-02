@@ -1,0 +1,92 @@
+{
+  "phrases": {
+    "limit": "目前可比较路段和叙述的取舍。要确认曾经发生的某次运贡、各地是否承认共同受贡中心，以及今篇何时写成，须有能独立确定年代并辨认行动者的记录。",
+    "rows": [
+      {
+        "a": {
+          "gloss": "李旻据考古材料指出，龙山时期，沿白龙江和岷江穿越岷山的通道把西北高地与成都平原新兴的中心连起来。",
+          "quote": "The trans-Minshan corridors along the Bailong River and the Min River connected highland Longshan society",
+          "ref": "448.3"
+        },
+        "b": {
+          "gloss": "李旻读传世《禹贡》，指出梁州贡道从今阿坝一带出发，沿白龙江谷顺流穿过岷山。",
+          "quote": "going downstream through the massive mountain range along the Bailong River Valley",
+          "ref": "445.14"
+        },
+        "finding": "相同河谷可用来比较路段。对于龙山聚落怎样往来和《禹贡》怎样叙述运贡，仍须分别举证。",
+        "name": "两处都见白龙江谷"
+      },
+      {
+        "a": {
+          "gloss": "公元前第三千纪晚期，宝墩的规模接近龙山主要中心。李旻据此把成都平原也列为当时政治发展的重要地区。",
+          "quote": "making the Chengdu Plain another central stage for political development in the Longshan world",
+          "ref": "164.6"
+        },
+        "b": {
+          "gloss": "在李旻看来，梁州叙述以岷山为核心，四川盆地除西缘两座圣山外都未写入。",
+          "quote": "With the exception of two sacred mountains on its western edge, the entire Sichuan Basin was left out of the picture.",
+          "ref": "445.13"
+        },
+        "finding": "梁州叙述写了穿山的路，却略去了宝墩所在的成都平原。不能据这处省略判断平原在龙山往来中的分量。",
+        "name": "成都平原在两处的分量"
+      },
+      {
+        "a": {
+          "gloss": "李旻列举黄河上、中游支流水系连通的地区，晋南与河西、鄂尔多斯、关中并列。",
+          "quote": "linked with the Hexi Corridor and Ordos, as well as the highland basins of Guanzhong and Jinnan",
+          "ref": "163.2"
+        },
+        "b": {
+          "gloss": "据李旻对篇文的解读，雍州和梁州所出的矿物、兽皮都顺流运入晋南盆地。",
+          "quote": "both produced minerals and animal skins, which were shipped downstream into the Jinnan Basin",
+          "ref": "445.11"
+        },
+        "finding": "据遗址和地理条件重建的通道可通往多个地方。在李旻对《禹贡》的解读中，雍梁两地贡品有了共同的去向。",
+        "name": "晋南是可达之地还是受贡终点"
+      },
+      {
+        "a": {
+          "gloss": "李旻明确说，宝墩城址的政治权威究竟是什么性质，仍不清楚。",
+          "quote": "The nature of political authority at the site, however, remains unknown.",
+          "ref": "164.7"
+        },
+        "b": {
+          "gloss": "李旻把篇中贡道通向的晋南称为王权中心。",
+          "quote": "associated travel routes leading to the Jinnan royal center",
+          "ref": "445.4"
+        },
+        "finding": "篇文可以说明晋南在所述秩序中的地位。宝墩的城址规模和对外通道，仍不足以说明当地是否承认晋南的受贡权。",
+        "name": "谁承认晋南的权威"
+      }
+    ],
+    "sides": [
+      "遗址线索里的龙山往来",
+      "李旻解读《禹贡》贡道"
+    ],
+    "take": "沿同一处河谷的两种说法，既可相互参照，也有不同取舍。《禹贡》在李旻的解读中省略宝墩所在的成都平原，把两州贡品导向晋南。这使地理走廊在叙述里承担了组织贡赋的作用。",
+    "target": "direction",
+    "title": "通道可达晋南，是否就意味着各地共认晋南受贡？"
+  },
+  "phraseStats": {
+    "at": "2026-12-02T13:07:59.352319+00:00",
+    "ok": true,
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "timeoutSeconds": 420,
+    "usage": {
+      "input_tokens": 20849,
+      "cached_input_tokens": 13056,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1126,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 19264,
+    "promptSha256": "e8790c6fc797601dc3aa43f3c937678eef7f6029eb675ae7c892c17391d6b3c8",
+    "responseChars": 2449,
+    "elapsedSeconds": 37.356
+  }
+}

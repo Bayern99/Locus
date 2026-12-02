@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "timeout": 150,
+  "assignment": {
+    "R-1": "new",
+    "R-2": "old",
+    "R-3": "book"
+  },
+  "questionSha256": "eade30a4d21ddaeb4ca443401e35c47e07eab3e2f73631954c91acc94cfac2ae",
+  "pagesSha256": "5ea3934e13ff465f68f88c5b743abce2c480364c1db396fc59b85830b9dbadb6",
+  "priorVersionSha256": "01807ff0ccdb54ebe49bef21a019bc2306da6757aebebdee78c12e501f129f2a",
+  "currentVersionSha256": "be1770e403521195cdd287af11e89ef10a618496f47b5763addd1c95468ff72c",
+  "runnerSha256": "67f086b3a15d804671bed1812d1ff81d68b5b11f7dbb4145ff37bfcd9a04d57d",
+  "promptSha256": {
+    "R-1": "166fc9c4b9e820bd337a665e74afd5c1c414db3af22db0a86157397cbb3beca6",
+    "R-2": "8e8119d99b1100abf643bea448dfc5fea6406032298725001d3428a19998b964",
+    "R-3": "db6cea4f321de066c44ede0c0fb454ba73aeea3f7ab9252e1917beeedf5f70c2"
+  }
+}

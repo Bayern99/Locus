@@ -1,0 +1,68 @@
+{
+  "R-1": {
+    "at": "2026-12-02T12:59:37.000077+00:00",
+    "ok": true,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "timeoutSeconds": 150,
+    "usage": {
+      "input_tokens": 29014,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 619,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 45270,
+    "promptSha256": "166fc9c4b9e820bd337a665e74afd5c1c414db3af22db0a86157397cbb3beca6",
+    "responseChars": 712,
+    "elapsedSeconds": 22.683
+  },
+  "R-2": {
+    "at": "2026-12-02T12:59:37.000371+00:00",
+    "ok": true,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "timeoutSeconds": 150,
+    "usage": {
+      "input_tokens": 27902,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 563,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 43320,
+    "promptSha256": "8e8119d99b1100abf643bea448dfc5fea6406032298725001d3428a19998b964",
+    "responseChars": 653,
+    "elapsedSeconds": 20.186
+  },
+  "R-3": {
+    "at": "2026-12-02T12:59:37.000467+00:00",
+    "ok": true,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "timeoutSeconds": 150,
+    "usage": {
+      "input_tokens": 25737,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 497,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 39699,
+    "promptSha256": "db6cea4f321de066c44ede0c0fb454ba73aeea3f7ab9252e1917beeedf5f70c2",
+    "responseChars": 590,
+    "elapsedSeconds": 20.848
+  }
+}

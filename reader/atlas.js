@@ -5,6 +5,8 @@ import {connections} from "./connections.js";
 import {drawRoles} from "./roles.js";
 import {drawCast} from "./cast.js";
 import {diagramView} from "./diagrams.js";
+import {reasonView} from "./reasons.js";
+import {trialView} from "./reason-trial.js";
 
 const root = document.querySelector("#reading");
 const toolbar = document.querySelector("#toolbar");
@@ -29,6 +31,10 @@ async function get(url) {
 }
 function go(state) {
   const qs = new URLSearchParams({id:work.id,...state});
+  if(params.has("trial-frame")) {
+    if(state.view !== params.get("view") || state.key !== params.get("key")) return;
+    qs.set("trial-frame","1");
+  }
   if (study) qs.set("study","1");
   if (plain) qs.set("text","1");
   history.pushState(null,"", "/atlas?"+qs);
@@ -66,8 +72,11 @@ function toolbarView(view) {
   const choices = {scene:plain?"案例对读":"图版对读", whole:"全篇论证"};
   if(work.lab) choices.lab="关系推演";
   if(work.id==="memory" && !study) choices.diagram="生成图读";
+  if(!study) choices.reason="检验解释";
   for (const [key,label] of Object.entries(choices)) {
     const b=button(label,()=>go({view:key,thread:thread.id}));
+    b.dataset.short={scene:plain?"案例":"图版",whole:"全篇",lab:"推演",diagram:"图读",reason:"检验解释"}[key];
+    b.setAttribute("aria-label",label);
     if(key===view) b.setAttribute("aria-current","page");
     views.append(b);
   }
@@ -481,12 +490,16 @@ function render() {
   document.querySelectorAll("dialog[open]").forEach(d=>d.close());
   observer?.disconnect();
   const s=Object.fromEntries(new URLSearchParams(location.search));
-  const view=s.view==="diagram" && work.id==="memory" && !study ? "diagram" :
+  const view=s.view==="reason-trial" && work.id==="memory" && !study ? "reason-trial" :
+    s.view==="reason" && !study ? "reason" :
+    s.view==="diagram" && work.id==="memory" && !study ? "diagram" :
     s.view==="whole"||s.chapter||s.edge ? "whole" :
     s.view==="lab" && work.lab ? "lab" : "scene";
   thread=work.threads.find(t=>t.id===s.thread)||work.threads[0];
   toolbarView(view);
   if(view==="whole") overview(s);
+  else if(view==="reason") reasonView(root,{work,release,go,openPage,notes,notify,plain},s);
+  else if(view==="reason-trial") trialView(root,{work,release});
   else if(view==="diagram") diagramView(root,{work,release,go,openPage,notes,notify,plain},s);
   else if(view==="lab") labView();
   else scene(thread);

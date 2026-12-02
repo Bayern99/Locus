@@ -1,0 +1,78 @@
+{
+  "phrases": {
+    "limit": "要认定两处记的是同一件事，还须核对具体卜辞，查明谁失语、何时开始、持续多久，以及是否与丧父有关。要认定后世故事取自这些卜辞，还缺传读或引用的线索。故事中的文字往来也不足以解释武丁时期刻辞为何繁多。",
+    "rows": [
+      {
+        "a": {
+          "gloss": "李旻概述晚商卜辞时说，失语是武丁时期卜辞关切的题目之一。这句话用武丁来标明年代。",
+          "quote": "concerns over speechlessness were indeed a subject matter of the oracle bone inscriptions of the Wu Ding period",
+          "ref": "293.4"
+        },
+        "b": {
+          "gloss": "李旻说，武丁沉默的故事至迟在东周已广为流传。故事把沉默归于武丁本人。",
+          "quote": "the general storyline of the king’s silence had been shared widely",
+          "ref": "292.6"
+        },
+        "finding": "两处都谈到不说话，但“武丁时期”没有指明谁失语。仅凭题材相近，不能把卜辞中的人认作武丁。",
+        "name": "武丁标明年代，还是故事中的人？"
+      },
+      {
+        "a": {
+          "gloss": "所选卜辞概述未交代失语缘由、持续时间，也未说当事人如何与人沟通。",
+          "quote": "",
+          "ref": ""
+        },
+        "b": {
+          "gloss": "李旻转述的故事说，武丁丧父后三年不言，其间只用文字与忧心的臣民沟通。",
+          "quote": "a three- year silence after the death of his father, when he communicated with his concerned subjects only in writing",
+          "ref": "292.5"
+        },
+        "finding": "丧父、三年和只用文字沟通，使后世故事指向一段具体经历。所选卜辞概述无法逐项印证，也无法判定武丁当时是否不能说话。",
+        "name": "沉默多久，如何沟通？"
+      },
+      {
+        "a": {
+          "gloss": "所选卜辞概述未说明占问者是否把失语与君王如何治政联系起来。",
+          "quote": "",
+          "ref": ""
+        },
+        "b": {
+          "gloss": "李旻指出，《尚书·无逸》中归于周公的诰辞，借武丁的长久沉默阐发了治政观念。",
+          "quote": "the proclamation attributed to the Duke of Zhou in the “Wuyi” chapter of *Shangshu* made ideological elaborations on Wu Ding’s long silence",
+          "ref": "293.3"
+        },
+        "finding": "《无逸》选取长久沉默来讲治政。所给引文没有说明它也讲了武丁只用文字与臣民沟通。",
+        "name": "《无逸》用沉默说明什么？"
+      }
+    ],
+    "sides": [
+      "晚商武丁时期卜辞中的失语关切",
+      "后世武丁不言的故事及《无逸》的治政解释"
+    ],
+    "take": "据李旻的概述，失语在晚商已是占问者关切的事。后世故事把三年不言系于武丁丧父，《无逸》又借他的沉默谈治政。对读能看清这个题材有何不同用法，还不能据此说卜辞证实了武丁三年不言。",
+    "target": "memory",
+    "title": "武丁时期卜辞中的失语，能否印证武丁三年不言？"
+  },
+  "phraseStats": {
+    "at": "2026-12-02T13:07:59.351036+00:00",
+    "ok": true,
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "timeoutSeconds": 420,
+    "usage": {
+      "input_tokens": 19341,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 901,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 13811,
+    "promptSha256": "9fce6a2056633b195e47513c84b2ae771f4d93362d1e995ef5516998c906cf14",
+    "responseChars": 1836,
+    "elapsedSeconds": 35.186
+  }
+}

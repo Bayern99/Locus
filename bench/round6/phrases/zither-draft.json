@@ -1,0 +1,78 @@
+{
+  "phrases": {
+    "limit": "要判断听众是否随时间增多，还缺能分别估算不同时期同类演出中到场听众和奏者人数的材料。这两段也没有给出筝声实际能传多远的测量结果。",
+    "rows": [
+      {
+        "a": {
+          "gloss": "作者讨论增音的一般条件，认为场地越大、越开阔，就越需要增音。",
+          "quote": "the larger and more open the venue",
+          "ref": "196.1"
+        },
+        "b": {
+          "gloss": "作者指出，整个古坟时代，日本筝的平均尺寸持续增大。",
+          "quote": "zithers only continued to become larger, on average, throughout the Kofun period",
+          "ref": "196.5"
+        },
+        "finding": "两处都说“大”，前一处说的是场地，后一处说的是筝。筝的尺寸变化本身不能证实演出场地也随之扩大。",
+        "name": "什么变大了"
+      },
+      {
+        "a": {
+          "gloss": "作者认为，听众人数与奏者人数之比越高，就越需要增音。",
+          "quote": "the higher the ratio of audience members to performers",
+          "ref": "196.1"
+        },
+        "b": {
+          "gloss": "作者据筝的平均尺寸推测，演出规模随时间逐渐扩大。她没有说明听众和奏者各增加了多少。",
+          "quote": "would additionally imply gradual increase in scale of performance over time",
+          "ref": "196.5"
+        },
+        "finding": "作者把器物尺寸的变化解释为演出规模的变化，并未据此断定人数比上升。即使比例上升，也可能是听众人数持平、奏者减少。",
+        "name": "演出规模与人数比"
+      },
+      {
+        "a": {
+          "gloss": "作者还说，越需要让人听清某个声部或音乐要传达的意思，增音就越有必要。",
+          "quote": "the more important a particular voice or intended musical message be heard",
+          "ref": "196.1"
+        },
+        "b": {
+          "gloss": "这段关于古坟筝尺寸的论述没有说明，演奏时是否需要突出某个声部。",
+          "quote": "",
+          "ref": ""
+        },
+        "finding": "即使场地和人数都不变，突出某个声部也可能需要增音。原文没有判定这是否促使古坟筝变大。",
+        "name": "还有什么理由增音"
+      }
+    ],
+    "sides": [
+      "作者论演出中何时需要增音",
+      "作者据古坟筝尺寸推测演出规模"
+    ],
+    "take": "即使筝声传得更远，也不能把能听见声音的范围换算成实际到场人数。作者推测古坟时代的演出规模渐大，听众总数是否增加仍待查证。",
+    "target": "ca",
+    "title": "古坟筝变大，能否推知听众增多？"
+  },
+  "phraseStats": {
+    "at": "2026-12-02T13:07:59.334184+00:00",
+    "ok": true,
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "timeoutSeconds": 420,
+    "usage": {
+      "input_tokens": 20365,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 750,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 17009,
+    "promptSha256": "51f6c5594c49310c5531840a40d6f371abd8513e73588ae3cb7b0e7d8d13cc85",
+    "responseChars": 1618,
+    "elapsedSeconds": 27.363
+  }
+}

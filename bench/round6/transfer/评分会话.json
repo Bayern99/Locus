@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-02T13:00:02.566261+00:00",
+  "ok": true,
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "timeoutSeconds": 150,
+  "usage": {
+    "input_tokens": 28183,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2396,
+    "reasoning_output_tokens": 247
+  },
+  "costUSD": null,
+  "error": null,
+  "toolEvents": [],
+  "exitCode": 0,
+  "promptChars": 42694,
+  "promptSha256": "44ff7e646cf18d765777393d2398404a858a5f6c47ec09f071e98813d1aaeaf1",
+  "responseChars": 3979,
+  "elapsedSeconds": 56.363
+}
