@@ -1,0 +1,70 @@
+{
+  "release": "9147e6e18c0c5e1d4723",
+  "previous": null,
+  "at": "2026-12-02T05:24:22.215785+00:00",
+  "reviewer": "Codex 本轮页图核读",
+  "reason": "核对李旻 2018 印刷 125 页（PDF 138）图 4.10 三个分图、编号和图题。可据左图归墓；右上、右下各属他墓。左图为目录，未标遗骸或地层。",
+  "affected": {
+    "sources": [
+      "social-memory-state-formation"
+    ],
+    "evidence": [
+      "r-0ef406fd51-p138"
+    ],
+    "places": [
+      "feet",
+      "set",
+      "size"
+    ],
+    "auditFiles": [
+      "proposals/7830f36ad39743/reviewed.md"
+    ]
+  },
+  "inputs": {
+    "topic": "30eda5174c68b0e9e9b18e3d1743c419f9ebe87aa06612a1c5d4f8b1eba813ec",
+    "sources": {
+      "social-memory-state-formation": "d75cb6d82caf93e9f63e0edddb8d7f00aff3a541b07fcbbe151846a52a7d39da"
+    },
+    "evidence": {
+      "r-0ef406fd51-p138": "ceb9d2512c6708505a1165a92947aa8f2c900213664455d3fce85d97a8400e8b"
+    },
+    "places": {
+      "set": "3312fa4eafef07b80a51d8ce437e55a0a105c46e24d509d9b8456ade38862ad8",
+      "size": "0f72c5306329400a0a6fb12b8da31d01b1f6859dc07d6151b7a8e0a8f7f09329",
+      "feet": "1e99962e2b9898900b52c82ec0b32e3fcaf71e7d9d047711531e1a80f69db960"
+    },
+    "intake": {},
+    "sourceVerification": {
+      "social-memory-state-formation": {
+        "archive": "social-memory-state-formation",
+        "identity": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+        "sha256": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+        "readStatus": {
+          "read": 105
+        }
+      }
+    },
+    "anchors": {
+      "r-0ef406fd51-p138": {
+        "source": "social-memory-state-formation",
+        "anchors": [
+          [
+            "page",
+            138,
+            "9c936b79d712742d0785f872592af8f8a13a06a341de9b5d8be72e19d94368cb"
+          ],
+          [
+            "ch04-s09",
+            "read",
+            "PDF pp. 137–138",
+            "63e678c26d93dd3d1e25be8b0fadf61873ffcfd5cc13b69e3b662c298a38ae91"
+          ]
+        ],
+        "parents": []
+      }
+    },
+    "auditFiles": {
+      "proposals/7830f36ad39743/reviewed.md": "f5d6e25162fec77c976c4dee66cfb9ed8bf5f9d9c17e1b2b96c001cb21cb0c0a"
+    }
+  }
+}

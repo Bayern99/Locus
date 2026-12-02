@@ -1,0 +1,494 @@
+{
+  "reading": {
+    "id": "ensemble",
+    "title": "一座墓里有几件乐器，能告诉我们几个人合奏吗？",
+    "subtitle": "陶寺的鼓与磬 · 二里头的近身单铃",
+    "lead": "演奏的人数可以相同，随葬的样子却可能相反。要从墓里的器物推回一场演奏，先问器物为什么会集中在这里。",
+    "summary": [
+      "李旻看到二里头与陶寺的乐器摆放相似，又想象过盛装的群体礼仪。Stromberg 从单铃贴近身体推测个人使用，认为二里头尚未见合奏迹象。两人使用部分相同的材料，提问却落在不同的时刻。",
+      "一场活动结束后，乐器可能分归各人，也可能集中保管。下葬时又会作一次选择。顺着这段过程往回想，单铃和成组鼓磬都能说明身体或陈设，却还无法单靠件数排出演奏规模。下面用一个反例检验这一点，再找能改变判断的证据。"
+    ],
+    "topics": [
+      "held-bells",
+      "taosi",
+      "taosi-setting"
+    ],
+    "sources": [
+      {
+        "id": "scene",
+        "book": "music-political-authority-early-china-japan",
+        "page": 110,
+        "quote": "The two alligator-skin drums and stone chime were located near one another below the feet of the occupant (figs. 30, 31).",
+        "title": "两鼓与磬靠近双足",
+        "reading": "Stromberg 据 M3002 人骨和出土位置说两鼓与石磬相邻。陶鼓碎片出自 H3001，原位难知。",
+        "context": "第三章先逐墓登记，再用相对位置推想墓主角色。须把这一页与图 30、31 连读。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          },
+          {
+            "doc": "chapters/ch03-taosi-trio.md",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "id": "task",
+        "book": "music-political-authority-early-china-japan",
+        "page": 120,
+        "quote": "Given the size and number of the original ensembles, it would have been exceedingly difficult for any individual to play all instruments at once.",
+        "title": "演奏人数的估计有一个时间条件",
+        "reading": "她估计至少两人，更可能三人以上。关键是要同时操持这些器物，而且要考虑悬磬与持鼓的方法。作者自己举了现代支架的例外。",
+        "context": "这是从器物走到表演分工的一步。她另据墓室布置推想墓主是观众或主事者，两项推论要分别检查。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s08-conclusions.md",
+            "line": 26
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "id": "phase",
+        "book": "social-memory-state-formation",
+        "page": 207,
+        "quote": "Dating to Erlitou Phase II, these tombs were buried in the palatial courtyard in an orderly fashion.",
+        "title": "宫殿院墓群属二里头二期",
+        "reading": "李旻将三号宫殿院内这组墓归于二期。下一页的腰铃墓在院内。",
+        "context": "第五章把装束、身体与宫殿空间相联，讨论政治中心形成时精英身份怎样被辨认。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+            "line": 16
+          },
+          {
+            "doc": "chapters/ch05-erlitou-luoyang.md",
+            "line": 9
+          }
+        ]
+      },
+      {
+        "id": "one",
+        "book": "social-memory-state-formation",
+        "page": 208,
+        "quote": "a bronze bell with a white jade clapper suspended on his waist.",
+        "title": "一人的铃与杖",
+        "reading": "正文写腰悬带玉舌的铃、右手持杖。图 5.7 的 attached 指向有歧义。墓图没有记录动作。",
+        "context": "个体的随葬装束，是李旻转向礼仪视听效果的起点。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+            "line": 16
+          }
+        ]
+      },
+      {
+        "id": "similar",
+        "book": "social-memory-state-formation",
+        "page": 210,
+        "quote": "The set confi guration and placement of musical instruments in Erlitou burials also resemble the Taosi tradition. Elite burial 75ylvik3 (Erlitou Phase III)",
+        "title": "配置相似与盛装群体",
+        "reading": "李旻说两地乐器配置和摆放相似，举三期大石磬墓，又从铜牌和铃推测多人盛装参与礼仪。磬墓与二期腰铃墓有别。",
+        "context": "第四章的陶寺材料在第五章成为比较礼仪传统的依据。相似性是作者的判断，群体表演是他的推测。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+            "line": 22
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 45
+          },
+          {
+            "doc": "synthesis.md",
+            "line": 42
+          }
+        ]
+      },
+      {
+        "id": "absence",
+        "book": "music-political-authority-early-china-japan",
+        "page": 92,
+        "quote": "Any indications of ensembles have not yet been found at Erlitou",
+        "title": "尚未见合奏迹象",
+        "reading": "论文以近身单铃推测个人使用，又说二里头尚未见合奏迹象。引句位于新标题之前，属于上一节 Background。",
+        "context": "第三章以此解释为何选择陶寺早期的多器组来讨论多人表演。该页还指向章末。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s03-existing-approaches.md",
+            "line": 10
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "id": "return",
+        "book": "music-political-authority-early-china-japan",
+        "page": 121,
+        "quote": "What, then, to make of the late phase tomb M3296 and the small bell below the pelvis of the occupant (as well as the seeming inheritors to this single bell burial practice as seen in the elite waist-bell burials of Erlitou)?",
+        "title": "晚陶寺与早陶寺应分开比较",
+        "reading": "章末把晚陶寺 M3296 与二里头单铃葬俗相连，同时提出晚期实践可能有别于早期。",
+        "context": "单铃成为检验直线发展叙事的反例。第六章回顾不同身体与观演关系时保留这种起伏。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s08-conclusions.md",
+            "line": 30
+          },
+          {
+            "doc": "synthesis.md",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "id": "bias",
+        "book": "music-political-authority-early-china-japan",
+        "page": 208,
+        "quote": "The fact that no multi-instrument musical ensembles have been found in tombs from after the early phase of Taosi through the Middle Shang may be due to a bias in the record, but this absence could also be a result of a clash between musical traditions that lasted for several centuries.",
+        "title": "未见组合的两种解释",
+        "reading": "Stromberg 给出记录偏差与音乐传统冲突两种可能。她讨论的是墓中多器组合的缺席。",
+        "context": "第六章用不符合简单分期的材料检查全篇关于身体、观看与分工的模型。",
+        "notes": [
+          {
+            "doc": "synthesis.md",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "book": "music-political-authority-early-china-japan",
+        "page": 109,
+        "quote": "M3002: Alligator-skin drums (2), earthenware drum (1), stone chime (1) (fig. 30)",
+        "title": "平面图把扰坑单列",
+        "reading": "图 30 以 A 标鼓、S 标磬，E 旁注明 H3001。它和第 110 页文字用的是同一墓的发掘记录。",
+        "context": "给墓主足端一个可复查的空间参照。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          }
+        ]
+      },
+      {
+        "id": "photo",
+        "book": "music-political-authority-early-china-japan",
+        "page": 111,
+        "quote": "Figure 31: Taosi M3002, photo** (Zhongguo, Shanxisheng, and Linfenshi 2015c, pl. 161.1)",
+        "title": "现场照能支持哪一步",
+        "reading": "照片可看两处器迹与长条石器。器号和类别要借助平面图及文字。",
+        "context": "照片、图和转述相互校正，同一次出土不能算成三次演奏观察。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "units",
+        "title": "两位作者数的是什么",
+        "prior": "李旻比较配置，还推想有组织的群体礼仪。Stromberg 追问有没有合奏迹象。旧专题已区分个人、同场与配合。",
+        "reason": "先拆开比较的对象。陶寺早期多器组与晚期单铃分属两种情境。二里头宫殿院腰铃墓在二期，所举石磬墓在三期。既不能用它们拼一场演奏，也不能让墓中没有多器组替所有群体活动作答。",
+        "gain": "两项观察可以同时为真。相似的丧葬配置可以反复出现，同一次有意配合却仍无从确认。",
+        "condition": "先核墓号、分期和共用的发掘资料。即使同期，也须另找同场证据。",
+        "refs": [
+          "similar",
+          "phase",
+          "absence",
+          "return"
+        ],
+        "parents": []
+      },
+      {
+        "id": "selection",
+        "title": "固定演奏人数，只改变器物随谁入葬",
+        "prior": "论文已指出记录可能有偏差。精读和旧专题也提醒，器数不能直接换算人数。",
+        "reason": "设想同样三个人演奏。若分别佩铃、各随其主入葬，留下三座单铃墓。若大件集中随主持者入葬，留下一座多器墓。反过来，一家积累的器物即使从未同奏，也能集中入葬。",
+        "gain": "同一种实践可以留下相反的墓葬分布。用单墓器数给合奏规模排序，连先后高低都可能颠倒。集中或分散随葬是值得检验的解释。",
+        "condition": "这是逻辑反例。两地谁保管乐器、谁决定随葬，仍缺独立记录。",
+        "refs": [
+          "one",
+          "scene",
+          "map",
+          "photo",
+          "bias"
+        ],
+        "parents": [
+          "units"
+        ]
+      },
+      {
+        "id": "test",
+        "title": "什么证据能让两种解释分开",
+        "prior": "Stromberg 从体量与同时操作的困难推估人数。墓主是否演奏，依靠另一项空间推论。",
+        "reason": "先固定一套可行的支承与击奏方式，试排一人轮奏和多人同奏。再独立查同一次活动的图像、指令或记录。即使排除了单人同时操作，仍须说明当时确有这种同时操作要求。轮流应答也可能有意协同。",
+        "gain": "把“需要几个人”与“这次是否共同演奏”分作两次检验。下一步最有辨别力的是能给动作定时、能把人和器连在同一次活动里的记录。",
+        "condition": "操作实验只能限制可行方案。用它推回古代须核对支架、姿态与同时性。",
+        "refs": [
+          "task",
+          "absence",
+          "scene"
+        ],
+        "parents": [
+          "selection"
+        ]
+      }
+    ],
+    "rivals": [
+      {
+        "title": "演奏分工确有变化",
+        "explains": "如果从多人共同操作转向个人动作，独立的活动记录也应出现参与者或动作配合方式的变化。",
+        "test": "比较同期图像或文字中的协同动作。若两地仍见相同配合，这一解释就减弱。",
+        "refs": [
+          "task",
+          "absence"
+        ]
+      },
+      {
+        "title": "随葬选择改变了分布",
+        "explains": "若乐器有的随人、有的集中归一处，即使演奏分工相近，墓内件数也会不同。",
+        "test": "同一时期比较公共场所、个人墓和佩戴痕迹。若分布随保管或归葬方式而变而活动记录相近，这一解释增强。",
+        "refs": [
+          "one",
+          "bias"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "title": "把腰铃墓与石磬墓改判为同期",
+        "step": "units",
+        "effect": "去掉了跨期这一道阻碍。墓号仍不同，仍不能把两件乐器放进同一场演奏。"
+      },
+      {
+        "title": "找到一份把同场乐器逐人分配的记录",
+        "step": "selection",
+        "effect": "若能与墓中器物逐一对应，分散随葬就有实据。还要看记录记的是分配、出席还是实际配合。"
+      },
+      {
+        "title": "复原支架后，一人可以轮奏全组",
+        "step": "test",
+        "effect": "轮奏这一方案成立。若同时发声仍靠多人，它不会推翻有同时性条件的人数估计。"
+      },
+      {
+        "title": "同期图像显示两人按同一提示轮流回应",
+        "step": "test",
+        "effect": "即使都是单铃，也有理由支持有意配合。仍须判别图像是实际事件、规范场景还是想象。"
+      }
+    ],
+    "method": [
+      "写出活动结束到留下记录之间的每一次选择。",
+      "固定同一场活动，换一种保管或取样方式，看记录是否会反转。",
+      "固定眼前的记录，试造一个不必发生该活动的解释。",
+      "选能区分两者的独立观察，说明它只会改变哪一步。"
+    ],
+    "reread": [
+      {
+        "ref": "task",
+        "old": "常把人数估计接到墓主是观众的判断。",
+        "now": "拆开操作与座次。即使需要三人，仍无法由人数决定墓主是否其中之一。"
+      },
+      {
+        "ref": "similar",
+        "old": "两书版略去了李旻对配置相似的比较。",
+        "now": "保留相似性，同时单列分期。它可以指礼仪陈设延续，不能直接确定二期腰铃与三期石磬共演。"
+      },
+      {
+        "ref": "bias",
+        "old": "记录偏差和传统冲突并列，难选下一份材料。",
+        "now": "将记录偏差具体化为集中或分散随葬的假说，优先寻找能与墓葬比较的活动记录。"
+      }
+    ],
+    "question": "在同一时期，个人随身器物与公共场所的大件，是否遵循不同的保管和归葬规则？",
+    "limits": "器数排序可以失效，已由反例说明。两地实际怎样保管器物、是否存在某种演奏分工，尚未证实。两书共引 2014 年二里头报告，具体样本重合多少有待核实。",
+    "reviewer": "Codex · 两部作品的指定原页与精读对照，陶寺发掘原册未取得。"
+  },
+  "stamp": {
+    "scene": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "0937d6bd94b7c7ea29d420130c897ecca040a7f7addc0af39f380948d155cc75",
+      "offsets": [
+        401,
+        522
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "task": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "4a7e591e27ac09dd7866cbe964e827de191ef394d9fcda196f9016fdc2423802",
+      "offsets": [
+        715,
+        860
+      ],
+      "context": "519438e64e62185adbf30cac5e6c89eb23febc32542753c066810bf30de351b7",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s08-conclusions.md": "8f8ed999813be68a7a8d6bbfb4c571c4373dd96df67d383e50a8bb16af6f654d",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "phase": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "4c1c8abc6c25f887b22ef8b4d5b6e3d778da7a6ea6e30acaf2823ad5c4ad8749",
+      "offsets": [
+        2592,
+        2692
+      ],
+      "context": "66eff9b082917bbb7d79abb98c0a358ed23bcea110ac00bd83f7ba1f0e9d1046",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s04-stockbreeding-sound-color.md": "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "one": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "064ec28ca6e9fdcf40832bf0fd53469b2cde2767ec9b51d6873a1c01b3b6144f",
+      "offsets": [
+        1863,
+        1926
+      ],
+      "context": "cee73faddfc09a330b73463528cb62c3f05b81fc94287c68139ee7c51a7c7eb8",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s04-stockbreeding-sound-color.md": "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "similar": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "85b078ebe9015f593f3732b28b26f9aa9c73250a7b46fdf12475d64ff0e7a0bb",
+      "offsets": [
+        1004,
+        1159
+      ],
+      "context": "cee73faddfc09a330b73463528cb62c3f05b81fc94287c68139ee7c51a7c7eb8",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s04-stockbreeding-sound-color.md": "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "absence": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "60563cdb1f331d482837918518a68e15af28c71c3653bfb27521f548f4da0d2f",
+      "offsets": [
+        741,
+        804
+      ],
+      "context": "d86428595ddf3ffba65742e5bb8473003bd48af8d9d7ecda97b996e919231b8a",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s03-existing-approaches.md": "caccc1558ca4fabcb5f882f9bdcfa4fe16344d9ebfffc64b88c8573aea4d0d99",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "return": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "094c274c629638faa65a0e9031012603db5d699124a1409e4dd51f10ad08dbd3",
+      "offsets": [
+        338,
+        562
+      ],
+      "context": "519438e64e62185adbf30cac5e6c89eb23febc32542753c066810bf30de351b7",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s08-conclusions.md": "8f8ed999813be68a7a8d6bbfb4c571c4373dd96df67d383e50a8bb16af6f654d",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "bias": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "3513ff56882db4f1e27cf94f47b8b48809921b03f40419353dd374db130087a9",
+      "offsets": [
+        1465,
+        1751
+      ],
+      "context": "27a794f36840bf4e4492b3e038ede916d33d9d48b312fdf6e711038cd111abbc",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch06-conclusions.md": "af792aa639ff4214ca1370293f0f7a8ff9b9d9f13c12526ab958191c67875e6b",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch06-s01-conclusions.md": "fbc1ec6d3e6356d9a42d61370a78cdf84f6797fa71432c8630ad367ab536bb6f",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "map": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "9434568ac31c9daa585bf0125ea48f53cce42e609e4a518d58d5f8bb652fdf1e",
+      "offsets": [
+        0,
+        80
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "photo": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "93471531b3bb51b15a892be63ab4e926cf3ba5a6496cc9fe474665245073c5e3",
+      "offsets": [
+        271,
+        358
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "topic/held-bells": {
+      "release": "82b5b08ffd3d1f806647",
+      "text": "6401ef274d220a4ae6d455a7b5963c64dc1f592ecddb7ab737666aa48f61bf55"
+    },
+    "topic/taosi": {
+      "release": "afcb089ad5b2780301c7",
+      "text": "d205924315d6a1fed083806796fe9ad5de125af03d347c4cf8c89eb8ddffe5b4"
+    },
+    "topic/taosi-setting": {
+      "release": "471f4c30c2fdbbdb9e10",
+      "text": "9a3cee08de66684c6e8dc604b09bd670e8c75e0269cace29626de8b57c60ed24"
+    }
+  },
+  "reason": "首次封存两套推导和可移用的方法，尚未打开留出题。",
+  "reviewer": "Codex 原文核查",
+  "time": "2026-12-02T08:00:06.201437+00:00",
+  "previous": null
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-02T08:01:15.861518+00:00",
+  "ok": true,
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "timeoutSeconds": 420,
+  "usage": {
+    "input_tokens": 16720,
+    "cached_input_tokens": 12928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 436,
+    "reasoning_output_tokens": 0
+  },
+  "costUSD": null,
+  "error": null,
+  "toolEvents": [],
+  "exitCode": 0,
+  "promptChars": 5248,
+  "promptSha256": "37d473889e5df9d9734bbc3aafecf4ed8839e23f97b15a62988a724e6f5a0b2c",
+  "responseChars": 508,
+  "elapsedSeconds": 40.9
+}

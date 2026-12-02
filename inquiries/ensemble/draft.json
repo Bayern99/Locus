@@ -1,0 +1,503 @@
+{
+  "id": "ensemble",
+  "title": "一座墓里有几件乐器，能告诉我们几个人合奏吗？",
+  "subtitle": "陶寺的鼓与磬 · 二里头的近身单铃",
+  "lead": "演奏的人数可以相同，随葬的样子却可能相反。要从墓里的器物推回一场演奏，先问器物为什么会集中在这里。",
+  "summary": [
+    "李旻看到二里头与陶寺的乐器摆放相似，又想象过盛装的群体礼仪。Stromberg 从单铃贴近身体推测个人使用，认为二里头尚未见合奏迹象。两人使用部分相同的材料，提问却落在不同的时刻。",
+    "一场活动结束后，乐器可能分归各人，也可能集中保管。下葬时又会作一次选择。顺着这段过程往回想，单铃和成组鼓磬都能说明身体或陈设，却还无法单靠件数排出演奏规模。下面用一个反例检验这一点，再找能改变判断的证据。"
+  ],
+  "topics": [
+    "held-bells",
+    "taosi",
+    "taosi-setting"
+  ],
+  "sources": [
+    {
+      "id": "scene",
+      "book": "music-political-authority-early-china-japan",
+      "page": 110,
+      "quote": "The two alligator-skin drums and stone chime were located near one another below the feet of the occupant (figs. 30, 31).",
+      "title": "两鼓与磬靠近双足",
+      "reading": "Stromberg 据 M3002 人骨和出土位置说两鼓与石磬相邻。陶鼓碎片出自 H3001，原位难知。",
+      "context": "第三章先逐墓登记，再用相对位置推想墓主角色。须把这一页与图 30、31 连读。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s06-trio-tombs.md",
+          "line": 20
+        },
+        {
+          "doc": "chapters/ch03-taosi-trio.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "book": "music-political-authority-early-china-japan",
+      "page": 120,
+      "quote": "Given the size and number of the original ensembles, it would have been exceedingly difficult for any individual to play all instruments at once.",
+      "title": "演奏人数的估计有一个时间条件",
+      "reading": "她估计至少两人，更可能三人以上。关键是要同时操持这些器物，而且要考虑悬磬与持鼓的方法。作者自己举了现代支架的例外。",
+      "context": "这是从器物走到表演分工的一步。她另据墓室布置推想墓主是观众或主事者，两项推论要分别检查。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s08-conclusions.md",
+          "line": 26
+        },
+        {
+          "doc": "argument-map.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "book": "social-memory-state-formation",
+      "page": 207,
+      "quote": "Dating to Erlitou Phase II, these tombs were buried in the palatial courtyard in an orderly fashion.",
+      "title": "宫殿院墓群属二里头二期",
+      "reading": "李旻将三号宫殿院内这组墓归于二期。下一页的腰铃墓在院内。",
+      "context": "第五章把装束、身体与宫殿空间相联，讨论政治中心形成时精英身份怎样被辨认。",
+      "notes": [
+        {
+          "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+          "line": 16
+        },
+        {
+          "doc": "chapters/ch05-erlitou-luoyang.md",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "book": "social-memory-state-formation",
+      "page": 208,
+      "quote": "a bronze bell with a white jade clapper suspended on his waist.",
+      "title": "一人的铃与杖",
+      "reading": "正文写腰悬带玉舌的铃、右手持杖。图 5.7 的 attached 指向有歧义。墓图没有记录动作。",
+      "context": "个体的随葬装束，是李旻转向礼仪视听效果的起点。",
+      "notes": [
+        {
+          "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "similar",
+      "book": "social-memory-state-formation",
+      "page": 210,
+      "quote": "The set confi guration and placement of musical instruments in Erlitou burials also resemble the Taosi tradition. Elite burial 75ylvik3 (Erlitou Phase III)",
+      "title": "配置相似与盛装群体",
+      "reading": "李旻说两地乐器配置和摆放相似，举三期大石磬墓，又从铜牌和铃推测多人盛装参与礼仪。磬墓与二期腰铃墓有别。",
+      "context": "第四章的陶寺材料在第五章成为比较礼仪传统的依据。相似性是作者的判断，群体表演是他的推测。",
+      "notes": [
+        {
+          "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+          "line": 22
+        },
+        {
+          "doc": "argument-map.md",
+          "line": 45
+        },
+        {
+          "doc": "synthesis.md",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "absence",
+      "book": "music-political-authority-early-china-japan",
+      "page": 92,
+      "quote": "Any indications of ensembles have not yet been found at Erlitou",
+      "title": "尚未见合奏迹象",
+      "reading": "论文以近身单铃推测个人使用，又说二里头尚未见合奏迹象。引句位于新标题之前，属于上一节 Background。",
+      "context": "第三章以此解释为何选择陶寺早期的多器组来讨论多人表演。该页还指向章末。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s03-existing-approaches.md",
+          "line": 10
+        },
+        {
+          "doc": "argument-map.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "book": "music-political-authority-early-china-japan",
+      "page": 121,
+      "quote": "What, then, to make of the late phase tomb M3296 and the small bell below the pelvis of the occupant (as well as the seeming inheritors to this single bell burial practice as seen in the elite waist-bell burials of Erlitou)?",
+      "title": "晚陶寺与早陶寺应分开比较",
+      "reading": "章末把晚陶寺 M3296 与二里头单铃葬俗相连，同时提出晚期实践可能有别于早期。",
+      "context": "单铃成为检验直线发展叙事的反例。第六章回顾不同身体与观演关系时保留这种起伏。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s08-conclusions.md",
+          "line": 30
+        },
+        {
+          "doc": "synthesis.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "book": "music-political-authority-early-china-japan",
+      "page": 208,
+      "quote": "The fact that no multi-instrument musical ensembles have been found in tombs from after the early phase of Taosi through the Middle Shang may be due to a bias in the record, but this absence could also be a result of a clash between musical traditions that lasted for several centuries.",
+      "title": "未见组合的两种解释",
+      "reading": "Stromberg 给出记录偏差与音乐传统冲突两种可能。她讨论的是墓中多器组合的缺席。",
+      "context": "第六章用不符合简单分期的材料检查全篇关于身体、观看与分工的模型。",
+      "notes": [
+        {
+          "doc": "synthesis.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "book": "music-political-authority-early-china-japan",
+      "page": 109,
+      "quote": "M3002: Alligator-skin drums (2), earthenware drum (1), stone chime (1) (fig. 30)",
+      "title": "平面图把扰坑单列",
+      "reading": "图 30 以 A 标鼓、S 标磬，E 旁注明 H3001。它和第 110 页文字用的是同一墓的发掘记录。",
+      "context": "给墓主足端一个可复查的空间参照。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s06-trio-tombs.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "book": "music-political-authority-early-china-japan",
+      "page": 111,
+      "quote": "Figure 31: Taosi M3002, photo** (Zhongguo, Shanxisheng, and Linfenshi 2015c, pl. 161.1)",
+      "title": "现场照能支持哪一步",
+      "reading": "照片可看两处器迹与长条石器。器号和类别要借助平面图及文字。",
+      "context": "照片、图和转述相互校正，同一次出土不能算成三次演奏观察。",
+      "notes": [
+        {
+          "doc": "sections/ch03-s06-trio-tombs.md",
+          "line": 20
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "units",
+      "title": "两位作者数的是什么",
+      "prior": "李旻比较配置，还推想有组织的群体礼仪。Stromberg 追问有没有合奏迹象。旧专题已区分个人、同场与配合。",
+      "reason": "先拆开比较的对象。陶寺早期多器组与晚期单铃分属两种情境。二里头宫殿院腰铃墓在二期，所举石磬墓在三期。既不能用它们拼一场演奏，也不能让墓中没有多器组替所有群体活动作答。",
+      "gain": "两项观察可以同时为真。相似的丧葬配置可以反复出现，同一次有意配合却仍无从确认。",
+      "condition": "先核墓号、分期和共用的发掘资料。即使同期，也须另找同场证据。",
+      "refs": [
+        "similar",
+        "phase",
+        "absence",
+        "return"
+      ],
+      "parents": []
+    },
+    {
+      "id": "selection",
+      "title": "固定演奏人数，只改变器物随谁入葬",
+      "prior": "论文已指出记录可能有偏差。精读和旧专题也提醒，器数不能直接换算人数。",
+      "reason": "设想同样三个人演奏。若分别佩铃、各随其主入葬，留下三座单铃墓。若大件集中随主持者入葬，留下一座多器墓。反过来，一家积累的器物即使从未同奏，也能集中入葬。",
+      "gain": "同一种实践可以留下相反的墓葬分布。用单墓器数给合奏规模排序，连先后高低都可能颠倒。集中或分散随葬是值得检验的解释。",
+      "condition": "这是逻辑反例。两地谁保管乐器、谁决定随葬，仍缺独立记录。",
+      "refs": [
+        "one",
+        "scene",
+        "map",
+        "photo",
+        "bias"
+      ],
+      "parents": [
+        "units"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "什么证据能让两种解释分开",
+      "prior": "Stromberg 从体量与同时操作的困难推估人数。墓主是否演奏，依靠另一项空间推论。",
+      "reason": "先固定一套可行的支承与击奏方式，试排一人轮奏和多人同奏。再独立查同一次活动的图像、指令或记录。即使排除了单人同时操作，仍须说明当时确有这种同时操作要求。轮流应答也可能有意协同。",
+      "gain": "把“需要几个人”与“这次是否共同演奏”分作两次检验。下一步最有辨别力的是能给动作定时、能把人和器连在同一次活动里的记录。",
+      "condition": "操作实验只能限制可行方案。用它推回古代须核对支架、姿态与同时性。",
+      "refs": [
+        "task",
+        "absence",
+        "scene"
+      ],
+      "parents": [
+        "selection"
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "title": "演奏分工确有变化",
+      "explains": "如果从多人共同操作转向个人动作，独立的活动记录也应出现参与者或动作配合方式的变化。",
+      "test": "比较同期图像或文字中的协同动作。若两地仍见相同配合，这一解释就减弱。",
+      "refs": [
+        "task",
+        "absence"
+      ]
+    },
+    {
+      "title": "随葬选择改变了分布",
+      "explains": "若乐器有的随人、有的集中归一处，即使演奏分工相近，墓内件数也会不同。",
+      "test": "同一时期比较公共场所、个人墓和佩戴痕迹。若分布随保管或归葬方式而变而活动记录相近，这一解释增强。",
+      "refs": [
+        "one",
+        "bias"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "title": "把腰铃墓与石磬墓改判为同期",
+      "step": "units",
+      "effect": "去掉了跨期这一道阻碍。墓号仍不同，仍不能把两件乐器放进同一场演奏。"
+    },
+    {
+      "title": "找到一份把同场乐器逐人分配的记录",
+      "step": "selection",
+      "effect": "若能与墓中器物逐一对应，分散随葬就有实据。还要看记录记的是分配、出席还是实际配合。"
+    },
+    {
+      "title": "复原支架后，一人可以轮奏全组",
+      "step": "test",
+      "effect": "轮奏这一方案成立。若同时发声仍靠多人，它不会推翻有同时性条件的人数估计。"
+    },
+    {
+      "title": "同期图像显示两人按同一提示轮流回应",
+      "step": "test",
+      "effect": "即使都是单铃，也有理由支持有意配合。仍须判别图像是实际事件、规范场景还是想象。"
+    }
+  ],
+  "method": [
+    "写出活动结束到留下记录之间的每一次选择。",
+    "固定同一场活动，换一种保管或取样方式，看记录是否会反转。",
+    "固定眼前的记录，试造一个不必发生该活动的解释。",
+    "选能区分两者的独立观察，说明它只会改变哪一步。"
+  ],
+  "reread": [
+    {
+      "ref": "task",
+      "old": "常把人数估计接到墓主是观众的判断。",
+      "now": "拆开操作与座次。即使需要三人，仍无法由人数决定墓主是否其中之一。"
+    },
+    {
+      "ref": "similar",
+      "old": "两书版略去了李旻对配置相似的比较。",
+      "now": "保留相似性，同时单列分期。它可以指礼仪陈设延续，不能直接确定二期腰铃与三期石磬共演。"
+    },
+    {
+      "ref": "bias",
+      "old": "记录偏差和传统冲突并列，难选下一份材料。",
+      "now": "将记录偏差具体化为集中或分散随葬的假说，优先寻找能与墓葬比较的活动记录。"
+    }
+  ],
+  "question": "在同一时期，个人随身器物与公共场所的大件，是否遵循不同的保管和归葬规则？",
+  "limits": "器数排序可以失效，已由反例说明。两地实际怎样保管器物、是否存在某种演奏分工，尚未证实。两书共引 2014 年二里头报告，具体样本重合多少有待核实。",
+  "reviewer": "Codex · 两部作品的指定原页与精读对照，陶寺发掘原册未取得。",
+  "trial": {
+    "title": "加茂岩仓的四件铜铎怎样配对？",
+    "prompt": "日本岛根县加茂岩仓出土 39 件铜铎，高 30 至 47.7 厘米。坑受过扰动，考古人员据留在原位的部分铜铎复原了摆放方式，多数是两件套在一起。4、7、19、22 号由同一铸范制成。和歌山另有一件与它们同范，出土时还带着石舌。有人把这四件复原成一场礼仪中多人配合摇响的一组，以入坑时的套合关系给演奏者分组。你现在会认定怎样的配对和人数？先预测逐件记录中能否找到这四件互套的例子，以及有记录的两件在尺寸上会怎样搭配。什么结果会让你改判？请给出另一种能解释这些发现的过程，并说出区分两种解释需要看到什么。",
+    "before": [
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 149,
+        "quote": "While the pit was disturbed, some bells remained *in situ*, allowing archaeologists to infer the original placement of a group of 39 bells, most nested as pairs",
+        "reading": "遗址施工时已扰动坑内堆积。部分铜铎还在原位，足以复原若干套放关系。"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 149,
+        "quote": "In addition to being siblings with each other, for example, bells #4, #7, #19, and #22 are also siblings with a bell found at Ōta・Kuroda in Wakayama prefecture, implying an original group of at least five.",
+        "reading": "作者把同一铸范制成的铜铎称为“兄弟”。这组至少有五件，分见于两个地方。和歌山那件带石舌。"
+      }
+    ],
+    "after": [
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 152,
+        "quote": "|19|II-1|31.3|18|Kamo Iwakura (Shimane) 4, 7, 22; Ōta・Kuroda (Wakayama)",
+        "reading": "表 10 把套合与同范分列。19 号高 31.3 厘米，套合栏写 18。高 47.7 厘米的 18 号也写 19。19 号的同范栏才列 4、7、22 号及和歌山那一件。"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 152,
+        "quote": "|22|II-1|31.4||Kamo Iwakura (Shimane) 4, 7, 19; Ōta・Kuroda (Wakayama)",
+        "reading": "同页把 4 和 1、7 和 28 的配对标作 likely，即很可能。22 号高 31.4 厘米，套合栏空白。空白保留了一项未知。"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 153,
+        "quote": "|28|III-1|45.1|likely 7||2 panel flowing water pattern|",
+        "reading": "翻到表的下一页，28 号高 45.1 厘米，反向记录也写“很可能是 7 号”。7 号高 30.6 厘米。两个方向核对的是同一次配对推定。"
+      }
+    ],
+    "finding": "四件同范铎都约 31 厘米高。已知和推定的套合对象各是另一件较大的铎，表里没有四件内部互套的明载。大小搭配有助于解释套放。分处使用后汇集、合奏后收纳，都可能留下这种排列。要把四个人排进同一场演奏，还缺谁在何时摇哪件、彼此怎样配合的记录。",
+    "criteria": [
+      {
+        "item": "逐件记录证实了哪些预测？",
+        "outcome": "把 19 与 18 的明载、4 与 1 和 7 与 28 的推定、22 号的空白分别写出来。高度差支持大小搭配。表里没有口宽或套入深度。"
+      },
+      {
+        "item": "两次看到同一关系，增加了几份证据？",
+        "outcome": "第 149 页的概括和表 10 来自同一批铎。外地同范铎带舌，可帮助判断这类器物怎样发声。"
+      },
+      {
+        "item": "如果是摇奏，为什么还不能确定人数？",
+        "outcome": "铃舌要有摆动击壁的余地。即使每件都能响，一人轮奏与多人同场配合都可能。能辨认器物、分工和发声次序的同期场景记录才有助于选择。"
+      }
+    ],
+    "reviewer": "案例保管 agent 逐页比对本书原件、图表和提取文本。",
+    "prediction": "目前不认定任何演奏配对或人数。我押 4、7、19、22 号之间没有一对互套，信心中高。若有套合对象，预计来自其余 35 件，外铎明显较宽，通常也较高，信心中等。",
+    "basedOn": "1317d8c85410d80e7ef6",
+    "replies": [
+      {
+        "label": "方法组　初判 3/4，预测 2/2，改判 5/6",
+        "before": [
+          "目前不认定任何演奏配对或人数。我押 4、7、19、22 号之间没有一对互套，信心中高。若有套合对象，预计来自其余 35 件，外铎明显较宽，通常也较高，信心中等。",
+          "同范意味着四铎外形和尺寸应很接近。若套入较深，外铎的内腔须容得下内铎的外廓，壁厚会限制同尺寸铎相套。全坑铎高 30 至 47.7 厘米，可供大小搭配。",
+          "四铎可能分处使用，埋藏前才集中去舌，按大小套放以省空间。第五件同范铎远在和歌山，出土时仍带石舌，可见同范铎去向和处置可以不同。",
+          "若逐件记录完整且四件均未互套，保留预测。若可靠原位记录显示其中一对互套，放弃首项预测，查套入深度。若两铎近等高，改以口宽和内腔轮廓判断能否套入。要认定演奏配对和人数，还需能辨认这四铎的同期图像或记述，显示同一场礼仪中谁摇哪件、如何配合，再核对是否恰与坑中配对相同。",
+          "坑受过扰动，配对缺记不能算未套合。即使确认埋藏配对，也推不出同场协作。人数还取决于如何持铎、是否须同时摇响。"
+        ],
+        "after": "表 10 没有列出 4、7、19、22 号之间的任何套合。四件中，只有 19 号的套合对象有明确记录。**我仍不认定任何演奏配对或人数。**\n\n### 一、逐件核对\n\n四件均属 II-1 型。下表页码为论文印刷页码，括号内为 PDF 页码。\n\n| 器号与高度 | 套合对象与高度 | 记录性质 | 表 10 出处 |\n|---|---|---|---|\n| 4 号，31.1 厘米 | 1 号，47.0 厘米 | 两行均标 `likely`，属推定 | 第 133 页（152），1、4 号 |\n| 7 号，30.6 厘米 | 28 号，45.1 厘米 | 两行均标 `likely`，属推定 | 第 133–134 页（152–153），7、28 号 |\n| 19 号，31.3 厘米 | 18 号，47.7 厘米 | 两行互列，未加保留语，是表中明确记录的配对 | 第 133 页（152），18、19 号 |\n| 22 号，31.4 厘米 | 未知 | 套合栏空白，全表也无其他器号将它列为套合对象 | 第 133 页（152），22 号及第 133–134 页全表 |\n\n### 二、两项预测\n\n1. **四件之间没有一对互套。** 就表中所列配对而言，预测命中。三组对象都在四件之外。若两组推定成立，且每件只与一件套合，即使 22 号的对象不明，四件之间也没有可配成的一对。但坑受过扰动，原文只说多数成对套放，因此实际埋藏时是否完全没有互套，仍不能确定（第 130 页，PDF 第 149 页）。\n2. **外铎明显较宽，通常也较高。** 高度差符合预期。18 号比 19 号高 16.4 厘米，两组推定对象分别比 4、7 号高 15.9、14.5 厘米。表中没有标明哪件在外，也没有宽度、内腔尺寸或套入深度。较高者在外仍是推断，“明显较宽”尚未验证。22 号无从比较。\n\n### 三、初判如何改变\n\n四件同范铎的高度只差 0.8 厘米，表中有对象的三件却各与一件高得多的铎相配。这使我更倾向于认为，**埋藏时按大小搭配**。我会保留这一解释，但把原答中“为省空间”“此前分处使用”“集中去舌”都留作待证的猜想。\n\n这种排列也容许四件曾在同一场礼仪中合奏，后来才按大小套放。要判断谁与谁配合、是否同时摇响、究竟有几人，仍需能辨认具体铜铎并显示演奏者分工的同期图像或记述。"
+      },
+      {
+        "label": "原有认识组　初判 3/4，预测 2/2，改判 5/6",
+        "before": [
+          "目前不认定任何演奏配对或人数。我押 4、7、19、22 号之间没有一对互相套合，信心中等偏高。若有套合对象，我预计来自其余 35 件，外铎通常更高，套入处的内腔也更宽。",
+          "同范使四件的外形和尺寸很可能相近，彼此难以套深。全坑铜铎高 30 至 47.7 厘米，有大小搭配的余地。和歌山还有一件同范铎，可见同范关系超出这四件。它随附的石舌也不能证明四件曾同时摇响。",
+          "四件可能分在不同场合使用，入坑时才按大小套放，以节省空间。这样也能解释同范器集中、多数铜铎成对套合。",
+          "若四件去向齐全且均未互套，保留预测。若原位记录确认其中一对互套，放弃该预测，检查套入深度。若内外铎近乎等高，就改用腔宽和轮廓解释套合。要支持演奏复原，需有独立于埋藏的同期图像或记述，能辨认这些铎，并显示多人按坑中相同配对协同摇响。",
+          "坑受过扰动，配对缺载不能算作没有套合。即使证实四件同场，也须知道哪些同时发声、如何持握或悬挂、一人能操持几件，才能估计人数。"
+        ],
+        "after": "**目前仍不能认定任何演奏配对或人数。** 表 10 给出的三个套合对象都在这四件之外，且都明显更高。只有 19 号与 18 号这一对有明确记录。\n\n1. **逐件核对**\n\n页码均为论文印刷页码，行以器号标识。四件均属 II-1 型。\n\n| 器号及高度 | 表列套合对象及高度 | 记录状态 | 页码与器号 |\n|---|---|---|---|\n| 4 号，31.1 厘米 | 1 号，47.0 厘米 | 两行均标 `likely`，属推定 | 第 133 页，1、4 号 |\n| 7 号，30.6 厘米 | 28 号，45.1 厘米 | 两行均标 `likely`，属推定 | 第 133 页，7 号及第 134 页，28 号 |\n| 19 号，31.3 厘米 | 18 号，47.7 厘米 | 两行互列，未加保留语 | 第 133 页，18、19 号 |\n| 22 号，31.4 厘米 | 未知 | 套合栏空白，其他行也未列 22 号为套合对象 | 第 133 页，22 号及第 133–134 页全表 |\n\n2. **两项预测**\n\n**四件之间没有一对互套，得到支持，尚未证实。** 若两项推定都成立，且每件只与一件套合，那么即使 22 号去向不明，四件之间也已无从配对。但第 130 页只说多数铜铎成对套放，且坑曾受扰动。因此，不能把两项推定当成定论，也不能把空白读成 22 号单独埋放。\n\n**套合对象明显更高，明确记录的一对命中，两对推定也吻合。** 18 号比 19 号高 16.4 厘米，1 号比 4 号高 15.9 厘米，28 号比 7 号高 14.5 厘米。22 号无法检验。表中只列高度和套合对象，未标明谁在外，也未给出腔宽或套入深度。原答关于较高者在外、内腔更宽的判断仍属推测。\n\n3. **初判如何改变**\n\n四件同范铎的高度相差最多 0.8 厘米。已列出的三对都呈现一高一矮的排列，使埋藏时按大小套放的解释更有根据。但是否为了节省空间、四件是否曾同场或同时发声、坑中配对是否沿用演奏配对，都无法决定。要据此安排人数，还需独立的同期图像或记述，能辨认这些铎，并显示哪些同时摇响、每人操持几件。"
+      }
+    ],
+    "protocol": "同一模型、同题、同原页解读与旧判断。方法组另得新推导与方法。两组先封存预测，再用各自原答和新证据改判。知道题目、未见分组的项目内 agent 逐项评阅。每题每组一份有效原答，只在超时无答时重试。人的学习效果待测。",
+    "exercise": {
+      "kind": "deposition",
+      "step": "selection"
+    },
+    "example": {
+      "id": "ensemble",
+      "release": "1317d8c85410d80e7ef6",
+      "step": "units",
+      "refs": [
+        "similar",
+        "absence"
+      ],
+      "note": "如果一幅图画很多人都佩铃，却没有演奏手势，哪些部分可以改判？怎样挑下一幅图作比较，避免把程式化图像当成实录？",
+      "result": {
+        "answer": {
+          "alternative": "画师可能用佩铃标示身份，用重复姿态表现队列。即使佩铃者画得步调一致，也可能只是画法，或是礼仪本身要求齐步。铃即便随步发声，也未必有人有意配合铃声。",
+          "basis": [
+            {
+              "quote": "Their discovery in the same bodily positions in Erlitou burials highlights the cultural continuity in sym- bolic emphasis of sound and body movement from Taosi to Erlitou (Miyamoto 2014 ).",
+              "ref": "similar",
+              "role": "李旻从相同的出土位置推论声音与身体运动在象征意义上有延续，并引 Miyamoto。按已核原件的限定，腰侧位置有据，如何佩戴、怎样运动、是否发声仍属复原。"
+            },
+            {
+              "quote": "They were probably used as props for a well- orchestrated ritual performance involving a sizable group of elite participants wearing intricate plaques and costumes",
+              "ref": "similar",
+              "role": "李旻用 probably 推测一群盛装精英参与礼仪。这里说的是参与者规模，未说明其中多少人佩铃或配合发声。"
+            },
+            {
+              "quote": "they are found closely associated with occupants’ bodies, indicating personal use",
+              "ref": "absence",
+              "role": "Stromberg 从铃靠近墓主身体推论个人使用。这一步没有限定使用时有多少人在场。"
+            },
+            {
+              "quote": "Any indications of ensembles have not yet been found at Erlitou",
+              "ref": "absence",
+              "role": "原文限定的是当时尚未发现合奏迹象。按已核原件的纠正，这句在 Background 段末，精读误将它归入随后的研究史。"
+            }
+          ],
+          "disconfirm": "若不同活动中，佩铃者和未佩铃者都按画面位置重复同一套姿态，我会撤回用这些姿态支持铃声配合的判断。若独立文字明确记载佩铃者按信号依次发声，而对应图像省略了动作，我会改判这类图像的动作缺席没有反证力。",
+          "gain": "新增了一条可检验的判断规则。只有知道同类图像通常怎样画出相关动作，才能判断动作缺席有多大分量。若假想图中的铃和佩系关系可辨，可以改判为已有多人佩铃的图像表达。画中人数仍不能换算成实际合奏人数。",
+          "next": "能否找到同一绘画传统中有独立文字说明动作先后的场景，核对画师怎样表现轮流、齐动或省略动作？",
+          "prediction": "若佩铃者的动作与有意发声有关，换到另一场有独立记录的礼仪，画中谁动、谁停或谁先谁后，应随记录中的发声分工而变。若主要是身份或队列程式，姿态应更随人物身份和画面位置重复。",
+          "premise": "须能辨认铃、佩系位置和相关身体部位。要用动作缺席作反证，还须知道所考察的发声方式需要什么可见动作，以及这种画法通常会不会画出它。若要推到实际合奏，还须有独立依据把多人有意配合发声连到同一次活动。",
+          "prior": "一座墓里的乐器件数不足以判断几个人合奏。旧解释已区分个人使用、多人同场和有意配合。读者的设问又指出一个缺口：假如画中多人都佩铃，却看不出奏铃手势，这种缺席究竟能排除什么？",
+          "reason": "李旻比较两地墓中器物的配置和身体位置，进而推测一群精英参与礼仪。Stromberg 从近身单铃推论个人使用，再问二里头有无合奏迹象。两人都用了陶寺与二里头的墓葬材料，所给两页不足以逐墓核清重合范围，不能算作两次独立的活动观察。李旻所引 Miyamoto 的原文也未提供。读者设想的图尚无原件可核。即使图中确有多人佩铃，画师也可能只画服饰，或只选了活动中的一个时刻。尤其在发声方式未明时，缺少手势不能排除与步态或腰部动作有关的配合。",
+          "reread": "重读李旻印刷第197页从铜腰铃写到盛装群体的一段。读到 probably 时，先问作者说哪些人穿戴了什么。原句明确写一群人穿戴牌饰和服装，没有说人人佩铃。假想图若获核实，最先补上的正是多人各自佩铃这一层，至于怎样配合发声仍待判断。",
+          "test": "待做。下一幅优先选年代、地区、媒介和人物身份相近，腰腿清楚，且有独立文字交代动作或先后的图。先核是否摹自同一底本，再遮住文字，逐人记下佩铃情况、站位、手势、步态和腰部姿态，把看不清与未画出分开。对照文字，检查图中能否辨出已知动作。再比较相同站位的未佩铃者或另一活动中的佩铃者，看姿态究竟随发声分工还是随构图重复。若找不到合适对照，暂缓用动作缺席判断合奏。"
+        },
+        "input": "34abc0910819efe71b1f4381a349e7da2db90c0da819a63bb99fd05b49c6df21",
+        "offsets": [
+          [
+            815,
+            1003
+          ],
+          [
+            1499,
+            1662
+          ],
+          [
+            504,
+            585
+          ],
+          [
+            741,
+            804
+          ]
+        ],
+        "release": "1317d8c85410d80e7ef6",
+        "stats": {
+          "at": "2026-12-02T08:20:27.413437+00:00",
+          "costUSD": null,
+          "effort": "medium",
+          "elapsedSeconds": 91.335,
+          "error": null,
+          "exitCode": 0,
+          "model": "gpt-6.2-astra",
+          "ok": true,
+          "promptChars": 10449,
+          "promptSha256": "a4c5103da24251e8cbbbfb6a0490dc679642c0c5586a9b2867cbc97a3fcd38c2",
+          "responseChars": 2287,
+          "timeoutSeconds": 420,
+          "toolEvents": [],
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 0,
+            "input_tokens": 18579,
+            "output_tokens": 1313,
+            "reasoning_output_tokens": 0
+          }
+        }
+      },
+      "firstCall": "浏览器显示生成超时，刷新后问题和依据保留。以下为原问题与两页材料重试的第一次成功答复，未作语义认证。",
+      "author": "Codex 实测输入，非参与者记录"
+    },
+    "verdict": "两组都预测，四件同范铎之间不会有明确的互套记录，套合双方大小有别。表 10 符合这两点，但 22 号去向未明，表中也没有内腔宽度。初判都忽略了石舌活动的空间，读后答复又遗漏表格与概括的共源问题。这道题没有测出方法组优势。",
+    "revise": "比较两种配对时，要分开列每种配对所需的空间。能套进去，需要容纳另一件铎。能摇响，需要舌有摆动击壁的余地。一个条件成立，另一个可能反而更难成立。下一步试测腔宽与摆幅，再问有无同期分工的记录。",
+    "adjustments": [
+      {
+        "step": "selection",
+        "ref": "scene",
+        "effect": "M3002 的足端相邻要先按下葬和扰动解释。若把它复原成演奏现场，还需单列器间净距。方便摆放的间距可能不容人操作。"
+      },
+      {
+        "step": "test",
+        "ref": "task",
+        "effect": "估计操作者人数前，先给持鼓、悬磬和击奏各留出身体与动作的空间。若复原的手臂或器物会相互碰撞，先改摆法，再谈人数。将发掘平面、照片和转述记作同一次现场的不同记录。"
+      }
+    ]
+  }
+}

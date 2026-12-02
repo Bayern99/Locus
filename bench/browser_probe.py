@@ -13,5 +13,5 @@ if __name__=="__main__":
     parser.add_argument("--focus-feedback",action="store_true",help="在独立诊断页试验把焦点移到新展开的标题")
     args=parser.parse_args()
     settings={"output":str(args.output.resolve()),"space":args.space,"base":args.base.rstrip("/")+"/","focusFeedback":args.focus_feedback}
-    script="const cfg="+json.dumps(settings)+";\n"+Path(__file__).with_name("frame_probe.js" if args.frame_diagnostic else "browser_probe.js").read_text()
+    script=Path(__file__).with_name("measure-view.js").read_text()+"\nconst cfg="+json.dumps(settings)+";\n"+Path(__file__).with_name("frame_probe.js" if args.frame_diagnostic else "browser_probe.js").read_text()
     subprocess.run(["ego-browser","nodejs"],input=script,text=True,check=True)

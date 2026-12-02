@@ -1,0 +1,41 @@
+{
+  "id": "A",
+  "scope": "同书第 4 章表 10 分为两页。",
+  "evidence": [
+    {
+      "page": 152,
+      "printed": 133,
+      "start": 614,
+      "end": 2498,
+      "text": "|Bell #|Type|Height (cm.)|Nested|Sibling|Other Features| |---|---|---|---|---|---| |1|III-2|47|likely 4|Kamo Iwakura (Shimane) 26|4 panel kasaya sash pattern| |2|II-2|43.5|3||2 panel flowing water pattern| |3|II-1|31.1|2|Kamo Iwakura (Shimane) 30|4 panel kasaya sash pattern| |4|II-1|31.1|likely 1|Kamo Iwakura (Shimane) 7, 19, 22; Ōta・Kuroda (Wakayama)|4 panel kasaya sash pattern| |5|II-2|45.1|6|Kehi (Hyōgo) 2|2 panel flowing water pattern| |6|II-1|31.4|5|Kamo Iwakura (Shimane) 9; Tatsuuma Archaeological Museum 419|4 panel kasaya sash pattern| |7|II-1|30.6|likely 28|Kamo Iwakura (Shimane) 4; 19, 22; Ōta・Kuroda (Wakayama)|4 panel kasaya sash pattern| |8|III-2|46.6|9||6 panel kasaya sash pattern| |9|II-1|31.4|8|Kamo Iwakura (Shimane) 6; Tatsuuma Archaeological Museum 419|4 panel kasaya sash pattern| |10|III-2|45.8|||6 panel kasaya sash pattern| |11|II-2|44|12|Kawashima (Tokushima)|2 panel flowing water pattern| |12|II-1|30.7|11||4 panel kasaya sash pattern| |13|III-2|44.8|14|Orisaka (Tottori)|4 panel kasaya sash pattern| |14|II-1|31.1|13|Kamo Iwakura (Shimane) 33|4 panel kasaya sash pattern| |15|III-1|46|16|Reportedly Ichinomiya (Hyōgo)|2 panel flowing water pattern| |16|II-1|30.6|15|reportedly Gifu (Minono)|4 panel kasaya sash pattern| |17|II-1|30||Nara (Kanmaki)|4 panel kasaya sash pattern| |18|III-2|47.7|19||4 panel kasaya sash pattern| |19|II-1|31.3|18|Kamo Iwakura (Shimane) 4, 7, 22; Ōta・Kuroda (Wakayama)|4 panel kasaya sash pattern| |20|III-2|45.4|||6 panel kasaya sash pattern| |21|II-2|44.6||Kehi (Hyōgo) 4; reportedly Tōki (Ōsaka); reportedly Inomukai (Fukui)|3 panel flowing water pattern| |22|II-1|31.4||Kamo Iwakura (Shimane) 4, 7, 19; Ōta・Kuroda (Wakayama)|4 panel kasaya sash pattern| |23|III-2|47.5|||4 panel kasaya sash pattern| |24|II-1|31.3||Kamo Iwakura (Shimane) 38, 39|4 panel kasaya sash pattern| |25|II-1|30.5|||4 panel kasaya sash pattern|"
+    },
+    {
+      "page": 153,
+      "printed": 134,
+      "start": 0,
+      "end": 1121,
+      "text": "|26|III-2|46.9|27|Kamo Iwakura (Shimane) 1|4 panel kasaya sash pattern| |---|---|---|---|---|---| |27|II-1|31.4|26|Matsuho (Hyōgo) 3|4 panel kasaya sash pattern| |28|III-1|45.1|likely 7||2 panel flowing water pattern| |29|III-2|46.9|30||6 panel kasaya sash pattern| |30|II-1|32.3|29|Kamo Iwakura (Shimane) 3|4 panel kasaya sash pattern| |31|II-2|45.3|39|Kamo Iwakura (Shimane) 32, 34; Kamiyashiki (Tottori); Sakuragaoka 3|2 panel flowing water pattern| |32|II-2|45.3|33|Kamo Iwakura (Shimane) 31, 34; Kamiyashiki (Tottori); Sakuragaoka 3|2 panel flowing water pattern| |33|II-1|31.6|32|Kamo Iwakura (Shimane) 14|4 panel kasaya sash pattern| |34|II-2|44.6||Kamo Iwakura (Shimane) 32, 34; Kamiyashiki (Tottori); Sakuragaoka 3|2 panel flowing water pattern| |35|III-2|47.4|36||4 panel kasaya sash pattern| |36|II-1|30.3|35|Nenbutsuzuka (Okayama)|4 panel kasaya sash pattern| |37|II-2|45.4|38||4 panel kasaya sash pattern| |38|II-1|31|37|Kamo Iwakura (Shimane) 24, 39|4 panel kasaya sash pattern| |39|II-1|31|31|Kamo Iwakura (Shimane) 24, 38|4 panel kasaya sash pattern| **Table 10: Dōtaku from Shimane, Unnan, Kamo Iwakura**"
+    }
+  ],
+  "question": "核对这四件和各自可能的套合对象。对照你的两项预测报告命中、失败或仍未知的部分。哪些是确定记录，哪些是推定或空白？请说清新的排列怎样改变初判，哪些更强的说法仍无法决定，并给出判断所据页码和行号或器号。",
+  "checks": [
+    {
+      "page": 149,
+      "printed": 130,
+      "source_page_sha256": "9ca91dd03d0e919c261d422da491b5a6b0e19b7dff493f96e8215c6471eebb02",
+      "page_png_sha256": "bf831ed5a67914ce89deb5e87808f7098d71026138680d044addd3e1f7df5a22"
+    },
+    {
+      "page": 152,
+      "printed": 133,
+      "source_page_sha256": "a7d8eae46379ae7b2d27c9b0a39f520483b1ee51e72d4bd507f8f1430b4ce823",
+      "page_png_sha256": "6ceaea4e08de3115b3c780b2cb19f201db8f40d4641a75ea15449765a575d3d6"
+    },
+    {
+      "page": 153,
+      "printed": 134,
+      "source_page_sha256": "97d9b3e855d03eaf7f6c9e190a022223d9b99326292b22ee7001ce0be9b8203d",
+      "page_png_sha256": "6b90e2edbb792e59dc945784e8edb5952878db5648c66f4f56a9f718dcd6c6d4"
+    }
+  ]
+}

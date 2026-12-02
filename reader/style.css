@@ -1,0 +1,73 @@
+.reasoning {
+  margin: 15px 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.reason-status, .reason-group h4, .reason-premises h4, .reason-gap h4, .reason-conditions h4,
+.reason-delta b, .reason-item b, .reason-shared b {
+  color: var(--forest);
+  font: 650 14px/1.65 var(--sans);
+}
+.reasoning:is([data-status=disputed], [data-status=insufficient]) .reason-status,
+.reason-item:is([data-kind=limit], [data-kind=challenge]) b,
+.reasoning[data-view=conflict] .reason-group:has([data-kind=challenge]) h4,
+.reason-gap .update-case h4 { color: var(--brick); }
+
+.reasoning .reason-claim {
+  margin-top: 4px;
+  font: 650 clamp(19px,1.5vw,23px)/1.65 var(--serif);
+}
+.reason-delta, .reason-pair, .reason-premises, .reason-conditions, .reason-shared, .reason-quote {
+  margin-top: 12px;
+  font: 14px/1.76 var(--sans);
+}
+.reason-delta { border-left: 2px solid var(--brick); padding-left: 12px; }
+.reason-delta b, .reason-shared b, .reason-item b { margin-right: .35em; }
+.reason-delta details, .reason-premises details { margin-top: 5px; }
+.reason-delta details > p, .reason-premises details > p, .reason-shared p { margin-block: 6px; }
+.reason-delta summary, .reason-premises summary, .reason-shared summary, .reason-quote summary {
+  color: var(--dim);
+  font-size: 13px;
+}
+.reason-path { margin-top: 16px; }
+.reason-path > summary { color: var(--ink); font-weight: 600; font-size: 15px; }
+.reason-group, .reason-gap > .update-case {
+  min-width: 0;
+  margin-top: 11px;
+  font-size: 15px;
+  line-height: 1.72;
+}
+.reason-group h4, .reason-gap h4, .reason-premises h4 { margin-bottom: 3px; }
+.reason-group ul { margin: 0; padding: 0; list-style: none; }
+.reason-item .inline-link, .reason-links .inline-link, .reason-delta .inline-link, .reason-shared .inline-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font-size: 13px;
+}
+.reason-item + .reason-item, .reason-premises div + div { margin-top: 10px; }
+.reason-premises details ul, .reason-conditions ul { margin: 5px 0; padding-left: 1.3em; }
+.argument-parts.reason-remaining .update-case { grid-column: auto; }
+.reason-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.reason-quote blockquote {
+  margin: 8px 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--rule);
+  font: 16px/1.65 var(--serif);
+  white-space: pre-wrap;
+}
+body[data-mode=visual] .reason-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px),1fr));
+  gap: 0 20px;
+}
+body[data-mode=visual] .reason-path :is(.reason-group, .update-case, .reason-premises) {
+  border-top: 2px solid #a6b4a2;
+  padding-top: 9px;
+}
+body[data-mode=visual] .reasoning[data-view=conflict] .reason-group:has([data-kind=challenge]),
+body[data-mode=visual] .reason-gap .update-case { border-top-color: #ba785d; }
+body[data-mode=visual] .reason-premises {
+  border-left: 2px solid #a6b4a2;
+  padding: 9px 12px 2px;
+}

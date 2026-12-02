@@ -1,5 +1,4 @@
 """Summarize measured engineering samples; no participant results are synthesized here."""
-from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -51,6 +50,26 @@ def summarize():
           "oneAgentTimeRatio":round(baseline["elapsed_s"]/published["elapsed_s"],4),
           "v1Build":get("build-v1.json")["seconds"],"v2Build":get("build-v2.json")["seconds"],
           "v1PageWarm":get("warm-v1.json"),"v2PageWarm":get("warm-v2.json")}
+    visible = get("visible-browser.json")
+    if (not visible.get("completed") or visible["failed"] or visible["lock"] != ui["lock"]
+            or visible["comparison"] != ui["comparison"]):
+        raise SystemExit("两种窗口运行的完成状态、材料或内容不一致")
+    data["lock"] = ui["lock"]
+    data["visibleBrowser"] = {
+        "name":visible["browser"],"viewport":visible["viewport"],"loads":visible["modeLoads"],
+        "allVisibleAndFocused":all(r["visible"]=="visible" and r["focused"] for r in visible["feedback"]),
+        "identicalStationContent":len(visible["comparison"]),
+        "completeExplanation":timings(visible["feedback"]),"preheat":timings(visible["warmup"]),
+        "standaloneSourceRecord":timings(visible["evidence"]),"decodedOriginalPage":timings(visible["pageImages"]),
+        "byMode":{m:timings([x for x in visible["feedback"] if x["mode"]==m]) for m in ["visual","text"]}}
+    queries = get("lookup-check.json")["rows"] + get("lookup-followup-results.json")["rows"]
+    relevant = [r for r in queries if r["target"]]
+    unrelated = [r for r in queries if not r["target"]]
+    data["localLookup"] = {
+        "relevant":len(relevant),"topTwoComplete":sum(r["passed"] for r in relevant),
+        "topOne":sum(r["returned"][:1]==[r["target"]] for r in relevant),
+        "unrelated":len(unrelated),"noMatchCorrect":sum(r["passed"] for r in unrelated),
+        "inScopeTiming":timings([{"ms":r["elapsed_ms"]} for r in relevant])}
     return data
 
 

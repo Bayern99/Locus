@@ -23,6 +23,8 @@ def terms(text):
 def suggest(topic, slug, explicit):
     a = Archive(archive_dirs()[slug])
     terms_by_place = {}
+    if not topic["places"]:
+        terms_by_place["topic"] = terms(topic["title"]+" "+topic["question"])
     for p in topic["places"]:
         material = [p["title"],p["question"],*p["explanation"]]
         material.extend(e["observation"] for e in topic["evidence"] if e["id"] in p["evidence"])
@@ -32,7 +34,7 @@ def suggest(topic, slug, explicit):
     indexed = [(s, txt.casefold(), terms(txt)) for s, txt in notes]
     frequencies = Counter(word for s, txt, words in indexed for word in words)
     hints = []
-    for p in terms_by_place or {"topic":set()}:
+    for p in terms_by_place:
         ranked = []
         for s, txt, words in indexed:
             matched = words & terms_by_place.get(p, set())

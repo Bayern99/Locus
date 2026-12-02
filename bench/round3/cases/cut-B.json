@@ -1,0 +1,28 @@
+{
+  "id": "B",
+  "source": {
+    "archive": "social-memory-state-formation",
+    "title": "Social Memory and State Formation in Early China",
+    "creator": "Li Min",
+    "edition": "First published 2018",
+    "sha256": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af"
+  },
+  "scope": "第 6 章 The Limit of Shang Hegemony。只依据下列原文作答。",
+  "evidence": [
+    {
+      "page": 318,
+      "printed": 305,
+      "start": 1234,
+      "end": 2809,
+      "text": "Evidence for the strong resilience of the highland Longshan tradition is represented in Sanxingdui’s jade assemblage. The jade *zhang* scepters and *cong* cylinders from Sanxingdui display enough shared attributes with those discovered at Shimao and Erlitou to suggest a close- knit religious network linking the Longshan, Erlitou, and Sanxingdui ritual traditions. With a great variety of shapes, the sizes of these scepters range from 3 centimeters up to 1 meter. Many appeared to be locally made, indicating a fl orescence of the highland Longshan jade tradition in Sichuan during the late second millennium bce, many centuries after the decline of the great Longshan centers. The ritual specialists at Sanxingdui seem to have retained the religious knowledge associated with these Longshan jade objects. The discoveries at Sanxingdui of bronze statues depicting kneeling fi gures holding jade scepters, and of iconography engraved on the jade scepters depicting their ritual dedi- cation by the hillside, highlight a close connection between these ritual objects and the landscape, as seen in the Longshan tradition ( Figure 6.15 ). The ritual use of these objects at Sichuan concurs with the later textual description of their use as tokens of ritual presentation to the landscape by rulers on their royal tours ( Chapter 8 ). Sanxingdui also produced several pits fi lled with hundreds of jade and stone scepters, disks, grinding stones, jade raw materials, and semi- fi nished products, indicating the presence of local workshops working within the Longshan tradition."
+    },
+    {
+      "page": 319,
+      "printed": 306,
+      "start": 1783,
+      "end": 2164,
+      "text": "The systematic absence of jade scepters in Shang assemblages in Zhengzhou and Yinxu and the complete absence of the bronze *ding* tripod vessels and other diagnostic forms of the Erlitou and Shang elite bronze assemblage in Sanxingdui and Jinsha suggest the refusal to borrow within contexts of interaction defi ned the cultural boundary between the Shang and their highland peers."
+    }
+  ],
+  "question": "一位读者据这些段落作了两项判断。商的核心地带不见这种器形，相关知识也就失传了。三星堆和后来的周人保留了献玉的姿态，持器者便应有相同身份，并行使同一种王权。你准备怎样改写这两项判断？对尚未展开的材料各作一项可核对的预测。商核心区保留这种器形或知识的痕迹最可能出现在哪类人、物或场合，还是彻底消失？在周人的具体记录中，持器、授受或奉献的方向会不会固定？给出你预期看到的实例类型及相反结果会使你改判的地方。"
+}

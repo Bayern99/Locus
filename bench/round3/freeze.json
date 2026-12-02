@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-02T08:00:31.110366+00:00",
+  "checksum": "84ca3768bcacbc9d4bf5ad659b569b30000b62824f170710f067e3ddd781d6c9",
+  "cases": {
+    "cut-A.json": "bfbb11d2408adb87b16a43fa7fdac50ed21711263fdee2b7ba10da116c9e2f81",
+    "cut-B.json": "d2527450e0eaba070018a24a175e5351d88a278299ef6fd5252ed6ad1b45aaae",
+    "preregister.json": "400308a767d13ad216bcdee997e121ed513e8f1f40d0c70a89b215bd830a8893",
+    "reveal-A.json": "a796c8267e827f3b4c913c03728eac0133288e31c441719b2d7b42f5735cac50",
+    "reveal-B.json": "3fb3287fdc5bcec461889b826e188b092d24fff2b7f7d732c65a10461e77137c",
+    "rubric.json": "16f3fdd02f1bfce3800d4850ff9fd477ca05ccbab1207fb7ff5520fc724e83c6"
+  },
+  "code": {
+    "bench/round3/predict.py": "db34f0cabb17cc9c5a0335b756f9fe531ac3ff67f3c1934f4f9db80bea95fbbb",
+    "engine/transfer.py": "b3ea2296334a9ba01debb01d06e1528f0b879ea3907f732fbd70f300c53a4c3c"
+  },
+  "methods": {
+    "ensemble": "1317d8c85410d80e7ef6",
+    "tradition": "62cc5d21364d78adbc90"
+  },
+  "plan": "同一模型两组，各题各组一次，技术失败保留记录。两组共用已核读的各家观察和旧判断。方法组另得关键推导、增益、条件和操作步骤。两题的组别分别随机化。交给保管者按封存判据评估，评估后公开组别。只说明实际得失，不推算人的收益。"
+}

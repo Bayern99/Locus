@@ -80,8 +80,9 @@ def verify_url(url):
         raise ValueError(f"来源地址无效 {url!r}")
 
 
-def assemble(path):
-    topic = read_json(path / "topic.json")
+def assemble(path, topic=None):
+    if topic is None:
+        topic = read_json(path / "topic.json")
     if safe_id(topic["id"]) != path.name:
         raise ValueError("专题 id 与目录名不一致")
     for name in ("title", "question"):
@@ -89,7 +90,7 @@ def assemble(path):
     if not str(topic.get("revision", "")).strip():
         raise ValueError("缺少 revision")
     src = indexed(topic["sources"], "来源")
-    ev = indexed(topic["evidence"], "依据")
+    ev = {} if topic.get("synthesis") and not topic["evidence"] else indexed(topic["evidence"], "依据")
     places = indexed(topic["places"], "地标")
     if not isinstance(topic.get("changes"), list) or not topic["changes"]:
         raise ValueError("请写一条认识修订记录 changes")
@@ -209,11 +210,16 @@ def assemble(path):
     for k, p in places.items():
         for field in ("title", "landmark", "question", "prediction", "alternative", "update", "recall"):
             textfield(p, field)
-        for field in ("explanation", "conditions", "evidence"):
+        for field in ("explanation", "conditions"):
             strings(p, field)
+        if p["evidence"] or p.get("reasoning", {}).get("status") != "insufficient":
+            strings(p, "evidence")
         if set(p["evidence"]) - ev.keys():
             raise ValueError(f"{k} 引用了不存在的依据")
-        place_hash[k] = digest([p, [expanded[x] for x in p["evidence"]]])
+        parts = [p, [expanded[x] for x in p["evidence"]]]
+        if p.get("reasoning"):
+            parts.append([place_hash[x["id"]] for x in p["reasoning"]["requires"]])
+        place_hash[k] = digest(parts)
     intake = read_json(path / "intake.json") if (path / "intake.json").exists() else {}
     stamp = {"topic": digest(topic), "sources": src_hash, "evidence": expanded, "places": place_hash, "intake":intake,
              "sourceVerification": source_stamps, "anchors": observations, "auditFiles": audit_files}
@@ -238,88 +244,106 @@ def publish(path, reason, reviewer):
     if not reason.strip() or not reviewer.strip():
         raise ValueError("请记录核证者及本次修改依据")
     with edit_lock(path):
-        topic, stamp = assemble(path)
-        pending = [slug for slug, row in stamp["intake"].items() if row["state"] != "reviewed"]
-        if pending:
-            raise ValueError(f"这些新增档案尚无核证或暂不采用的记录，请先 review：{pending}")
-        previous = released(path)
-        if previous:
-            prior = read_json(previous / "manifest.json")
-            if prior["inputs"] == stamp:
-                return prior, False
-            old_topic = read_json(previous / "topic.json")
-            if old_topic["revision"] == topic["revision"]:
-                raise ValueError("材料已变。核证受影响的地标后，请增加 revision 并写明变化")
-            prev_changes = old_topic["changes"]
-            if topic["changes"][:len(prev_changes)] != prev_changes or len(topic["changes"]) == len(prev_changes):
-                raise ValueError("请保留旧修订记录并追加本次判断")
-            diff = changed(prior["inputs"], stamp)
-            mapped = {pid for c in topic["changes"][len(prev_changes):] for pid in c["affected"]}
-            if set(diff["places"]) - mapped:
-                raise ValueError(f"修订记录尚未说明这些地标 {sorted(set(diff['places']) - mapped)}")
-        else:
-            diff = changed({}, stamp)
-        ident = digest(stamp)[:20]
-        for e in topic["evidence"]:
-            for link in e["links"]:
-                if link["kind"] in ("page", "original", "note") and link["url"].startswith("/"):
-                    u = urlsplit(link["url"])
-                    link["url"] = urlunsplit(("", "", u.path, f"topic={quote(topic['id'])}&release={ident}", u.fragment))
-        manifest = {"release": ident, "previous": previous.name if previous else None,
-                    "at": datetime.now(timezone.utc).isoformat(), "reviewer": reviewer, "reason": reason,
-                    "affected": diff, "inputs": stamp}
-        releases = path / "releases"
-        releases.mkdir(exist_ok=True)
-        dest = releases / ident
-        if dest.exists():
-            existing = read_json(dest / "manifest.json")
-            if existing["inputs"] != stamp:
-                raise ValueError("发布标识冲突")
-            manifest = existing
-        else:
-            from shutil import copyfile
-            with tempfile.TemporaryDirectory(dir=releases) as temp:
-                stage = Path(temp) / "release"
-                stage.mkdir()
-                write_json(stage / "topic.json", topic)
-                write_json(stage / "manifest.json", manifest)
-                for s in topic["sources"]:
-                    for page, rel in s.get("pageFiles", {}).items():
-                        target = stage / "leaves" / s["id"] / (str(page) + ".pdf")
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        copyfile(path / rel, target)
-                        if hash_file(target) != stamp["sourceVerification"][s["id"]]["leaves"][str(page)]:
-                            raise ValueError("单页文件在构建过程中变化")
-                archives = load_archives(topic)
-                sources = {s["id"]: s for s in topic["sources"]}
-                for book in archives.values():
-                    if book.meta.get("format", "").lower() != "pdf":
-                        original_text = book.root / "source.md"
-                        target = stage / "notes" / book.root.name / "source.md"
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        copyfile(original_text, target)
-                for trace in stamp["anchors"].values():
-                    book = archives.get(sources[trace["source"]].get("archive"))
-                    if not book:
-                        continue
-                    for row in trace["anchors"]:
-                        if len(row) != 4:
-                            continue
-                        note = book.notes[row[0]]
-                        copied = stage / "notes" / book.root.name / note.relative_to(book.root)
-                        if not copied.exists():
-                            copied.parent.mkdir(parents=True, exist_ok=True)
-                            copyfile(note, copied)
-                        if hash_file(copied) != row[3]:
-                            raise ValueError(f"节笔记在构建过程中变化 {note.name}")
-                for rel in stamp["auditFiles"]:
-                    target = stage / "audit" / rel
+        return publish_locked(path, reason, reviewer)
+
+
+def publish_locked(path, reason, reviewer, candidate=None, intake=None, branch=False):
+    topic, stamp = assemble(path, candidate)
+    if topic.get("synthesis"):
+        from .synthesis import validate_current
+        validate_current(topic)
+    if intake is not None:
+        stamp["intake"] = intake
+    pending = [slug for slug, row in stamp["intake"].items() if row["state"] != "reviewed"]
+    if pending:
+        raise ValueError(f"这些新增档案尚无核证或暂不采用的记录，请先 review：{pending}")
+    previous = released(path)
+    if topic.get("synthesis") and candidate is None:
+        if not previous or stamp != read_json(previous / "manifest.json")["inputs"]:
+            raise ValueError("统合专题有变动，请经 propose 和 accept 核对受影响的判断")
+    if previous:
+        prior = read_json(previous / "manifest.json")
+        if prior["inputs"] == stamp:
+            return prior, False
+        old_topic = read_json(previous / "topic.json")
+        if old_topic["revision"] == topic["revision"]:
+            raise ValueError("材料已变。核证受影响的地标后，请增加 revision 并写明变化")
+        prev_changes = old_topic["changes"]
+        if topic["changes"][:len(prev_changes)] != prev_changes or len(topic["changes"]) == len(prev_changes):
+            raise ValueError("请保留旧修订记录并追加本次判断")
+        diff = changed(prior["inputs"], stamp)
+        mapped = {pid for c in topic["changes"][len(prev_changes):] for pid in c["affected"]}
+        if set(diff["places"]) - mapped:
+            raise ValueError(f"修订记录尚未说明这些地标 {sorted(set(diff['places']) - mapped)}")
+    else:
+        diff = changed({}, stamp)
+    ident = digest(stamp)[:20]
+    for e in topic["evidence"]:
+        for link in e["links"]:
+            if link["kind"] in ("page", "original", "note") and link["url"].startswith("/"):
+                u = urlsplit(link["url"])
+                link["url"] = urlunsplit(("", "", u.path, f"topic={quote(topic['id'])}&release={ident}", u.fragment))
+    manifest = {"release": ident, "previous": previous.name if previous else None,
+                "at": datetime.now(timezone.utc).isoformat(), "reviewer": reviewer, "reason": reason,
+                "affected": diff, "inputs": stamp}
+    releases = path / "releases"
+    releases.mkdir(exist_ok=True)
+    dest = releases / ident
+    if dest.exists():
+        existing = read_json(dest / "manifest.json")
+        if existing["inputs"] != stamp:
+            raise ValueError("发布标识冲突")
+        manifest = existing
+    else:
+        from shutil import copyfile
+        with tempfile.TemporaryDirectory(dir=releases) as temp:
+            stage = Path(temp) / "release"
+            stage.mkdir()
+            write_json(stage / "topic.json", topic)
+            write_json(stage / "manifest.json", manifest)
+            for s in topic["sources"]:
+                for page, rel in s.get("pageFiles", {}).items():
+                    target = stage / "leaves" / s["id"] / (str(page) + ".pdf")
                     target.parent.mkdir(parents=True, exist_ok=True)
                     copyfile(path / rel, target)
-                    if hash_file(target) != stamp["auditFiles"][rel]:
-                        raise ValueError("核证记录在构建过程中变化，请重试")
-                if digest(read_json(stage / "topic.json")) != digest(topic):
-                    raise ValueError("发布回读失败")
-                os.rename(stage, dest)
-        write_atomic(releases / "current", ident + "\n")
+                    if hash_file(target) != stamp["sourceVerification"][s["id"]]["leaves"][str(page)]:
+                        raise ValueError("单页文件在构建过程中变化")
+            archives = load_archives(topic)
+            sources = {s["id"]: s for s in topic["sources"]}
+            for book in archives.values():
+                if book.meta.get("format", "").lower() != "pdf":
+                    original_text = book.root / "source.md"
+                    target = stage / "notes" / book.root.name / "source.md"
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    copyfile(original_text, target)
+            for trace in stamp["anchors"].values():
+                book = archives.get(sources[trace["source"]].get("archive"))
+                if not book:
+                    continue
+                for row in trace["anchors"]:
+                    if len(row) != 4:
+                        continue
+                    note = book.notes[row[0]]
+                    copied = stage / "notes" / book.root.name / note.relative_to(book.root)
+                    if not copied.exists():
+                        copied.parent.mkdir(parents=True, exist_ok=True)
+                        copyfile(note, copied)
+                    if hash_file(copied) != row[3]:
+                        raise ValueError(f"节笔记在构建过程中变化 {note.name}")
+            for rel in stamp["auditFiles"]:
+                target = stage / "audit" / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                copyfile(path / rel, target)
+                if hash_file(target) != stamp["auditFiles"][rel]:
+                    raise ValueError("核证记录在构建过程中变化，请重试")
+            if digest(read_json(stage / "topic.json")) != digest(topic):
+                raise ValueError("发布回读失败")
+            os.rename(stage, dest)
+    if branch:
         return manifest, True
+    if candidate is not None:
+        write_json(path / "topic.json", candidate)
+        if intake:
+            write_json(path / "intake.json", intake)
+    write_atomic(releases / "current", ident + "\n")
+    return manifest, True

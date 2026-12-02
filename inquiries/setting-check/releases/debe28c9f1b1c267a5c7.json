@@ -1,0 +1,355 @@
+{
+  "reading": {
+    "id": "setting-check",
+    "lead": "若接受 53 号陶鼓属于 M3002，随葬清单便有三类四件乐器。能定位在墓主足端的只有两类三件。缺的恰是唯一的陶鼓，因此这处聚集还不足以复原整套乐器的陈设或合奏。",
+    "limits": "本次核查了两书四页的文字、平面、照片和图注。两书均利用同一批陶寺发掘资料。2015 年发掘报告原册、田野记录和碎片拼合记录未取得。仅凭一座受扰墓，无从估计此类陈设在陶寺有多常见。",
+    "method": [
+      "逐件对照器号、归墓依据、发现地点、是否取回和能否复原。图录少画一件，先查平面和现场记录。碎片拼回器形后，仍要另查原位。",
+      "分别按件数和器类重算有位置记录的比例。去掉归属存疑者再算一遍，查看改变的是证据、分母，还是整个器类。",
+      "追查各份资料里的方位从何而来。若用一墓的下肢推定别墓的头足，就不能把据此复原的相似布局算作独立印证。",
+      "随葬时成组、按等级编排和同时演奏，各需单独检验。即便每件都有使用痕迹，分别使用后集中随葬的解释仍然成立。"
+    ],
+    "probes": [
+      {
+        "effect": "若有记录排除 53 号属于 M3002，三类四件的判断就得撤回。能定位的比例从 3/4 升到 3/3，两鼓与磬的记录一项也没增加。",
+        "step": "count",
+        "title": "撤去 53 号的本墓归属"
+      }
+    ],
+    "question": "M3002 的鼓磬能在什么意义上称为一套？",
+    "reread": [
+      {
+        "ref": "burial",
+        "old": "旧尺寸专题要求再核图 30、31。原陶寺专题已经用过这两图。",
+        "now": "图 30 标明器号和双足，图 31 留下现场器迹。合读可核两鼓和磬的相对位置，仍无法给 53 号补画原位。"
+      },
+      {
+        "ref": "pottery",
+        "old": "精读写陶鼓残片“均出自”H3001。",
+        "now": "作者说从 H3001 出土的是碎片，没有逐片列举。回写时去掉“均”，保留她对原位的疑问。"
+      },
+      {
+        "ref": "comparison",
+        "old": "第四章节笔记将商周石磬写成“按等差编组”。",
+        "now": "graded sets 只说明分级成组，原页未说明大小或音高的间隔恒定。图 4.10 左方是器物汇排，也不能按图上的距离复原墓室布局。"
+      }
+    ],
+    "reviewer": "Codex 对读李旻 PDF 138（印刷 125）与 Stromberg PDF 109–111（印刷 90–92）的本地原版页图和相关精读。领域同行尚未审读。",
+    "rivals": [
+      {
+        "explains": "送葬者可能为了展示身份选择器物，再按空地摆放。这也能解释足端聚集。",
+        "refs": [
+          "burial",
+          "inventory",
+          "chime",
+          "comparison"
+        ],
+        "test": "若同体量的物件都随空地位置改变，空间限制说更强。若空地在不同方位而乐器仍靠近双足，专门陈设的解释更强。",
+        "title": "足端恰有空地"
+      }
+    ],
+    "sources": [
+      {
+        "book": "music-political-authority-early-china-japan",
+        "context": "Stromberg（斯特龙伯格）第三章从陶寺乐器的材质、体量与陈设讨论精英的表演角色。M3002 保存的下肢给她提供了判断方位的参照。",
+        "id": "burial",
+        "notes": [
+          {
+            "doc": "synthesis.md",
+            "line": 43
+          },
+          {
+            "doc": "chapters/ch03-taosi-trio.md",
+            "line": 4
+          },
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          }
+        ],
+        "page": 109,
+        "quote": "The legs and feet of the occupant were preserved in extended supine position",
+        "reading": "平面图标出双足、27 与 28 号鼓（A）和石磬（S）。陶鼓标作 E: H3001。该坑切过棺室上部和墓头。坑的位置不能代替陶鼓下葬时的位置。",
+        "title": "图 30 怎样标示人体与器物"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "context": "在逐墓记录里，作者先列出一对鳄皮鼓、一件陶鼓和一件磬，接着才说明哪几件靠近双足。",
+        "id": "inventory",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          },
+          {
+            "doc": "chapters/ch03-taosi-trio.md",
+            "line": 4
+          }
+        ],
+        "page": 110,
+        "quote": "M3002: 28, which was less well preserved and not recovered from the tomb, was 52-44 cm. in diameter.",
+        "reading": "作者记载 28 号保存较差，未从墓中取回。她又记两鼓和磬在墓主足外相邻。图 30 的器号将这句话落实到 27、28 号。引句中的直径范围照录原文，端点含义未明。",
+        "title": "28 号鼓有位置记录"
+      },
+      {
+        "id": "pottery",
+        "title": "53 号陶鼓可复原到哪一步",
+        "book": "music-political-authority-early-china-japan",
+        "page": 110,
+        "context": "同一段分墓记述最后谈陶鼓。它决定了作者所称的完整组合，有多少能在墓图上找到。",
+        "reading": "Stromberg 将 H3001 的陶鼓碎片归作 M3002 的 53 号，称碎片足够复原，原位难知。她报高 84.14 厘米，李旻图注报 81.4 厘米。高度仍有分歧。",
+        "quote": "Although the earthenware drum (M3002: 53) was excavated in fragments from H3001 and its original position is difficult to know, enough pieces remained for it to be reconstructed.",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 20
+          }
+        ]
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "context": "石磬的器号和尺度，让这份分墓记录可以与李旻的器物图逐件核对。",
+        "id": "chime",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 40
+          }
+        ],
+        "page": 111,
+        "quote": "The largest of the Taosi chimes, M3002: 6 is 95 cm. long, 10-32 cm high, and 2-6.5 cm. thick.",
+        "reading": "正文记 6 号磬长 95 厘米。照片中可见两处近圆形器迹，需合看图 30 和文字才能认器号。图 31 转载自 2015 年报告图版 161.1，同一现场只计一次。",
+        "title": "6 号磬和图 31 的现场照片"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "context": "第四章从饮食陈设转入精英墓乐器。李旻在这里由陶寺石磬谈到商周，并预告第七章将重论这条历史联系。",
+        "id": "comparison",
+        "notes": [
+          {
+            "doc": "synthesis.md",
+            "line": 11
+          },
+          {
+            "doc": "chapters/ch04-longshan-transition.md",
+            "line": 9
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 45
+          },
+          {
+            "doc": "sections/ch04-s09-taosi-music.md",
+            "line": 10
+          },
+          {
+            "doc": "sections/ch04-s09-taosi-music.md",
+            "line": 18
+          }
+        ],
+        "page": 138,
+        "quote": "While the Shang and Zhou chimestones came in graded sets",
+        "reading": "图 4.10 左图列出 M3002 的 6、53、27 号，右图两件分别属 M3015 和 M3072。正文讨论石磬基本形制的沿用，分级成组说的是商周。",
+        "title": "李旻比较的是什么"
+      }
+    ],
+    "steps": [
+      {
+        "condition": "四件之数采用两位作者对 53 号的归属。它只计这三类乐器，早期发掘还可能有遗漏。",
+        "gain": "第二面鼓有本墓的器号和记录，无须凭“陶寺通常成对”补足。",
+        "id": "count",
+        "parents": [],
+        "prior": "李旻图注只列一面木鼓。旧专题另据分墓记述列出两面。",
+        "reason": "李旻左图有 6 号磬、53 号陶鼓和 27 号木鼓。Stromberg 还分别记了 27、28 号鼓框。两书的 27 号只计一次。右图另两座墓的器物也不计入。",
+        "refs": [
+          "comparison",
+          "inventory",
+          "pottery",
+          "chime"
+        ],
+        "title": "先核对四件从哪里来"
+      },
+      {
+        "condition": "出土时相邻有据。推回下葬时的陈设，还要逐件排除移位。",
+        "gain": "足端记录覆盖清单的 3/4，按器类只覆盖 2/3。陶鼓这一类没有一件可以定位到足端。",
+        "id": "position",
+        "parents": [
+          "count"
+        ],
+        "prior": "“三件在足端”很容易让人以为三类各有一件。",
+        "reason": "把图 30 的器号与第 110 页的保存状况对起来。未取回的 28 号仍在一对鼓的位置记录里。能拼出器形的 53 号却只知碎片出自 H3001。",
+        "refs": [
+          "burial",
+          "inventory",
+          "pottery",
+          "chime"
+        ],
+        "title": "为什么三件只覆盖两类"
+      },
+      {
+        "condition": "要判为合奏，须有证据把这些器物连到同一次演奏。",
+        "gain": "可以保留李旻对器形沿用的讨论，也可据此墓检验陈设选择。商周式编组、四件合奏和墓主听演都还缺独立依据。",
+        "id": "use",
+        "parents": [
+          "position"
+        ],
+        "prior": "一书把这组异类器物叫作 trio，另一书从陶寺石磬谈到商周的成组石磬。",
+        "reason": "Stromberg 在这里按器类判断随葬组合是否齐备。李旻比较的是石磬形制。本墓只列一件磬，无法在本墓比较磬与磬的级差。三件靠在一起，也未显示谁在何时奏响了它们。",
+        "refs": [
+          "inventory",
+          "chime",
+          "comparison"
+        ],
+        "title": "分级编组和合奏各缺哪一环"
+      }
+    ],
+    "subtitle": "两面鼓各留下了什么证据",
+    "summary": [
+      "28 号木鼓保存很差，未从墓中取回，平面图却记下了它的位置。53 号陶鼓留下的碎片足以复原器形，原来放在哪里却无从确定。",
+      "若从清单中拿掉陶鼓，看似每件都能定位了。这个变化完全来自分母缩小。足端仍只有两面木鼓和一件石磬，关于演奏的证据也没有增加。"
+    ],
+    "title": "陶寺 M3002 的鼓磬怎样才算“一套”",
+    "topics": [
+      "taosi",
+      "taosi-setting"
+    ],
+    "followup": "若只比较有人骨或棺具可独立判断头足的墓，乐器是否仍比同体量的其他随葬品更常聚在足端？哪些墓图能排除空地大小的影响？",
+    "exercise": {
+      "kind": "count",
+      "step": "position",
+      "title": "改动清单，重新算足端记录覆盖了多少",
+      "columns": [
+        "足端有据"
+      ],
+      "rows": [
+        {
+          "name": "6 号",
+          "info": "石磬",
+          "category": "磬",
+          "values": [
+            true
+          ]
+        },
+        {
+          "name": "27 号",
+          "info": "木鼓，鼓框变形",
+          "category": "木鼓",
+          "values": [
+            true
+          ]
+        },
+        {
+          "name": "28 号",
+          "info": "木鼓，未从墓中取回",
+          "category": "木鼓",
+          "values": [
+            true
+          ]
+        },
+        {
+          "name": "53 号",
+          "info": "陶鼓，坑内碎片",
+          "category": "陶鼓",
+          "values": [
+            false
+          ]
+        }
+      ],
+      "note": "试着只去掉 53 号。分母变了，足端有据的仍是原来三件。未见位置记录不等于确定它当时不在足端。"
+    }
+  },
+  "stamp": {
+    "burial": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "9434568ac31c9daa585bf0125ea48f53cce42e609e4a518d58d5f8bb652fdf1e",
+      "offsets": [
+        766,
+        842
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "inventory": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "0937d6bd94b7c7ea29d420130c897ecca040a7f7addc0af39f380948d155cc75",
+      "offsets": [
+        1030,
+        1130
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "pottery": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "0937d6bd94b7c7ea29d420130c897ecca040a7f7addc0af39f380948d155cc75",
+      "offsets": [
+        1232,
+        1410
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "chime": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "93471531b3bb51b15a892be63ab4e926cf3ba5a6496cc9fe474665245073c5e3",
+      "offsets": [
+        0,
+        93
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "comparison": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "9c936b79d712742d0785f872592af8f8a13a06a341de9b5d8be72e19d94368cb",
+      "offsets": [
+        901,
+        957
+      ],
+      "context": "33e0e58c7b6d1a2a2ae817b27509723c92e0b1fea1a47ad24a71d15fdde6ec58",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch04-longshan-transition.md": "6257726127474ef7a800379397b6f2aaa9a4e5019a5a38060c78dc7c65579252",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch04-s09-taosi-music.md": "63e678c26d93dd3d1e25be8b0fadf61873ffcfd5cc13b69e3b662c298a38ae91",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "topic/taosi": {
+      "release": "afcb089ad5b2780301c7",
+      "text": "d205924315d6a1fed083806796fe9ad5de125af03d347c4cf8c89eb8ddffe5b4"
+    },
+    "topic/taosi-setting": {
+      "release": "471f4c30c2fdbbdb9e10",
+      "text": "9a3cee08de66684c6e8dc604b09bd670e8c75e0269cace29626de8b57c60ed24"
+    }
+  },
+  "reason": "从两专题共用的原页生成，核对图 30、31 与李书图 4.10 后修订，补上可逐件重算的清单。",
+  "reviewer": "Codex 同项目原页复核",
+  "time": "2026-12-02T08:18:35.151183+00:00",
+  "previous": null
+}

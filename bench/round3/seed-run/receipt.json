@@ -1,0 +1,89 @@
+{
+  "status": "ready-for-review",
+  "work": ".",
+  "prompt": "./prompt.txt",
+  "question": "M3002 的鼓磬能在什么意义上称为一套？",
+  "leads": [
+    {
+      "place": "set",
+      "question": "M3002 的鼓磬能在什么意义上称为一套？",
+      "reasons": [
+        "旧判断尚有限制",
+        "存在异议或限制",
+        "重复编号或引文，独立性待核　M3002、M3015、M3072",
+        "其他专题用过同页"
+      ],
+      "test": "若碎片拼合或出土记录否定 53 号归属，应撤回本墓三类四件的判断。若发现可明确对应这四件器物的共同演奏记录，才可进一步认定它们配套使用。"
+    },
+    {
+      "place": "feet",
+      "question": "四件乐器是否都在墓主人足端出土，并在下葬时就摆在那里？",
+      "reasons": [
+        "旧判断尚有限制",
+        "存在异议或限制",
+        "重复编号或引文，独立性待核　M3002、M3015、M3072",
+        "其他专题用过同页"
+      ],
+      "test": "若原图和出土记录能把陶鼓碎片拼回足端未受扰的位置，并确认另三件也未移位，可支持整组原置足端。若能把陶鼓原位定位在别处，则可否定整组原置足端。"
+    },
+    {
+      "place": "size",
+      "question": "哪些数值可以标在图上，哪些还不能当作原尺寸？",
+      "reasons": [
+        "可能有口径或记载分歧",
+        "重复编号或引文，独立性待核　M3002",
+        "其他专题用过同页"
+      ],
+      "test": "核对两位作者所引的原图、陶鼓复原图和测量记录。若两种高度对应不同起止点，分别标注。若证实一处误录，采用核实值。木鼓还需有足以校正变形的记录，才可估计原尺寸。"
+    }
+  ],
+  "topics": [
+    "taosi",
+    "taosi-setting"
+  ],
+  "pages": {
+    "music-political-authority-early-china-japan": [
+      109,
+      110,
+      111
+    ],
+    "social-memory-state-formation": [
+      138
+    ]
+  },
+  "limits": "当前包只含列出的物理页提取文本和部分笔记行。未载入图像、未选原页和上游原件。相邻页与同页用法是核查线索。同一器号、同页或相同来源不能自动证明独立支持或立场冲突。",
+  "attempt": "./attempts/ec862c11e8284f",
+  "candidate": "./attempts/ec862c11e8284f/candidate.json",
+  "omitted": [],
+  "warning": "引句、行号及来源已校验。解释、未用的反证和图表须对原件核读。",
+  "telemetry": {
+    "at": "2026-12-02T08:06:51.927604+00:00",
+    "ok": true,
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "timeoutSeconds": 420,
+    "usage": {
+      "input_tokens": 24821,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3829,
+      "reasoning_output_tokens": 0
+    },
+    "costUSD": null,
+    "error": null,
+    "toolEvents": [],
+    "exitCode": 0,
+    "promptChars": 23415,
+    "promptSha256": "8c1e6d764811013ca5152f8dec3018b4ed684964b68578ca00df3e3b7014d70a",
+    "responseChars": 7088,
+    "elapsedSeconds": 380.437
+  },
+  "codeSha256": {
+    "engine/inquiry_seed.py": "15848715fa9611fab0c97ecd4b5fd3ab2b62d821a84122eafb660a7f896d6b5b",
+    "engine/inquiries.py": "5e6deb372d6947d5eeadf45aeba0247cd6d8a6a653040baf4fe2baed1b9e8092",
+    "engine/work_reader.py": "3f2431111ae7b2429bb8ff60e6af1ecec580c47c78704d898b08ee1bf3b68fcf",
+    "engine/material.py": "5451278e5144d4e6896b0ab634a80d3a08a44bb6593765069c0ccaaf0438d4ab",
+    "engine/generation.py": "f0830e973db760f886e81df3e2cbceea43836fecf3c51eecbb15e15542818f85",
+    "engine/arguments.py": "7093cfd086d3ec44fc106914d41ff9b653bf9545972f9969cfd5297cb59e4b06"
+  }
+}

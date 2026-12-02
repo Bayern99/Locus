@@ -1,0 +1,90 @@
+{
+  "id": "ensemble",
+  "release": "1317d8c85410d80e7ef6",
+  "step": "units",
+  "refs": [
+    "similar",
+    "absence"
+  ],
+  "note": "如果一幅图画很多人都佩铃，却没有演奏手势，哪些部分可以改判？怎样挑下一幅图作比较，避免把程式化图像当成实录？",
+  "result": {
+    "answer": {
+      "alternative": "画师可能用佩铃标示身份，用重复姿态表现队列。即使佩铃者画得步调一致，也可能只是画法，或是礼仪本身要求齐步。铃即便随步发声，也未必有人有意配合铃声。",
+      "basis": [
+        {
+          "quote": "Their discovery in the same bodily positions in Erlitou burials highlights the cultural continuity in sym- bolic emphasis of sound and body movement from Taosi to Erlitou (Miyamoto 2014 ).",
+          "ref": "similar",
+          "role": "李旻从相同的出土位置推论声音与身体运动在象征意义上有延续，并引 Miyamoto。按已核原件的限定，腰侧位置有据，如何佩戴、怎样运动、是否发声仍属复原。"
+        },
+        {
+          "quote": "They were probably used as props for a well- orchestrated ritual performance involving a sizable group of elite participants wearing intricate plaques and costumes",
+          "ref": "similar",
+          "role": "李旻用 probably 推测一群盛装精英参与礼仪。这里说的是参与者规模，未说明其中多少人佩铃或配合发声。"
+        },
+        {
+          "quote": "they are found closely associated with occupants’ bodies, indicating personal use",
+          "ref": "absence",
+          "role": "Stromberg 从铃靠近墓主身体推论个人使用。这一步没有限定使用时有多少人在场。"
+        },
+        {
+          "quote": "Any indications of ensembles have not yet been found at Erlitou",
+          "ref": "absence",
+          "role": "原文限定的是当时尚未发现合奏迹象。按已核原件的纠正，这句在 Background 段末，精读误将它归入随后的研究史。"
+        }
+      ],
+      "disconfirm": "若不同活动中，佩铃者和未佩铃者都按画面位置重复同一套姿态，我会撤回用这些姿态支持铃声配合的判断。若独立文字明确记载佩铃者按信号依次发声，而对应图像省略了动作，我会改判这类图像的动作缺席没有反证力。",
+      "gain": "新增了一条可检验的判断规则。只有知道同类图像通常怎样画出相关动作，才能判断动作缺席有多大分量。若假想图中的铃和佩系关系可辨，可以改判为已有多人佩铃的图像表达。画中人数仍不能换算成实际合奏人数。",
+      "next": "能否找到同一绘画传统中有独立文字说明动作先后的场景，核对画师怎样表现轮流、齐动或省略动作？",
+      "prediction": "若佩铃者的动作与有意发声有关，换到另一场有独立记录的礼仪，画中谁动、谁停或谁先谁后，应随记录中的发声分工而变。若主要是身份或队列程式，姿态应更随人物身份和画面位置重复。",
+      "premise": "须能辨认铃、佩系位置和相关身体部位。要用动作缺席作反证，还须知道所考察的发声方式需要什么可见动作，以及这种画法通常会不会画出它。若要推到实际合奏，还须有独立依据把多人有意配合发声连到同一次活动。",
+      "prior": "一座墓里的乐器件数不足以判断几个人合奏。旧解释已区分个人使用、多人同场和有意配合。读者的设问又指出一个缺口：假如画中多人都佩铃，却看不出奏铃手势，这种缺席究竟能排除什么？",
+      "reason": "李旻比较两地墓中器物的配置和身体位置，进而推测一群精英参与礼仪。Stromberg 从近身单铃推论个人使用，再问二里头有无合奏迹象。两人都用了陶寺与二里头的墓葬材料，所给两页不足以逐墓核清重合范围，不能算作两次独立的活动观察。李旻所引 Miyamoto 的原文也未提供。读者设想的图尚无原件可核。即使图中确有多人佩铃，画师也可能只画服饰，或只选了活动中的一个时刻。尤其在发声方式未明时，缺少手势不能排除与步态或腰部动作有关的配合。",
+      "reread": "重读李旻印刷第197页从铜腰铃写到盛装群体的一段。读到 probably 时，先问作者说哪些人穿戴了什么。原句明确写一群人穿戴牌饰和服装，没有说人人佩铃。假想图若获核实，最先补上的正是多人各自佩铃这一层，至于怎样配合发声仍待判断。",
+      "test": "待做。下一幅优先选年代、地区、媒介和人物身份相近，腰腿清楚，且有独立文字交代动作或先后的图。先核是否摹自同一底本，再遮住文字，逐人记下佩铃情况、站位、手势、步态和腰部姿态，把看不清与未画出分开。对照文字，检查图中能否辨出已知动作。再比较相同站位的未佩铃者或另一活动中的佩铃者，看姿态究竟随发声分工还是随构图重复。若找不到合适对照，暂缓用动作缺席判断合奏。"
+    },
+    "input": "34abc0910819efe71b1f4381a349e7da2db90c0da819a63bb99fd05b49c6df21",
+    "offsets": [
+      [
+        815,
+        1003
+      ],
+      [
+        1499,
+        1662
+      ],
+      [
+        504,
+        585
+      ],
+      [
+        741,
+        804
+      ]
+    ],
+    "release": "1317d8c85410d80e7ef6",
+    "stats": {
+      "at": "2026-12-02T08:20:27.413437+00:00",
+      "costUSD": null,
+      "effort": "medium",
+      "elapsedSeconds": 91.335,
+      "error": null,
+      "exitCode": 0,
+      "model": "gpt-6.2-astra",
+      "ok": true,
+      "promptChars": 10449,
+      "promptSha256": "a4c5103da24251e8cbbbfb6a0490dc679642c0c5586a9b2867cbc97a3fcd38c2",
+      "responseChars": 2287,
+      "timeoutSeconds": 420,
+      "toolEvents": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 18579,
+        "output_tokens": 1313,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "firstCall": "浏览器显示生成超时，刷新后问题和依据保留。以下为原问题与两页材料重试的第一次成功答复，未作语义认证。",
+  "author": "Codex 实测输入，非参与者记录"
+}

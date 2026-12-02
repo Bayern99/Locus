@@ -15,7 +15,10 @@ from engine.catalog import Archive, HOME, SAFE_ID, archive_dirs, read_json
 from engine.baseline import freeze as freeze_baseline
 from engine.intake import log_intake, review, suggest
 from engine.releases import assemble, edit_lock, folder, impact, publish, released, write_json
-from engine.service import APP_ID, listed_topics, serve, warm_pages
+from engine.service import APP_ID, listed_topics, warm_pages
+from engine.reader import serve
+from engine import synthesis
+from engine import inquiries
 
 DEFAULT_PORT = 8427
 
@@ -95,6 +98,11 @@ def launch(port, show):
             time.sleep(.1)
         if not url:
             raise ValueError(f"启动未成功，见 {logs / 'server.log'}")
+    if any(inquiries.ROOT.glob("*/current")):
+        with urllib.request.urlopen(url + "health", timeout=2) as response:
+            if not json.load(response).get("inquiries"):
+                raise ValueError("此端口正在运行旧版。请重启服务或使用 launch --open --port 8428。")
+        url += "inquiry"
     print(url)
     if show:
         webbrowser.open(url)
@@ -105,6 +113,25 @@ def main():
     group = cmd.add_subparsers(dest="action", required=True)
     group.add_parser("scan", help="列出真实档案、版本和阅读范围")
     group.add_parser("topics", help="列出可学习的已发布专题")
+    group.add_parser("inquiries", help="列出已核查的推理研读及关联原页")
+    dev = group.add_parser("develop", help="从专题或精读的疑点与联系准备下一项推导")
+    dev.add_argument("ident")
+    scope = dev.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--topic")
+    scope.add_argument("--book")
+    dev.add_argument("--pages", action="append", default=[])
+    dev.add_argument("--question")
+    mode = dev.add_mutually_exclusive_group()
+    mode.add_argument("--generate", action="store_true", help="调用本机登录的 Codex 形成待核草稿")
+    mode.add_argument("--prepare", action="store_true", help="只准备输入，不调用模型（默认）")
+    for command in ("inspect-reading","publish-reading"):
+        item = group.add_parser(command)
+        item.add_argument("ident")
+        if command=="inspect-reading":
+            item.add_argument("--rev")
+        else:
+            item.add_argument("--reason", required=True)
+            item.add_argument("--reviewer", required=True)
     new = group.add_parser("init", help="为一个或多份精读建立新专题草稿")
     new.add_argument("topic"); new.add_argument("--title", required=True); new.add_argument("--question", required=True)
     new.add_argument("archives", nargs="+")
@@ -117,6 +144,31 @@ def main():
     ready.add_argument("--place", action="append", default=[])
     lookup = group.add_parser("lookup", help="从已发布专题一次取回有关地标、原页和上游依据")
     lookup.add_argument("topic"); lookup.add_argument("query"); lookup.add_argument("--limit", type=int, default=2)
+    focus = group.add_parser("focus", help="从已有地标的精读原页建立可重新统合的专题")
+    focus.add_argument("topic")
+    focus.add_argument("place")
+    focus.add_argument("new_topic")
+    propose = group.add_parser("propose", help="对原页提出带作用关系的判断，或随材料变化重新统合")
+    propose.add_argument("topic")
+    propose.add_argument("--pages", action="append", default=[], help="档案名:12-15,18，可多次指定")
+    propose.add_argument("--lines", action="append", default=[], help="非分页档案名:节标识:起行-止行")
+    propose.add_argument("--withdraw", action="append", default=[], help="本次撤下的依据编号")
+    propose.add_argument("--reopen", action="append", default=[], help="重新判读此前核改过的同一原页")
+    propose.add_argument("--auto", type=int, help="对未指定范围的来源按研究问题推荐每书若干页")
+    propose.add_argument("--prepare", action="store_true", help="只在本机准备输入与提示，供当前 agent 续接")
+    propose.add_argument("--model", default="gpt-6.2-astra")
+    propose.add_argument("--effort", default="medium")
+    propose.add_argument("--timeout", type=int, default=420)
+    supply = group.add_parser("supply", help="校验当前 agent 写的结果或修正并保留每次尝试")
+    supply.add_argument("topic")
+    supply.add_argument("proposal")
+    supply.add_argument("answer")
+    accept = group.add_parser("accept", help="核对原件后采纳并发布建议")
+    accept.add_argument("topic")
+    accept.add_argument("proposal")
+    accept.add_argument("--reviewer", required=True)
+    accept.add_argument("--reason", required=True)
+    accept.add_argument("--branch", action="store_true", help="建立可回查的对照快照，正式入口继续使用当前版本")
     for action in ("check", "impact", "build", "warm", "history", "freeze-baseline"):
         p = group.add_parser(action)
         p.add_argument("topic")
@@ -129,10 +181,31 @@ def main():
     args = cmd.parse_args()
     if args.action == "scan":
         out([Archive(path).descriptor() for path in archive_dirs().values()])
+    elif args.action == "inquiries":
+        out(inquiries.catalog())
+    elif args.action == "develop":
+        from engine.inquiry_seed import seed
+        out(seed(args.ident, topic=args.topic, book=args.book, question=args.question,
+                 pages=args.pages, generate=args.generate))
+    elif args.action == "inspect-reading":
+        result = inquiries.inspect(args.ident,args.rev)
+        out(result)
+        if result["changed"]:
+            sys.exit(1)
+    elif args.action == "publish-reading":
+        out({"release":inquiries.publish(args.ident,args.reason,args.reviewer)})
     elif args.action in ("init","add"):
         add_or_init(args)
     elif args.action == "match":
         out(suggest(read_json(folder(args.topic) / "topic.json"), args.archive, args.term))
+    elif args.action == "focus":
+        out(synthesis.focus(folder(args.topic), args.place, folder(args.new_topic)))
+    elif args.action == "propose":
+        out(synthesis.propose(folder(args.topic), args))
+    elif args.action == "supply":
+        out(synthesis.supply(folder(args.topic), args.proposal, args.answer))
+    elif args.action == "accept":
+        out(synthesis.accept(folder(args.topic), args.proposal, args.reviewer, args.reason, args.branch))
     elif args.action == "lookup":
         if not args.query.strip() or args.limit < 1:
             raise ValueError("请给出问题或地标，并选至少一个候选")
@@ -153,7 +226,9 @@ def main():
         out(freeze_baseline(args.topic))
     elif args.action in ("check","impact"):
         path = folder(args.topic)
-        _, stamp = assemble(path)
+        topic, stamp = assemble(path)
+        if args.action=="check" and topic.get("synthesis"):
+            synthesis.validate_current(topic)
         out(impact(path, stamp) if args.action == "impact" else {"valid":True, "topic":args.topic,
             "sources":len(stamp["sources"]), "evidence":len(stamp["evidence"]), "places":len(stamp["places"])})
     elif args.action == "build":

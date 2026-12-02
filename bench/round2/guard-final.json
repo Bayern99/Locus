@@ -1,0 +1,136 @@
+{
+  "discovery": [
+    {
+      "topic": "taosi-setting",
+      "selected": {
+        "social-memory-state-formation": [
+          138,
+          132,
+          450,
+          451,
+          137
+        ],
+        "music-political-authority-early-china-japan": [
+          116,
+          110,
+          109,
+          111,
+          120
+        ]
+      },
+      "fixedPages": {
+        "social-memory-state-formation": [
+          138
+        ],
+        "music-political-authority-early-china-japan": [
+          110,
+          116
+        ]
+      },
+      "found": 3,
+      "denominator": 3,
+      "seconds": 0.343
+    },
+    {
+      "topic": "held-bells",
+      "selected": {
+        "social-memory-state-formation": [
+          210,
+          227,
+          209,
+          259,
+          208
+        ],
+        "music-political-authority-early-china-japan": [
+          208,
+          121,
+          209,
+          92,
+          93
+        ]
+      },
+      "fixedPages": {
+        "social-memory-state-formation": [
+          208,
+          209,
+          210
+        ],
+        "music-political-authority-early-china-japan": [
+          92,
+          208
+        ]
+      },
+      "found": 5,
+      "denominator": 5,
+      "seconds": 0.332
+    }
+  ],
+  "checks": {
+    "rejections": [
+      {
+        "case": "引句不存在",
+        "blocked": true,
+        "why": "r-0ef406fd51-p138 找不到完整、足够具体的原句 'No sentence like this is in the original.'"
+      },
+      {
+        "case": "把已撤回的数值写回练习",
+        "blocked": true,
+        "why": "set 的练习、条件或竞争解释仍依赖已撤下的编号或小数 ['84.14']"
+      },
+      {
+        "case": "把已撤回的依据当成现行支持",
+        "blocked": true,
+        "why": "set 的作用关系与依据不一致"
+      },
+      {
+        "case": "自己支持自己",
+        "blocked": true,
+        "why": "set 的前提 set 缺失、成环或位置顺序不当"
+      },
+      {
+        "case": "改变熟悉的地标身份",
+        "blocked": true,
+        "why": "set 熟悉的地标名发生了变化"
+      },
+      {
+        "case": "无异议却标作有相反证据",
+        "blocked": true,
+        "why": "set 缺少分歧的另一方"
+      },
+      {
+        "case": "再次写强已校正的图题",
+        "blocked": true,
+        "why": "r-0ef406fd51-p208 覆盖了原页已核改的读法。若要改读，请 propose --reopen r-0ef406fd51-p208 并核对原件。"
+      },
+      {
+        "case": "改笔记后旧建议过期",
+        "blocked": true,
+        "why": "建议生成后，原页、笔记或阅读状态已改变，请重新核对"
+      },
+      {
+        "case": "旧判断的来源校验已过期",
+        "blocked": true,
+        "why": "原文、精读范围或笔记改变，请 propose 重新统合"
+      }
+    ],
+    "modifiedSectionImpact": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "r-0ef406fd51-p138"
+      ],
+      "affected": [
+        "set",
+        "size",
+        "feet"
+      ],
+      "considerNew": []
+    },
+    "allWithdrawn": {
+      "places": 3,
+      "activeEvidence": 0,
+      "previousAvailable": true
+    },
+    "seconds": 1.125
+  }
+}

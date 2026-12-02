@@ -1,0 +1,28 @@
+{
+  "id": "A",
+  "source": {
+    "archive": "music-political-authority-early-china-japan",
+    "title": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+    "creator": "Kirie Stromberg",
+    "edition": "UCLA PhD dissertation in Archaeology, 2023; eScholarship item 0f53b61j",
+    "sha256": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de"
+  },
+  "scope": "第 4 章 The Kamo Iwakura dōtaku。sibling 在本章指同铸范铜铎。只依据下列原文作答。",
+  "evidence": [
+    {
+      "page": 149,
+      "printed": 130,
+      "start": 27,
+      "end": 519,
+      "text": "In 1996 in the town of Kamo, Unnan city in Shimane, only 3.4 km. from where the Kōjindani bells and spearheads had been previously found in 1985, construction on agricultural roads was abruptly halted when workers pulled several dōtaku out of a heavy machinery sand bucket. While the pit was disturbed, some bells remained *in situ*, allowing archaeologists to infer the original placement of a group of 39 bells, most nested as pairs (Kamomachi 1997; Shimaneken and Kamomachi 2002; fig. 50)."
+    },
+    {
+      "page": 149,
+      "printed": 130,
+      "start": 1008,
+      "end": 1948,
+      "text": "Bells in the Kamo Iwakura group are all of types II (subtypes 1 and 2) and III (subtypes 1 and 2), ranging in height from 30 to 47.7 cm., indicating that they were made and buried sometime during the Late Middle to Middle Late Yayoi. Over half of the bells (26) have known siblings within the set itself, in major groups (Kehi and Sakuragaoka), or individual finds that span much of central Honshu, from Shikoku to eastern Japan (fig. 51, table 10). In addition to being siblings with each other, for example, bells #4, #7, #19, and #22 are also siblings with a bell found at Ōta・Kuroda in Wakayama prefecture, implying an original group of at least five. Interestingly, the Ōta・Kuroda bell was excavated with a stone clapper (Wakayama 1974), indicating that although clappers were removed from bells in in Izumo, this was not the case everywhere, and there was likely considerable flexibility regarding clapper material across the network."
+    }
+  ],
+  "question": "一项复原把 Kamo Iwakura 的 4、7、19、22 号铜铎认作同一场礼仪中由多人配合摇响的一组，并认为坑里套合的两件就是演奏时的一对。若要据此安排演奏者，你现在会认定哪些配对或人数？请对未展开的逐件记录作出预测。四件之间会不会至少有一对互相套合？记录若给出套合对象，你预计它们在尺寸上有什么关系？说明你的根据，以及遇到什么结果时会保留、放弃或改写哪一步。给出一个能解释现有材料的竞争说法，并指出还需哪种独立观察才能区分两说。"
+}

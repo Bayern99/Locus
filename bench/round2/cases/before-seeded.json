@@ -1,0 +1,153 @@
+{
+  "oldArchiveSha256": "ed84a145ed30244a26da4aa2717519709019e3036472f2dd980e20b4b132dca6",
+  "taskSha256": "25fd9af1898e8b78c64d536cc76ce4d9aa628166fe31faf87877f607336c2591",
+  "records": [
+    {
+      "args": [
+        "init",
+        "held-bells",
+        "--title",
+        "二里头的铃声与礼仪参与",
+        "--question",
+        "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+        "social-memory-state-formation"
+      ],
+      "elapsed_ms": 63.4,
+      "exit": 0,
+      "stdout": "/private$TEMP/notes/held-bells/topic.json\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "build",
+        "held-bells",
+        "--reviewer",
+        "留出材料保管 agent",
+        "--reason",
+        "验证既有地标能否触发更新"
+      ],
+      "elapsed_ms": 125.93,
+      "exit": 0,
+      "stdout": "{\n  \"release\": \"5b6f429bd7d6986cf753\",\n  \"new\": true,\n  \"seconds\": 0.0731,\n  \"affected\": {\n    \"sources\": [\n      \"social-memory-state-formation\"\n    ],\n    \"evidence\": [\n      \"first\"\n    ],\n    \"places\": [\n      \"stage\"\n    ],\n    \"auditFiles\": []\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "held-bells",
+        "music-political-authority-early-china-japan"
+      ],
+      "elapsed_ms": 54.24,
+      "exit": 0,
+      "stdout": "/private$TEMP/notes/held-bells/topic.json\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "match",
+        "held-bells",
+        "music-political-authority-early-china-japan"
+      ],
+      "elapsed_ms": 71.13,
+      "exit": 0,
+      "stdout": "[\n  {\n    \"place\": \"stage\",\n    \"section\": \"ch03-s08\",\n    \"span\": \"PDF p. 116-121\",\n    \"status\": \"read\",\n    \"terms\": [\n      \"些推\",\n      \"头精\",\n      \"铃位\",\n      \"举出\",\n      \"人如\"\n    ],\n    \"note\": \"sections/ch03-s08-conclusions.md\"\n  },\n  {\n    \"place\": \"stage\",\n    \"section\": \"ch06-s01\",\n    \"span\": \"PDF p. 203-210\",\n    \"status\": \"read\",\n    \"terms\": [\n      \"人合\",\n      \"体动\",\n      \"物位\",\n      \"举出\",\n      \"松石\"\n    ],\n    \"note\": \"sections/ch06-s01-conclusions.md\"\n  },\n  {\n    \"place\": \"stage\",\n    \"section\": \"ch01-s03\",\n    \"span\": \"PDF p. 29-36\",\n    \"status\": \"read\",\n    \"terms\": [\n      \"时成\",\n      \"人如\",\n      \"音可\",\n      \"与礼\",\n      \"么样\"\n    ],\n    \"note\": \"sections/ch01-s03-framework-music-archaeology.md\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "impact",
+        "held-bells"
+      ],
+      "elapsed_ms": 186.56,
+      "exit": 0,
+      "stdout": "{\n  \"sources\": [\n    \"music-political-authority-early-china-japan\"\n  ],\n  \"evidence\": [],\n  \"places\": [],\n  \"auditFiles\": [],\n  \"draftChanged\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "impact",
+        "held-bells"
+      ],
+      "elapsed_ms": 185.8,
+      "exit": 0,
+      "stdout": "{\n  \"sources\": [\n    \"music-political-authority-early-china-japan\"\n  ],\n  \"evidence\": [\n    \"added-208\",\n    \"added-92\"\n  ],\n  \"places\": [],\n  \"auditFiles\": [],\n  \"draftChanged\": true\n}\n",
+      "stderr": "",
+      "injectedPages": {
+        "music-political-authority-early-china-japan": [
+          92,
+          208
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "handWrittenSeed": {
+      "id": "held-bells",
+      "title": "二里头的铃声与礼仪参与",
+      "subtitle": "",
+      "question": "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+      "revision": "1",
+      "sources": [
+        {
+          "id": "social-memory-state-formation",
+          "archive": "social-memory-state-formation",
+          "title": "Social Memory and State Formation in Early China",
+          "creator": "Li Min",
+          "edition": "First published 2018",
+          "url": "https://doi.org/10.1017/9781316493618",
+          "reading": {
+            "read": 105
+          }
+        }
+      ],
+      "places": [
+        {
+          "id": "stage",
+          "landmark": "仪式现场",
+          "title": "人如何参与礼仪",
+          "question": "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+          "prediction": "腰间佩铃，能从一人推及一群人吗？",
+          "explanation": [
+            "腰铃可能随身体动作发声。李旻以饰物和随身器具解释精英群体的礼仪陈设和表演。身体、装束和声音可以作用于同一个场面。"
+          ],
+          "conditions": [
+            "葬仪的装束反映生前实践，同一场合有多位穿戴者。"
+          ],
+          "alternative": "身份陈设也可能借用了这些器物。",
+          "update": "若发现同期图像明确画出多人佩铃，可以增加对群体参与的信心。",
+          "recall": "要把这种群体表演理解为合奏还需要什么？",
+          "evidence": [
+            "first"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "first",
+          "source": "social-memory-state-formation",
+          "pages": [
+            208,
+            209,
+            210
+          ],
+          "printed": "195–197",
+          "locator": "图 5.7、图 5.8 及第 197 页第二段",
+          "kind": "作者解释",
+          "observation": "李旻举出晚期陶寺及二里头腰铃位置相似、不同墓中腰铃和绿松石牌饰常相伴等现象，推测群体穿戴这些器饰参与有组织的礼仪。",
+          "check": "核图 5.7、图 5.8、正文及引文。",
+          "dependsOn": []
+        }
+      ],
+      "changes": [
+        {
+          "summary": "首次整理李旻的礼仪解释",
+          "affected": [
+            "stage"
+          ],
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "timing": "另一个临时目录。计时仅含 CLI。第一次发布的解释由持题 agent 手写，加入两页后原文由脚本送入；程序退出时未修改地标。"
+}

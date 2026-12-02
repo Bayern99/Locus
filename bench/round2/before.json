@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-02T05:13:01.380339+00:00",
+  "files": {
+    "palace.py": "ebab915ec81af587c3e5ca7c8d766101862010233ee5c4e227db2fd8d7af5517",
+    "README.md": "2682ad7705536370ebba1b60048ab2d08c14093f9af35a65ce6b3682ad11574b",
+    ".agents/skills/reading-palace/SKILL.md": "e63380af54292323ee5e7acde4a6c80c234edef76cb6853cd90ba818aff75127",
+    "study/lock.json": "03448e452accf88f2b0e2378c6188f110fdf036e23d9c3a095f359c81bd9cced",
+    "topics/taosi/releases/current": "bf65b1c833250d1c57242bf062d5db558ffc23b003f253ec1160234cd39ce55a",
+    "engine/baseline.html": "7a007a38505c33eaf39e15a859081d7dcd26fe8c60320b2af3e58b54c0f24414",
+    "engine/baseline.py": "1f8759c94e36a024d69c653ba8bd22a94e2303c1423f43f93412a3878e29944c",
+    "engine/catalog.py": "895031b44534bd38b7f65738f0f496e075ddaeadbe257350acf980943ca4b242",
+    "engine/intake.py": "a5f9cf8bd9800e30f48053e90f37ab36651631c35a0f3cd751d1d1d081947717",
+    "engine/lookup.mjs": "cade4395d2de2dec1890f5f3b2c698e5679d60b20d83a6252b9785bd16909b60",
+    "engine/releases.py": "4be352119fb1f27dbdf2a14f8116554eba65c8dff54edcafe0b8ffd3a2504f27",
+    "engine/service.py": "c7f3b129ae9cfb6d8875193922bfc77d88b670398a393b0542c7812cf88716a2",
+    "web/catalog.js": "0c2ded04dc985417e4b9b6e281cf75e248e14cf7b1bbf53758faa3b247ad2e68",
+    "web/index.html": "441fb5f2cc1a285dccf494ae1228b5e8b852e7c102f1c0ee65124c22ddbb5652",
+    "web/palace.css": "d77f85379fe93fca6673b18b7a421ef4e13dee502fd886d81ff6c1d0c682697e",
+    "web/palace.js": "cd27569e6836d4daf0299723183b21feca73a1e0387c06d162513572b7b65fee",
+    "web/progress.js": "a9a17c29a099e4a815f0110474b9441fb0b1281eff74ea8b37ed6098ab03ad70",
+    "web/views.js": "e22b223dbd2f4c9a34bb3672a71c2081ea75e51027a3776d08274844e01257fa",
+    "deep-reading/social-memory-state-formation/checkpoint.json": "61128f7cfbba65698e3014971c74da71a2098a401d1f331cd04701950c53ef67",
+    "deep-reading/social-memory-state-formation/source.md": "38ed8d4501234126d0b64b117e2e9d01c7cac425a49383d0d7da0d52146999fa",
+    "deep-reading/music-political-authority-early-china-japan/checkpoint.json": "3bf01fc7d00877976b68c46b67850a2f7b5af9c98ab37b643ebfaed739e2342f",
+    "deep-reading/music-political-authority-early-china-japan/source.md": "ccb9ee1eeb549765f2ae0870ac02e64880ed527d04e1ed8b1d55c4976f1fe41a"
+  }
+}

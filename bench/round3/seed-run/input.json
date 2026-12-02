@@ -1,0 +1,652 @@
+{
+  "spec": {
+    "ident": "setting-check",
+    "topic": "taosi-setting",
+    "book": null,
+    "question": null,
+    "pages": [
+      "social-memory-state-formation:138",
+      "music-political-authority-early-china-japan:110"
+    ]
+  },
+  "packet": {
+    "id": "setting-check",
+    "question": "M3002 的鼓磬能在什么意义上称为一套？",
+    "leads": [
+      {
+        "place": "set",
+        "question": "M3002 的鼓磬能在什么意义上称为一套？",
+        "reasons": [
+          "旧判断尚有限制",
+          "存在异议或限制",
+          "重复编号或引文，独立性待核　M3002、M3015、M3072",
+          "其他专题用过同页"
+        ],
+        "test": "若碎片拼合或出土记录否定 53 号归属，应撤回本墓三类四件的判断。若发现可明确对应这四件器物的共同演奏记录，才可进一步认定它们配套使用。"
+      },
+      {
+        "place": "feet",
+        "question": "四件乐器是否都在墓主人足端出土，并在下葬时就摆在那里？",
+        "reasons": [
+          "旧判断尚有限制",
+          "存在异议或限制",
+          "重复编号或引文，独立性待核　M3002、M3015、M3072",
+          "其他专题用过同页"
+        ],
+        "test": "若原图和出土记录能把陶鼓碎片拼回足端未受扰的位置，并确认另三件也未移位，可支持整组原置足端。若能把陶鼓原位定位在别处，则可否定整组原置足端。"
+      },
+      {
+        "place": "size",
+        "question": "哪些数值可以标在图上，哪些还不能当作原尺寸？",
+        "reasons": [
+          "可能有口径或记载分歧",
+          "重复编号或引文，独立性待核　M3002",
+          "其他专题用过同页"
+        ],
+        "test": "核对两位作者所引的原图、陶鼓复原图和测量记录。若两种高度对应不同起止点，分别标注。若证实一处误录，采用核实值。木鼓还需有足以校正变形的记录，才可估计原尺寸。"
+      }
+    ],
+    "books": {
+      "music-political-authority-early-china-japan": {
+        "edition": {
+          "archive": "music-political-authority-early-china-japan",
+          "title": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+          "creator": "Kirie Stromberg",
+          "edition": "UCLA PhD dissertation in Archaeology, 2023; eScholarship item 0f53b61j",
+          "sourceId": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+          "format": "pdf",
+          "coverage": {
+            "read": 42
+          },
+          "sourcePresent": true,
+          "next": null
+        },
+        "sections": [
+          {
+            "section_id": "ch03-s06",
+            "heading_path": "Chapter 3 > Taosi Trio Tombs",
+            "source_span": "PDF p. 99-111",
+            "status": "read"
+          }
+        ]
+      },
+      "social-memory-state-formation": {
+        "edition": {
+          "archive": "social-memory-state-formation",
+          "title": "Social Memory and State Formation in Early China",
+          "creator": "Li Min",
+          "edition": "First published 2018",
+          "sourceId": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+          "format": "pdf",
+          "coverage": {
+            "read": 105
+          },
+          "sourcePresent": true,
+          "next": null
+        },
+        "sections": [
+          {
+            "section_id": "ch04-s09",
+            "heading_path": "第4章 > 陶寺的音乐精制",
+            "source_span": "PDF pp. 137–138",
+            "status": "read",
+            "boundary": "source"
+          }
+        ]
+      }
+    },
+    "units": [
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 109,
+        "text": "M3002: Alligator-skin drums (2), earthenware drum (1), stone chime (1) (fig. 30) **Figure 30: Taosi M3002** M3002 was the earliest excavated of all the Taosi “royal” tombs, discovered in the winter of 1979. The report notes that some objects may have been lost before excavators had gained enough experience to preserve or record them. Located only 1.3 m. from M3015, M3002 was lightly cut at the bottom by M3001 but more severely disturbed by a pit over 10 m. in diameter (H3001), which scooped through the top of the coffin chamber and the head of the tomb. The tomb floor is 3.3 m. long and 2.44 m. wide, 1.5 m. deep. Disintegrated remnants of the coffin board indicate that the chamber was 1.5 m. long, 0.58 m. wide, and covered in a large quantity of cinnabar. The legs and feet of the occupant were preserved in extended supine position, a male",
+        "reason": "邻页图表题"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 110,
+        "text": "22-24 years old. His remains crucially indicate the general position of other elite occupants. Scattered pig bones and a set of 8 mandibles (the only remaining mandible set of all the elite tombs), in addition to 57 other objects, were excavated, including painted pottery, jade, bone, and stone, and the complete Taosi trio: a pair of alligator-skin drums, one earthenware drum, and one stone chime. The two alligator-skin drums and stone chime were located near one another below the feet of the occupant (figs. 30, 31). The frames of the alligator-skin drums (M3002: 27, 28) were found distorted, irregularly cylindrical in shape. M3002: 27 is 28 cm. high on one side, 34 cm. high on the other, with a top diameter of 47.5 cm. and a bottom diameter of 47.5-57 cm. The thickness of the walls is unclear. Remains of red paint were scattered around the floor of the drum, and some faint remains of painted decoration are visible on the exterior. A single fragmented osteoderm and 16 small black cones were found within the frame. M3002: 28, which was less well preserved and not recovered from the tomb, was 52-44 cm. in diameter. Fourteen small, black cones were inside the frame (Zhongguo, Shanxisheng, and Linfenshi 2015c, 637). Although the earthenware drum (M3002: 53) was excavated in fragments from H3001 and its original position is difficult to know, enough pieces remained for it to be reconstructed. Made of relatively low-fired, brown and brown-red pottery, the long and narrow drum is 84.14 cm. high with a top opening 11.4 cm. in diameter and a 31.7 diameter belly, ornamented with an intersecting rope motif. The drum has two handles. Twelve flat, circular nobs surround the top, and a large base mouth and three openings protrude from the belly. (Zhongguo, Shanxisheng, and Linfenshi 2015c, vol. 2, 631).",
+        "reason": "指定原页"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "page": 111,
+        "text": "The largest of the Taosi chimes, M3002: 6 is 95 cm. long, 10-32 cm high, and 2-6.5 cm. thick. One hole perforates the top of the body. The chime was made of hewn then roughly polished hornstone, like M3015: 17 (Zhongguo, Shanxisheng, and Linfenshi 2015c, vol. 2, 671). **Figure 31: Taosi M3002, photo** (Zhongguo, Shanxisheng, and Linfenshi 2015c, pl. 161.1)",
+        "reason": "邻页图表题"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "page": 138,
+        "text": "POLITICAL EXPERIMENTATION IN LONGSHAN SOCIETY 125 47 32 9 8 4 10 6 54 7 25 53 52 49 50 55 31 30 24 45 20 22 34 44 38 43 40 11 37 27 13 12 46 21 18 27 35 36 3 1 33 15 17 4.10. Stone and pottery musical instruments from Taosi elite tombs: a chimestone (No.6, width 95 cm), a pottery drum (No.53, height 81.4 cm), an alligator skin covered wooden drum (No.27, diameter 47– 57 cm), and their associated mortuary assemblage from the Early Phase elite tomb m 3002 (left, after Zhongguo and Shanxisheng 2015 :455 Figure 4- 37 b ); a chimestone from tomb m 3015 (upper right, width 79 cm, after Zhongguo and Shanxisheng 2015 : Plate 299); and an earthenware drum from Taosi elite tomb m 3072 (lower right, height 142 cm, photo by Li Min at the Shanxi Provincial Museum). resemble those of the large chimestones discovered in Late Shang royal tombs at Yinxu and the chimestone sets in the tombs of Zhou lords. While the Shang and Zhou chimestones came in graded sets and displayed refi ned polish, the instrument did not experience a fundamental change after its fi rst appearance in the Jinnan Basin in the early Longshan period. It also was not shared by Bronze Age society beyond the *Sandai* civilization in the Central Plains. I will return to this historical connection in Chapter 7. Up to one meter in height and a half- meter in diameter, alligator skin drums usually came as a pair in Taosi (Zhongguo and Shanxisheng 2015 :399, 445– 47). Their cylindrical body was painted with interlocking motifs and geometric designs using polychrome pigments. A series of low- fi red clay cones were attached to the alligator skin, probably to be used as tuning devices. Alligator skin drums, alligator bone plates, and clay cones have been discovered in elite tombs associated with the Dawenkou and Longshan material culture in Shandong, adjacent to the natural habitat of the freshwater reptile in the lowlands (Shandongsheng and Ji ’nanshi 1974; Shandong 1990; Zhongguo 2000; Zhongguo and Shanxisheng 2015 :1093). This coastal tradition was incorporated",
+        "reason": "指定原页"
+      }
+    ],
+    "topics": [
+      "taosi",
+      "taosi-setting"
+    ],
+    "priorUses": [
+      {
+        "topic": "taosi-setting",
+        "release": "471f4c30c2fdbbdb9e10",
+        "id": "set",
+        "title": "三类四件能否认作一套",
+        "question": "M3002 的鼓磬能在什么意义上称为一套？",
+        "status": "conditional",
+        "landmark": "核对同墓与成套",
+        "claim": "不能按题意完整复原。按两位作者的归属，M3002 有三类四件随葬乐器。可以列出这组器物，尚不能认定它们配套演奏。",
+        "conditions": [
+          "按作者将 H3001 陶鼓碎片归入 M3002 的判断计数。",
+          "把随葬组合与生前共同使用分开判断。"
+        ],
+        "alternative": "三类乐器可能按随葬惯例汇集，生前各自使用。",
+        "needs": "若碎片拼合或出土记录否定 53 号归属，应撤回本墓三类四件的判断。若发现可明确对应这四件器物的共同演奏记录，才可进一步认定它们配套使用。",
+        "refs": [
+          {
+            "ref": "r-0ef406fd51-p138",
+            "book": "social-memory-state-formation",
+            "pages": [
+              138
+            ],
+            "sha": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+            "source": "Social Memory and State Formation in Early China",
+            "locator": "PDF 138",
+            "ancestors": [],
+            "shared": [
+              "m 3002",
+              "M3002",
+              "M3015",
+              "M3072"
+            ],
+            "role": "support",
+            "why": "图题把三类器物归入 M3002。正文所说的通常成对，只能提示核查本墓木鼓的件数。",
+            "matched": [
+              138
+            ]
+          },
+          {
+            "ref": "r-f21dc4a3e1-p110",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              110
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "PDF 110",
+            "ancestors": [],
+            "shared": [
+              "M3002",
+              "M3002: 27",
+              "M3002: 53"
+            ],
+            "role": "support",
+            "why": "分墓记述明确列出一对鳄皮鼓、一件陶鼓和一件石磬，并分别记载两具鼓框。陶鼓碎片出自 H3001，作者仍将其归为本墓 53 号。",
+            "matched": [
+              110
+            ]
+          }
+        ],
+        "clues": [
+          "旧判断尚有限制",
+          "存在异议或限制",
+          "重复编号或引文，独立性待核　M3002、M3015、M3072"
+        ]
+      },
+      {
+        "topic": "taosi-setting",
+        "release": "471f4c30c2fdbbdb9e10",
+        "id": "size",
+        "title": "区分图题尺寸、变形尺寸与原尺寸",
+        "question": "哪些数值可以标在图上，哪些还不能当作原尺寸？",
+        "status": "supported",
+        "landmark": "按器号核尺寸",
+        "claim": "可以逐件标注已报道的尺寸，无法确定四件器物的完整原尺寸。53 号陶鼓高有 81.4 和 84.14 厘米两种记载，暂不能择一。",
+        "conditions": [
+          "尺寸须对应同一墓、同一器物、同一部位和同一测量方向。",
+          "从残存或复原形态推回原尺寸，须有变形、缺损和补配程度的记录。"
+        ],
+        "alternative": "陶鼓的两个高度可能采用不同的复原方案或测量起止点，也可能有一处转录错误。",
+        "needs": "核对两位作者所引的原图、陶鼓复原图和测量记录。若两种高度对应不同起止点，分别标注。若证实一处误录，采用核实值。木鼓还需有足以校正变形的记录，才可估计原尺寸。",
+        "refs": [
+          {
+            "ref": "r-0ef406fd51-p138",
+            "book": "social-memory-state-formation",
+            "pages": [
+              138
+            ],
+            "sha": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+            "source": "Social Memory and State Formation in Early China",
+            "locator": "PDF 138",
+            "ancestors": [],
+            "shared": [
+              "m 3002",
+              "M3002",
+              "M3015",
+              "M3072"
+            ],
+            "role": "support",
+            "why": "图题给出本墓石磬宽、陶鼓高和一具木鼓的直径范围。右图两件器物另有墓号，尺寸不能移用。",
+            "matched": [
+              138
+            ]
+          },
+          {
+            "ref": "r-f21dc4a3e1-p110",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              110
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "PDF 110",
+            "ancestors": [],
+            "shared": [
+              "M3002",
+              "M3002: 27",
+              "M3002: 53"
+            ],
+            "role": "support",
+            "why": "两具鼓框均已变形，保存程度不同。分部尺寸揭示了直径范围的局限，复原陶鼓的记载高度又与图题不合。",
+            "matched": [
+              110
+            ]
+          }
+        ],
+        "clues": [
+          "可能有口径或记载分歧",
+          "重复编号或引文，独立性待核　M3002"
+        ]
+      },
+      {
+        "topic": "taosi-setting",
+        "release": "471f4c30c2fdbbdb9e10",
+        "id": "feet",
+        "title": "足端能定位到哪几件",
+        "question": "四件乐器是否都在墓主人足端出土，并在下葬时就摆在那里？",
+        "status": "insufficient",
+        "landmark": "逐件对照头足",
+        "claim": "可确认两具鳄皮木鼓和石磬出土时在墓主人双足下方彼此靠近。陶鼓原位不明，无法确认四件下葬时全在足端。",
+        "conditions": [
+          "判断整组的位置，须把归入本墓的 53 号陶鼓也逐件定位。",
+          "从出土位置推定下葬位置，须核实器物是否移位，并区分墓室足端与墓主人双足的位置。"
+        ],
+        "alternative": "陶鼓原也可能放在足端，后来碎片移入 H3001。它原在墓内别处的可能性同样未被排除。",
+        "needs": "若原图和出土记录能把陶鼓碎片拼回足端未受扰的位置，并确认另三件也未移位，可支持整组原置足端。若能把陶鼓原位定位在别处，则可否定整组原置足端。",
+        "refs": [
+          {
+            "ref": "r-0ef406fd51-p138",
+            "book": "social-memory-state-formation",
+            "pages": [
+              138
+            ],
+            "sha": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+            "source": "Social Memory and State Formation in Early China",
+            "locator": "PDF 138",
+            "ancestors": [],
+            "shared": [
+              "m 3002",
+              "M3002",
+              "M3015",
+              "M3072"
+            ],
+            "role": "limit",
+            "why": "左图图题指向原图，现有文字中的编号排列不足以核对器物与墓主人头足的相对位置。",
+            "matched": [
+              138
+            ]
+          },
+          {
+            "ref": "r-f21dc4a3e1-p110",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              110
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "PDF 110",
+            "ancestors": [],
+            "shared": [
+              "M3002",
+              "M3002: 27",
+              "M3002: 53"
+            ],
+            "role": "support",
+            "why": "分墓记述明确把两具鳄皮鼓和石磬定位在墓主人双足下方，又明确说陶鼓碎片出自 H3001，原位难知。",
+            "matched": [
+              110
+            ]
+          }
+        ],
+        "clues": [
+          "旧判断尚有限制",
+          "存在异议或限制",
+          "重复编号或引文，独立性待核　M3002、M3015、M3072"
+        ]
+      },
+      {
+        "topic": "taosi",
+        "release": "afcb089ad5b2780301c7",
+        "id": "foot",
+        "title": "哪些器物确在足端",
+        "question": "想象站到墓边。哪一座墓能帮助你判断人的足端？哪些位置已经丢了？",
+        "status": null,
+        "landmark": "棺足",
+        "claim": "由此可以说，若干墓有意让部分器物靠近墓主足端。要把所有墓都复原为同一张舞台平面，还缺每件器物的原位和可靠的人体方向。",
+        "conditions": [
+          "把足端定位锚定在保存的人骨或棺向上。",
+          "分别检查每一件器物所在处是否被切扰；全墓遭扰和某个局部保存可以同时成立。"
+        ],
+        "alternative": "固定装殓区、便于放置大件的空地，或按角色布置的演出场面，都可能留下足端聚集。",
+        "needs": "若未扰墓持续在同一棺端出现演奏支架、乐器和有演奏姿态的同期图像，才更有理由把陈设与表演联系起来。",
+        "refs": [
+          {
+            "ref": "foot-3002",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              109,
+              110
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "图 30 及紧邻的 M3002 个案，H3001、M3002:6、27、28、53",
+            "ancestors": [
+              "field-series",
+              "photo-3002"
+            ],
+            "shared": [],
+            "role": "",
+            "why": "M3002 墓主仰身直肢的腿和脚保存。两面木鼓与磬在足外相邻。陶鼓 53 的碎片出自切入墓室的 H3001，作者明确说难知原位。",
+            "matched": [
+              109,
+              110
+            ]
+          },
+          {
+            "ref": "photo-3002",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              111
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "图 31，M3002 发掘照片；图注明引 2015 报告图版 161.1",
+            "ancestors": [
+              "field-series"
+            ],
+            "shared": [],
+            "role": "",
+            "why": "可见墓腔下部两处相邻的圆形器迹，近旁有一长条石器；黑白照片本身没有器物编号或演奏者。",
+            "matched": [
+              111
+            ]
+          },
+          {
+            "ref": "li-illustration",
+            "book": "social-memory-state-formation",
+            "pages": [
+              138
+            ],
+            "sha": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+            "source": "Social Memory and State Formation in Early China",
+            "locator": "图 4.10 左图，图注引 2015 报告页 455 图 4-37B",
+            "ancestors": [
+              "field-series"
+            ],
+            "shared": [],
+            "role": "",
+            "why": "M3002 左图按器物画出轮廓，图注列 6 号磬宽 95 厘米、53 号陶鼓、27 号木鼓；右侧另为其他墓／馆藏图片。",
+            "matched": [
+              138
+            ]
+          }
+        ],
+        "clues": [
+          "共同上游　field-series"
+        ]
+      },
+      {
+        "topic": "taosi",
+        "release": "afcb089ad5b2780301c7",
+        "id": "seat",
+        "title": "谁听，谁演奏",
+        "question": "若足端的乐器真的一起奏响，墓主坐在什么位置？墓里能够回答到哪一步？",
+        "status": null,
+        "landmark": "宾席",
+        "claim": "可以分开检验两步。复制器物与支架，可测试一人能否同时操作；磨痕和同时代演奏图像可检验演奏姿势。要认定墓主自己的角色，还需把与人的证据连接起来。即便证明必须有多人，也不能直接识别谁是其中一人。",
+        "conditions": [
+          "人数推断以实际发声、同时操作和可行姿势为前提。依次独奏对人数的约束不同。",
+          "墓内的观看方向是从下肢、棺向与器物推出来的；没有支持墓主人职业或当场曲目的直接记录。"
+        ],
+        "alternative": "合奏并由主人观看、墓主生前参与但在葬时只陈列器物、借器物展示可支配的礼仪资源，都能解释一部分材料。",
+        "needs": "若可靠复原表明单人用固定支架即可同时操持，应调低最少人数估计；即使发现演奏磨痕，仍需另外查明墓主与演奏者的关系。",
+        "refs": [
+          {
+            "ref": "foot-3002",
+            "book": "music-political-authority-early-china-japan",
+            "pages": [
+              109,
+              110
+            ],
+            "sha": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+            "source": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+            "locator": "图 30 及紧邻的 M3002 个案，H3001、M3002:6、27、28、53",
+            "ancestors": [
+              "field-series",
+              "photo-3002"
+            ],
+            "shared": [],
+            "role": "",
+            "why": "M3002 墓主仰身直肢的腿和脚保存。两面木鼓与磬在足外相邻。陶鼓 53 的碎片出自切入墓室的 H3001，作者明确说难知原位。",
+            "matched": [
+              109,
+              110
+            ]
+          },
+          {
+            "ref": "li-illustration",
+            "book": "social-memory-state-formation",
+            "pages": [
+              138
+            ],
+            "sha": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+            "source": "Social Memory and State Formation in Early China",
+            "locator": "图 4.10 左图，图注引 2015 报告页 455 图 4-37B",
+            "ancestors": [
+              "field-series"
+            ],
+            "shared": [],
+            "role": "",
+            "why": "M3002 左图按器物画出轮廓，图注列 6 号磬宽 95 厘米、53 号陶鼓、27 号木鼓；右侧另为其他墓／馆藏图片。",
+            "matched": [
+              138
+            ]
+          }
+        ],
+        "clues": [
+          "共同上游　field-series、photo-3002、plan-1983、skin"
+        ]
+      }
+    ],
+    "additionalUses": 0,
+    "notes": [
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "argument-map.md",
+        "line": 44,
+        "heading": "两处需要保留的张力",
+        "pages": [
+          110
+        ],
+        "text": "- 第二章排除了猪下颌骨与含石磬、鳄皮鼓的最高等级墓共出的情况，第三章却记录 M3072、M3016、M3002 有猪下颌骨。这里的不一致涉及出土共存的记录，不能据此确认下颌骨曾发声，也不能把省略清单当作不存在的证据。〔第 61、77、81、85、91 页；PDF 80、96、100、104、110；[C09](contradictions.md)〕"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "chapters/ch03-taosi-trio.md",
+        "line": 4,
+        "heading": "Purpose and thesis",
+        "pages": [
+          109,
+          110,
+          111
+        ],
+        "text": "第三章主张陶寺早期精英墓的多材质大型乐器组合不仅预示周代器物类型，更揭示多人专业打击乐、材质协调和精英观众关系。与晚期 M3296 近身腰铃相比，早期 trio 体现一种非连续、非直线的表演制度。最坚实的贡献是对七墓组合、保存和空间的细读；最富推测的是死后舞台、鳄性力和 correlative terrestriality（PDF p.86–121）。"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "chapters/ch03-taosi-trio.md",
+        "line": 38,
+        "heading": "Locator index",
+        "pages": [
+          109,
+          110,
+          111
+        ],
+        "text": "- 五座组合墓：PDF p.99–111（印刷 80–92）"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "sections/ch03-s06-trio-tombs.md",
+        "line": 20,
+        "heading": "原文脉络",
+        "pages": [
+          109,
+          110,
+          111
+        ],
+        "text": "M3002 是陶寺最早发掘的「王墓」。直径超过十米的 H3001 切去了墓室头端及棺室上部，但一名 22 至 24 岁男性的双腿和足部保留了仰身直肢的姿态。Stromberg 以此作为推定其他精英墓墓主大致位置的参照。两面鳄皮鼓与一件长 95 厘米的石磬相邻出土，均位于墓主足端。陶鼓 M3002:53 的残片均出自 H3001，虽足以复原高 84.14 厘米的器身，原始位置仍无法确定。〔PDF 第 109–111 页，印刷第 90–92 页〕"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "sections/ch03-s06-trio-tombs.md",
+        "line": 10,
+        "heading": "原文脉络",
+        "pages": [
+          110
+        ],
+        "text": "第二章讨论陶寺的骨器时，Stromberg 预告冶金与采石将改变精英仪式的声响构成。本节之前的墓地总述转向石磬、鳄皮鼓和陶鼓的随葬组合，并注明下颌骨因前章已有讨论而从乐器清单中略去。这一取舍界定了本节的分析对象。逐墓记录同时保留了一项有待核实的不一致。M3072、M3016 和 M3002 均出有猪下颌骨，与第二章关于最高等级乐器墓不见下颌骨的表述并不相合。〔第二章印刷第 61 页；第三章第 77、81、85、91 页；PDF 第 80、96、100、104、110 页，[全书论证脉络](../argument-map.md)〕"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "sections/ch03-s06-trio-tombs.md",
+        "line": 40,
+        "heading": "Evidence",
+        "pages": [
+          111
+        ],
+        "text": "- **M3002:6 石磬**长 95 厘米、高 10 至 32 厘米、厚 2 至 6.5 厘米，顶部有一个贯穿孔。和 M3015:17 一样，以角岩打制后粗磨。locator: PDF p.111（印刷 p.92），发掘报告第 2 卷，671 页。"
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "synthesis.md",
+        "line": 86,
+        "heading": "Relatively strong",
+        "pages": [
+          109,
+          110,
+          111
+        ],
+        "text": "3. Taosi’s surviving multi-instrument assemblages and the contrast with late waist-bell burial, with disturbance caveats (PDF p.96–121)."
+      },
+      {
+        "book": "music-political-authority-early-china-japan",
+        "doc": "synthesis.md",
+        "line": 43,
+        "heading": "Chapter 3: Taosi—spatial evidence for ensemble and audience",
+        "pages": [
+          109,
+          110,
+          111
+        ],
+        "text": "Chapter 3’s early elite tombs contain combinations of stone chimes, wood-frame alligator-skin drums, and earthenware drums. The analytical move is to read assemblages, size, and position rather than merely listing Zhou antecedents (PDF p.86–96). Seven tombs are considered: five early ensemble tombs, M3032 with a single large pottery drum, and late M3296 with a small waist bell (PDF p.96–115)."
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "argument-map.md",
+        "line": 21,
+        "heading": "第四章｜崩溃后的龙山政治实验",
+        "pages": [
+          138
+        ],
+        "text": "第四章以良渚崩溃和二里头兴起划定时间范围，考察在这一间隔中形成的多种政治实验。陶寺个案把乐器、食物器具与随葬陈设纳入精英身份的比较。章末明确将以铜器为国家礼仪和政治经济焦点的转变交给第五章。关于陶寺石磬的另一项前指则落到第七章，那里把陶寺、二里头、殷墟和周代礼仪的材料串联起来。**作者明示。**〔第 82–83、124–126、174–175、373–374 页；PDF 95–96、137–139、187–188、386–387〕"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "argument-map.md",
+        "line": 45,
+        "heading": "贯穿章节的概念",
+        "pages": [
+          138
+        ],
+        "text": "1. **礼仪化、声音与身份。** 第一章引用 Bell，说明动作、姿态与声响可以参与礼仪关系的形成。第四章以陶寺随葬组合及其围绕死者的陈设讨论身份规制。第五章据二里头的铜铃、绿松石牌饰及其身体位置，将同一问题推进到视觉和听觉的配置。第七章在周代礼仪中重新并置乐器、歌诗、叙述往事和宴飨。出土组合、演奏假设和传世材料所述仪式须分别判断。〔第 5、124–127、195–197、373–374 页；PDF 18、137–140、208–210、386–387〕"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "chapters/ch04-longshan-transition.md",
+        "line": 11,
+        "heading": "一、章节目的与中心论点",
+        "pages": [],
+        "text": "本章的空间尺度也从中国区域史扩展到东亚、北亚、中亚三个互动圈。畜牧、车辆、矿产勘探、多金属冶金、新动植物、贝、绿松石、文字观念、宗教技术与远方故事在多层中介中流动。真正重要的不是“外来物到达”这一瞬间，而是各地如何按既有价值筛选、重组并赋予新用途。三代传统的许多技术因而已有雏形，但三代式集中王权、复杂块范和青铜礼器体系尚未形成。"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "chapters/ch04-longshan-transition.md",
+        "line": 9,
+        "heading": "一、章节目的与中心论点",
+        "pages": [],
+        "text": "第4章解释良渚崩溃到二里头兴起之间约五百年的根本转变。作者用“政治实验”替代单线国家进化：不同中心以真实或发明的过去为知识资源，反复试建政治秩序，经历成功、失败、崩溃与再生（PDF pp. 95–96）。气候异常、低地中心崩溃、高地人口增长和欧亚互动扩大共同改变行动框架，但不预先决定结果。"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "sections/ch04-s09-taosi-music.md",
+        "line": 18,
+        "heading": "原文脉络",
+        "pages": [
+          138
+        ],
+        "text": "图 4.10 以 M3002 的同墓器物组合为例，列出宽 95 厘米的石磬、高 81.4 厘米的陶鼓和直径 47–57 厘米的鳄鱼皮木鼓，另附 M3015 石磬及图注列于 M3072 名下的陶鼓。Li Min 指出，陶寺石磬的尺寸和形状与殷墟晚商王墓的大磬及周代诸侯墓的成组石磬相近。商周实例按等差编组，磨制也更精细，但他认为器形自龙山早期在晋南盆地初现后并未发生根本变化。他将这一器类视为中原三代传统的一部分，指出其他青铜时代社会并未共享这种乐器，并把这条历史联系留到第七章详论。〔PDF pp. 137–138，印刷 pp. 124–125，图 4.10〕"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "sections/ch04-s09-taosi-music.md",
+        "line": 20,
+        "heading": "原文脉络",
+        "pages": [
+          138
+        ],
+        "text": "发掘资料所载的陶寺鳄鱼皮鼓通常成对，高可达一米，直径约半米（Zhongguo 与 Shanxisheng 2015，pp. 399、445–447）。筒形鼓身以多色颜料绘成相扣的纹样和几何图案，鳄鱼皮上附有低温烧成的陶锥。Li Min 推测陶锥可能用于调音。作为区域比较，山东大汶口和龙山文化的精英墓亦出有鳄鱼皮鼓、鳄鱼骨板与陶锥，这些墓地邻近鳄鱼在低地的自然栖息地。对这一沿海传统如何纳入高地物质文化的讨论续至下一单元。〔PDF p. 138，印刷 p. 125〕"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "sections/ch04-s09-taosi-music.md",
+        "line": 10,
+        "heading": "原文脉络",
+        "pages": [
+          138
+        ],
+        "text": "前一节以食物与用器的陈设讨论陶寺精英身份，并由饮酒器进入双把杯的高地分布。本节先完成该区域比较，再将分析移至同一墓葬语境中的乐器组合。Li Min 在比较陶寺与商周石磬时，明确预告第七章将回到这条历史联系。第七章将乐器陈设、歌诗和对往事的叙述纳入同一周代礼仪语境，并以陶寺的早期器组和二里头至殷墟的精英用磬说明其器物传统。〔第四章印刷第 120–125 页；第七章第 373–374 页；PDF 第 133–138、386–387 页，[全书论证脉络](../argument-map.md)〕"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "synthesis.md",
+        "line": 11,
+        "heading": "一、全书架构与中心命题",
+        "pages": [],
+        "text": "本书以《左传》问鼎故事为总问题：鼎为什么能代表王权、合法性和文明世界？作者并未以寻找传说九鼎或判定《禹贡》全篇真伪作结，而是追溯冶金、炊煮器、地景知识、王朝时间和中原空间如何分别出现，再被编为同一个权威叙事。问鼎由此成为多期知识的“重写手稿”，其政治效力来自不同历史层的聚合，而不是某一项永恒不变的本质（PDF pp. 14–34、472–481）。"
+      },
+      {
+        "book": "social-memory-state-formation",
+        "doc": "synthesis.md",
+        "line": 95,
+        "heading": "必须限制的解释",
+        "pages": [],
+        "text": "- **技术与身份**：陶器、器形、金属和图像的分布不自动等于族群、政治归属或意义连续；同位素检验来源也不等于检验祖源叙事。"
+      }
+    ],
+    "checks": {
+      "music-political-authority-early-china-japan": [],
+      "social-memory-state-formation": []
+    },
+    "limits": "当前包只含列出的物理页提取文本和部分笔记行。未载入图像、未选原页和上游原件。相邻页与同页用法是核查线索。同一器号、同页或相同来源不能自动证明独立支持或立场冲突。"
+  },
+  "preparedUTC": "2026-12-02T08:06:51.926737+00:00"
+}

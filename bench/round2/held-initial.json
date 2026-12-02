@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "init",
+      "held-bells",
+      "--title",
+      "二里头的铃声与礼仪参与",
+      "--question",
+      "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+      "social-memory-state-formation"
+    ],
+    "seconds": 0.072,
+    "exit": 0,
+    "stdout": "/Users/dmus/Transverse Sound Lab/wu-tingming-story-research/memory-palace/topics/held-bells/topic.json\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "propose",
+      "held-bells",
+      "--pages",
+      "social-memory-state-formation:208,209,210"
+    ],
+    "seconds": 113.987,
+    "exit": 1,
+    "stdout": "",
+    "stderr": "未完成：建议 6d54f337e7454b 未通过校验，结果与费用记录在 /Users/dmus/Transverse Sound Lab/wu-tingming-story-research/memory-palace/topics/held-bells/proposals/6d54f337e7454b/attempts/1.json。r-0ef406fd51-p210 出现当前所引材料之外的编号或小数 ['5.7']\n"
+  }
+]

@@ -13,7 +13,7 @@
       "allParentsPresent": true,
       "bytes": 27782,
       "passed": true,
-      "elapsed_ms": 89.88
+      "elapsed_ms": 88.91
     },
     {
       "question": "墓主若是观众，谁在演奏这几面大鼓？",
@@ -26,19 +26,17 @@
       "allParentsPresent": true,
       "bytes": 23281,
       "passed": true,
-      "elapsed_ms": 88.51
+      "elapsed_ms": 90.21
     },
     {
       "question": "高原天气预报采用何种风场插值？",
       "target": null,
-      "returned": [
-        "table"
-      ],
+      "returned": [],
       "expectedRecord": null,
       "allParentsPresent": true,
-      "bytes": 20676,
-      "passed": false,
-      "elapsed_ms": 84.48
+      "bytes": 175,
+      "passed": true,
+      "elapsed_ms": 90.89
     },
     {
       "question": "如何判断自行车变速器的齿比？",
@@ -48,7 +46,7 @@
       "allParentsPresent": true,
       "bytes": 172,
       "passed": true,
-      "elapsed_ms": 89.76
+      "elapsed_ms": 94.46
     }
   ]
 }

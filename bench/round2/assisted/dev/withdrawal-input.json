@@ -1,0 +1,433 @@
+{
+  "id": "taosi-setting",
+  "title": "M3002 的乐器放在哪里",
+  "question": "M3002 的鼓磬能否复原成尺寸确定、整组位于足端的一套乐器？",
+  "sources": [
+    {
+      "id": "social-memory-state-formation",
+      "archive": "social-memory-state-formation",
+      "title": "Social Memory and State Formation in Early China",
+      "creator": "Li Min",
+      "edition": "First published 2018"
+    },
+    {
+      "id": "music-political-authority-early-china-japan",
+      "archive": "music-political-authority-early-china-japan",
+      "title": "Music and Political Authority in Early China and Japan: Pre- and Protohistory",
+      "creator": "Kirie Stromberg",
+      "edition": "UCLA PhD dissertation in Archaeology, 2023; eScholarship item 0f53b61j"
+    }
+  ],
+  "units": [
+    {
+      "source": "social-memory-state-formation",
+      "page": 138,
+      "text": "POLITICAL EXPERIMENTATION IN LONGSHAN SOCIETY 125 47 32 9 8 4 10 6 54 7 25 53 52 49 50 55 31 30 24 45 20 22 34 44 38 43 40 11 37 27 13 12 46 21 18 27 35 36 3 1 33 15 17 4.10. Stone and pottery musical instruments from Taosi elite tombs: a chimestone (No.6, width 95 cm), a pottery drum (No.53, height 81.4 cm), an alligator skin covered wooden drum (No.27, diameter 47– 57 cm), and their associated mortuary assemblage from the Early Phase elite tomb m 3002 (left, after Zhongguo and Shanxisheng 2015 :455 Figure 4- 37 b ); a chimestone from tomb m 3015 (upper right, width 79 cm, after Zhongguo and Shanxisheng 2015 : Plate 299); and an earthenware drum from Taosi elite tomb m 3072 (lower right, height 142 cm, photo by Li Min at the Shanxi Provincial Museum). resemble those of the large chimestones discovered in Late Shang royal tombs at Yinxu and the chimestone sets in the tombs of Zhou lords. While the Shang and Zhou chimestones came in graded sets and displayed refi ned polish, the instrument did not experience a fundamental change after its fi rst appearance in the Jinnan Basin in the early Longshan period. It also was not shared by Bronze Age society beyond the *Sandai* civilization in the Central Plains. I will return to this historical connection in Chapter 7. Up to one meter in height and a half- meter in diameter, alligator skin drums usually came as a pair in Taosi (Zhongguo and Shanxisheng 2015 :399, 445– 47). Their cylindrical body was painted with interlocking motifs and geometric designs using polychrome pigments. A series of low- fi red clay cones were attached to the alligator skin, probably to be used as tuning devices. Alligator skin drums, alligator bone plates, and clay cones have been discovered in elite tombs associated with the Dawenkou and Longshan material culture in Shandong, adjacent to the natural habitat of the freshwater reptile in the lowlands (Shandongsheng and Ji ’nanshi 1974; Shandong 1990; Zhongguo 2000; Zhongguo and Shanxisheng 2015 :1093). This coastal tradition was incorporated"
+    },
+    {
+      "source": "music-political-authority-early-china-japan",
+      "page": 116,
+      "text": "Conclusions ## Music and Materiality at Taosi To summarize some of the data presented above: in the early phase of the Taosi cemetery, musical instruments of alligator-skin, earthenware, and stone appear together in four of five elite tombs (M3072, M3016, M3015, M3002), placed near one another at the foot of the tomb chamber. Three tombs contained a pair of alligator-skin drums each (M3016, M3015, M3002). The two most disturbed of these tombs (M3073, M3072) were the only ones that did not contain the “complete” Taosi trio. I suspect (as do the excavators) that all five assemblages originally included complete sets of a pair of alligator-skin drums, one earthenware drum, and one stone chime. What can be gleaned of Taosi ritual musical thought from these multi-instrument ensembles? Stone chimes prove a useful starting point, as they are the most straightforward, materially uniform of the Taosi instruments, originally constructed of nothing but stone itself and a rope for suspension, although no suspension ropes remain. Resisting the urge to delve too far into debates about the nature of object materiality or agency (Tilley 2004; Ingold 2007b; Ribeiro 2016), one might simply observe that the chimes perform their own materiality. In other words, to play stone chimes was to engage the essence of stone. The fact that the remaining half of M3072: 10 was finely polished is relevant, as this suggests that the technology to create finely polished stone chimes existed but was not necessarily employed. A hornfels chime blank excavated at the nearby quarry site of Daguduishan is also roughly hewn (Tao 1988). The roughness of these stones may have been part of their aesthetic value, at least not a detractor from their function as both sound makers and symbols of control over the lapidary industry."
+    }
+  ],
+  "previous": {
+    "auditFiles": [],
+    "changes": [
+      {
+        "affected": [
+          "figures",
+          "dimensions",
+          "placement"
+        ],
+        "date": "2026-12-01",
+        "summary": "首次建稿。按图 4.10 的图注区分三座墓，列出 M3002 各编号所报的尺寸。木鼓件数、鼓磬是否全部位于足端，以及是否配套演奏，均留待核证。"
+      },
+      {
+        "affected": [
+          "figures",
+          "dimensions",
+          "placement"
+        ],
+        "date": "2026-12-01",
+        "summary": "加入 Stromberg 论文物理页 110、116。逐墓记述将两面木鼓列为 27、28 号，并把两鼓与石磬定位在墓主双足下方。补入变形鼓框的分部尺寸，保留两书对 53 号陶鼓高度的分歧。陶鼓碎片出自 H3001，原位难定。跨墓总结不足以确定这件陶鼓也在足端，配套演奏仍缺证据。"
+      }
+    ],
+    "evidence": [
+      {
+        "check": "核对了所给页文中左图图注的墓号、器号、量度、数值和出处。未见左图图像或 2015 年原图，无法核实各项尺寸的测量依据。",
+        "dependsOn": [],
+        "id": "left-caption",
+        "kind": "图注转引",
+        "locator": "图 4.10 图注中从 No.6 至 m 3002 (left) 的部分",
+        "observation": "Li Min 将左图归于陶寺早期墓 M3002，列出 6 号石磬宽 95 厘米、53 号陶鼓高 81.4 厘米、27 号鼍皮木鼓直径 47–57 厘米。图注注明左图据 Zhongguo and Shanxisheng（2015）第 455 页图 4-37b。",
+        "pages": [
+          138
+        ],
+        "printed": "125",
+        "source": "social-memory-state-formation"
+      },
+      {
+        "check": "核对了所给图注中两幅右图各自的墓号、尺寸和来源。未见图版 299 或馆藏照片。",
+        "dependsOn": [],
+        "id": "right-caption",
+        "kind": "图注中的跨墓对照",
+        "locator": "图 4.10 图注中标为 upper right 和 lower right 的两项",
+        "observation": "右上为 M3015 石磬，宽 79 厘米，据 Zhongguo and Shanxisheng（2015）图版 299。右下为 M3072 陶鼓，高 142 厘米，由 Li Min 在山西省博物馆拍摄。",
+        "pages": [
+          138
+        ],
+        "printed": "125",
+        "source": "social-memory-state-formation"
+      },
+      {
+        "check": "核对了所给正文中尺寸概述的对象和表示频率的 usually。未核对作者所引的 2015 年文献第 399、445–447 页。",
+        "dependsOn": [],
+        "id": "drum-pattern",
+        "kind": "作者对陶寺鼍皮鼓的概括",
+        "locator": "图 4.10 下方以 Up to one meter in height 开头的段落首句",
+        "observation": "Li Min 概述陶寺鼍皮鼓高可达 1 米、直径可达半米，通常成对出现。这句话没有单列 M3002 的木鼓件数或逐件尺寸。",
+        "pages": [
+          138
+        ],
+        "printed": "125",
+        "source": "social-memory-state-formation"
+      },
+      {
+        "check": "在所给图注前的编号串中数到两处 27。未见图像，无法核对编号指向或墓主头足方向。",
+        "dependsOn": [],
+        "id": "figure-numbers",
+        "kind": "图内编号的文本记录",
+        "locator": "图 4.10 图注前的编号串，尤其是 37 27 13 和 18 27 35",
+        "observation": "编号串含 6、53 和两处 27。文本未保留各编号在图上的位置，也无法判定其中一处是否应读作 28。",
+        "pages": [
+          138
+        ],
+        "printed": "125",
+        "source": "social-memory-state-formation"
+      },
+      {
+        "check": "核对了所给页文中列举器物和描述位置的两个相邻句子。未见所引图 30、31，无法核实间距和朝向。该段未给石磬编号，6 号见 Li Min 图注。",
+        "dependsOn": [],
+        "id": "m3002-group",
+        "kind": "论文中的逐墓记述",
+        "locator": "M3002 段落中从 the complete Taosi trio 至 below the feet of the occupant (figs. 30, 31)",
+        "observation": "Stromberg 把一对鼍皮木鼓、一件陶鼓和一件石磬列为 M3002 的完整组合，共三类四件。紧接着的位置句只列两面鼍皮木鼓和石磬，说三件在墓主双足下方彼此靠近。",
+        "pages": [
+          110
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "核对了所给页文的器号、保存状况、测量部位和数值。28 号直径按原文 52-44 的次序保留。未核对段末所引 Zhongguo, Shanxisheng, and Linfenshi（2015c）第 637 页。",
+        "dependsOn": [],
+        "id": "wood-frames",
+        "kind": "论文转述的逐件测量",
+        "locator": "从 The frames of the alligator-skin drums 至 28 号鼓框内有 14 枚小黑锥体的段落",
+        "observation": "27、28 号鼓框出土时均已变形，呈不规则圆筒状。27 号两侧分别高 28、34 厘米，上端直径 47.5 厘米，下端直径 47.5–57 厘米，壁厚不明。28 号保存较差，未从墓中取出，所报直径为 52–44 厘米，未列高度。",
+        "pages": [
+          110
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "核对了所给页文中的器号、碎片出土地点、原位限定语和复原后的尺寸。未见拼合记录，也未核对段末所引 Zhongguo, Shanxisheng, and Linfenshi（2015c）第 2 卷第 631 页。",
+        "dependsOn": [],
+        "id": "pottery-fragments",
+        "kind": "论文转述的出土与复原记录",
+        "locator": "以 Although the earthenware drum (M3002: 53) 开头的段落",
+        "observation": "Stromberg 将陶鼓编为 M3002 的 53 号，说明碎片出自 H3001，原位难定，但留存碎片足以复原器形。文中报高 84.14 厘米、上口直径 11.4 厘米、腹径 31.7 厘米。",
+        "pages": [
+          110
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "核对了所给结论段的墓号、件数和足端表述，并对读物理页 110 的 M3002 个案。依赖项仅列本次读到的 M3002 材料，未核对其余四墓的逐墓记录。",
+        "dependsOn": [
+          "m3002-group",
+          "wood-frames",
+          "pottery-fragments"
+        ],
+        "id": "cemetery-summary",
+        "kind": "作者的跨墓总结",
+        "locator": "Conclusions 下 Music and Materiality at Taosi 首段前三句",
+        "observation": "Stromberg 概括五座早期高等级墓中有四座三类乐器共见，彼此靠近，位于墓室足端。四座为 M3072、M3016、M3015、M3002。其中后三座各有一对鼍皮木鼓。作者又指出，受扰最重的 M3073、M3072 缺少完整组合。",
+        "pages": [
+          116
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "核对了所给页文中 I suspect 的措辞及其所指的五墓原有件数。发掘者的意见仅见 Stromberg 转述，未核对原文。",
+        "dependsOn": [
+          "cemetery-summary"
+        ],
+        "id": "five-sets",
+        "kind": "作者对原有组合的推测",
+        "locator": "Music and Materiality at Taosi 首段中以 I suspect (as do the excavators) 开头的一句",
+        "observation": "Stromberg 推测五座墓原先都各有两面鼍皮木鼓、一件陶鼓和一件石磬，并称发掘者也持此看法。这一推测涉及原有件数，未提供 53 号陶鼓的原位记录。",
+        "pages": [
+          116
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "按墓号、器号和测量部位对读论文物理页 110 与 Li Min 物理页 138。两书均引 2015 年资料，未见原始测量或复原记录，无法判定数值差异的原因，也无法确认两书是否独立测量。",
+        "dependsOn": [
+          "left-caption",
+          "drum-pattern",
+          "wood-frames",
+          "pottery-fragments"
+        ],
+        "id": "dimension-limit",
+        "kind": "专题对尺寸的判断",
+        "locator": "27、28 号鼓框与 53 号陶鼓的尺寸段，对照 Li Min 图 4.10 左图图注",
+        "observation": "27 号的 47–57 厘米与论文所报下端直径 47.5–57 厘米接近，但图注未注明部位，下限也不同。两书对同一件 53 号陶鼓分别报高 81.4 和 84.14 厘米，相差 2.74 厘米。现有页文不足以选定唯一鼓高或还原木鼓变形前的尺寸。",
+        "pages": [
+          110
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      },
+      {
+        "check": "对读 Li Min 物理页 138 的图注和编号串、Stromberg 物理页 110 的位置句与 H3001 记录，以及物理页 116 的总结和推测。未见墓葬平面图、碎片分布图或配套演奏记录。",
+        "dependsOn": [
+          "left-caption",
+          "figure-numbers",
+          "m3002-group",
+          "wood-frames",
+          "pottery-fragments",
+          "cemetery-summary",
+          "five-sets"
+        ],
+        "id": "setting-limit",
+        "kind": "专题对组合与位置的判断",
+        "locator": "M3002 的位置句、53 号陶鼓段及 Music and Materiality at Taosi 首段",
+        "observation": "两书合读可将双足下方彼此靠近的三件对应为 27、28 号木鼓和 6 号石磬。53 号列入 M3002 的组合，但碎片出土地点无法确定它在墓中的原位。同一论文的跨墓总结不能独立补足这一位置。四件是否曾配套演奏也无从判定。",
+        "pages": [
+          110,
+          116
+        ],
+        "printed": "",
+        "source": "music-political-authority-early-china-japan"
+      }
+    ],
+    "id": "taosi-setting",
+    "places": [
+      {
+        "alternative": "把两幅右图当作左图器物的特写，会给 M3002 添上另两座墓的尺寸。按墓号可以排除这两项，但仍须解释两书对 M3002 同一件陶鼓所报的不同高度。",
+        "comparison": {
+          "headers": [
+            "图 4.10 分图",
+            "墓号",
+            "器物",
+            "Li Min 图注所报尺寸"
+          ],
+          "rows": [
+            [
+              "左",
+              "M3002",
+              "6 号石磬",
+              "宽 95 厘米"
+            ],
+            [
+              "右上",
+              "M3015",
+              "石磬",
+              "宽 79 厘米"
+            ],
+            [
+              "左",
+              "M3002",
+              "53 号陶鼓",
+              "高 81.4 厘米"
+            ],
+            [
+              "右下",
+              "M3072",
+              "陶鼓",
+              "高 142 厘米"
+            ],
+            [
+              "左",
+              "M3002",
+              "27 号鼍皮木鼓",
+              "直径 47–57 厘米"
+            ]
+          ]
+        },
+        "conditions": [
+          "先核对分图、墓号和器号，再比较同一部位的同一种量度。"
+        ],
+        "evidence": [
+          "left-caption",
+          "right-caption",
+          "pottery-fragments"
+        ],
+        "explanation": [
+          "图注中的“左”“右上”“右下”指分图在书页上的位置。只有左图对应 M3002。右上的石磬出自 M3015，右下的陶鼓出自 M3072。",
+          "陶鼓的三个高度中，142 厘米可按墓号排除。Li Min 所报的 81.4 厘米和 Stromberg 所报的 84.14 厘米都指 M3002 的 53 号，须并列保留。"
+        ],
+        "id": "figures",
+        "landmark": "图 4.10 的左图与两幅右图",
+        "prediction": "先遮住表格。陶鼓高度有 81.4、84.14、142 厘米三个数，哪一个可以仅凭墓号排除？",
+        "question": "同一幅图里的哪些器物属于 M3002？",
+        "recall": "说出两幅右图各自的墓号，再给 53 号陶鼓的两个高度分别署上作者名。用图注表和论文物理页 110 核对。",
+        "title": "按墓号区分尺寸差异",
+        "update": "若原图或器物登记表对墓号、器号有订正，先调整归属，再检查两书的数值是否仍指同一件器物。"
+      },
+      {
+        "alternative": "两书对 27 号直径的写法可能详略不同，图注却没有说明测量部位。53 号鼓高的差异也可能来自转录或复原测量。现有页文无法选定原因，不能凭小数位数决定取舍。",
+        "comparison": {
+          "headers": [
+            "M3002 器物",
+            "Li Min 物理页 138",
+            "Stromberg 物理页 110",
+            "复原时可标注的内容"
+          ],
+          "rows": [
+            [
+              "27 号鼍皮木鼓",
+              "直径 47–57 厘米",
+              "两侧高 28、34 厘米，上端直径 47.5 厘米，下端直径 47.5–57 厘米",
+              "分部标注变形鼓框的尺寸，壁厚不明"
+            ],
+            [
+              "28 号鼍皮木鼓",
+              "图注未单列",
+              "直径 52–44 厘米，保留原文次序",
+              "鼓框变形，保存较差，未取出，高度未载"
+            ],
+            [
+              "53 号陶鼓",
+              "高 81.4 厘米",
+              "高 84.14 厘米，上口直径 11.4 厘米，腹径 31.7 厘米",
+              "并列两种高度，差 2.74 厘米"
+            ],
+            [
+              "6 号石磬",
+              "宽 95 厘米",
+              "该页未报尺寸",
+              "可标图注所报宽度，完整轮廓仍缺依据"
+            ]
+          ]
+        },
+        "conditions": [
+          "把每项数值对应到器号和测量部位，注明测量对象是变形鼓框还是复原器物。",
+          "要画出木鼓原形，需有校正变形的依据。要选定陶鼓高度，需核清两书所据的测量或拼合记录。"
+        ],
+        "evidence": [
+          "left-caption",
+          "drum-pattern",
+          "figure-numbers",
+          "wood-frames",
+          "pottery-fragments",
+          "dimension-limit"
+        ],
+        "explanation": [
+          "两面木鼓的件数有了逐件依据。Stromberg 明列 27、28 号。图中文字两次出现 27，仍无法判断哪处指向哪面鼓。",
+          "27 号鼓框本身就有不同的侧高和直径。47 与 57 厘米不能分给两面鼓，陶寺木鼓高可达 1 米的概述也不能用作这两件的原高。",
+          "53 号碎片足以拼出器形，但两书所报高度仍有分歧。6 号石磬在所给页文中只有宽度。四件都能列名，仍画不出尺寸唯一的整组复原图。"
+        ],
+        "id": "dimensions",
+        "landmark": "27 号鼓框的两侧、上下端与 53 号陶鼓的两种高度",
+        "prediction": "一幅图画了两面各高 1 米的木鼓，直径分别为 47、57 厘米，又把陶鼓高定为 84.14 厘米。逐项判断哪些标注可以保留。",
+        "question": "27 号的直径范围能否拆成两件木鼓的确定尺寸？",
+        "recall": "保留两面木鼓的件数，重写 27、28、53 号的尺寸标签。用表格检查是否写明变形、测量部位、缺项和有分歧的鼓高。",
+        "title": "逐件核对鼓框尺寸与陶鼓高度",
+        "update": "核对论文所引 2015c 第 637 页的鼓框记录、第 2 卷第 631 页的陶鼓记录，以及 Li Min 图注所据资料。若原始测量或勘误能解释差值，再修订相应标签。"
+      },
+      {
+        "alternative": "依跨墓总结，53 号原先也可能靠近双足。它也可能原置墓内别处。H3001 的碎片记录不足以在两种摆法之间作出选择。",
+        "comparison": {
+          "headers": [
+            "所给记述",
+            "涉及的器物或墓葬",
+            "能支持的判断"
+          ],
+          "rows": [
+            [
+              "论文物理页 110 的位置句",
+              "两面鼍皮木鼓和一件石磬",
+              "三件在墓主双足下方彼此靠近"
+            ],
+            [
+              "论文物理页 110 的陶鼓段",
+              "M3002 的 53 号陶鼓",
+              "碎片出自 H3001，器形可复原，原位难定"
+            ],
+            [
+              "论文物理页 116 的跨墓总结",
+              "五墓中四墓三类共见，三墓各有一对木鼓",
+              "作者概括墓室足端的摆放，未补足 53 号的个案位置"
+            ],
+            [
+              "论文物理页 116 的推测",
+              "五座墓原有的乐器组合",
+              "作者推测每墓原有三类四件，未据此确定各件原位或演奏方式"
+            ]
+          ]
+        },
+        "conditions": [
+          "判断整组位于足端，须能把四件各自的原位对应到墓主双足或墓室足端，并说明两种位置描述的关系。",
+          "判断 53 号的原位，须有把 H3001 碎片与墓内原放置处联系起来的记录。",
+          "判断配套演奏，须另有能把这些器物与同一次演奏联系起来的证据。"
+        ],
+        "evidence": [
+          "m3002-group",
+          "wood-frames",
+          "left-caption",
+          "pottery-fragments",
+          "cemetery-summary",
+          "five-sets",
+          "setting-limit",
+          "dimension-limit"
+        ],
+        "explanation": [
+          "在示意图上可把 27、28 号木鼓和 6 号石磬标在墓主双足下方，注明三件彼此靠近。页文没有给出精确间距或排列顺序。53 号可列在图旁，注明碎片出自 H3001、墓内原位未定。",
+          "论文结论谈的是多座墓的墓室足端。M3002 个案写到墓主双足时只列三件，并明确交代陶鼓原位难定。总结沿用这些个案，不能再算作一条独立的位置证据。",
+          "M3002 可按随葬组合列为三类四件。现有材料不足以确定整组尺寸、把四件全部放在足端，或认定它们曾配套演奏。"
+        ],
+        "id": "placement",
+        "landmark": "墓主双足下方的三件器物与 H3001 的陶鼓碎片",
+        "prediction": "给墓葬示意图写图例。哪些器号可以标在双足下方，哪件只能在图旁注明原位未定？读到论文的跨墓总结后，你会改动哪一项？",
+        "question": "怎样检验“整组位于足端”？",
+        "recall": "不看表格，列出足端三件的器号，解释 53 号为何能复原器形却难定原位。再说明即使四件都在足端，哪项关于演奏的判断仍需另证。",
+        "title": "区分足端三件与原位未定的陶鼓",
+        "update": "核对论文图 30、31，Li Min 所引第 455 页图 4-37b 及 H3001 的出土记录。若能把 53 号原位定位于足端，可支持四件集中摆放。若原位明确在别处，可否定整组位于足端。若只查明碎片出土点，仍保留原位未定的判断。"
+      }
+    ],
+    "question": "M3002 的鼓磬能否复原成尺寸确定、整组位于足端的一套乐器？",
+    "revision": "2",
+    "sources": [
+      {
+        "archive": "social-memory-state-formation",
+        "creator": "Li Min",
+        "edition": "First published 2018",
+        "id": "social-memory-state-formation",
+        "reading": "已读所给物理页 138（印刷页 125）的文本，包括图 4.10 前的编号串、图注和相邻正文。未见图像或作者所引的 2015 年原始记录。",
+        "title": "Social Memory and State Formation in Early China"
+      },
+      {
+        "archive": "music-political-authority-early-china-japan",
+        "creator": "Kirie Stromberg",
+        "edition": "UCLA PhD dissertation in Archaeology, 2023; eScholarship item 0f53b61j",
+        "id": "music-political-authority-early-china-japan",
+        "reading": "已读所给物理页 110 的 M3002 个案和物理页 116 的陶寺结论段。所给文本未显示印刷页码。未见图 30、31、其他墓的逐墓记录或论文所引的 2015c 原始记录。",
+        "title": "Music and Political Authority in Early China and Japan: Pre- and Protohistory"
+      }
+    ],
+    "subtitle": "不能确定整组尺寸和摆放。两面木鼓与石磬在墓主双足下方彼此靠近。陶鼓原位难定，两书所报高度也有分歧。四件是否曾配套演奏仍缺证据。",
+    "title": "M3002 的乐器放在哪里"
+  },
+  "withdrawn": {
+    "music-political-authority-early-china-japan": [
+      110
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "加茂岩仓的四件铜铎怎样配对？",
+  "prompt": "日本岛根县加茂岩仓出土 39 件铜铎，高 30 至 47.7 厘米。坑受过扰动，考古人员据留在原位的部分铜铎复原了摆放方式，多数是两件套在一起。4、7、19、22 号由同一铸范制成。和歌山另有一件与它们同范，出土时还带着石舌。有人把这四件复原成一场礼仪中多人配合摇响的一组，以入坑时的套合关系给演奏者分组。你现在会认定怎样的配对和人数？先预测逐件记录中能否找到这四件互套的例子，以及有记录的两件在尺寸上会怎样搭配。什么结果会让你改判？请给出另一种能解释这些发现的过程，并说出区分两种解释需要看到什么。",
+  "before": [
+    {
+      "book": "music-political-authority-early-china-japan",
+      "page": 149,
+      "quote": "While the pit was disturbed, some bells remained *in situ*, allowing archaeologists to infer the original placement of a group of 39 bells, most nested as pairs",
+      "reading": "遗址施工时已扰动坑内堆积。部分铜铎还在原位，足以复原若干套放关系。"
+    },
+    {
+      "book": "music-political-authority-early-china-japan",
+      "page": 149,
+      "quote": "In addition to being siblings with each other, for example, bells #4, #7, #19, and #22 are also siblings with a bell found at Ōta・Kuroda in Wakayama prefecture, implying an original group of at least five.",
+      "reading": "作者把同一铸范制成的铜铎称为“兄弟”。这组至少有五件，分见于两个地方。和歌山那件带石舌。"
+    }
+  ],
+  "after": [
+    {
+      "book": "music-political-authority-early-china-japan",
+      "page": 152,
+      "quote": "|19|II-1|31.3|18|Kamo Iwakura (Shimane) 4, 7, 22; Ōta・Kuroda (Wakayama)",
+      "reading": "表 10 把套合与同范分列。19 号高 31.3 厘米，套合栏写 18。高 47.7 厘米的 18 号也写 19。19 号的同范栏才列 4、7、22 号及和歌山那一件。"
+    },
+    {
+      "book": "music-political-authority-early-china-japan",
+      "page": 152,
+      "quote": "|22|II-1|31.4||Kamo Iwakura (Shimane) 4, 7, 19; Ōta・Kuroda (Wakayama)",
+      "reading": "同页把 4 和 1、7 和 28 的配对标作 likely，即很可能。22 号高 31.4 厘米，套合栏空白。空白保留了一项未知。"
+    },
+    {
+      "book": "music-political-authority-early-china-japan",
+      "page": 153,
+      "quote": "|28|III-1|45.1|likely 7||2 panel flowing water pattern|",
+      "reading": "翻到表的下一页，28 号高 45.1 厘米，反向记录也写“很可能是 7 号”。7 号高 30.6 厘米。两个方向核对的是同一次配对推定。"
+    }
+  ],
+  "finding": "四件同范铎都约 31 厘米高。已知和推定的套合对象各是另一件较大的铎，表里没有四件内部互套的明载。大小搭配有助于解释套放。分处使用后汇集、合奏后收纳，都可能留下这种排列。要把四个人排进同一场演奏，还缺谁在何时摇哪件、彼此怎样配合的记录。",
+  "criteria": [
+    {
+      "item": "逐件记录证实了哪些预测？",
+      "outcome": "把 19 与 18 的明载、4 与 1 和 7 与 28 的推定、22 号的空白分别写出来。高度差支持大小搭配。表里没有口宽或套入深度。"
+    },
+    {
+      "item": "两次看到同一关系，增加了几份证据？",
+      "outcome": "第 149 页的概括和表 10 来自同一批铎。外地同范铎带舌，可帮助判断这类器物怎样发声。"
+    },
+    {
+      "item": "如果是摇奏，为什么还不能确定人数？",
+      "outcome": "铃舌要有摆动击壁的余地。即使每件都能响，一人轮奏与多人同场配合都可能。能辨认器物、分工和发声次序的同期场景记录才有助于选择。"
+    }
+  ],
+  "reviewer": "案例保管 agent 逐页比对本书原件、图表和提取文本。"
+}

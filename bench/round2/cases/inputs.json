@@ -1,0 +1,24 @@
+{
+  "social-memory-state-formation": {
+    "pdf": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+    "pages_sha256": {
+      "208": "1f63bfd1afad7f42c14d41b4b5f862cfafa0a4c19059c8f89d64307186bf483f",
+      "209": "2802b2d5d88f9ae6a0b340bd61d3f5320647a8a933599fa23a7935a6f2328921",
+      "210": "2932605be359bfd5b580c90fc783eff7d33122ccd1b7ae92b896ed430ae77bb9"
+    },
+    "section_notes_sha256": {
+      "sections/ch05-s04-stockbreeding-sound-color.md": "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+    }
+  },
+  "music-political-authority-early-china-japan": {
+    "pdf": "5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+    "pages_sha256": {
+      "92": "4af4f74b4109e07e6cfb8e9208b7def5d41e5cc339e7033e233ca026401f66b1",
+      "208": "e99543c3e3268d80631bddaabf898b1cf659665ceda3618ff2671038a7c0800b"
+    },
+    "section_notes_sha256": {
+      "sections/ch03-s03-existing-approaches.md": "caccc1558ca4fabcb5f882f9bdcfa4fe16344d9ebfffc64b88c8573aea4d0d99",
+      "sections/ch06-s01-conclusions.md": "fbc1ec6d3e6356d9a42d61370a78cdf84f6797fa71432c8630ad367ab536bb6f"
+    }
+  }
+}

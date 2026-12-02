@@ -1,0 +1,25 @@
+{
+  "proposal": "6d54f337e7454b",
+  "status": "ready-for-review",
+  "changes": {
+    "date": "2026-12-01",
+    "summary": "追查铃的系挂处 · 系挂处直接影响哪种动作可能带出铃声，也是同一作者的图题与正文最需要对读之处。\n核对多人是否同场 · 多墓装束相似与多人同时在场是两个判断。分开检验，才能看出李旻的集体礼仪解释多走了哪一步。\n辨认协同发声 · 即使接受集体礼仪的设想，合奏仍需独立检验。把参与人数和演奏人数分开，也能避免把作者措辞的差别误判为争论。",
+    "affected": [
+      "bell",
+      "group",
+      "ensemble"
+    ]
+  },
+  "review": "/Users/dmus/Transverse Sound Lab/wu-tingming-story-research/memory-palace/topics/held-bells/proposals/6d54f337e7454b/review.md",
+  "impact": {
+    "added": [
+      "r-0ef406fd51-p208",
+      "r-0ef406fd51-p209",
+      "r-0ef406fd51-p210"
+    ],
+    "removed": [],
+    "modified": [],
+    "affected": [],
+    "considerNew": []
+  }
+}

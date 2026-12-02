@@ -1,0 +1,16 @@
+[
+  {
+    "step": "initial",
+    "passed": true,
+    "seconds": 0.1271,
+    "stdout": "{\n  \"release\": \"fb6f3901527799da5ff1\",\n  \"new\": true,\n  \"seconds\": 0.0743,\n  \"affected\": {\n    \"sources\": [\n      \"social-memory-state-formation\"\n    ],\n    \"evidence\": [\n      \"k3-stone\",\n      \"li-ritual\",\n      \"m3-body\",\n      \"m3-caption\",\n      \"plaque-bell\",\n      \"taosi-analogy\"\n    ],\n    \"places\": [\n      \"body-sound\",\n      \"collective-ritual\",\n      \"ensemble\",\n      \"m3-position\"\n    ],\n    \"auditFiles\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "step": "addition",
+    "passed": true,
+    "seconds": 0.1975,
+    "stdout": "{\n  \"release\": \"cee68193aba426f76b55\",\n  \"new\": true,\n  \"seconds\": 0.143,\n  \"affected\": {\n    \"sources\": [\n      \"music-political-authority-early-china-japan\",\n      \"social-memory-state-formation\"\n    ],\n    \"evidence\": [\n      \"k3-stone\",\n      \"li-ritual\",\n      \"m3-body\",\n      \"m3-caption\",\n      \"plaque-bell\",\n      \"strom-erlitou\",\n      \"strom-gap\",\n      \"strom-gap-explanations\",\n      \"strom-pelvis\",\n      \"strom-personal\",\n      \"taosi-analogy\"\n    ],\n    \"places\": [\n      \"body-sound\",\n      \"collective-ritual\",\n      \"ensemble\",\n      \"m3-position\",\n      \"record-gap\"\n    ],\n    \"auditFiles\": []\n  }\n}\n",
+    "stderr": ""
+  }
+]

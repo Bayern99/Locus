@@ -1,0 +1,108 @@
+{
+  "release": "e5269bd087eecdcd48d5",
+  "previous": null,
+  "at": "2026-12-02T05:36:04.237137+00:00",
+  "reviewer": "Codex 原页核证与留出题保管者复核",
+  "reason": "定点核对李旻 PDF 208–210（印刷 195–197）的图题和正文。已收窄图 5.7 的连接对象并澄清第三页的墓号回指。未核 1976、2014 年报告原册。",
+  "affected": {
+    "sources": [
+      "social-memory-state-formation"
+    ],
+    "evidence": [
+      "r-0ef406fd51-p208",
+      "r-0ef406fd51-p209",
+      "r-0ef406fd51-p210"
+    ],
+    "places": [
+      "bell",
+      "ensemble",
+      "group"
+    ],
+    "auditFiles": [
+      "proposals/6d54f337e7454b/reviewed.md"
+    ]
+  },
+  "inputs": {
+    "topic": "5ff7d52d369d5c2e595dff9231fcbaa35da5e3c63fda65f262762a639a664c35",
+    "sources": {
+      "social-memory-state-formation": "d75cb6d82caf93e9f63e0edddb8d7f00aff3a541b07fcbbe151846a52a7d39da"
+    },
+    "evidence": {
+      "r-0ef406fd51-p208": "6ecccebcb5e72098ea1969d9249104bd00624e0e455842c24140e487f312284b",
+      "r-0ef406fd51-p209": "8c6de116b3bb21f9b174abc46cd11a82ea9dbf7723763973176024eb40233c16",
+      "r-0ef406fd51-p210": "14fcf171fbbe8cc8bd8359dfebb7438253a288582b282de4b25dcaae66299f27"
+    },
+    "places": {
+      "bell": "7eea0dc64cae3f364b375376c9811a5ea1cedbe445d877d446629decc54c55b7",
+      "group": "10ff7160bf29bff14853886ca650296fb00c0e75188124d267763500c1ba4d77",
+      "ensemble": "1c902e2e9f434632f44cbde734fa63362898b1f06aff40bf6eba12a5e7c332bd"
+    },
+    "intake": {},
+    "sourceVerification": {
+      "social-memory-state-formation": {
+        "archive": "social-memory-state-formation",
+        "identity": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+        "sha256": "686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+        "readStatus": {
+          "read": 105
+        }
+      }
+    },
+    "anchors": {
+      "r-0ef406fd51-p208": {
+        "source": "social-memory-state-formation",
+        "anchors": [
+          [
+            "page",
+            208,
+            "064ec28ca6e9fdcf40832bf0fd53469b2cde2767ec9b51d6873a1c01b3b6144f"
+          ],
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ],
+        "parents": []
+      },
+      "r-0ef406fd51-p209": {
+        "source": "social-memory-state-formation",
+        "anchors": [
+          [
+            "page",
+            209,
+            "14c1ad8384ecde9f86d0a98c3c14e12ecf9a1bcb75259014774987c67f227cb1"
+          ],
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ],
+        "parents": []
+      },
+      "r-0ef406fd51-p210": {
+        "source": "social-memory-state-formation",
+        "anchors": [
+          [
+            "page",
+            210,
+            "85b078ebe9015f593f3732b28b26f9aa9c73250a7b46fdf12475d64ff0e7a0bb"
+          ],
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ],
+        "parents": []
+      }
+    },
+    "auditFiles": {
+      "proposals/6d54f337e7454b/reviewed.md": "67e6a7bb1a964a47666f6e02cdc98e784eb2041b794912066e42c2ca8430d840"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+:root {
+  --paper:#faf8f3;
+  --ink:#202420;
+  --teal:#155852;
+  --quiet:#545e56;
+  --edge:#deded3;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --bar:3.65rem;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+* { box-sizing:border-box }
+body { margin:0 }
+button,input,select { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--edge); border-radius:.35rem; min-height:2.2rem }
+input { width:4.5em; padding:0 .45em }
+button { padding:.25em .75em; color:var(--teal); white-space:nowrap }
+button,summary,select { cursor:pointer }
+button:hover,select:hover { border-color:var(--teal) }
+button[aria-pressed=true] { color:#fff; background:var(--teal) }
+a { color:var(--teal); text-decoration-color:#86aba5; text-underline-offset:.2em; text-decoration-thickness:1px }
+a:hover { text-decoration-color:currentColor; background:#e8efea }
+:focus-visible { outline:2px solid var(--teal); outline-offset:2px }
+summary { color:var(--teal); padding:.38em 0 }
+summary:hover { text-decoration:underline; text-underline-offset:.25em }
+p { margin:.7em 0 }
+small { display:inline-block; font-size:.79rem; margin-left:.5em; color:var(--quiet) }
+#bar {
+  position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:.7rem; padding:0 2.5vw;
+  height:var(--bar); border-bottom:1px solid var(--edge); background:var(--paper); font-size:.93rem
+}
+#bar .books { flex:1; min-width:3rem; max-width:56rem; padding:0 .5rem; text-overflow:ellipsis; border-color:transparent }
+#bar .books:hover { border-color:var(--edge) }
+#bar a { margin-left:auto; white-space:nowrap }
+.toggle { display:none }
+#layout { display:grid; grid-template-columns:clamp(15rem,24vw,21rem) 1fr; max-width:97rem; margin:auto }
+#outline {
+  border-right:1px solid var(--edge);
+  height:calc(100vh - var(--bar)); height:calc(100dvh - var(--bar));
+  position:sticky; top:var(--bar); overflow:auto; padding:1rem 1.2rem 4rem 2.5vw;
+  overscroll-behavior:contain; font-size:.94rem; scrollbar-width:thin
+}
+#outline a,.menu a { display:block; padding:.43em .76em; text-decoration:none; border-radius:.3rem }
+#outline .caption { margin:1.2rem 0 .36rem }
+#outline summary { padding:.6rem .2rem; color:var(--ink); line-height:1.6 }
+#outline details > a { margin-left:.45rem; font-size:.9rem; border-left:1px solid var(--edge); border-radius:0 }
+#outline details[open] > summary { font-weight:600 }
+#outline a[aria-current] { color:var(--teal); font-weight:600; background:#e5ede8; box-shadow:inset 3px 0 var(--teal) }
+#reading {
+  width:100%; max-width:55rem; min-width:0; margin:0 auto;
+  padding:2.4rem clamp(1rem,4.4vw,4rem) 6rem; overflow-wrap:anywhere
+}
+#reading [data-line] { scroll-margin-top:calc(var(--bar) + 1.1rem) }
+#reading .located { outline:0; background-color:#f4edcf; box-shadow:0 0 0 .3em #f4edcf }
+h1,h2,h3,h4 { font-family:var(--serif); line-height:1.45; text-wrap:pretty }
+h1 { font-size:clamp(1.6rem,3vw,2.25rem); margin:.2em 0 }
+h2 { font-size:1.45rem; margin:1.8em 0 .5em }
+h3 { font-size:1.23rem; margin:1.5em 0 .55em }
+.caption,.role,.sub,.source-label { color:var(--quiet); font-size:.9rem }
+.caption { font-weight:550 }
+.role,.source-label { margin:1.25em 0 .5em }
+.row,.jump { display:flex; align-items:center; flex-wrap:wrap; gap:.48em 1.12em; font-size:.93rem }
+.jump { gap:.45em; width:max-content; font-size:.87rem }
+.note-head > .row { margin:1.15rem 0 .9rem }
+.note-head .jump { margin-left:auto }
+.context { padding:.48em 0; border-block:1px solid var(--edge); font-size:.95rem }
+.context p { line-height:1.85 }
+.context .menu { max-height:19em; overflow:auto; overscroll-behavior:contain }
+.record { padding:0; line-height:1.65; color:var(--quiet); font-size:.9rem }
+.checklist > summary { color:#85591d; font-size:.94rem }
+.audit {
+  font-size:.94rem; line-height:1.7; color:#64420b; border-left:3px solid #ac7525;
+  background:#f9f0df; padding:.72rem 1rem; margin:.8rem 0;
+}
+.audit p { margin:.3em 0 }
+article { font-size:1.065rem; line-height:1.98 }
+article p { margin:1.05em 0 }
+article strong { font-weight:600 }
+article :is(ol,ul) { padding-left:1.55rem }
+article li { margin:.6em 0 }
+article code { font-size:.83em }
+article blockquote { padding:.15em 0 .15em 1.18em; margin:.8em 0; border-left:2px solid #99bab5 }
+.tablewrap { overflow:auto; margin:1.5em 0 }
+table { width:100%; border-collapse:collapse; font-size:.95rem }
+td,th { min-width:5rem; padding:.55em .65em; border-bottom:1px solid var(--edge); text-align:left; vertical-align:top; line-height:1.7 }
+th { background:#edf1ea }
+.page-link { font-variant-numeric:tabular-nums }
+.next { margin:3em 0 0; padding-top:1.4em; border-top:1px solid var(--edge); display:flex; justify-content:space-between; gap:1em }
+.next a { max-width:47% }
+.is-page #reading { max-width:none; padding:1rem 2vw 3rem }
+.page-head .caption { margin:.35em 0 }
+.turn { margin:.7em 0 }
+.turn h1 { margin:0; font-size:1.18rem; font-family:inherit; font-variant-numeric:tabular-nums }
+.is-page .context { margin-bottom:.55em }
+.which { display:none }
+.original { display:grid; grid-template-columns: 1fr .86fr; gap:1.6rem }
+.original > section { min-width:0 }
+.image-panel img { display:block; width:100%; box-shadow:0 2px 9px #40391d1f; cursor:zoom-in }
+.extraction { position:relative; white-space:pre-wrap; font:1.06rem/1.67 Georgia,serif; max-height:65vh; overflow:auto; padding-right:.68em; scrollbar-width:thin }
+mark { background:#ffdf78; color:#28200c }
+.embedded #layout { display:block }
+.embedded .toggle { display:block }
+.embedded #outline { display:none }
+@media (max-width:900px) {
+  #layout { display:block }
+  #outline { display:none }
+  .toggle { display:block }
+  #reading,.is-page #reading { padding:1.48rem 5vw 4rem }
+}
+body.show #outline { display:block; position:fixed; left:0; top:var(--bar); padding:1rem 1.5rem 3rem; width:min(100vw,24rem); z-index:3; background:var(--paper); box-shadow:2px 6px 40px #20242023 }
+@media (max-width:760px) {
+  #bar { gap:.4em; padding:0 3vw; font-size:.87rem }
+  #bar button { padding:.28em .6em }
+  #bar a { font-size:.82rem }
+  .note-head .jump { margin:0 }
+  .turn { gap:.58em }
+  .turn h1 { font-size:1rem }
+  .original { display:block }
+  .which { display:flex; margin-top:.72em }
+  .original[data-mode="image"] .text-panel,.original[data-mode="text"] .image-panel { display:none }
+  .extraction { max-height:66vh }
+  article { font-size:1.02rem; line-height:1.88 }
+}

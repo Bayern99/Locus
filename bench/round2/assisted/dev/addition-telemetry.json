@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-02T05:19:57.368790+00:00",
+  "ok": true,
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "timeoutSeconds": 420,
+  "usage": {
+    "input_tokens": 21518,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5755,
+    "reasoning_output_tokens": 0
+  },
+  "costUSD": null,
+  "error": null,
+  "toolEvents": [],
+  "exitCode": 0,
+  "promptChars": 17026,
+  "promptSha256": "2a6ae952c39e7b3f54a22afdf982acab3ef96dc3620506400fc1cb3408fed9aa",
+  "responseChars": 11271,
+  "elapsedSeconds": 152.416,
+  "schemaSha256": "f4b4f64a7deae1cb828ed710f6bd4a7fb445c1bc049177d5bd38f39f72e7387b",
+  "frozenCheck": {
+    "seconds": 0.2137,
+    "passed": true,
+    "stdout": "{\n  \"valid\": true,\n  \"topic\": \"taosi-setting\",\n  \"sources\": 2,\n  \"evidence\": 11,\n  \"places\": 3\n}\n",
+    "stderr": ""
+  }
+}

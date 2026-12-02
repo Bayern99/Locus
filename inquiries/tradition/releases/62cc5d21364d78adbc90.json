@@ -1,0 +1,558 @@
+{
+  "reading": {
+    "id": "tradition",
+    "title": "周代礼乐继承了陶寺的什么？",
+    "subtitle": "李旻沿着石磬追到周代，斯特龙伯格却在陶寺早、晚期之间看到了表演传统的变化。",
+    "lead": "最有把握的是两条较短的联系。陶寺的磬形在东下冯有近例，晚陶寺的近身铃位在二里头重现。到周代，多件磬还须彼此配成一列。要追索一套礼乐如何传下去，最值得查的是换了一件器物之后，人们仍坚持怎样配器、怎样安排人。",
+    "summary": [
+      "先在陶寺内部做一次比较。三座早期墓各出一磬、一陶鼓、两面鳄皮鼓，磬的大小却相差很大。由此再看东下冯，问题就变了。即使新发现一件与陶寺几乎一样的磬，它和什么同出、怎样安放，仍比再添一个相似轮廓更能检验旧的陈设是否延续。",
+      "再往后，钟与磬各自成列，可以兼有不同乐器相配、同类乐器按次序相配两种要求。东周的听者还会把歌诗解作祖先留给后人的性情。我们由此推想，旧器形可以留存，配器的规矩可以重订，人们也可以借演出把这些来历不同的做法说成共同的过去。要检验这个解释，得分别查出这些做法的年代，再找它们相遇的场合。"
+    ],
+    "topics": [
+      "taosi",
+      "held-bells"
+    ],
+    "sources": [
+      {
+        "id": "tombs",
+        "book": "music-political-authority-early-china-japan",
+        "page": 97,
+        "quote": "|M3016|Early Phase|2 alligator-skin drums, 1 stone chime, 1 earthenware drum| |M3015|Early Phase|2 alligator-skin drums, 1 stone chime, 1 earthenware drum| |M3002|Early Phase|2 alligator-skin drums, 1 stone chime, 1 earthenware drum|",
+        "title": "表 5 中，三座墓的乐器件数相同",
+        "reading": "表中五座早期组合墓有四座记一磬。只有引出的三座都记双鳄皮鼓，M3072 记一面，M3073 未列磬。晚期的 M3296 单列一铃。表中的件数包含据残迹辨认的器物。",
+        "context": "第三章先把乐器逐墓列出，才讨论多种材料如何一起发声。随葬组合与占据墓室的位置是作者复原表演的起点。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s05-taosi-tombs-overview.md",
+            "line": 14
+          },
+          {
+            "doc": "chapters/ch03-taosi-trio.md",
+            "line": 24
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "book": "music-political-authority-early-china-japan",
+        "page": 105,
+        "quote": "Relatively roughly hewn, the chime is 44 cm. long, 10-19 cm high, and 3.5 cm. thick at the center. Two holes perforate the chime’s body.",
+        "title": "M3016 的小磬与无把陶鼓",
+        "reading": "磬记长 44 厘米，有两个穿孔和破损。本墓陶鼓是作者所列陶寺陶鼓里最小的一件，也是唯一无把的一件。",
+        "context": "第三章的逐墓描述保留了总表看不出的差别。配器件数一样，单件器物仍可以有多种做法。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s06-trio-tombs.md",
+            "line": 75
+          }
+        ]
+      },
+      {
+        "id": "graded",
+        "book": "social-memory-state-formation",
+        "page": 138,
+        "quote": "While the Shang and Zhou chimestones came in graded sets and displayed refi ned polish, the instrument did not experience a fundamental change",
+        "title": "图 4.10 中的两件大磬与后世编磬",
+        "reading": "图题记 M3015 磬宽 79 厘米、M3002 磬宽 95 厘米。李旻把商周石磬的分级成套、精磨与基本器形的稳定并列，明确说第七章将再谈这层联系。",
+        "context": "第四章从饮食和乐器的陈设讨论陶寺精英身份。第七章回到磬时，问题已是周人怎样在礼仪中传递历史知识。",
+        "notes": [
+          {
+            "doc": "sections/ch04-s09-taosi-music.md",
+            "line": 10
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 45
+          }
+        ]
+      },
+      {
+        "id": "outpost",
+        "book": "social-memory-state-formation",
+        "page": 189,
+        "quote": "Dongxiafeng’s ceramic assemblage displays little direct connection with the Late Taosi assemblage",
+        "title": "东下冯的陶器与晚陶寺相比",
+        "reading": "李旻说东下冯陶器群与晚陶寺少有直接联系，兼据聚落规模和占用情况讨论晋南社会的变动。",
+        "context": "第五章开头追问龙山大中心衰落后，二里头如何进入晋南。这个比较以晚陶寺为起点。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s01-longshan-collapse-erlitou.md",
+            "line": 33
+          }
+        ]
+      },
+      {
+        "id": "stones",
+        "book": "social-memory-state-formation",
+        "page": 231,
+        "quote": "The large chipped chimestone found at Dongxiafeng, for example, is virtually undistinguishable from early Longshan chimetones at Taosi",
+        "title": "图 5.17 把东下冯与早期的陶寺磬并置",
+        "reading": "图中陶寺 M3002:6 标宽 95 厘米，东下冯 H15:60 标宽 68 厘米。李旻强调打制石磬形态难分。图上的尺寸有别，也没有展示东下冯那件磬的整组伴出物。",
+        "context": "第五章讨论二里头的政治网络时，从晋南所能提供的资源转向当地的历史遗产。作者在这里比较的是龙山早期的陶寺磬。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s09-erlitou-political-network.md",
+            "line": 65
+          },
+          {
+            "doc": "chapters/ch05-erlitou-luoyang.md",
+            "line": 91
+          }
+        ]
+      },
+      {
+        "id": "audience",
+        "book": "music-political-authority-early-china-japan",
+        "page": 120,
+        "quote": "positioning the occupant as either audience or master of the performance",
+        "title": "谁拥有乐器，谁负责演奏？",
+        "reading": "斯特龙伯格依据器物尺度、同时操作的难度及相对遗体的位置，推测组合墓墓主是观众或主持者。若乐器轮流使用，所需人数便可能不同。",
+        "context": "第三章结尾把墓内陈设当作表演留下的片段，据此提出观演分工。第六章借此讨论精英身体与音乐实践的关系。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s08-conclusions.md",
+            "line": 26
+          }
+        ]
+      },
+      {
+        "id": "waist",
+        "book": "music-political-authority-early-china-japan",
+        "page": 121,
+        "quote": "the seeming inheritors to this single bell burial practice as seen in the elite waist-bell burials of Erlitou",
+        "title": "晚陶寺的一枚铃，改变了哪条谱系？",
+        "reading": "M3296 的铃在骨盆下。作者一面把二里头腰铃视为单铃随葬习惯的可能后继，一面提出这座晚期墓的传统可能有别于陶寺早期。",
+        "context": "第三章用同一墓例结束两个方向的追问。往后看有相似做法，往前看却有差异，礼乐组合的发展因而难以画成直线。",
+        "notes": [
+          {
+            "doc": "sections/ch03-s08-conclusions.md",
+            "line": 30
+          }
+        ]
+      },
+      {
+        "id": "arrangement",
+        "book": "social-memory-state-formation",
+        "page": 210,
+        "quote": "The set confi guration and placement of musical instruments in Erlitou burials also resemble the Taosi tradition.",
+        "title": "李旻认为相似的还包括组合和摆放",
+        "reading": "李旻由相似铃位谈身体动作，又以二里头三期 75YLVIK3 的大磬及随葬品为例，比较乐器配置与摆放。随后他从铃和牌饰推想众多精英盛装参与礼仪。",
+        "context": "第五章在声音和色彩中讨论精英身份。这里依次谈铃位、磬墓和服饰，给出的例子各自承担不同的推断。",
+        "notes": [
+          {
+            "doc": "sections/ch05-s04-stockbreeding-sound-color.md",
+            "line": 22
+          }
+        ]
+      },
+      {
+        "id": "gap",
+        "book": "music-political-authority-early-china-japan",
+        "page": 208,
+        "quote": "no multi-instrument musical ensembles have been found in tombs from after the early phase of Taosi through the Middle Shang may be due to a bias in the record",
+        "title": "组合的空缺限于哪种记录？",
+        "reading": "作者说陶寺早期之后至中商，墓里未见多种乐器的合奏组合。她保留记录偏差与音乐传统冲突两种解释，也承认二里头装束既醒目又可能因身体动作而发声。",
+        "context": "第六章借例外修正阶段划分。冶金出现与观演关系变化在时间上相伴，作者明确拒绝据此认定直接因果。",
+        "notes": [
+          {
+            "doc": "sections/ch06-s01-conclusions.md",
+            "line": 24
+          },
+          {
+            "doc": "argument-map.md",
+            "line": 39
+          }
+        ]
+      },
+      {
+        "id": "tang",
+        "book": "social-memory-state-formation",
+        "page": 386,
+        "quote": "the Wu prince Ji Zha made a historical comment upon hearing the ode “Airs of Tang” sung for him to musical accompaniment",
+        "title": "季札在鲁国听《唐风》",
+        "reading": "李旻引《左传》所记的公元前 544 年观乐。季札从歌中听出深远的忧思，联想到陶唐氏遗民。这个故事把听者的评论保存下来，没有留下陶寺的曲谱。",
+        "context": "第七章把歌诗、陈设、宴飨和讲述往事放在同一礼仪背景中，并用季札的评论呼应晋国关于唐地的建国叙事。",
+        "notes": [
+          {
+            "doc": "sections/ch07-s09-orality-literacy-performance.md",
+            "line": 79
+          }
+        ]
+      },
+      {
+        "id": "racks",
+        "book": "social-memory-state-formation",
+        "page": 387,
+        "quote": "The innovation developed at Taosi and other Longshan centers during the late third millennium bce, therefore, became the fountainhead for *Sandai* musical tradition.",
+        "title": "图 7.24 中，钟与磬各自成列",
+        "reading": "图示约公元前五世纪曾侯乙墓的钟磬组合。李旻视陶寺等龙山中心的创新为三代音乐传统的源头，并把礼书中的用器知识纳入经典传统。",
+        "context": "这里兑现第四章关于磬的预告。曾侯乙墓提供成组器物的实证，与季札在鲁听歌分属两地、两次事件。",
+        "notes": [
+          {
+            "doc": "sections/ch07-s09-orality-literacy-performance.md",
+            "line": 36
+          },
+          {
+            "doc": "chapters/ch07-guanzhong-history.md",
+            "line": 112
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "variation",
+        "title": "先在陶寺找出哪些差异可以容纳在同一套陈设里",
+        "prior": "陶寺专题已区分实见的组合与据残迹补全的组合。李旻还指出后世石磬基本器形相近。",
+        "reason": "按墓号对读图表，M3016 的磬记长 44 厘米，M3015 和 M3002 的磬分别记宽 79 和 95 厘米。M3016 连陶鼓也小而无把。三墓仍各列一磬、一陶鼓和两面鳄皮鼓。把 M3072 加回来，三类仍齐，鼓的件数已不同。",
+        "gain": "同一时期就能分出两种稳定程度。四墓反复选择同三类乐器，其中三墓连件数也相同。追查后继时，即使单件大小不同，也值得保留其余器物配合得相似的墓例。",
+        "condition": "按原书分别记长、宽，破损器不估全长。这里数随葬件数，暂不推定演奏人数、音高或五墓原本都一样。",
+        "refs": [
+          "tombs",
+          "small",
+          "graded"
+        ],
+        "parents": []
+      },
+      {
+        "id": "region",
+        "title": "东下冯只继承了乐器吗？",
+        "prior": "李旻第五章用相似的磬谈晋南遗产，用陶器的差异谈社会变动。章笔记把陶寺磬的后续发展概括为直接延续。",
+        "reason": "东下冯 68 厘米的磬与图中 95 厘米的陶寺磬形近。磬比的是早期陶寺，陶器比的却是晚陶寺。把两处结论并排，容易误以为同一群人舍弃了旧陶器，特意保存旧音乐。",
+        "gain": "这项选择目前无法成立。下一次比较应把两地同一阶段的磬、伴出物和陶器一起查。若器形各异而陶寺那套配法反复出现，对陈设传承的支持会强于一件外形更像的孤磬。",
+        "condition": "先确认东下冯磬的出土单位、年代和伴出物是否记全。陶寺 M3002 在两幅图出现，只算一件。",
+        "refs": [
+          "stones",
+          "outpost",
+          "graded",
+          "tombs"
+        ],
+        "parents": [
+          "variation"
+        ]
+      },
+      {
+        "id": "roles",
+        "title": "沿着铃位往前后各看一次",
+        "prior": "二里头专题已分开个人发声、多人同场与合奏。李旻还说乐器配置和摆放类似陶寺，斯特龙伯格则指出墓中多器合奏组合有空缺。",
+        "reason": "两人都把二里头近身铃位接到晚陶寺。若把起点移到陶寺早期，比较的便成了墓主面对一组大乐器，与墓主身边一枚铃。李旻所举的二里头磬墓，尚未显示陶寺那套鼓磬如何摆在墓主身旁。",
+        "gain": "两位作者的分歧缩到一个可查的问题。二里头是否也有让精英观看别人奏乐的安排？单铃随葬可以延续，精英在另一场合也可能当观众。要区分两种角色，须找同一时期不同场所的材料。",
+        "condition": "墓内位置只能提示生前角色。晚陶寺这里只见一座铃墓，尚不能代表同时期所有人。",
+        "refs": [
+          "audience",
+          "waist",
+          "arrangement",
+          "gap"
+        ],
+        "parents": [
+          "variation"
+        ]
+      },
+      {
+        "id": "replacement",
+        "title": "若坏了一件磬，怎样补才算合适？",
+        "prior": "李旻把陶寺原型与商周日益精细的成套器物相连。章笔记已提醒，器形相似容许声音和意义变化。",
+        "reason": "陶寺几座墓里，一磬与两类鼓相配。到曾侯乙墓，一件磬还同一列其他磬相配。设想要补一件，前一种陈设有磬就能恢复所见的种类和件数，后一种还得考虑它在整列里的位置。",
+        "gain": "补配时保住了什么，可以用来检验人们传授什么。若异地、异时制作的替件反复适合某个悬位，并维持邻件间的尺度或音程关系，便有理由追查成套使用的规矩。器形谱系由此多了一项可独立检验的制度问题。",
+        "condition": "这是预测。须先证实替换先后与原悬位，音程另须测音。单组配合也可能出于工匠的一次安排。",
+        "refs": [
+          "tombs",
+          "graded",
+          "racks"
+        ],
+        "parents": [
+          "variation",
+          "region"
+        ]
+      },
+      {
+        "id": "listener",
+        "title": "听者也能参与造就一项传统",
+        "prior": "斯特龙伯格从陈设推测观众的位置。李旻从季札听《唐风》谈周代礼仪保存社会记忆。",
+        "reason": "即使将来证明钟磬的配法曾经改订，季札故事仍展示了一种做法。听者把当下听出的情感归给古人的后裔，于是一次演出也能被讲述为祖先仍有影响的证据。",
+        "gain": "追问传统何时成立，现在有两个可分开断代的事件。何时出现配器规矩？何时有人把表演归于某个祖先群体？两者若相隔很久，后人对旧乐的追认本身就需要解释。",
+        "condition": "区分故事所述年代和文本成形年代。曾侯乙墓的钟磬不能直接配给鲁国那场演出，陶寺墓主也没有留下同类评论。",
+        "refs": [
+          "audience",
+          "tang",
+          "racks"
+        ],
+        "parents": [
+          "roles",
+          "replacement"
+        ]
+      }
+    ],
+    "rivals": [
+      {
+        "title": "演奏惯例持续，随葬选择改变",
+        "explains": "精英可以在礼仪中听奏，入葬时只带贴身器物。多器组合便可能在墓里消失，在其他场所仍有人维护。",
+        "test": "查空缺时期的宫殿、祭祀场所或作坊。若有原位悬具、重复的鼓磬配置或可辨的成套维修，而同期墓葬少见整组，随葬选择改变的解释会增强。",
+        "refs": [
+          "audience",
+          "gap",
+          "tang"
+        ]
+      },
+      {
+        "title": "旧器形留存，后来另订配法",
+        "explains": "各地分别保有制磬、佩铃等做法。到某个时期，人们才把它们中的一部分编入共同的礼仪次序。",
+        "test": "若保存相当的连续样本一直有相近磬形，却到较晚才同时出现同类分级、固定悬位和补配痕迹，这个解释会增强。更早发现同一配法，须把重组的时间前移。",
+        "refs": [
+          "graded",
+          "stones",
+          "waist",
+          "racks"
+        ]
+      },
+      {
+        "title": "相似来自用途，祖源说出于后来的追认",
+        "explains": "便于悬击的石形可能在多地出现。后人也可能把熟悉的歌乐归于古代，而没有继承某套具体演法。",
+        "test": "加入缺少已知往来的地区作对照。若形似普遍，只有相邻地区连不影响悬击的工艺细节、罕见配法也相同，单凭用途就难解释。祖源说还须另查早期铭文与传世叙事。",
+        "refs": [
+          "stones",
+          "outpost",
+          "tang"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "title": "把最常被引用的 M3002 暂时拿掉",
+        "step": "variation",
+        "effect": "表 5 仍记有 M3015、M3016 相同的四件配置，M3072 仍列三类。陶寺内部的重复仍在，图 5.17 与东下冯直接对照的那一件却撤掉了。两个判断受影响的程度不同。"
+      },
+      {
+        "title": "假如另发现一件形似陶寺的孤磬",
+        "step": "region",
+        "effect": "器形分布多一个地点。若伴出记录不全，就连当地是否少用鼓也无从判定。若年代可靠且反复伴出同两类鼓，才推进到配器的连续。"
+      },
+      {
+        "title": "假如二里头一座仪式建筑里发现原位鼓磬",
+        "step": "roles",
+        "effect": "多器同场的解释增强，墓葬空缺的代表性下降。还要查器具能否由一人操作、谁能接近或观看，才知道近身佩铃与观演分工如何并存。"
+      },
+      {
+        "title": "假如补件只合架位，音程偏离其余各组",
+        "step": "replacement",
+        "effect": "若已排除损坏和测量方法的影响，保留悬挂规矩的判断，降低对统一音律的把握。礼仪陈列可能比调音要求更稳定。"
+      }
+    ],
+    "method": [
+      "先选同一时期的数个独立实例。逐件记原物、位置、伴随对象和缺损，找出单件变了而仍反复出现的配合。",
+      "比较前后两期时，用同样的起止年代和场所。先拿掉最相像的一例，再看其余材料能否支持相同判断。",
+      "寻找换件、改建或迁用的时刻。先写出各解释预测人们会保留什么，再查实物痕迹和相邻场所的反例。",
+      "另记谁在何时声称继承了谁。把这条记载与最早可见的实践对照，分别说明两者的年代、依据和空缺。"
+    ],
+    "reread": [
+      {
+        "ref": "stones",
+        "old": "第五章笔记把陶寺铜铃与磬一并概括为直接延续。",
+        "now": "图 5.17 直接比较的是两件磬的形态。东下冯磬的伴出关系、二里头墓中铃与身体的关系，应各自追踪。两者也不从同一期陶寺出发。"
+      },
+      {
+        "ref": "arrangement",
+        "old": "二里头专题判断大磬与腰铃分属两墓，暂缓认定合奏。",
+        "now": "把李旻关于配置和摆放也相似的判断放回来。先问磬与哪些器物相邻，再问这种位置让墓主可能做什么，最后才谈协同演奏。"
+      },
+      {
+        "ref": "racks",
+        "old": "从陶寺已有磬、鼓和铃，追到曾侯乙墓的钟磬，容易只看到器物日益精美。",
+        "now": "图中值得回看的还有每件磬与邻件的关系。由单磬配鼓到多磬成列，多出一项如何制成、维护整列的知识。歌诗被赋予何种祖源，另有听者的言说可查。"
+      }
+    ],
+    "question": "在早期成列的石磬中，有没有后来补入、石材或形制不同却仍合原悬位的例子？它们保住的是陈列次序、音程，还是两者兼顾？",
+    "limits": "本次复核支持陶寺三墓在单件有差异时仍重复同一件数配置，也能确认东下冯两项比较使用了不同年代。补件与祖源追认的先后仍待新证据。两书部分墓例共据同一发掘报告，商代中间环节、器物测音与制度沿革均未逐项核实。",
+    "reviewer": "Codex 对照本机两份原版 PDF 的所引页图、图题与正文，并复查对应精读段落。三墓按墓号重数，补件推断作为待检验的方法提出。"
+  },
+  "stamp": {
+    "tombs": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "ad05afeaeb4b5bab5a4efcf4f6b5ce2340061bcb71b709e76eb0c1fd3fb7da36",
+      "offsets": [
+        441,
+        674
+      ],
+      "context": "811c763e3d8490a3f240f8b239f524f2efcf255d75dbc6daed71b597c455ae6c",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s05-taosi-tombs-overview.md": "f9a7b8cff7bcd7bec5b98fecbeb36db5a2727d18e6b218f7eb180fe19c3a512c",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "small": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "a01e707439eb18ec0d06d757b6936d405b1cbe822fcf9f4b8fa517216b576a71",
+      "offsets": [
+        1251,
+        1387
+      ],
+      "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "graded": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "9c936b79d712742d0785f872592af8f8a13a06a341de9b5d8be72e19d94368cb",
+      "offsets": [
+        901,
+        1043
+      ],
+      "context": "33e0e58c7b6d1a2a2ae817b27509723c92e0b1fea1a47ad24a71d15fdde6ec58",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch04-longshan-transition.md": "6257726127474ef7a800379397b6f2aaa9a4e5019a5a38060c78dc7c65579252",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch04-s09-taosi-music.md": "63e678c26d93dd3d1e25be8b0fadf61873ffcfd5cc13b69e3b662c298a38ae91",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "outpost": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "c3ac46d0b4ce96d800ec8d59e5d9b55666df4dba88f322036bb994e5c00ef7ef",
+      "offsets": [
+        2300,
+        2397
+      ],
+      "context": "6ce54edc402fa20b07f8a64bff43832ed0199c1d57dc5de5659c9ca7684e2c49",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s01-longshan-collapse-erlitou.md": "f6ed5a04d983c17e2db49835920e309bee32015824d6b090bcf38beded406ba6",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "stones": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "676e730dfa8d912bd6a043d3c3bdcb2c267b1c15cb386b39959f81ff74f71841",
+      "offsets": [
+        375,
+        509
+      ],
+      "context": "8e25779ae45ab423fe136a0f97fb56894886b326ef428ffd4bc6d48100e73b15",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s09-erlitou-political-network.md": "1d226c3104ddb92298eca8d3de2a11fb354fdf8c61f19a2d4c8a0e374cc9a1f8",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "audience": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "4a7e591e27ac09dd7866cbe964e827de191ef394d9fcda196f9016fdc2423802",
+      "offsets": [
+        1896,
+        1968
+      ],
+      "context": "519438e64e62185adbf30cac5e6c89eb23febc32542753c066810bf30de351b7",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s08-conclusions.md": "8f8ed999813be68a7a8d6bbfb4c571c4373dd96df67d383e50a8bb16af6f654d",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "waist": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "094c274c629638faa65a0e9031012603db5d699124a1409e4dd51f10ad08dbd3",
+      "offsets": [
+        451,
+        560
+      ],
+      "context": "519438e64e62185adbf30cac5e6c89eb23febc32542753c066810bf30de351b7",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch03-s08-conclusions.md": "8f8ed999813be68a7a8d6bbfb4c571c4373dd96df67d383e50a8bb16af6f654d",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "arrangement": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "85b078ebe9015f593f3732b28b26f9aa9c73250a7b46fdf12475d64ff0e7a0bb",
+      "offsets": [
+        1004,
+        1117
+      ],
+      "context": "cee73faddfc09a330b73463528cb62c3f05b81fc94287c68139ee7c51a7c7eb8",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch05-erlitou-luoyang.md": "1c08a264e0f592a1141114288725ea16df62b3c06281b2324a5feac6ff76cb57",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch05-s04-stockbreeding-sound-color.md": "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "gap": {
+      "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+      "text": "3513ff56882db4f1e27cf94f47b8b48809921b03f40419353dd374db130087a9",
+      "offsets": [
+        1479,
+        1637
+      ],
+      "context": "27a794f36840bf4e4492b3e038ede916d33d9d48b312fdf6e711038cd111abbc",
+      "notes": {
+        "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+        "chapters/ch06-conclusions.md": "af792aa639ff4214ca1370293f0f7a8ff9b9d9f13c12526ab958191c67875e6b",
+        "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+        "sections/ch06-s01-conclusions.md": "fbc1ec6d3e6356d9a42d61370a78cdf84f6797fa71432c8630ad367ab536bb6f",
+        "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+      }
+    },
+    "tang": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "468016b4fdbd770033a1a72bcc44a07f77874128e1117634376cd993a57b9332",
+      "offsets": [
+        1663,
+        1783
+      ],
+      "context": "2679fa1787872b31c78808eac9924f0b37396b9ff22db015e52fab62856c13b5",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch07-guanzhong-history.md": "a0379e49ebb668c8a8a88c047231bd3a31c6f1052bca1822e67dfaedab6af851",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch07-s09-orality-literacy-performance.md": "35ddcdd9e396d7c53bf63ea56ce09d7008d67558d54c7cb0bc7671b1a26b3b68",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "racks": {
+      "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+      "text": "8a6eef1832845d641816f1cae59d253108d926f13e14a6f94c4151ded892e7f5",
+      "offsets": [
+        844,
+        1009
+      ],
+      "context": "d1e92a88cbda53c7c22e92fa304b4c21ff3f9fc01b2bc091d02df50417df5edc",
+      "notes": {
+        "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+        "chapters/ch07-guanzhong-history.md": "a0379e49ebb668c8a8a88c047231bd3a31c6f1052bca1822e67dfaedab6af851",
+        "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+        "sections/ch07-s09-orality-literacy-performance.md": "35ddcdd9e396d7c53bf63ea56ce09d7008d67558d54c7cb0bc7671b1a26b3b68",
+        "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+      }
+    },
+    "topic/taosi": {
+      "release": "afcb089ad5b2780301c7",
+      "text": "d205924315d6a1fed083806796fe9ad5de125af03d347c4cf8c89eb8ddffe5b4"
+    },
+    "topic/held-bells": {
+      "release": "82b5b08ffd3d1f806647",
+      "text": "6401ef274d220a4ae6d455a7b5963c64dc1f592ecddb7ab737666aa48f61bf55"
+    }
+  },
+  "reason": "首次封存两套推导和可移用的方法，尚未打开留出题。",
+  "reviewer": "Codex 原文核查",
+  "time": "2026-12-02T08:00:06.214917+00:00",
+  "previous": null
+}

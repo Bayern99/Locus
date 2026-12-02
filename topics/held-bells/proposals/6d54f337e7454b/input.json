@@ -1,0 +1,113 @@
+{
+  "id": "6d54f337e7454b",
+  "base": {
+    "draft": "72b59a8a4c68b3594241a70f22308372c89239f928c8784aab004435f66b4b17",
+    "intake": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "release": null
+  },
+  "selection": [
+    {
+      "source": "social-memory-state-formation",
+      "page": 208,
+      "ref": "r-0ef406fd51-p208"
+    },
+    {
+      "source": "social-memory-state-formation",
+      "page": 209,
+      "ref": "r-0ef406fd51-p209"
+    },
+    {
+      "source": "social-memory-state-formation",
+      "page": 210,
+      "ref": "r-0ef406fd51-p210"
+    }
+  ],
+  "automatic": {},
+  "proof": {
+    "r-0ef406fd51-p208": {
+      "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+      "text": "064ec28ca6e9fdcf40832bf0fd53469b2cde2767ec9b51d6873a1c01b3b6144f",
+      "sections": [
+        [
+          "ch05-s04",
+          "read",
+          "PDF pp. 207–210",
+          "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+        ]
+      ]
+    },
+    "r-0ef406fd51-p209": {
+      "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+      "text": "14c1ad8384ecde9f86d0a98c3c14e12ecf9a1bcb75259014774987c67f227cb1",
+      "sections": [
+        [
+          "ch05-s04",
+          "read",
+          "PDF pp. 207–210",
+          "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+        ]
+      ]
+    },
+    "r-0ef406fd51-p210": {
+      "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+      "text": "85b078ebe9015f593f3732b28b26f9aa9c73250a7b46fdf12475d64ff0e7a0bb",
+      "sections": [
+        [
+          "ch05-s04",
+          "read",
+          "PDF pp. 207–210",
+          "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+        ]
+      ]
+    }
+  },
+  "packet": {
+    "title": "二里头的铃声与礼仪参与",
+    "question": "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+    "sources": [
+      {
+        "id": "social-memory-state-formation",
+        "title": "Social Memory and State Formation in Early China",
+        "creator": "Li Min",
+        "edition": "First published 2018"
+      }
+    ],
+    "units": [
+      {
+        "ref": "r-0ef406fd51-p208",
+        "source": "social-memory-state-formation",
+        "page": 208,
+        "locator": "PDF 208",
+        "text": "FORGING A NEW CULTURAL TRADITION 195 6 6 24 12 31 1 34 2 19 21 4 33 3 13 10 19 29 19 6 27 8 29 11 5 25 24 18 10 8 24 36 10 8 22 10 20 23 24 26 18 9 10 26 5 10 10 9 8 7 35 17 7 35 8 7 8 16 7 14 7 15 7 5.7. The mortuary context and ceramic assemblage of Tomb 2002vm3 in the courtyard of the No. 3 palatial compound at Erlitou (after Zhongguo 2014 :999– 1003 Figures 6- 4- 3- 4- 1b, 2 a, 2b, and Color Plate 120). The body ornaments include three spiral- shaped white ware fi nials (1– 3) with suspended turquoise beads (4, 31– 33, 37) as part of the headdress, a strung cowrie collar (28), a turquoise mosaic serpent scepter (5) with a bell (22) with jade bell clapper (23) attached, a Longshan jade bird (13), and some lose turquoise tesserae tiles (35). Ceramic wares include a *ding* tripod vessel (12), a *jue* tripod beaker (24), three *dou* mounted dishes (6, 26, 29), three *he* tripod vessels with tubular extension (30, 8, 9), two basins (7, 25), three *zun* vases (10, 18, 19), and a vessel lid (17). Lacquer wares include a goblet (34), a ladle (36), a large bowl (15), and box (16). Other items include two conch shells (11, 27) and three round ceramic shards (14, 20, 21). the rich furnishings and their prominent location in the palatial compound highlight the deceased as members of Erlitou’s inner elite, as ritual specialists or political leaders associated with the palatial compound. As part of this well- organized small cemetery, the richly furnished burial of an adult male ( m3 ) near the central axis of the courtyard yields critical information on Erlitou’s high elite (Zhongguo 2014 :998– 1006). The deceased wore more than ninety strung cowries around the neck, possibly a necklace or accessories attached to the collar, three white ware fi nials resembling the whorl section of conch shells previous seen at damaged tombs in Shimao, and a bronze bell with a white jade clapper suspended on his waist. In his right hand, the deceased held a 65 cm long serpent scepter, which was inlaid with more than two thousand thin turquoise tesserae tiles, glued on to an organic backing of lacquered wood or leather (Zhongguo 2014 :1005) ( Figure 5.7 ). Its square- shaped head had eyes and nose made of inlaid white jade. Elaborate turquoise mosaic armbands with white jade insets were fi rst documented in elite burials at Xiajin in the Jinnan Basin. As I have discussed in Chapter 4, the technique spread widely among major Longshan centers"
+      },
+      {
+        "ref": "r-0ef406fd51-p209",
+        "source": "social-memory-state-formation",
+        "page": 209,
+        "locator": "PDF 209",
+        "text": "196 THE RISE OF THE LUOYANG BASIN 5.8. Two turquoise inlaid bronze plaques from Erlitou elite tombs (81 ylvm 4 and vim11, after Deng Cong 1998 : Plates 257 and 258) and a bronze plaque with cross- shaped turquoise inlay from tomb vkm 4 (after Zhongguo 1999b : Plate 124). from the highlands to the east coast. The mask image closely resembles the serpent iconography seen on fi ne ceramics at Xinzhai, Huadizui, and Erlitou (Xu 2009 :152– 57). A jade eagle from this tomb was probably produced by Longshan workshops, as similar eagles were also present at major Longshan sites at Shimao, Wadian, and Shijiahe. Another class of turquoise mosaic object is the inlaid bronze plaque worn by Erlitou elite, often together with a bronze waist bell. These plaques feature a mask design created with fi ne turquoise mosaic set on a bronze backing, which were attached to the garment with four small loops along the sides ( Figure 5.8 ). In addition to the technique of turquoise mosaic inlay, the production of openwork bronze ware also had its root in the highland Longshan world (Chapter 4). Bronze openwork plaques with geometric designs were reported at Huoshaogou, an oasis site in the Hexi Corridor, and the Tianshanbeilu ceme- tery in Hami, the northwestern gateway between the Hexi Corridor and the Eurasian steppes (Li Shuicheng 2005 ). These openwork plaques were probably intended for turquoise mosaic inlay, or lost their inlaid work over time. Some bronze plaques at Erlitou were discovered with a layer of turquoise tiles suspended over them, as if they were once attached to the metal frame with an organic backing that had deteriorated over time. Perforated copper disks with turquoise inlaid cross- patterns arranged in concentric circles were also found in Erlitou Phase III elite tombs, and appear to have served the same function as the plaques (Zhongguo 1999b :255). The discovery of bronze plaques with or without turquoise mosaic in western highland regions of Gansu (Tianshui and Qijiaping) and Sichuan"
+      },
+      {
+        "ref": "r-0ef406fd51-p210",
+        "source": "social-memory-state-formation",
+        "page": 210,
+        "locator": "PDF 210",
+        "text": "FORGING A NEW CULTURAL TRADITION 197 (Zhenwucangbaobao ritual dedication pits at Sanxingdui), all similar in style and technique to those from Erlitou, suggests this distinctive class of objects was part of a highland exchange network (Zhang Tian’en 2002; Chen Xiaosan 2013 ). Although Erlitou had both a bronze foundry and turquoise workshops, it may not have been the sole production center of these distinctive metal objects. Instead, the metal inlay technique appears to have been an innov- ation in the western highlands at the intersection of the North, Middle, and East Asia exchange networks. I will elaborate this point in relation to Erlitou’s metal production in the next section. As I have discussed in Chapter 4, the use of copper waist bells in early China was fi rst documented in a Late Taosi tomb. Their discovery in the same bodily positions in Erlitou burials highlights the cultural continuity in sym- bolic emphasis of sound and body movement from Taosi to Erlitou (Miyamoto 2014 ). The set confi guration and placement of musical instruments in Erlitou burials also resemble the Taosi tradition. Elite burial 75ylvik3 (Erlitou Phase III), for example, yielded a large chimestone alongside bronze *jue* tripod beakers, pottery vessels, a dozen cowrie shells, numerous jade and bronze dagger axes, and turquoise mosaic inlay objects (Zhongguo 1976 :259). The bells and the turquoise mosaic plaques in Erlitou elite tombs highlight the visual and acoustic aspects of ritual life. They were probably used as props for a well- orchestrated ritual performance involving a sizable group of elite participants wearing intricate plaques and costumes, as part of a cultural spec- tacle at Erlitou. Another important attribute of the Erlitou elite persona with Longshan connections was the use of cowrie shells and their imitations (fashioned from stone, bone, and freshwater shell) as body ornaments, either attached to their costume or worn as strung bands (Zhongguo 2003 :123). Besides Tomb No. 3 in the No. 3 palatial compound, at least two elite tombs at Erlitou yielded similar quantities of cowries, i.e. seventy from tomb No. 9 and fi fty- eight in tomb No. 11 in excavation zone VI, both elite burials also furnished with jades and bronzes from Erlitou Phase IV. Outside Erlitou, cowrie body ornaments also appeared at elite burials in smaller sites in its hinterland, e.g. Nanzhai (Tomb m16, Erlitou Phase III) and Xishicun (Tomb m 1, Erlitou Phase III). From the Hexi Corridor in the west to the Chifeng region in the east, the distribution of cowries in the fi rst half of the second millennium bce shows an expansion from that of the Longshan period. In this regard, Erlitou represents the second phase of the use of cowrie shells in elite material cul- ture of early China, before their eventual rise to be the token of value in *Sandai* society. Altogether, the material representation of elite personhood commemorated in Erlitou burials displays strong connections to the highland Longshan centers and their exchange network. No coastal sites, however,"
+      }
+    ],
+    "previous": [],
+    "withdrawn": [],
+    "impact": {
+      "added": [
+        "r-0ef406fd51-p208",
+        "r-0ef406fd51-p209",
+        "r-0ef406fd51-p210"
+      ],
+      "removed": [],
+      "modified": [],
+      "affected": [],
+      "considerNew": []
+    }
+  },
+  "preparedUTC": "2026-12-02T05:32:30.094259+00:00"
+}

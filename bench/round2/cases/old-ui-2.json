@@ -1,0 +1,172 @@
+{
+  "revision": "2",
+  "release": "cee68193aba426f76b55",
+  "records": [
+    {
+      "place": "m3-position",
+      "condition": true,
+      "complete": true,
+      "pages": [
+        {
+          "path": "/page/held-bells/social-memory-state-formation/208",
+          "sha256": "deb3c3ba9d238fa65830e1657c2ca23607f14aa72ac26292322b3d0664973bc9",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/208",
+          "sha256": "266684fca7e7f2b366ef71b7dc4483e6ffda05cb002813a117fdc79f26d125c3",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        }
+      ],
+      "tableRows": 3
+    },
+    {
+      "place": "body-sound",
+      "condition": true,
+      "complete": true,
+      "pages": [
+        {
+          "path": "/page/held-bells/social-memory-state-formation/208",
+          "sha256": "deb3c3ba9d238fa65830e1657c2ca23607f14aa72ac26292322b3d0664973bc9",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/social-memory-state-formation/210",
+          "sha256": "9c50b347da199a563cbaa2fe0e4dcaf87ba0555dec1fdeff74f658b481594a50",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/92",
+          "sha256": "ad05d4ee786b07f8eb69e6b05dbcf41248ba60bc4ca0fcb5474b8c9040d9c190",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/208",
+          "sha256": "266684fca7e7f2b366ef71b7dc4483e6ffda05cb002813a117fdc79f26d125c3",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        }
+      ],
+      "tableRows": 0
+    },
+    {
+      "place": "collective-ritual",
+      "condition": true,
+      "complete": true,
+      "pages": [
+        {
+          "path": "/page/held-bells/social-memory-state-formation/208",
+          "sha256": "deb3c3ba9d238fa65830e1657c2ca23607f14aa72ac26292322b3d0664973bc9",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/social-memory-state-formation/209",
+          "sha256": "7bc5d93b0047fedbacaf969e940c3e5177b4f2c67cdb4dbd82ca69933906c19d",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/social-memory-state-formation/210",
+          "sha256": "9c50b347da199a563cbaa2fe0e4dcaf87ba0555dec1fdeff74f658b481594a50",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/92",
+          "sha256": "ad05d4ee786b07f8eb69e6b05dbcf41248ba60bc4ca0fcb5474b8c9040d9c190",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/208",
+          "sha256": "266684fca7e7f2b366ef71b7dc4483e6ffda05cb002813a117fdc79f26d125c3",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        }
+      ],
+      "tableRows": 0
+    },
+    {
+      "place": "ensemble",
+      "condition": true,
+      "complete": true,
+      "pages": [
+        {
+          "path": "/page/held-bells/social-memory-state-formation/208",
+          "sha256": "deb3c3ba9d238fa65830e1657c2ca23607f14aa72ac26292322b3d0664973bc9",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/social-memory-state-formation/210",
+          "sha256": "9c50b347da199a563cbaa2fe0e4dcaf87ba0555dec1fdeff74f658b481594a50",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/92",
+          "sha256": "ad05d4ee786b07f8eb69e6b05dbcf41248ba60bc4ca0fcb5474b8c9040d9c190",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/208",
+          "sha256": "266684fca7e7f2b366ef71b7dc4483e6ffda05cb002813a117fdc79f26d125c3",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        }
+      ],
+      "tableRows": 3
+    },
+    {
+      "place": "record-gap",
+      "condition": true,
+      "complete": true,
+      "pages": [
+        {
+          "path": "/page/held-bells/social-memory-state-formation/210",
+          "sha256": "9c50b347da199a563cbaa2fe0e4dcaf87ba0555dec1fdeff74f658b481594a50",
+          "width": 1190,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/92",
+          "sha256": "ad05d4ee786b07f8eb69e6b05dbcf41248ba60bc4ca0fcb5474b8c9040d9c190",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        },
+        {
+          "path": "/page/held-bells/music-political-authority-early-china-japan/208",
+          "sha256": "266684fca7e7f2b366ef71b7dc4483e6ffda05cb002813a117fdc79f26d125c3",
+          "width": 1314,
+          "back": true,
+          "scrollDelta": 0
+        }
+      ],
+      "tableRows": 3
+    }
+  ]
+}

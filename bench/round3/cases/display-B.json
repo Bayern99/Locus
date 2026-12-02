@@ -1,0 +1,66 @@
+{
+  "title": "持璋的人一定行使同一种权力吗？",
+  "prompt": "李旻把三星堆的跪姿持璋像、山侧献璋图与后世文献中的王者巡行作比较。作坊材料提示当地也在制玉。他同时指出，郑州、殷墟的商代器物组合普遍缺玉璋，三星堆和金沙则缺商人重视的青铜鼎。一位读者据此断言，商核心区已经失去用璋的知识，三星堆与周人既有相似献玉动作，持器者的身份和王权就应相同。你会怎样改写这两句话？先预测商核心区还会在哪种人、物或场合留下痕迹，或说明为什么预期彻底消失。再预测周代的具体记录会由谁向谁呈玉、方向是否固定。分别说明什么发现会让你改变判断。",
+  "before": [
+    {
+      "book": "social-memory-state-formation",
+      "page": 318,
+      "quote": "The ritual specialists at Sanxingdui seem to have retained the religious knowledge associated with these Longshan jade objects.",
+      "reading": "三星堆的玉料、磨石与半成品支持当地制作。跪姿持璋像与器上山侧奉献图让李旻推测，一些宗教知识得以保存。"
+    },
+    {
+      "book": "social-memory-state-formation",
+      "page": 319,
+      "quote": "The systematic absence of jade scepters in Shang assemblages in Zhengzhou and Yinxu and the complete absence of the bronze *ding* tripod vessels and other diagnostic forms of the Erlitou and Shang elite bronze assemblage in Sanxingdui and Jinsha",
+      "reading": "作者用两地典型器物组合的相互缺席，讨论交往中有选择地接受礼仪传统。"
+    }
+  ],
+  "after": [
+    {
+      "book": "social-memory-state-formation",
+      "page": 280,
+      "quote": "With the exception of some ver- million- inscribed stone *zhang* fragments found in a dozen tombs in Yinxu, the systematic absence of jade scepters in Shang elite tombs and residential settings",
+      "reading": "回看本章较早的段落。少数早商精英墓有玉璋，殷墟约十二座墓见朱书石璋残片。这里所说的缺席指它已失去在商精英组合中的核心地位。"
+    },
+    {
+      "book": "social-memory-state-formation",
+      "page": 281,
+      "quote": "The *zhang*- shaped clan emblem cast on bronze vessels from tomb m 89 at Yinxu (after Zhongguo 2017 :35 Figure 38)",
+      "reading": "图 6.15 第 3 项是殷墟 M89 铜器上的璋形族徽。墓中还有制玉工具。李旻据此推测技艺和知识可能沿工匠家系传递。第 4、6 项是三星堆持璋与奉献图像。"
+    },
+    {
+      "book": "social-memory-state-formation",
+      "page": 435,
+      "quote": "The body technique of holding a jade tablet with both hands for ritual dedication in imperial China closely resembles the way that the jade scepter was used at Sanxingdui, as seen in the representation of ritual scenes in its bronze iconography (see Figure 6.15 ).",
+      "reading": "第 8 章将帝制时代双手持玉的动作与三星堆图像类比，仍用第 6 章的图 6.15。再次引用同一个画面，没有新增一位可辨身份的持器者。"
+    },
+    {
+      "book": "social-memory-state-formation",
+      "page": 436,
+      "quote": "韓侯入覲、以其介圭、入覲于王 “The Marquis of Han came to court, with the large jade tablet of his rank",
+      "reading": "《崧高》写王赐介圭，《韩奕》写韩侯持介圭入觐王。两诗说的是圭。持圭入觐能说明角色和方向，未交代玉器是否转手。另有颂鼎铭文记录册命与呈璋。"
+    },
+    {
+      "book": "social-memory-state-formation",
+      "page": 437,
+      "quote": "(4 and 5) modifi ed Longshan jade scepters used in the covenant ceremonies at Houma (photos by Li Min at the Shanxi Provincial Museum).",
+      "reading": "图 8.5 的第 4、5 件是经改制、用于侯马盟誓的龙山旧玉。上一页记载侯马、温县的临河盟誓地点，以及写在玉石上的盟书。"
+    }
+  ],
+  "finding": "商精英礼器组合里的地位下降，可以与工匠保存器形记忆并存。旧玉改制后参与盟誓，是比形似更强的物质联系。周代赐圭、持圭入觐和以玉石立誓的参与者与程序却各有不同。把玉作为接触神圣或政治权威的媒介，有跨时期的依据。要认定历代持器者身份、职权和授权程序相同，还缺连接各时期的明确记录。",
+  "criteria": [
+    {
+      "item": "对商代留存方式的预测具体命中了哪里？",
+      "outcome": "分别核对少数早商实物、殷墟石璋残片和璋形族徽。M89 的图样出现在铜器上，工匠家系的来源仍是推测。"
+    },
+    {
+      "item": "典籍写的是哪一种玉，谁向谁做了什么？",
+      "outcome": "王赐圭和韩侯持圭入觐体现不同角色。若原先预测王臣双向交付璋，应收窄器名和动作。"
+    },
+    {
+      "item": "哪一项新发现真正改变了对延续的判断？",
+      "outcome": "图 6.15 在两章被重引。侯马改制旧玉增强了器物沿用的判断，盟书给出另一种具体用途。要追认同一制度，还需连续的职名、授予条件或程序证据。"
+    }
+  ],
+  "reviewer": "案例保管 agent 逐页比对本书原件、图表和提取文本。"
+}

@@ -1,0 +1,74 @@
+{
+  "burial": {
+    "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+    "text": "9434568ac31c9daa585bf0125ea48f53cce42e609e4a518d58d5f8bb652fdf1e",
+    "offsets": [
+      766,
+      842
+    ],
+    "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+    "notes": {
+      "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+      "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+      "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+      "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+      "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+    }
+  },
+  "inventory": {
+    "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+    "text": "0937d6bd94b7c7ea29d420130c897ecca040a7f7addc0af39f380948d155cc75",
+    "offsets": [
+      401,
+      522
+    ],
+    "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+    "notes": {
+      "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+      "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+      "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+      "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+      "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+    }
+  },
+  "chime": {
+    "source": "sha256:5c231150cb2c7e52428c2197365c2fb25dccc3f5fcb0cabe9a4f5028233b16de",
+    "text": "93471531b3bb51b15a892be63ab4e926cf3ba5a6496cc9fe474665245073c5e3",
+    "offsets": [
+      0,
+      93
+    ],
+    "context": "57c67e7ac7611630c90ed95f6b4b8dc890d849401c76c1f9b7d7c5f0a7aa5602",
+    "notes": {
+      "argument-map.md": "7d0c4e6439c910b95e3c3c17bc72342cdaa716b9c91f585f673963175ccc174a",
+      "chapters/ch03-taosi-trio.md": "a1621b039882bb1c287c86cb47b4a5b57b900023d61bf300cf0fc5d274dcdb3e",
+      "contradictions.md": "f0bab559c499cf0899d3c2442ef4eea757f841cd02125bf0e6353b355ade8ba1",
+      "sections/ch03-s06-trio-tombs.md": "892f1cb8d8531bf4fa7fd4ccefcffa179e18af8c536329b38d15f2840ad67cca",
+      "synthesis.md": "04cd7a3dfd8add044e15e4a51ef9b232cf0d6789a9ca00a462647cfe311e6060"
+    }
+  },
+  "comparison": {
+    "source": "sha256:686a42958cd444624068438ab0624b3795d7df99a551d01893047116a4cee8af",
+    "text": "9c936b79d712742d0785f872592af8f8a13a06a341de9b5d8be72e19d94368cb",
+    "offsets": [
+      901,
+      1043
+    ],
+    "context": "33e0e58c7b6d1a2a2ae817b27509723c92e0b1fea1a47ad24a71d15fdde6ec58",
+    "notes": {
+      "argument-map.md": "3b1a5f57ff9a1db386107977dd9a2092554acaf72acdfada7e6bd1bd11d28008",
+      "chapters/ch04-longshan-transition.md": "6257726127474ef7a800379397b6f2aaa9a4e5019a5a38060c78dc7c65579252",
+      "contradictions.md": "21237b2eab4d91f9044e72b06260a0347168b3bde3f4a29e13e107c584bdc041",
+      "sections/ch04-s09-taosi-music.md": "63e678c26d93dd3d1e25be8b0fadf61873ffcfd5cc13b69e3b662c298a38ae91",
+      "synthesis.md": "0c6c456b70c506e48c07353598623557e4e36ebc3d004b9bc9506fcbe866e957"
+    }
+  },
+  "topic/taosi": {
+    "release": "afcb089ad5b2780301c7",
+    "text": "d205924315d6a1fed083806796fe9ad5de125af03d347c4cf8c89eb8ddffe5b4"
+  },
+  "topic/taosi-setting": {
+    "release": "471f4c30c2fdbbdb9e10",
+    "text": "9a3cee08de66684c6e8dc604b09bd670e8c75e0269cace29626de8b57c60ed24"
+  }
+}

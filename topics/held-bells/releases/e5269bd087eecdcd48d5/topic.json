@@ -1,0 +1,423 @@
+{
+  "id": "held-bells",
+  "title": "二里头的铃声与礼仪参与",
+  "subtitle": "",
+  "question": "二里头精英墓的材料能把我们带到什么样的表演现场？从器物位置到身体动作、集体礼仪和多人合奏，哪些推断可以同时成立，哪些还缺关键证据？若不同作者对它们有不同理解，怎样检验？",
+  "revision": "1",
+  "sources": [
+    {
+      "id": "social-memory-state-formation",
+      "archive": "social-memory-state-formation",
+      "title": "Social Memory and State Formation in Early China",
+      "creator": "Li Min",
+      "edition": "First published 2018",
+      "url": "https://doi.org/10.1017/9781316493618",
+      "reading": {
+        "read": 105
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "bell",
+      "landmark": "追查铃的系挂处",
+      "title": "腰间位置与系挂方式",
+      "question": "腰间的铃与右手的杖，能让我们复原什么动作？",
+      "explanation": [
+        "李旻（Li Min）据二里头三号宫殿院内2002vm3号墓的位置和丰厚随葬品，将死者归入核心精英。正文写这名成年男子腰悬带白玉舌的铜铃，右手持65厘米长的蛇形杖。图 5.7 的图题依次列出杖（5）、铃（22）与玉舌（23）。英文 attached 指铃系于杖，还是玉舌附于铃，仍须核查原图。两处都取材于同一墓的2014年报告，只算一份墓葬记录。",
+        "腰间是身体位置，系在杖上是连接方式。若持杖时铃恰在腰旁，两种描述可以相容。要判断哪种动作会使铃响，还须查清连接处和铃舌能否活动。李旻援引宫本2014年的研究，把陶寺晚期至二里头的相似铃位解释为对声音与身体动作的持续重视。这个比较没有记录死者生前怎样走动、舞蹈或挥杖。"
+      ],
+      "conditions": [
+        "墓中器物与身体的相对位置保存可靠，入葬摆放也反映了生前的用法。",
+        "铃的系挂方式允许铃舌在相应动作下碰到铃壁。"
+      ],
+      "alternative": "铃可能只系在杖上，入葬时恰好置于腰旁。也可能单独悬腰，图题末尾的 attached 仅指玉舌附在铃上。",
+      "update": "核对图5.7所据报告第999至1003页的原图、彩图120及第1005页的说明，查铃、杖与腰部之间有无连续系带、接合痕迹或移位。若连接明确指向杖或腰带，就优先检验相应动作能否发声。若只有邻近关系，继续保留两种解释。",
+      "prediction": "先判断，若照片只显示铃在腰旁、紧邻杖身，能否选定哪一种动作使铃响？",
+      "recall": "闭卷说出从墓中位置推到身体动作，再推到发声，各要核实什么。",
+      "evidence": [
+        "r-0ef406fd51-p208",
+        "r-0ef406fd51-p209",
+        "r-0ef406fd51-p210"
+      ],
+      "reasoning": {
+        "conclusion": "可以设想一名精英佩饰持杖，动作可能带出铃声。铃究竟随腰还是随杖而动，墓中位置还不能决定。",
+        "status": "conditional",
+        "basis": [
+          {
+            "reason": "同一墓的图题把铃与杖相连，正文把铃写在腰间、杖写在右手。白玉铃舌为随动作发声提供了具体依据，系挂处仍待核实。",
+            "ref": "r-0ef406fd51-p208",
+            "role": "support"
+          },
+          {
+            "reason": "铜牌有系衣小环，常与腰铃同佩。这提供了服饰背景，却不能确定这座墓的铃系在哪里。",
+            "ref": "r-0ef406fd51-p209",
+            "role": "context"
+          },
+          {
+            "reason": "李旻用陶寺晚期与二里头墓中相同的身体位置解释声音与动作的联系。跨时段的位置相似无法确定具体动作。",
+            "ref": "r-0ef406fd51-p210",
+            "role": "limit"
+          }
+        ],
+        "requires": [],
+        "view": "joint"
+      }
+    },
+    {
+      "id": "group",
+      "landmark": "核对多人是否同场",
+      "title": "从共同装束到集体礼仪",
+      "question": "多个墓中反复出现的装束，能否复原一场集体礼仪？",
+      "explanation": [
+        "李旻写二里头精英常把镶绿松石铜牌与腰铃一起佩戴，牌侧四个小环可将牌固定在衣上。他据此设想，较多精英身穿精细服饰参加礼仪，观者既能看到装饰，也能听到铃声。这个设想不要求每人都持杖，也不取决于三号墓那只铃究竟系在哪里。",
+        "图5.8列的是其他墓的铜牌，不能把它们全添到三号墓男子身上。李旻还记述有些铜牌上方留有一层绿松石片，推测有机衬底已经腐朽。比较装束时要逐墓核对年代、保存状况和佩戴依据。原文说铜牌与腰铃常同佩，却未给出可比较的墓葬总数。即使同佩屡见，仍须另找多人同场的证据。"
+      ],
+      "conditions": [
+        "用于复原同一场面的装束在时间上有重叠，并曾在生前礼仪中使用。",
+        "有依据把多名佩戴者联系到同一场合，才能进一步判断规模和组织方式。"
+      ],
+      "alternative": "多座墓可能遵循同一种精英丧葬规范。相似服饰也可能由不同人在不同场合使用。",
+      "update": "先核图5.8所引图版和各墓原记录，逐墓登记分期、铜牌与铃的位置、保存状况及缺记。若另有同期图像或文字明确呈现多人穿戴这类装束共同参与礼仪，可增强同场解释。若组合只在相隔较远的时期重复出现，则更支持习俗延续。",
+      "prediction": "先判断，若再发现三座装束相似但年代相隔的墓，哪一种解释会增强？",
+      "recall": "换一批墓葬，怎样区分共同的穿戴习惯、共同的入葬规范和同场参与？",
+      "evidence": [
+        "r-0ef406fd51-p208",
+        "r-0ef406fd51-p209",
+        "r-0ef406fd51-p210"
+      ],
+      "reasoning": {
+        "conclusion": "个人动作带出铃声，与多人盛装参加有组织的礼仪可以同时成立。集体场面是李旻提出的可能解释，人数、场地和动作安排仍不明。",
+        "status": "conditional",
+        "basis": [
+          {
+            "reason": "宫殿院内的墓位和丰富装束支持精英身份的解释，单人墓却不能给出一次礼仪的参与人数或举办地点。",
+            "ref": "r-0ef406fd51-p208",
+            "role": "limit"
+          },
+          {
+            "reason": "李旻概括铜牌常与腰铃同佩，并描述牌侧四个系衣小环。多墓可比较的服饰为集体展示提供了依据。",
+            "ref": "r-0ef406fd51-p209",
+            "role": "support"
+          },
+          {
+            "reason": "李旻明确提出较多精英盛装参与、有组织地表演的可能性。他用推测语气，未给出同场人数。",
+            "ref": "r-0ef406fd51-p210",
+            "role": "support"
+          }
+        ],
+        "requires": [],
+        "view": "joint"
+      }
+    },
+    {
+      "id": "ensemble",
+      "landmark": "辨认协同发声",
+      "title": "礼仪参与者与演奏者",
+      "question": "有铃、有磬，也可能有多人参加，是否就能认定合奏？",
+      "explanation": [
+        "李旻转述1976年报告第259页，举二里头三期75ylvik3号墓的大石磬及同墓器物为例，比较二里头与陶寺的乐器组合和摆放。它与出腰铃的2002vm3号墓是两座墓，本次摘录也未给出后者的分期。磬墓的列举未提铃，不能据此断言没有铃。即使将来证实铃磬同墓，也还不能确定由几人演奏、如何配合。",
+        "李旻所说的组织安排修饰整场礼仪，参与者未必都是演奏者。本次只有李旻的论述及其引文，没有另一位作者就合奏直接表态。若以后遇到异说，先核两人谈的是同场参与、多人发声还是协同演奏，再追查各自所据的墓号、分期、原图和报告。两人若引用同一墓的同一摆放记录，只算一次观察。"
+      ],
+      "conditions": [
+        "要认定合奏，须能辨认至少两名发声者，并有依据判断他们在同一场合有意配合。",
+        "若进一步主张铃磬合奏，还须把两类器物联系到同一次表演。"
+      ],
+      "alternative": "即使多人参加礼仪，也可能只有一人有意奏响乐器，其余人的铃随动作偶响。石磬也可能用于另一场合。",
+      "update": "核查1976年报告第259页的器物清单和位置记录。若同期图像或文字能辨认两人以上按共同节奏或相互应答发声，可支持多人合奏。若只见多人在场或多件乐器并置，仍暂缓判断。",
+      "prediction": "先判断，一幅图若画出多人佩铃围着一名击磬者，哪些细节才会让你倾向于合奏？",
+      "recall": "闭卷说明怎样检验两位作者是否真的意见相反，以及为什么同墓、同场和合奏需要不同证据。",
+      "evidence": [
+        "r-0ef406fd51-p208",
+        "r-0ef406fd51-p210"
+      ],
+      "reasoning": {
+        "conclusion": "现有材料不足以认定多人合奏，也不足以排除它。即使集体礼仪成立，仍缺两人以上有意配合发声的证据。",
+        "status": "insufficient",
+        "basis": [
+          {
+            "reason": "三号墓的铃、玉舌和杖属于一名死者的随葬组合，不能据此辨认第二名演奏者。",
+            "ref": "r-0ef406fd51-p208",
+            "role": "limit"
+          },
+          {
+            "reason": "三期75ylvik3号墓出大石磬。李旻另谈有组织的集体礼仪，两段均未把磬与三号墓的铃联系到一次协同演奏。",
+            "ref": "r-0ef406fd51-p210",
+            "role": "limit"
+          }
+        ],
+        "requires": [],
+        "view": "gap"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "r-0ef406fd51-p208",
+      "source": "social-memory-state-formation",
+      "locator": "PDF 208",
+      "pages": [
+        208
+      ],
+      "printed": "",
+      "sections": [
+        "ch05-s04"
+      ],
+      "kind": "据发掘报告编写的墓葬图题、正文转述与身份解释",
+      "observation": "图5.7与正文指向同一座墓。图题连写杖、铃和玉舌，连接对象有歧义，正文写铃悬腰、右手持杖。精英身份是李旻据墓位和随葬品作出的解释。摘录中的散列图号不足以复原连接处。",
+      "check": "原句在此版提取文本中有唯一位置。解释强度与原图的核对范围见发布说明。",
+      "dependsOn": [],
+      "shared": [
+        "Tomb 2002vm3",
+        "Zhongguo 2014"
+      ],
+      "excerpts": [
+        "a turquoise mosaic serpent scepter (5) with a bell (22) with jade bell clapper (23) attached",
+        "a bronze bell with a white jade clapper suspended on his waist. In his right hand, the deceased held a 65 cm long serpent scepter",
+        "the rich furnishings and their prominent location in the palatial compound highlight the deceased as members of Erlitou’s inner elite"
+      ],
+      "offsets": [
+        [
+          588,
+          680
+        ],
+        [
+          1863,
+          1992
+        ],
+        [
+          1184,
+          1317
+        ]
+      ],
+      "links": [
+        {
+          "url": "/page/held-bells/social-memory-state-formation/208?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "原版页图 · PDF 208",
+          "kind": "page",
+          "study": true
+        },
+        {
+          "url": "/note/social-memory-state-formation/sections/ch05-s04-stockbreeding-sound-color.md?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "精读 · ch05-s04",
+          "kind": "note",
+          "study": false
+        },
+        {
+          "url": "/original/held-bells/social-memory-state-formation?topic=held-bells&release=e5269bd087eecdcd48d5#page=208",
+          "label": "打开这版原书",
+          "kind": "original",
+          "study": false
+        },
+        {
+          "url": "https://doi.org/10.1017/9781316493618",
+          "label": "查看出版来源",
+          "kind": "external",
+          "study": false
+        }
+      ]
+    },
+    {
+      "id": "r-0ef406fd51-p209",
+      "source": "social-memory-state-formation",
+      "locator": "PDF 209",
+      "pages": [
+        209
+      ],
+      "printed": "",
+      "sections": [
+        "ch05-s04"
+      ],
+      "kind": "多墓器物比较、佩戴方式说明与保存状况解释",
+      "observation": "李旻概括铜牌常与腰铃同佩。四个小环属于铜牌。部分铜牌上方有绿松石片层，有机衬底腐朽是推测。图5.8所引图版仍须逐墓核对，才能确认各例是否伴铃。",
+      "check": "原句在此版提取文本中有唯一位置。解释强度与原图的核对范围见发布说明。",
+      "dependsOn": [],
+      "shared": [],
+      "excerpts": [
+        "the inlaid bronze plaque worn by Erlitou elite, often together with a bronze waist bell.",
+        "which were attached to the garment with four small loops along the sides ( Figure 5.8 ).",
+        "a layer of turquoise tiles suspended over them, as if they were once attached to the metal frame with an organic backing that had deteriorated over time."
+      ],
+      "offsets": [
+        [
+          654,
+          742
+        ],
+        [
+          840,
+          928
+        ],
+        [
+          1501,
+          1654
+        ]
+      ],
+      "links": [
+        {
+          "url": "/page/held-bells/social-memory-state-formation/209?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "原版页图 · PDF 209",
+          "kind": "page",
+          "study": true
+        },
+        {
+          "url": "/note/social-memory-state-formation/sections/ch05-s04-stockbreeding-sound-color.md?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "精读 · ch05-s04",
+          "kind": "note",
+          "study": false
+        },
+        {
+          "url": "/original/held-bells/social-memory-state-formation?topic=held-bells&release=e5269bd087eecdcd48d5#page=209",
+          "label": "打开这版原书",
+          "kind": "original",
+          "study": false
+        },
+        {
+          "url": "https://doi.org/10.1017/9781316493618",
+          "label": "查看出版来源",
+          "kind": "external",
+          "study": false
+        }
+      ]
+    },
+    {
+      "id": "r-0ef406fd51-p210",
+      "source": "social-memory-state-formation",
+      "locator": "PDF 210",
+      "pages": [
+        210
+      ],
+      "printed": "",
+      "sections": [
+        "ch05-s04"
+      ],
+      "kind": "跨时期比较、发掘报告转述与礼仪场面推测",
+      "observation": "李旻以相似铃位讨论文化延续，另引三期墓出土大石磬的记录。他推测较多精英参与有组织的礼仪。后文按宫殿和墓号再次提及三号墓，谈的是贝饰，没有增加一次独立的铃位观察。",
+      "check": "原句在此版提取文本中有唯一位置。解释强度与原图的核对范围见发布说明。",
+      "dependsOn": [],
+      "shared": [
+        "Tomb No. 3 in the No. 3 palatial compound"
+      ],
+      "excerpts": [
+        "the cultural continuity in sym- bolic emphasis of sound and body movement from Taosi to Erlitou (Miyamoto 2014 ).",
+        "Elite burial 75ylvik3 (Erlitou Phase III), for example, yielded a large chimestone alongside bronze *jue* tripod beakers",
+        "They were probably used as props for a well- orchestrated ritual performance involving a sizable group of elite participants wearing intricate plaques and costumes"
+      ],
+      "offsets": [
+        [
+          890,
+          1003
+        ],
+        [
+          1118,
+          1238
+        ],
+        [
+          1499,
+          1662
+        ]
+      ],
+      "links": [
+        {
+          "url": "/page/held-bells/social-memory-state-formation/210?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "原版页图 · PDF 210",
+          "kind": "page",
+          "study": true
+        },
+        {
+          "url": "/note/social-memory-state-formation/sections/ch05-s04-stockbreeding-sound-color.md?topic=held-bells&release=e5269bd087eecdcd48d5",
+          "label": "精读 · ch05-s04",
+          "kind": "note",
+          "study": false
+        },
+        {
+          "url": "/original/held-bells/social-memory-state-formation?topic=held-bells&release=e5269bd087eecdcd48d5#page=210",
+          "label": "打开这版原书",
+          "kind": "original",
+          "study": false
+        },
+        {
+          "url": "https://doi.org/10.1017/9781316493618",
+          "label": "查看出版来源",
+          "kind": "external",
+          "study": false
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-01",
+      "summary": "追查铃的系挂处 · 系挂处直接影响哪种动作可能带出铃声，也是同一作者的图题与正文最需要对读之处。\n核对多人是否同场 · 多墓装束相似与多人同时在场是两个判断。分开检验，才能看出李旻的集体礼仪解释多走了哪一步。\n辨认协同发声 · 即使接受集体礼仪的设想，合奏仍需独立检验。把参与人数和演奏人数分开，也能避免把作者措辞的差别误判为争论。",
+      "affected": [
+        "bell",
+        "group",
+        "ensemble"
+      ]
+    }
+  ],
+  "synthesis": {
+    "selection": [
+      {
+        "source": "social-memory-state-formation",
+        "page": 208,
+        "ref": "r-0ef406fd51-p208"
+      },
+      {
+        "source": "social-memory-state-formation",
+        "page": 209,
+        "ref": "r-0ef406fd51-p209"
+      },
+      {
+        "source": "social-memory-state-formation",
+        "page": 210,
+        "ref": "r-0ef406fd51-p210"
+      }
+    ],
+    "proof": {
+      "r-0ef406fd51-p208": {
+        "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+        "text": "064ec28ca6e9fdcf40832bf0fd53469b2cde2767ec9b51d6873a1c01b3b6144f",
+        "sections": [
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ]
+      },
+      "r-0ef406fd51-p209": {
+        "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+        "text": "14c1ad8384ecde9f86d0a98c3c14e12ecf9a1bcb75259014774987c67f227cb1",
+        "sections": [
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ]
+      },
+      "r-0ef406fd51-p210": {
+        "edition": "e0eeaabd562bb3acb382b1f6d0d6a5d9e8e44f2ff8cf5ec07ad98960d665c472",
+        "text": "85b078ebe9015f593f3732b28b26f9aa9c73250a7b46fdf12475d64ff0e7a0bb",
+        "sections": [
+          [
+            "ch05-s04",
+            "read",
+            "PDF pp. 207–210",
+            "231e47edede9f0e8091b260d5660c6ba34939c2af8b5fcfe7a2080942156a011"
+          ]
+        ]
+      }
+    },
+    "unused": [],
+    "withdrawn": [],
+    "inputDigest": "811dc275bd0ccf9fe7e1b8a88e084bc676c5280e8468167dd0077e2c38f98022",
+    "audit": "proposals/6d54f337e7454b/reviewed.md",
+    "proposal": "6d54f337e7454b"
+  },
+  "auditFiles": [
+    "proposals/6d54f337e7454b/reviewed.md"
+  ]
+}
