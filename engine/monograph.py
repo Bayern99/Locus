@@ -4,14 +4,41 @@ from urllib.parse import urlencode
 from . import argdown, atlas, diagrams, reasons
 from .catalog import read_json, safe_id
 
-REFERENCE_WORKS = ("memory", "music")
+
+def reference_works():
+    """Discover curated reference works from atlas/*.json."""
+    return tuple(p.stem for p in sorted(atlas.ROOT.glob("*.json")) if p.is_file())
+
+
+def is_reference_work(work_id):
+    return work_id in reference_works()
+
+
+REFERENCE_WORKS = reference_works()
+
+
+def open_monograph(work_id):
+    """Build a checked monograph from the live archive, or fall back to compiled monograph.json."""
+    ident = safe_id(work_id)
+    try:
+        return build_monograph(ident)
+    except (KeyError, ValueError, OSError):
+        from . import wiki
+
+        path = wiki.WORKS_DIR / ident / "monograph.json"
+        if path.is_file():
+            return read_json(path)
+        raise
 
 
 def companions(work_id):
     """Offer native operations at the exact pages they use in this edition."""
-    if work_id not in REFERENCE_WORKS:
+    if not is_reference_work(work_id):
         return []
-    m = build_monograph(work_id)
+    try:
+        m = open_monograph(work_id)
+    except (KeyError, ValueError, OSError):
+        return []
     results = []
     sections = m["act3_hardKnots"]
     for view, items in [
@@ -57,12 +84,11 @@ def _curated_arguments(row):
 
 
 def _curated_probes(row):
-    if row["work"]["id"] != "memory":
-        return
-    request = {"id": "memory", "release": row["release"]}
+    work_id = row["work"]["id"]
+    request = {"id": work_id, "release": row["release"]}
     for path in sorted(diagrams.EXAMPLES.glob("*.json")):
         raw = read_json(path)
-        if not raw.get("review"):
+        if raw.get("work", "memory") != work_id or not raw.get("review"):
             continue
         checked = diagrams.inspect(request, raw)
         yield {
@@ -76,7 +102,7 @@ def _curated_probes(row):
 def build_monograph(work_id):
     """Return the published material with exact source locators and no disk writes."""
     ident = safe_id(work_id)
-    if ident not in REFERENCE_WORKS:
+    if not is_reference_work(ident):
         raise ValueError("此作暂无精选图读。可在研读工坊编创。")
     row = atlas.load(ident)
     work = row["work"]

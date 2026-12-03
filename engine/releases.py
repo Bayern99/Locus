@@ -9,12 +9,13 @@ from pathlib import Path
 import tempfile
 from urllib.parse import quote, urlsplit, urlunsplit
 
+from . import catalog, config
 from .catalog import (HOME, canonical, digest, hash_file, load_archives, make_link, note_link,
                       pages_for, read_json, safe_id, upstream_file)
 
 
 def topic_root():
-    return Path(os.environ.get("PALACE_TOPICS", HOME / "topics")).resolve()
+    return Path(config.env("LOCUS_TOPICS", "PALACE_TOPICS", catalog.HOME / "topics")).resolve()
 
 
 def folder(topic_id):

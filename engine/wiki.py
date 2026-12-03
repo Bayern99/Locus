@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from pathlib import Path
 import re
 
-from . import argdown, atlas, discovery, reasons
+from . import argdown, atlas, catalog, discovery, reasons
 from .catalog import Archive, HOME, READ, archive_dirs, allowed_notes, read_json, safe_id
 from .releases import edit_lock, write_atomic, write_json
 
@@ -279,7 +279,7 @@ def compile_archive(archive_path, work_id=None):
 
 def compile_curated_atlas_work(atlas_id):
     """Add checked Atlas material to the full archive of the same edition."""
-    archive_name = read_json(HOME / "atlas" / f"{atlas_id}.json")["book"]
+    archive_name = read_json(catalog.HOME / "atlas" / f"{atlas_id}.json")["book"]
     wiki = compile_archive(archive_dirs()[archive_name], work_id=atlas_id)
     try:
         checked = atlas.load(atlas_id)
@@ -378,7 +378,7 @@ def ingest_markdown(slug, title, creator, markdown_text, domain="通用材料", 
     READINGS_DIR.mkdir(parents=True, exist_ok=True)
     with edit_lock(PALACE_ROOT):
         if (target.exists() or slug in archive_dirs() or (WORKS_DIR / slug).exists()
-                or (HOME / "atlas" / f"{slug}.json").is_file()):
+                or (catalog.HOME / "atlas" / f"{slug}.json").is_file()):
             raise ValueError(f"作品标识 {slug} 已使用，请选择新标识")
         checkpoint = {
             "schema_version": 1,
@@ -420,13 +420,81 @@ def save_work(wiki):
     return out_dir / "wiki.json"
 
 
+def _synthesize_detached_work(wid):
+    corpus = read_json(CORPUS_PATH) if CORPUS_PATH.is_file() else {}
+    corpus_entry = next((w for w in corpus.get("works", []) if w.get("id") == wid), {})
+    mono_path = WORKS_DIR / wid / "monograph.json"
+    mono = read_json(mono_path) if mono_path.is_file() else {}
+    ed_dir = WORKS_DIR / wid / "editions"
+    edition = {}
+    if (ed_dir / "current.json").is_file():
+        token = read_json(ed_dir / "current.json").get("id", "")
+        if token and (ed_dir / f"{token}.json").is_file():
+            edition = read_json(ed_dir / f"{token}.json")
+    if not edition and ed_dir.is_dir():
+        for p in sorted(ed_dir.glob("*.json")):
+            if p.stem != "current":
+                edition = read_json(p)
+                break
+    if not (corpus_entry or mono or edition):
+        return None
+    content = edition.get("content", {}) if isinstance(edition, dict) else {}
+    args = [item for item in mono.get("act3_hardKnots", {}).get("arguments", []) if item and item.get("graph")]
+    return {
+        "schemaVersion": SCHEMA_VERSION,
+        "id": wid,
+        "origin": corpus_entry.get("origin") or ("curated-atlas" if mono else "detached-exemplar"),
+        "archive": mono.get("archive") or wid,
+        "title": mono.get("title") or corpus_entry.get("title") or content.get("title") or wid,
+        "subtitle": corpus_entry.get("subtitle", ""),
+        "creator": mono.get("creator") or corpus_entry.get("creator") or "",
+        "year": str(mono.get("year") or corpus_entry.get("year") or ""),
+        "domain": corpus_entry.get("domain", ""),
+        "format": "detached",
+        "sourceId": "",
+        "question": mono.get("question") or corpus_entry.get("question") or content.get("question") or "",
+        "thesis": mono.get("thesis") or corpus_entry.get("thesis") or "",
+        "sourceStatus": "detached-exemplar",
+        "coverage": {},
+        "materials": {},
+        "sections": [],
+        "concepts": [],
+        "claims": [],
+        "evidence": [],
+        "methods": [],
+        "tensions": [],
+        "quotations": [],
+        "arguments": args,
+        "explorables": [],
+        "visualProfile": corpus_entry.get("visualProfile") or {
+            "label": "离线示例",
+            "accent": "teal",
+            "rationale": "未挂载原始精读档案，仅展示已编创版本。",
+        },
+        "discovery": {"insights": [], "questions": [], "methods": []},
+    }
+
+
 def load_work(work_id):
     wid = safe_id(work_id)
     path = WORKS_DIR / wid / "wiki.json"
     record = read_json(path) if path.is_file() else {}
     if record.get("schemaVersion") != SCHEMA_VERSION:
-        compile_all()
-        record = read_json(path) if path.is_file() else {}
+        archives = archive_dirs()
+        atlas_path = catalog.HOME / "atlas" / f"{wid}.json"
+        alias = read_json(atlas_path).get("book") if atlas_path.is_file() else None
+        if alias and alias in archives:
+            record = compile_curated_atlas_work(wid)
+            PALACE_ROOT.mkdir(parents=True, exist_ok=True)
+            with edit_lock(PALACE_ROOT):
+                save_work(record)
+        elif wid in archives:
+            record = compile_archive(archives[wid], work_id=wid)
+            PALACE_ROOT.mkdir(parents=True, exist_ok=True)
+            with edit_lock(PALACE_ROOT):
+                save_work(record)
+        else:
+            record = _synthesize_detached_work(wid) or {}
     if record.get("schemaVersion") != SCHEMA_VERSION:
         raise ValueError(f"找不到已编译的作品 {wid}")
     return record
@@ -496,7 +564,7 @@ def compile_all():
     PALACE_ROOT.mkdir(parents=True, exist_ok=True)
     with edit_lock(PALACE_ROOT):
         archives = archive_dirs()
-        alias_root = HOME / "atlas"
+        alias_root = catalog.HOME / "atlas"
         aliases = {
             read_json(p)["book"]: p.stem for p in sorted(alias_root.glob("*.json"))
         }

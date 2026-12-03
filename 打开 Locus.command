@@ -1,3 +1,3 @@
 #!/bin/zsh
 cd -- "${0:A:h}" || exit 1
-exec python3 palace.py launch --open
+exec python3 locus.py launch --open

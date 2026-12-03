@@ -468,7 +468,7 @@ async function boot() {
   const partner=d.steps[0].refs.map(k=>sources.get(k)).find(s=>s.book!==first.book);
   pair=state.pair||[first.id,(partner||d.sources.find(s=>s.book!==first.book)||d.sources.find(s=>s!==first)||first).id];
   excluded=new Set(state.excluded||[]); probe=state.probe??null; stepId=state.stepId||d.steps[0].id;
-  document.title=d.title+" · 记忆宫殿";
+  document.title=d.title+" · Locus";
   const items=links.map((x,i)=>`<a href="/inquiry?${params({id:x.id})}" ${id===x.id?'aria-current="page"':''}>
      <small>${String(i+1).padStart(2,"0")}</small><span>${h(x.title)}
      <span class="case-hint">${x.trial?"含新案例检验":"原文核查"}</span></span></a>`).join("");

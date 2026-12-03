@@ -618,7 +618,7 @@ function exportStudyMemo() {
   if (!m) return;
   const myNotes = loadPersonalNotes(m.id);
   const lines = [
-    `# ${m.title} · 个人记忆宫殿研读备忘录`,
+    `# ${m.title} · Locus 研读备忘录`,
     "",
     `- 作者：${m.creator || "—"} | 领域：${m.domain || "—"}`,
     `- 核心问题：${m.question || "—"}`,

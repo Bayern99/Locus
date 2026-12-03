@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>视觉研读 · 记忆宫殿</title>
+<title>视觉研读 · Locus</title>
 </head><body>
 <main id="launch" style="max-width:36em;margin:10vh auto;padding:0 24px;color:#192c31;font:17px/1.75 system-ui,sans-serif">
-  <h1>打开记忆宫殿</h1>
+  <h1>打开 Locus</h1>
   <p>推论图和原书页需要连接这台电脑上的研读服务。</p>
   <a id="local-link" href="http://127.0.0.1:8427/atlas?id=memory&amp;view=reason&amp;key=oracle"
      style="display:inline-block;background:#105f65;color:white;padding:10px 20px;border-radius:6px;text-decoration:none">进入互动研读 →</a>
-  <p>如果提示无法连接，请在 Finder 中打开上一级 <b>memory-palace</b> 文件夹，双击 <b>打开学习.command</b>。它会启动服务并打开视觉研读。</p>
+  <p>如果提示无法连接，请在 Finder 中打开上一级 <b>Locus</b> 文件夹，双击 <b>打开 Locus.command</b>。它会启动服务并打开视觉研读。</p>
 </main>
 <template id="live-reader">
 <link rel="stylesheet" href="/reader/atlas.css">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/reader/personal-rule.css">
 <link rel="stylesheet" href="/reader/reason-trial.css">
 <header class="mast"><div class="wrap">
-<a href="/atlas" class="brand"><i aria-hidden="true"></i>记忆宫殿</a>
+<a href="/atlas" class="brand"><i aria-hidden="true"></i>Locus</a>
 <nav aria-label="阅读入口"><a href="/studio">通用工坊</a><a href="/atlas" aria-current="page">视觉研读</a><a id="bookLink" href="/works">作品阅读</a><a href="/inquiry">推理研读</a><a href="/">地标学习</a></nav>
 <button id="notebook" hidden>我的连线</button>
 </div></header>
@@ -37,7 +37,7 @@ if (location.protocol === "file:") {
   import("/reader/atlas.js").catch(() => {
     const area = document.getElementById("reading");
     area.setAttribute("aria-busy", "false");
-    area.textContent = "研读页面加载失败。请刷新页面，或双击 memory-palace 文件夹里的「打开学习.command」重新打开。";
+    area.textContent = "研读页面加载失败。请刷新页面，或双击 Locus 文件夹里的「打开 Locus.command」重新打开。";
   });
 }
 </script>

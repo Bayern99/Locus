@@ -25,6 +25,11 @@ IMPORTS = ('<script type="importmap">{"scopes":{"/web/palace.js":'
 
 def ordinary(topic, version, bridge):
     page = (HOME / "web/index.html").read_text()
+    page = (
+        page.replace("<title>记忆宫殿</title>", "<title>Locus</title>")
+        .replace('aria-label="记忆宫殿，返回当前专题"', 'aria-label="Locus，返回当前专题"')
+        .replace("<span>记忆宫殿</span>", "<span>Locus</span>")
+    )
     data = canonical(dict(topic, release=version)).decode().replace("<", "\\u003c")
     head = '<script id="argument-data" type="application/json">'+data+'</script>'
     if topic.get("synthesis"):
@@ -43,7 +48,7 @@ class Reader(Handler):
         qs = parse_qs(u.query)
         try:
             if u.path == "/health":
-                return self.send_json({"app":APP_ID, "root":str(HOME), "inquiries":1, "atlas":1, "diagrams":1,"reasons":1, "studio":1, "monograph":1,"editions":1,"notebook":1})
+                return self.send_json({"app":APP_ID, "product":"Locus", "root":str(HOME), "inquiries":1, "atlas":1, "diagrams":1,"reasons":1, "studio":1, "monograph":1,"editions":1,"notebook":1})
             if u.path in ASSETS:
                 return self.send_file(HOME / u.path.lstrip("/"))
             if u.path in ("/studio", "/studio/"):
@@ -57,7 +62,7 @@ class Reader(Handler):
             if u.path in ("/api/studio/notebook", "/api/studio/compare"):
                 work = qs["id"][0]
                 row = composition.open_edition(work, qs.get("edition", [""])[0])
-                f = composition.folio.build(work)
+                f = composition.book_for(work, row)
                 if u.path.endswith("/notebook"):
                     result = notebook.build(f, row)
                 else:
@@ -72,8 +77,8 @@ class Reader(Handler):
                 return self.send_json(wiki.load_work(qs["id"][0]))
             if u.path == "/api/studio/monograph":
                 work=qs["id"][0]
-                if work in monograph.REFERENCE_WORKS:
-                    return self.send_json(monograph.build_monograph(work))
+                if monograph.is_reference_work(work):
+                    return self.send_json(monograph.open_monograph(work))
                 edition=composition.load(work,qs.get("edition",[""])[0])["edition"]
                 if not edition:
                     raise ValueError("这部作品还没有对应当前档案的研读版本。请在 /studio 编创全篇。")

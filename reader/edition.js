@@ -85,7 +85,7 @@ function shelf(){
   body.append(el("div","ed-actions",button("扫描精读档案",async ()=>{
     try{await call("compile",{}); works=(await call("corpus")).works; close(); shelf();tip("已扫描档案。");} catch(e){tip(e.message);}
   },"ed-button"), button("导入文本",()=>{close();ingest();})));
-  body.append(prose("可将有 checkpoint.json 的精读目录放进 palace/readings/，也可用 PALACE_READINGS 指定其他目录，再扫描档案。","ed-caption"),
+  body.append(prose("可将有 checkpoint.json 的精读目录放进 palace/readings/，也可用 LOCUS_READINGS 指定其他目录，再扫描档案。","ed-caption"),
     el("footer","ed-actions",anchor("原版图读 ↗","/atlas"),anchor("专题推理 ↗","/inquiry"),anchor("地标学习 ↗","/")));
 }
 function ingest(){
@@ -921,7 +921,7 @@ function render(){
   });
   else top();
   reader.append(el("footer","ed-foot",el("small","",f.creator+"　·　"+status()+"　·　模型读法，未经人工审定"),button("查编创依据",editionInfo)));
-  document.title=(i!=null?data.parts[i].title:page==="notebook"?"作品底稿 · "+f.title:data.title)+" · 记忆宫殿";
+  document.title=(i!=null?data.parts[i].title:page==="notebook"?"作品底稿 · "+f.title:data.title)+" · Locus";
 }
 function tools(){
   $("tools").replaceChildren(button("换作品",shelf),button("原文与精读",()=>desk.browse()),

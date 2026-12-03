@@ -3,13 +3,13 @@ from collections import Counter
 from functools import lru_cache
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 from urllib.parse import quote
 
+from . import config
+
 HOME = Path(__file__).resolve().parents[1]
-WORKSPACE = HOME.parent
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\Z")
 PAGE = re.compile(r"^<!--\s*pdf-page:\s*(\d+)(?:\s+via=[^>]*)?\s*-->[ \t]*(?:\n|$)", re.M)
 SPAN = re.compile(r"PDF\s+(?:pp?\.?\s*)?(\d+)(?:\s*[-–—]\s*(\d+))?", re.I)
@@ -43,11 +43,7 @@ def hash_file(path):
 
 
 def roots():
-    value = os.environ.get("PALACE_READINGS", "")
-    local = HOME / "palace" / "readings"
-    if value:
-        return [local, *(Path(s).expanduser().resolve() for s in value.split(os.pathsep) if s)]
-    return [local, WORKSPACE / "deep-reading"]
+    return config.reading_roots(HOME)
 
 
 def archive_dirs():
@@ -61,7 +57,7 @@ def archive_dirs():
             continue
         for p in candidates:
             if p.parent.name in found and p.parent.resolve() != found[p.parent.name]:
-                raise ValueError(f"档案目录名重复 {p.parent.name}，请分别指定 PALACE_READINGS")
+                raise ValueError(f"档案目录名重复 {p.parent.name}，请分别指定 LOCUS_READINGS")
             found[p.parent.name] = p.parent.resolve()
     return found
 
@@ -129,9 +125,14 @@ class Archive:
         if not raw or "://" in raw:
             return None
         p = Path(raw).expanduser()
-        candidates = [p] if p.is_absolute() else [self.root.parent.parent / p, self.root / p, WORKSPACE / p]
-        if p.is_absolute() and not p.is_file():
-            candidates.append(self.root.parent.parent / "research" / p.name)
+        if p.is_absolute():
+            if p.is_file():
+                return p.resolve()
+            candidates = [sroot / p.name for sroot in config.source_roots(self.root, HOME)]
+        else:
+            candidates = [self.root.parent.parent / p, self.root / p]
+            for sroot in config.source_roots(self.root, HOME):
+                candidates.extend((sroot / p, sroot / p.name))
         return next((c.resolve() for c in candidates if c.is_file()), None)
 
     def descriptor(self):
@@ -165,7 +166,7 @@ def load_archives(topic):
     names = {s["archive"] for s in topic["sources"] if s.get("archive")}
     missing = names - dirs.keys()
     if missing:
-        raise ValueError(f"找不到精读档案 {sorted(missing)}；检查 PALACE_READINGS")
+        raise ValueError(f"找不到精读档案 {sorted(missing)}；检查 LOCUS_READINGS 或运行 python3 locus.py projects")
     return {k: Archive(dirs[k]) for k in names}
 
 
