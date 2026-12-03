@@ -1,0 +1,32 @@
+.ed-notebook h2, .ed-research h2{font:720 clamp(1.4rem,2.4vw,1.9rem)/1.45 var(--serif)}
+.ed-notebook h3, .ed-research h3{font:700 clamp(1.15rem,1.65vw,1.45rem)/1.55 var(--serif);margin:.35rem 0 .65rem}
+.ed-notebook-versions{margin:2.4rem 0 3rem;padding:1.1rem 0;border-block:1px solid var(--line)}
+.ed-notebook-versions h2{margin:0}
+.ed-notebook-versions .ed-label{min-width:min(22em,100%);margin:.35rem 0 .9rem}
+.ed-notebook-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(12rem,1.6fr);gap:1rem}
+.ed-notebook-filters .ed-label{margin:.3rem 0}
+.ed-notebook-filters select,.ed-notebook-filters input,.ed-notebook-versions select{
+  min-height:2.8rem;border:1px solid #acb2a8;border-radius:.25rem;background:#fffdf7;padding:.45rem .7rem
+}
+.ed-notebook-results{border-top:1px solid var(--line)}
+.ed-notebook-entry{padding:1.2rem 0 1.35rem;border-bottom:1px solid var(--line)}
+.ed-notebook-entry .ed-prose{margin:.4rem 0 .95rem;max-width:47em}
+.ed-notebook-entry .ed-actions,.ed-notebook-entry details{margin-top:.8rem}
+.ed-notebook-entry .ed-fold{padding:.65rem 0}
+.ed-notebook-results>button{padding:.75rem 0}
+.ed-comparison-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:1.25rem 0}
+.ed-comparison-reading{background:#f1eee3;border-top:2px solid var(--accent);padding:1.25rem}
+.ed-comparison-reading .ed-prose{font-size:1.04rem}
+.ed-notebook-comparison{margin-block:1.75rem}
+.ed-research{margin:2.2rem 0;padding-inline-start:1.15rem;border-inline-start:2px solid #9eb1a5}
+.ed-research>.ed-prose{max-width:46em}
+.ed-research .ed-notebook-entry:last-child{border-bottom:0}
+.ed-mode-picker{padding:.65rem .95rem;border:1px solid var(--line)}
+.ed-mode-picker legend{padding:0 .4rem;color:var(--soft)}
+.ed-mode-picker label{display:flex;align-items:center;gap:.45rem;min-height:2rem}
+.ed-reading-status{font:.91rem/1.65 system-ui,sans-serif;color:var(--ember);border-inline-start:2px solid #ba8a58;padding-inline-start:.9rem;margin:1rem 0 1.4rem}
+@media(max-width:680px){
+ .ed-notebook-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .ed-notebook-filters label:last-child{grid-column:1 / -1}
+ .ed-comparison-columns{grid-template-columns:1fr;gap:.75rem}
+}

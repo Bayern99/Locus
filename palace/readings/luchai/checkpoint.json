@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "source": {
+    "source_id": "sha256:eef70c6b95499d75feb92f7d5b74bed669f133400fc62b749aba13fca710b953",
+    "fingerprint_strength": "strong",
+    "fingerprint_target": "source.md",
+    "title": "鹿柴",
+    "creators": [
+      "王维"
+    ],
+    "edition": "《全唐詩》卷一二八《輞川集》本，维基文库转录",
+    "format": "markdown",
+    "path_or_url": "https://zh.wikisource.org/w/index.php?title=鹿柴_(王維)&oldid=12232893",
+    "citation_key": "QuanTangShi128-LuChai-WangWei",
+    "locator_policy": "source.md 行号，L3 为前两句，L4 为后两句",
+    "domain": "古典诗歌",
+    "year": "唐"
+  },
+  "extraction": {
+    "type": "public-domain transcription",
+    "tools": {
+      "transcription": "逐句核对选用底本"
+    },
+    "samples_verified": [
+      "L1",
+      "L3",
+      "L4"
+    ]
+  },
+  "reading_plan": {
+    "scope": "whole work",
+    "mode": "sequential",
+    "purpose": "逐句辨认诗中的叙述、字义和感知次序",
+    "user_questions": [],
+    "section_order": [
+      {
+        "section_id": "s01",
+        "heading_path": "輞川集 > 鹿柴",
+        "source_span": "L3–L4",
+        "status": "read",
+        "boundary": "source",
+        "note_path": "sections/s01-luchai.md"
+      }
+    ]
+  },
+  "progress": {
+    "status": "completed",
+    "next_section_id": null,
+    "last_verified_locator": "L4",
+    "last_section_note": "sections/s01-luchai.md",
+    "updated_at": "2026-12-02T17:07:53.112174+00:00"
+  },
+  "rolling_state": {}
+}

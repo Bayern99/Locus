@@ -1,0 +1,3682 @@
+{
+  "schemaVersion": 4,
+  "id": "music",
+  "archive": "music-political-authority-early-china-japan",
+  "title": "早期中国和日本的音乐与政治权威",
+  "creator": "Kirie Stromberg",
+  "year": 2023,
+  "question": "无声的器物怎样让我们理解音乐与权力？",
+  "thesis": "Stromberg 借八音提出的材质问题，比较中日两地的制乐实践。身体参与、面向观者的展演和观演分工可以先后显现，也可能交错。考古材料支持音乐与社会制度变动的关联，因果方向仍须另证。",
+  "release": "7765604a1508a5e7c9b5",
+  "act1_architecture": {
+    "chapters": [
+      {
+        "key": "intro",
+        "title": "从制作音乐入手",
+        "role": "把出土物、社会组织与古代音乐思想放到同一问题里。谁能发声，谁能组织别人发声？",
+        "doc": "sections/intro-s01-introduction.md"
+      },
+      {
+        "key": "ch01",
+        "title": "把八音还原成问题",
+        "role": "追查八音怎样在文献中逐步成形，留下一个更宽的问法。材质本身能让人做出怎样的声音？",
+        "doc": "chapters/ch01-before-ba-yin.md"
+      },
+      {
+        "key": "ch02",
+        "title": "骨能发声吗",
+        "role": "把骨堆与摇响、刮奏、悬挂的实例对读。类比打开了问题，有些动作还可查磨痕。",
+        "doc": "chapters/ch02-bone-musical-mandibles.md"
+      },
+      {
+        "key": "ch03",
+        "title": "从鼓磬推演观演位置",
+        "role": "改用器组、尺寸和墓中相对位置推想协作与观看。晚期贴身单铃给这条推论设了界限。",
+        "doc": "chapters/ch03-taosi-trio.md"
+      },
+      {
+        "key": "ch04",
+        "title": "同模铜铎连接了谁",
+        "role": "从墓内转向各地的埋藏。铸痕能追到同模器，社群是否借声音想象彼此的亲属关系仍是解释。",
+        "doc": "chapters/ch04-sibling-dotaku.md"
+      },
+      {
+        "key": "ch05",
+        "title": "从筝箱追到坐姿",
+        "role": "器身、共鸣构造与陶俑分别提供音量潜力和演奏姿态的线索，由此追问谁有机会被听见。",
+        "doc": "chapters/ch05-silk-zithers.md"
+      },
+      {
+        "key": "ch06",
+        "title": "用反例重读三阶段",
+        "role": "由身体参与、展演到专门观演分工，作者概括器组扩大、乐舞分化和精英逐渐退出亲演的趋势，各地时间与顺序有别。",
+        "doc": "chapters/ch06-conclusions.md"
+      }
+    ],
+    "tensionArcs": [
+      {
+        "id": "absence",
+        "label": "下颌骨",
+        "kind": "抵触",
+        "title": "哪些墓里没有下颌骨？",
+        "from": {
+          "p": 80,
+          "q": "Mandibles are never associated with the highest status burials",
+          "why": "第 2 章排除了猪下颌骨与最高等级鼓磬墓共出的情况。",
+          "key": "8ed8834666f5477c",
+          "ch": "ch02"
+        },
+        "to": {
+          "p": 110,
+          "q": "Scattered pig bones and a set of 8 mandibles",
+          "why": "M3002 的逐墓叙述同时记录了一组八件下颌骨和鼓磬。",
+          "key": "0498ce84ae96cd74",
+          "ch": "ch03"
+        },
+        "result": "先收回“从不共出”。第 3 章说明因前章已讨论而省去下颌骨。编目上的省略、入葬时的缺席、演奏时的缺席，须分别查证。共出本身也不能证明骨曾发声。",
+        "ask": "回原发掘记录核查这组骨的层位与扰动。若来自后扰坑，应怎样重算共出的墓？"
+      },
+      {
+        "id": "boundary",
+        "label": "贴身铃",
+        "kind": "限定",
+        "title": "一颗腰铃怎样改变分期？",
+        "from": {
+          "p": 121,
+          "q": "the development of the Chinese ritual musical ensemble was not linear",
+          "why": "晚陶寺出现近身单铃，与早期多器组合有别。",
+          "key": "43d21d00770fb92c",
+          "ch": "ch03"
+        },
+        "to": {
+          "p": 210,
+          "q": "in Japan this transition occurs during the Kofun, *before*",
+          "why": "观演分工在日本国家形成前已有线索，在中国作者把清楚的证据放到国家形成之后。",
+          "key": "3251b54e8e02744a",
+          "ch": "ch06"
+        },
+        "result": "一地内的反复、两地间的错时，分别限制“总向同一路径发展”和“都在国家形成时分工”。寻找分工出现的时间，还要考察何时开始有机会留下能认出分工的材料。",
+        "ask": "假如安阳以前很少保留表演图像，怎样用场地安排或非图像记录检验较早的分工？"
+      },
+      {
+        "id": "scale",
+        "label": "器组尺度",
+        "kind": "转向",
+        "title": "同模铎分布得更广，能推知一场演出的规模吗？",
+        "from": {
+          "p": 159,
+          "q": "70% of known type II dōtaku have siblings",
+          "why": "第 4 章比较同模铸造，同模者可埋在异地。比例的分母是已知 II 型铜铎。",
+          "key": "bf5963d6563c2498",
+          "ch": "ch04"
+        },
+        "to": {
+          "p": 205,
+          "q": "Increase in the size, number, and diversity of instruments in an assemblage",
+          "why": "结论讨论同一组合内乐器尺寸、件数和类型的变化。",
+          "key": "c3b92729970c9f73",
+          "ch": "ch06"
+        },
+        "result": "把同模的器物连起来，可以看到共用铸模的成品散见多远。要找出交换方向，还需要作坊与流通的证据。改按每处出土组合分组，才会看见各自聚集的规模。一批器物散得很远，各处仍可能只有一件。",
+        "ask": "若同一铸模的成品散见多地，各处只出一枚，什么材料还能支持共同的演奏规矩？"
+      },
+      {
+        "id": "outside",
+        "label": "八音",
+        "kind": "展开",
+        "title": "八音为何带出了八音之外的骨？",
+        "from": {
+          "p": 42,
+          "q": "They have a voice of their own, independent from form.",
+          "why": "作者从后出的八音论取出“材质有声音”这一观念。",
+          "key": "c0ed162531cb3500",
+          "ch": "ch01"
+        },
+        "to": {
+          "p": 47,
+          "q": "Bone is not one of the eight sonorous substances",
+          "why": "骨不在名单里，却是极早能保存下来的制乐材料。",
+          "key": "6b0266c95e7455d1",
+          "ch": "ch02"
+        },
+        "result": "把后来的分类当成一种提问方式，才能看见名单排除的骨。把它当成史前分类表，反而会漏掉材料。可保存性还会左右我们以为哪种声音最早出现。",
+        "ask": "若木器比骨器更易腐，能否用留下的附件或痕迹检验“最早只用骨”？"
+      },
+      {
+        "id": "promise",
+        "label": "观演距离",
+        "kind": "转向",
+        "title": "预告的观演距离去了哪里？",
+        "from": {
+          "p": 121,
+          "q": "In Chapter 4, I will discuss how increase in instrument size alone",
+          "why": "第 3 章预告第 4 章将用尺寸讨论观演距离。",
+          "key": "c90e855b705ed2d1",
+          "ch": "ch03"
+        },
+        "to": {
+          "p": 122,
+          "q": "roughly a millennium after small metal objects such as the Taosi M3296 copper bell",
+          "why": "第 4 章开头再提 M3296，用它标定两地早期金属器的相对年代。",
+          "key": "b04e226494e0e91c",
+          "ch": "ch04"
+        },
+        "result": "同一个例子回来了，所答的问题却变了。开篇这次回引给出年代比较。要追演奏空间，还要到第 5 章把器身与扩音条件连起来。",
+        "ask": "跨章追一个观点时，能否为每次回引标出它实际支持的那句话？"
+      },
+      {
+        "id": "size-and-sound",
+        "label": "大型乐器",
+        "kind": "限定",
+        "title": "大器是更响，还是更显眼？",
+        "from": {
+          "p": 126,
+          "q": "By the late Yayoi, dōtaku show no evidence of having been used as musical instruments or sound makers.",
+          "why": "第 4 章讨论铜铎增大，也把早期的使用痕迹与晚弥生铜铎比较。",
+          "key": "67b5dd97dcd7c42b",
+          "ch": "ch04"
+        },
+        "to": {
+          "p": 196,
+          "q": "The development of zithers with integral resonators and figural decoration on side panels",
+          "why": "第 5 章并读筝的增大、共鸣箱和图饰，讨论远处观者如何看见和听见演奏。",
+          "key": "a696258fc60ae42b",
+          "ch": "ch05"
+        },
+        "result": "铜铎和木筝都出现了更大的器物。晚期铜铎可能逐渐以展示为主，木筝则多了一种可能提高可听度的构造。把器物尺寸用作观演线索时，先查可见和可闻各自留下了什么证据。",
+        "ask": "如果一件新出的大铎保留了与早期铎相似的铃舌和反复撞击的痕迹，你会怎样修订对晚期展示的判断？"
+      },
+      {
+        "id": "bodies",
+        "label": "谁的身体",
+        "kind": "转向",
+        "title": "乐器始终贴身，精英仍可能退出亲演吗？",
+        "from": {
+          "p": 121,
+          "q": "the small bell below the pelvis of the occupant",
+          "why": "墓图给的是死者和铃的位置。死者生前是否亲自摇铃，还要推断。",
+          "key": "132d1edfa4437051",
+          "ch": "ch03"
+        },
+        "to": {
+          "p": 193,
+          "q": "The majority of *haniwa* zither musicians are depicted seated with the instrument placed across the lap",
+          "why": "陶俑给的是奏者和筝的位置。奏者是否也是主持仪式的人，还要推断。",
+          "key": "74e6febd5ef5aa1b",
+          "ch": "ch05"
+        },
+        "result": "靠近乐器的是哪一个人，决定了距离能说明什么。专职者把筝放在膝上，与精英坐在别处听，可以同时成立。重读末章，要追的是谁有权安排演奏、谁亲自动手，以及两种身份何时分开。",
+        "ask": "如果一幅画只画奏者，能否从同一批丧葬图像中找到主持者的独立标志，再看两种身份有没有重合？"
+      },
+      {
+        "id": "audience",
+        "label": "组织演出",
+        "kind": "展开",
+        "title": "谁有能力让自己的声音被听见？",
+        "from": {
+          "p": 196,
+          "q": "one or several voices might be allowed to rise above the rest",
+          "why": "第 5 章把扩音与少数声音可以突出联系起来。",
+          "key": "dad581070e05444c",
+          "ch": "ch05"
+        },
+        "to": {
+          "p": 209,
+          "q": "coordinate the musicians, dancers, and an audience into a coherent event",
+          "why": "第 6 章把组织演奏者、舞者和观众视作领导者的本领。",
+          "key": "a01766760b803d06",
+          "ch": "ch06"
+        },
+        "result": "更响给人一个被听见的机会。要推到权力，还缺一步，谁能安排别人发声、规定谁在场？这使“演得好”和“有权组织演出”成为两个可分别研究的问题。",
+        "ask": "如果持器者和调配演奏者的人不同，哪种席位、铭辞或反复出现的图像能把两人分开？"
+      },
+      {
+        "id": "scope",
+        "label": "因果方向",
+        "kind": "回扣",
+        "title": "音乐促成国家，还是制度改造音乐？",
+        "from": {
+          "p": 21,
+          "q": "the physical, material, embodied making of music",
+          "why": "引言先限定所研究的是实际制作音乐的活动。",
+          "key": "b2afa29e5a3bc193",
+          "ch": "intro"
+        },
+        "to": {
+          "p": 203,
+          "q": "my priority is correlating the material remains of musical practice with major shifts",
+          "why": "结论仍以制度变化与音乐实践的对应为研究目标。",
+          "key": "ccccaabb07400045",
+          "ch": "ch06"
+        },
+        "result": "材料能把制度变化落到制作、持握、观看和调配的具体活动。活动和制度一起变化时，因果方向仍然开放。",
+        "ask": "若同模铸造的减少早于新模具流行，先后次序能排除哪一种技术解释？还要检查什么共同原因？"
+      }
+    ]
+  },
+  "act2_lens": {
+    "kind": "reclassification_lens",
+    "title": "同一批器物怎样随问题重新分组",
+    "threads": [
+      {
+        "id": "perform",
+        "label": "发声者与观者",
+        "title": "从器物能看出谁在奏乐、谁在观看吗？",
+        "guide": "铜铃出土于墓主骨盆下方，奏筝俑把筝放在膝上。同样是人挨着乐器，两件材料说的是谁的身体？",
+        "edge": "bodies",
+        "lanes": [
+          "身体线索",
+          "分离线索",
+          "场面未明"
+        ],
+        "nodes": [
+          {
+            "id": "mandibles",
+            "lane": 2,
+            "cue": "骨件集中在足端",
+            "seen": "黄山 M77 墓主足端分三层放置了两百多件猪下颌骨。与这座墓相关的祭祀坑受晚墓扰动，作者据报告推算坑里起初可能还有约两百件。",
+            "read": "作者参照马勒库拉的悬挂习俗，提出这些骨件在入葬前可能排列于公共活动场所。屠宰及献祭的声音也可能成为它们唤起的记忆。",
+            "limit": "足端成堆记录的是埋葬。此前是否成排悬挂、是否发声、谁在场，需要另外的使用或场地证据。",
+            "refs": [
+              {
+                "p": 74,
+                "q": "over 200 pig mandibles placed in three layers below the foot of the occupant.",
+                "why": "墓内层叠的位置",
+                "key": "0eb6b278cffb6cfa",
+                "ch": "ch02"
+              },
+              {
+                "p": 84,
+                "q": "may have been suspended laterally or vertically near a communal performance space",
+                "why": "悬挂与活动假说",
+                "key": "26bd1fa7807ce2f8",
+                "ch": "ch02"
+              },
+              {
+                "p": 85,
+                "q": "serving as sensory triggers of the sounds of sacrifice",
+                "why": "骨件与献祭声记忆",
+                "key": "449ddfc3fc307a56",
+                "ch": "ch02"
+              }
+            ]
+          },
+          {
+            "id": "ensemble",
+            "lane": 1,
+            "cue": "鼓磬远离躯干",
+            "seen": "M3002 有墓主双腿、双足可定位。两面鳄皮鼓与石磬在足端聚集。陶鼓碎片来自切入墓室的 H3001，原来摆在哪里难以判断。",
+            "read": "第三章推想多件大型器物同时奏响需要多名熟练演奏者，并把墓主与鼓磬相隔的摆放理解为观看或支配表演的线索。",
+            "limit": "演奏人数的估计取决于同时演奏、悬挂方式与击奏动作。墓中摆位无法直接量出活人演出时的观演距离。",
+            "refs": [
+              {
+                "p": 110,
+                "q": "The two alligator-skin drums and stone chime were located near one another below the feet of the occupant",
+                "why": "三件器的实见位置",
+                "key": "450d7ec73b110e1b",
+                "ch": "ch03"
+              },
+              {
+                "p": 110,
+                "q": "was excavated in fragments from H3001 and its original position is difficult to know",
+                "why": "陶鼓位置难以恢复",
+                "key": "709c4379cb25a546",
+                "ch": "ch03"
+              },
+              {
+                "p": 120,
+                "q": "positioning the occupant as either audience or master of the performance.",
+                "why": "作者提出墓主角色",
+                "key": "6254045ecfe097e9",
+                "ch": "ch03"
+              }
+            ]
+          },
+          {
+            "id": "waist",
+            "lane": 0,
+            "cue": "铃贴近骨盆",
+            "seen": "晚陶寺 M3296 的墓主人骨较完整。高 2.65 厘米的铜铃位于骨盆下方，铃顶留有孔，报告未见铃舌，铃面有麻布痕。",
+            "read": "作者据器形和墓内位置提议它可能系在腰间，与早期鼓磬不同，提示声音可能由近身佩附或身体运动产生。",
+            "limit": "骨盆附近只能定位归葬位置。铃是否在生前佩戴或发声、是否有人同时参与，都还有待查证。",
+            "refs": [
+              {
+                "p": 114,
+                "q": "a small copper bell, located just below the occupant’s pelvis, likely attached to a belt or otherwise affixed to his waist",
+                "why": "原位与佩附假说",
+                "key": "2f499a984b06785e",
+                "ch": "ch03"
+              },
+              {
+                "p": 121,
+                "q": "its direct relationship between the body of the occupant may be evidence",
+                "why": "身体关系的解释",
+                "key": "0b68aa9f9e3f3e1a",
+                "ch": "ch03"
+              }
+            ]
+          },
+          {
+            "id": "dotaku",
+            "lane": 2,
+            "cue": "同模跨越聚落",
+            "seen": "第三章末预告器物增大也许能说明观演距离。第四章开头用 M3296 标示中日金属器先后，正文追的是铜铎的石模痕迹与埋藏分布。",
+            "read": "松帆与出云有同模联系，作者提出共享仪式与亲属惯例的假说。章末还讨论有些大型装饰铜铎如何成为权力的视觉标志。",
+            "limit": "同模和大器视觉化都无法确定表演的实际距离。论文两张表将荒神谷 6 号与松帆 5 号配对，两段正文另作 4 号和 3 号，器号待核。",
+            "refs": [
+              {
+                "p": 121,
+                "q": "increase in instrument size alone can be indicative of a physical distancing between performer and audience",
+                "why": "第三章末的预告",
+                "key": "5e6a2579c0f31dbf",
+                "ch": "ch03"
+              },
+              {
+                "p": 122,
+                "q": "Bronze objects enter the Japanese archipelago roughly a millennium after small metal objects such as the Taosi M3296 copper bell",
+                "why": "第四章实际回引",
+                "key": "0fa79e5702eec425",
+                "ch": "ch04"
+              },
+              {
+                "p": 127,
+                "q": "may employ idioms of pre-existing institutions, such as kinship",
+                "why": "共享声音的社会解释",
+                "key": "4e88fe5bd00c127b",
+                "ch": "ch04"
+              },
+              {
+                "p": 140,
+                "q": "Kōjindani (Shimane) 6|fragmented; clapper",
+                "why": "表中对应松帆 5 号",
+                "key": "4d3b531f612b0358",
+                "ch": "ch04"
+              },
+              {
+                "p": 141,
+                "q": "Matsuho #4 = Kōjindani #6",
+                "why": "这里写成松帆 4 号",
+                "key": "24689e74716f6726",
+                "ch": "ch04"
+              },
+              {
+                "p": 143,
+                "q": "Matsuho (Hyōgo) 5|4 panel kasaya sash pattern",
+                "why": "同页表写 5、文写 3",
+                "key": "b98818f0aa4e77bf",
+                "ch": "ch04"
+              },
+              {
+                "p": 160,
+                "q": "large, type IV ornamental bells cast in clay molds predominate",
+                "why": "后来大型装饰铜铎",
+                "key": "46c8b495fa3242af",
+                "ch": "ch04"
+              }
+            ]
+          },
+          {
+            "id": "zither",
+            "lane": 1,
+            "cue": "箱体提示增响",
+            "seen": "青谷上寺地的 D 型筝保有完整共鸣箱。同一时期其他地点有木板及固定孔可供推断箱体，也出土了无共鸣箱的筝。",
+            "read": "第五章把构造、平均尺寸和侧板图饰并读，提出扩音设计有利于被较多或较远的听者听见，筝也可能被安排给观者观看。",
+            "limit": "共鸣箱提高可听度只是工作假设。听者实际到场、离得多远、是否参加演奏，仍需要独立证据。",
+            "refs": [
+              {
+                "p": 182,
+                "q": "a complete zither with resonator intact was excavated is Aoyakamijichi",
+                "why": "完整箱体的个案",
+                "key": "fb3c451926eb5c5c",
+                "ch": "ch05"
+              },
+              {
+                "p": 196,
+                "q": "the higher the ratio of audience members to performers, the larger and more open the venue",
+                "why": "响度与场面尺度",
+                "key": "086769f0a8d6cfa5",
+                "ch": "ch05"
+              },
+              {
+                "p": 196,
+                "q": "Type D zithers with resonators and Type C *zhu* type zithers without",
+                "why": "同时存在的另一构造",
+                "key": "4020dbbf0789de78",
+                "ch": "ch05"
+              }
+            ]
+          },
+          {
+            "id": "haniwa",
+            "lane": 1,
+            "cue": "坐姿提示分工",
+            "seen": "古坟演奏陶俑多呈坐姿，横筝置膝，也有肩上持似提琴状弦乐器的例子。有的盘腿，有的双腿向前，坐姿也有差异。",
+            "read": "第五章用陶俑补充尺寸和构造，讨论表演者的身体姿态。第六章将专职奏乐与精英观者的角色分工作为第三阶段的特点。",
+            "limit": "陶俑呈现可能的姿态和身份，也受丧葬表现约束。图中多见演奏者，观者是谁以及如何就坐仍待证。",
+            "refs": [
+              {
+                "p": 193,
+                "q": "The majority of *haniwa* zither musicians are depicted seated with the instrument placed across the lap",
+                "why": "图像中的多数坐姿",
+                "key": "74e6febd5ef5aa1b",
+                "ch": "ch05"
+              },
+              {
+                "p": 198,
+                "q": "As we do not have depictions of the most elite personages themselves",
+                "why": "精英观者的画面缺席",
+                "key": "e2c97f76cfb267dc",
+                "ch": "ch05"
+              },
+              {
+                "p": 210,
+                "q": "clear emergence of divisions between an elite audience and professional, ritual specialists and musicians",
+                "why": "结论中的观演分工",
+                "key": "26df74e2784197f3",
+                "ch": "ch06"
+              }
+            ]
+          }
+        ],
+        "pair": {
+          "a": "ensemble",
+          "b": "zither",
+          "join": "足端陈设给出墓主与器组的相对位置，筝箱提供声音可能传得更远的条件。要复原观演分离，需分别检验位置、听得到的范围和实际参加的角色。",
+          "without": "在 M3002，足端聚集和器物尺寸可以限定复原方案。墓室内器物同出，仍允许各自使用后集中归葬。真实演奏现场以及观者所在的位置都缺直接材料。",
+          "rival": "筝箱或许主要改变音色，陶寺鼓磬也可能先各自使用、最后按礼制布置在墓中。",
+          "test": "用相同弦长和弹法对有箱和无箱复原件做盲听测量，再找器物、观者与发声者共同定位的场地或图像。只见音色差别时，降低远距离观演的判断；独立空间证据能进一步区分归葬布置与演出。"
+        }
+      },
+      {
+        "id": "materials",
+        "label": "材质怎样发声",
+        "title": "从器物到声音，中间要补什么？",
+        "guide": "八音启发作者从材质入手。认出材质之后，还要找使它发声的动作、部件，以及它们可能留下的痕迹。",
+        "edge": "outside",
+        "lanes": [
+          "功能假说",
+          "构造与残留",
+          "配置与再现"
+        ],
+        "nodes": [
+          {
+            "id": "mandibles",
+            "lane": 0,
+            "cue": "八音以外的骨",
+            "seen": "第一章从八音文本保留材质能发声的设问。第二章把不在八音内的骨带进考古研究，观察黄山等处成堆下颌骨与安放方式。",
+            "read": "作者用美洲和大洋洲的类比提出摇、刮、悬挂等候选作用。猪下颌骨较轻，悬挂有操作上的可能，刮奏可以寻找磨痕。",
+            "limit": "类比提供假说。刮奏或许可用磨痕检验，摇奏可能少留痕，陈列、展示财富与献祭也都可能解释骨堆。",
+            "refs": [
+              {
+                "p": 42,
+                "q": "one might simply turn one’s attention to the marvelous suggestion that materials are musical",
+                "why": "八音的材质设问",
+                "key": "872527f06548e923",
+                "ch": "ch01"
+              },
+              {
+                "p": 47,
+                "q": "Bone is not one of the eight sonorous substances of the Late Bronze Age",
+                "why": "骨扩展研究范围",
+                "key": "9c4a3fb90ea7794d",
+                "ch": "ch02"
+              },
+              {
+                "p": 84,
+                "q": "it is unlikely that use as rattles would leave visible marks.",
+                "why": "磨痕检验的界限",
+                "key": "ce76b10fa64d1153",
+                "ch": "ch02"
+              }
+            ]
+          },
+          {
+            "id": "ensemble",
+            "lane": 2,
+            "cue": "三种材质共葬",
+            "seen": "M3002 的石磬带孔，鳄皮鼓框留有骨甲残片，陶鼓有多个开口。这座精英墓还记有八件成组下颌骨，与第二章的概括抵触。",
+            "read": "第三章从石、烧陶、鳄皮如何发声推到多种材料可能同时协作。逐墓记录同时要求把骨材是否共出与是否参与合奏两步分开。",
+            "limit": "器材、同墓和奏法各有单独证据。第二章排除了下颌骨与鼓磬共出的判断需要重核，骨材确曾发声仍待验证。",
+            "refs": [
+              {
+                "p": 80,
+                "q": "Mandibles are never associated with the highest status burials containing musical instruments",
+                "why": "第二章的排除判断",
+                "key": "21802d9dea00d28a",
+                "ch": "ch02"
+              },
+              {
+                "p": 110,
+                "q": "Scattered pig bones and a set of 8 mandibles",
+                "why": "第三章的共出记录",
+                "key": "0498ce84ae96cd74",
+                "ch": "ch03"
+              },
+              {
+                "p": 111,
+                "q": "One hole perforates the top of the body.",
+                "why": "石磬穿孔",
+                "key": "9aa8687aaa1e9bd0",
+                "ch": "ch03"
+              },
+              {
+                "p": 119,
+                "q": "the simultaneous use of three (or potentially more) sonorous substances as ensemble",
+                "why": "材料协同的解释",
+                "key": "1bf6569704e81ba0",
+                "ch": "ch03"
+              }
+            ]
+          },
+          {
+            "id": "waist",
+            "lane": 1,
+            "cue": "有孔未见铃舌",
+            "seen": "M3296 的小铜铃有中空器身、铃顶孔与近骨盆的出土位置。原页把不规则铃孔解释为铸成后可能再加工，并记录未发现铃舌。",
+            "read": "作者结合器形、铃孔和身体位置辨认它可能为铃。第六章才把小铜铃和日本铜铎放在一起，追问新材料的制作如何引人注意金属声。",
+            "limit": "孔可以用来固定铃舌，也可能关联其他用途。铜材、器形和出土位置可提出候选发声方式，实际声响仍未复原。",
+            "refs": [
+              {
+                "p": 114,
+                "q": "may have allowed for attachment of a clapper, although a clapper was not discovered",
+                "why": "连接构造与所缺",
+                "key": "fb7f8428245f79e5",
+                "ch": "ch03"
+              },
+              {
+                "p": 209,
+                "q": "The earliest bells of China and Japanese dōtaku both served as reifications of the novel acoustics",
+                "why": "末章的材质联系",
+                "key": "8efee4f682f953df",
+                "ch": "ch06"
+              }
+            ]
+          },
+          {
+            "id": "dotaku",
+            "lane": 1,
+            "cue": "铃舌与绳同见",
+            "seen": "松帆七件铜铎各有青铜铃舌，部分残绳连着铃舌和悬挂部位。同模器则由模具使用留下的重复细节、裂痕和修模痕来辨认。",
+            "read": "第四章可用铃舌和绳说明发声能力，并用同模关系研究器物怎样跨地点分布。两个问题分别有自己的直接线索。",
+            "limit": "松帆 4、7 号的铃舌相互同模，器身同模表却将两者列入不同组。确认了哪个零件同模，也还须另查整件器物如何奏响。",
+            "refs": [
+              {
+                "p": 138,
+                "q": "all were found with bronze clappers",
+                "why": "七件铃舌的记录",
+                "key": "4e5e89c4481f4f2d",
+                "ch": "ch04"
+              },
+              {
+                "p": 139,
+                "q": "fragments of rope that connected",
+                "why": "连接方式的残留",
+                "key": "7b1440d36032e734",
+                "ch": "ch04"
+              },
+              {
+                "p": 140,
+                "q": "Matsuho (Hyōgo) 2; Keino Nakanomidō (Hyōgo) 1",
+                "why": "4 号器身同模关系",
+                "key": "fa6cc68212761b44",
+                "ch": "ch04"
+              },
+              {
+                "p": 141,
+                "q": "clappers #4 and #7 were also cast from the same mold",
+                "why": "铃舌有另一组关系",
+                "key": "d8de45697c15fccf",
+                "ch": "ch04"
+              },
+              {
+                "p": 127,
+                "q": "stone molds develop cracks with use and require frequent repair",
+                "why": "同模与修模线索",
+                "key": "c5a0f41eacf3a520",
+                "ch": "ch04"
+              }
+            ]
+          },
+          {
+            "id": "zither",
+            "lane": 1,
+            "cue": "有箱却无存弦",
+            "seen": "木筝有完整箱体的少数个案，破损筝体有时保留固定孔或纤维紧固件。正文指出出土材料里没有保存下来的筝弦。",
+            "read": "作者用共鸣箱讨论响度，用史前纺织技术提出早期植物纤维以及后来丝弦的可能，进而回到第一章八音中「丝」如何代指弦乐。",
+            "limit": "现存木制零件不足以辨认弦材。用麻或丝做出的复原声受当代选择影响，需要独立样本才能确证原用弦种。",
+            "refs": [
+              {
+                "p": 182,
+                "q": "sometimes fragments of the fibrous fastener also remain",
+                "why": "箱体线索与残留",
+                "key": "8c8be0c1bca265b9",
+                "ch": "ch05"
+              },
+              {
+                "p": 199,
+                "q": "no zither strings have survived in the material record.",
+                "why": "弦并未保存",
+                "key": "cd5f0f11a450b65e",
+                "ch": "ch05"
+              },
+              {
+                "p": 199,
+                "q": "would become synecdoche for stringed instruments",
+                "why": "丝与材质框架",
+                "key": "58dd071d3e5e6a8c",
+                "ch": "ch05"
+              }
+            ]
+          },
+          {
+            "id": "haniwa",
+            "lane": 2,
+            "cue": "陶俑记录奏姿",
+            "seen": "古坟用陶质模型呈现弦乐器和演奏动作，两者都能列入墓葬图像证据。有的把乐器搁在双膝上，也可见不同持法。",
+            "read": "作者把模型看作研究身体姿态的第二种材料。筝可能奏出多种声音，陶俑则把已经消失的动作留在另一种媒材中。",
+            "limit": "陶的材质属于模型。演奏中的琴身、弦、手势和发声机制还需靠出土零件、痕迹或其它可比图像佐证。",
+            "refs": [
+              {
+                "p": 193,
+                "q": "These models represent both zither musicians with their instruments and clay zithers themselves.",
+                "why": "图像与器物模型",
+                "key": "62ed5cee4baf0e9c",
+                "ch": "ch05"
+              },
+              {
+                "p": 193,
+                "q": "abstracted, idealized interpretations should not be taken as literal representations of human action",
+                "why": "模型的解释边界",
+                "key": "61e248eecb38a4ac",
+                "ch": "ch05"
+              }
+            ]
+          }
+        ],
+        "pair": {
+          "a": "mandibles",
+          "b": "dotaku",
+          "join": "骨堆让人能问声音如何成为展示的一部分，铎的铃舌和残绳直接把结构连到发声。两案同有聚集和陈列的可能，判断实际奏响时应先找声响机制留下的证据。",
+          "without": "只看黄山墓内的数量、层次和位置，可以确认骨件被集中摆放。摇奏、刮奏和无声陈列都可解释部分材料，需要更接近使用过程的痕迹才能判断。",
+          "rival": "下颌骨主要陈列财富或唤起献祭记忆。与铜铎被套合后埋藏一样，最终摆位不必重现使用空间。",
+          "test": "用同种下颌骨分别模拟取肉、悬挂摇动、反复刮奏，盲比磨痕分布和方向。若三区重叠，仍需悬挂设施或更多独立证据。若考古标本吻合仅反复刮奏留下的联合痕迹，可提高该特定奏法的可信度。"
+        }
+      },
+      {
+        "id": "phases",
+        "label": "三阶段与反例",
+        "title": "分期何时能解释，何时会误导？",
+        "guide": "作者从身体参与、面向观者的展演讲到专职乐师与精英听众分开。标为“限制分期”的几例，提示这些实践可以交错。",
+        "edge": "boundary",
+        "lanes": [
+          "展演趋势",
+          "限制分期",
+          "制度分工"
+        ],
+        "nodes": [
+          {
+            "id": "mandibles",
+            "lane": 1,
+            "cue": "金属前已有大组",
+            "seen": "在黄山，猪下颌骨见于 87 座屈家岭文化墓，记录总数超过 1,600。M77 的墓内与附坑又形成规模特别大的集中。",
+            "read": "第六章主动纳入这个早于金属时代的反例。成组下颌骨可能承担多感官的展示，也可保留与动物身体和身体活动的紧密关系。",
+            "limit": "大型陈列与身体参与可以同时存在。大型组的出土数量不足以确认表演已有明确分工或参与方式已消失。",
+            "refs": [
+              {
+                "p": 74,
+                "q": "over 1600 pig mandibles have been excavated from 87 Qujialing culture tombs",
+                "why": "大型组合的地区背景",
+                "key": "0ea8cf7000cb3943",
+                "ch": "ch02"
+              },
+              {
+                "p": 208,
+                "q": "begins before the Bronze Age in China, manifesting in the large mandible sets of the Qujialing",
+                "why": "末章引入早现反例",
+                "key": "b0ff353187f123e7",
+                "ch": "ch06"
+              }
+            ]
+          },
+          {
+            "id": "ensemble",
+            "lane": 0,
+            "cue": "多器或需协作",
+            "seen": "早陶寺多座精英墓见大器成组，M3002 的出土报告可以逐件追到鼓与磬。至少三座首列组合各记有两面鳄皮鼓。",
+            "read": "末章把早陶寺组合放在面向观看的展演趋势中。固定磬架和多件器物要求协调的判断，来自第三章对可能奏法和摆放的解释。",
+            "limit": "组器增多只说明一种组织方式变得可想象。确认同场奏乐、舞乐分开和精英掌控表演，要逐项增加证据。",
+            "refs": [
+              {
+                "p": 116,
+                "q": "Three tombs contained a pair of alligator-skin drums each (M3016, M3015, M3002).",
+                "why": "三墓的双鼓记录",
+                "key": "112ab76868319cd2",
+                "ch": "ch03"
+              },
+              {
+                "p": 209,
+                "q": "The increase in size of instruments and necessity of suspension devices for chimes and bells",
+                "why": "末章从大器推展演",
+                "key": "54030117d7fc6a64",
+                "ch": "ch06"
+              },
+              {
+                "p": 210,
+                "q": "mark the beginnings of a new, spectacle-oriented engagement with music",
+                "why": "展演趋势的时段",
+                "key": "ae289d4c86d82905",
+                "ch": "ch06"
+              }
+            ]
+          },
+          {
+            "id": "waist",
+            "lane": 1,
+            "cue": "金属铃仍贴身",
+            "seen": "晚陶寺已出现中空铸造的小铜铃，出土位置靠近墓主骨盆。第六章同时谈及二里头近身铃与视觉上醒目的绿松石饰物。",
+            "read": "作者把近身小铃视为身体性与展演可交错的例子，讨论不同传统相遇的可能，再提出墓葬记录偏差也能解释多器合奏长期不见。",
+            "limit": "晚陶寺只有这一座已知的乐器墓。观察到的转折发生在样本里，能往文化范围推多远取决于新发现。",
+            "refs": [
+              {
+                "p": 114,
+                "q": "It was the only late phase tomb at Taosi with a musical instrument",
+                "why": "晚期记录的样本",
+                "key": "ef106ffb1b9b776c",
+                "ch": "ch03"
+              },
+              {
+                "p": 208,
+                "q": "The elite tombs at Erlitou with their turquoise accoutrements are also visually stimulating",
+                "why": "末章的近身参照",
+                "key": "0948b9b4e900d660",
+                "ch": "ch06"
+              },
+              {
+                "p": 208,
+                "q": "may be due to a bias in the record",
+                "why": "保留记录偏差",
+                "key": "6a83d721f98d3f71",
+                "ch": "ch06"
+              }
+            ]
+          },
+          {
+            "id": "dotaku",
+            "lane": 1,
+            "cue": "小铎已成组",
+            "seen": "松帆七件铜铎高约 22 至 32 厘米，都有铃舌。部分附着物的碳测年提示埋藏可能早于旧估计，铃铸成的准确时间仍不明。",
+            "read": "末章用弥生中期后段的跨地成组大器说明展演的发展。松帆的早期成组提示，器件成组、铜铎变大和制度分工可以在不同时间发生。",
+            "limit": "附着物测年给出归葬线索，器物铸造和演出时段需要另证。同模反映跨地关联，无法直接给动员规模定级。",
+            "refs": [
+              {
+                "p": 138,
+                "q": "to 400-200 BC;³⁵ potentially centuries earlier than was expected for such early bell types",
+                "why": "埋藏年代及注释",
+                "key": "121acc35868090a9",
+                "ch": "ch04"
+              },
+              {
+                "p": 159,
+                "q": "More direct dating of dōtaku interments will be necessary to confirm the Matsuho results",
+                "why": "作者保留的年代疑问",
+                "key": "90eac9419e482dad",
+                "ch": "ch04"
+              },
+              {
+                "p": 208,
+                "q": "It is not until the late middle Yayoi in Japan that a dōtaku bell network including multi-bell sets",
+                "why": "末章对展演的概括",
+                "key": "3af8b001e7ebcab3",
+                "ch": "ch06"
+              }
+            ]
+          },
+          {
+            "id": "zither",
+            "lane": 0,
+            "cue": "有箱无箱并存",
+            "seen": "弥生中期的中段已有带箱迹象的木筝残件。青谷上寺地的完整箱体属弥生中期后段。有箱和无箱两类在弥生与古坟时期都能见到。",
+            "read": "第五章将结构改变与可能扩大表演规模并读，同时认为发展复杂也可表现为不同器形和声响的协调，甚至容纳旧做法。",
+            "limit": "平均尺寸增大容得下小件与无箱例。器物变化、乐师专业化及国家形成之间仍需分头给出年代依据。",
+            "refs": [
+              {
+                "p": 182,
+                "q": "Type D zithers that show signs of having been built with integral resonators first appear in western Japan during the middle part of the Middle Yayoi",
+                "why": "较早箱痕与完整箱体",
+                "key": "0d0cab5077393fca",
+                "ch": "ch05"
+              },
+              {
+                "p": 196,
+                "q": "The fact that zithers only continued to become larger, on average, throughout the Kofun period",
+                "why": "平均尺寸变化",
+                "key": "a96a7d0e267fe77f",
+                "ch": "ch05"
+              },
+              {
+                "p": 196,
+                "q": "the coordination of diverse elements",
+                "why": "作者解释器形多样性",
+                "key": "8db00e1b304ff8c9",
+                "ch": "ch05"
+              }
+            ]
+          },
+          {
+            "id": "haniwa",
+            "lane": 2,
+            "cue": "分工不同步",
+            "seen": "古坟奏筝陶俑记录多种姿态，并提供专职服侍者的图像线索。第六章对中国这一阶段所用的主要例证，是晚商墓和甲骨材料。",
+            "read": "作者把日本较明确的分工放在多数考古学者所认定的国家形成之前。中国较明确的资料在国家形成之后出现，两者可并置检验。",
+            "limit": "可见材料的先后无法精确确定制度起点。专职者的图像、仪式文本和墓中大器也有不同的保存机会。",
+            "refs": [
+              {
+                "p": 193,
+                "q": "classically interpreted as specialists who conducted mortuary rituals and directly served the elite",
+                "why": "陶俑身份的解释传统",
+                "key": "d256f6b9ce05c960",
+                "ch": "ch05"
+              },
+              {
+                "p": 210,
+                "q": "we only have clear evidence of such developments (at Anyang, ca. 1250 BC) well after the establishment the state",
+                "why": "中日证据与年代差",
+                "key": "13d951e702012b47",
+                "ch": "ch06"
+              }
+            ]
+          }
+        ],
+        "pair": {
+          "a": "ensemble",
+          "b": "waist",
+          "join": "早期多器与晚期近身单铃使线性增长失效。把器物的尺度、身体如何参与、观众角色分别追踪，才看得到同一地区哪些做法交错，哪些可能中断。",
+          "without": "早期鼓磬成组支持展演的可能。只读这一批墓，容易把器组扩展当成后来的普遍趋势，也无从看到金属器进入后仍可能出现贴近身体的音乐实践。",
+          "rival": "晚陶寺可能只是较少随葬器物，或多器活动转移到了墓外，实际演奏仍可延续。",
+          "test": "比较早晚陶寺同等级、相近保存条件的墓葬，再查有年代的活动场地是否仍有成组乐器与架位。若晚期同类现场仍见固定多器，保留展演和近身发声并存；若各处均系统缺失，才提高实践转向的判断。"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "mandibles",
+        "name": "猪下颌骨",
+        "context": "南阳黄山 · 屈家岭",
+        "fig": {
+          "p": 48,
+          "box": [
+            0.116,
+            0.296,
+            0.748,
+            0.268
+          ],
+          "caption": "图 2｜黄山 M77 墓内，照片右侧的下颌骨堆位于墓主足端（河南省、南阳市，2022，图 36）。",
+          "spots": [
+            {
+              "box": [
+                0.651,
+                0.195,
+                0.312,
+                0.611
+              ],
+              "name": "足端的骨堆",
+              "detail": "留意墓室右端骨件的密集堆积。正文另记足端分三层并有两百多件。照片中的表层无法用来重算数量，也无法显示入葬前的摆法。"
+            },
+            {
+              "box": [
+                0.099,
+                0.294,
+                0.516,
+                0.463
+              ],
+              "name": "墓主与骨堆",
+              "detail": "沿墓主人骨由左向右看，头在左，腿足伸向骨堆。图可检视死者和陈设的相对位置，墓外的悬挂和观看方向需要再找线索。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ensemble",
+        "name": "陶寺鼓磬",
+        "context": "陶寺 · 早期",
+        "fig": {
+          "p": 109,
+          "box": [
+            0.165,
+            0.14,
+            0.677,
+            0.411
+          ],
+          "caption": "图 30｜M3002 器物图与发掘平面。右图 A 为鳄皮鼓，S 为石磬，E 标示发现陶鼓碎片的后扰坑 H3001。",
+          "spots": [
+            {
+              "box": [
+                0.578,
+                0.058,
+                0.246,
+                0.399
+              ],
+              "name": "陶鼓碎片的坑",
+              "detail": "图上 E 连着 H3001，标出碎片所出的后扰坑。旁边绘出的陶鼓器形来自重组，不能据此补画陶鼓原位。"
+            },
+            {
+              "box": [
+                0.713,
+                0.419,
+                0.239,
+                0.343
+              ],
+              "name": "足端的三件器",
+              "detail": "从图中的足骨向下找两个 A 和一个 S，分别是两面鳄皮鼓与一件石磬。保留这个能定位的组合，另记陶鼓位置存疑。"
+            },
+            {
+              "box": [
+                0.005,
+                0.035,
+                0.17,
+                0.671
+              ],
+              "name": "陶鼓的开口",
+              "detail": "左图同时画了器身与从一端看到的轮廓。开口启发作者比较多种奏法。器形图本身缺少在墓内的位置与生前的持器动作。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "waist",
+        "name": "陶寺近身铃",
+        "context": "陶寺 · 晚期",
+        "fig": {
+          "p": 112,
+          "box": [
+            0.534,
+            0.195,
+            0.286,
+            0.231
+          ],
+          "caption": "图 32 右部｜M3296 铜铃的器形与墓内位置。红色 B 在骨盆下方。",
+          "spots": [
+            {
+              "box": [
+                0.714,
+                0.293,
+                0.24,
+                0.454
+              ],
+              "name": "骨盆下方的铃",
+              "detail": "红色 B 标记铜铃的位置。先识别盆骨，再比对铃与身体的距离。这个图可判读埋葬时的相邻关系，佩戴或演奏属于后续解释。"
+            },
+            {
+              "box": [
+                0.045,
+                0.131,
+                0.457,
+                0.746
+              ],
+              "name": "铃顶的孔",
+              "detail": "最上方小图显示铃顶的不规则孔。下方两图可帮助想象中空形体，报告未见铃舌，不能直接知道孔里固定过什么。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dotaku",
+        "name": "松帆铜铎",
+        "context": "淡路岛 · 弥生",
+        "fig": {
+          "p": 139,
+          "box": [
+            0.261,
+            0.269,
+            0.441,
+            0.493
+          ],
+          "caption": "图 42｜松帆铜铎与铃舌。左下角图标出器号，5 号只存碎片（南淡路市，2020，卷首图）。",
+          "spots": [
+            {
+              "box": [
+                0.1,
+                0.029,
+                0.883,
+                0.662
+              ],
+              "name": "同类铎的外形",
+              "detail": "对照几件铎的环纽、轮廓和纹样。相似外形只是线索。确认同模需对照重复铸痕和模具裂纹，照片大小也不能替代实测。"
+            },
+            {
+              "box": [
+                0.408,
+                0.576,
+                0.431,
+                0.222
+              ],
+              "name": "铜铃舌",
+              "detail": "留意前方成排的长形构件。它们与部分残绳为发声机制提供线索。铃舌位置是整理后的图像，无从直接确定多铎怎样共同奏响。"
+            },
+            {
+              "box": [
+                0.016,
+                0.689,
+                0.36,
+                0.293
+              ],
+              "name": "整理图里的器号",
+              "detail": "左下线图给照片中的器物编号。可找到碎片标记 5。图上的相邻关系来自整理后的摆放，原埋藏套合关系另见图 36 与表 6。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "zither",
+        "name": "带箱木筝",
+        "context": "青谷上寺地 · 弥生",
+        "fig": {
+          "p": 183,
+          "box": [
+            0.138,
+            0.226,
+            0.722,
+            0.399
+          ],
+          "caption": "图 62｜青谷上寺地保存完整的 D 型木筝零件，含面板、底板及四片侧板（鸟取县，2002，图版 72）。",
+          "spots": [
+            {
+              "box": [
+                0.063,
+                0.107,
+                0.667,
+                0.613
+              ],
+              "name": "拆开的共鸣箱",
+              "detail": "看底板、已立起的两片侧板和旁边拆出的零件。完整个案可以帮助辨认其他地方残件上的固定孔。箱体仍无法告诉我们演出有多少听者。"
+            },
+            {
+              "box": [
+                0.324,
+                0.346,
+                0.634,
+                0.577
+              ],
+              "name": "面板与缺弦",
+              "detail": "留意前方长面板一端的突部和板面开孔。图中是保存的木件，弦没有留存。用哪种纤维、如何系弦，需要另外的材料。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "haniwa",
+        "name": "奏筝陶俑",
+        "thumbnail": [
+          0.034,
+          0.389,
+          0.206,
+          0.341
+        ],
+        "context": "日本 · 古坟",
+        "fig": {
+          "p": 194,
+          "box": [
+            0.118,
+            0.121,
+            0.765,
+            0.611
+          ],
+          "caption": "图 68｜奏筝埴轮与陶制筝模型（据宫崎，1993）。图下列有各件出处，部分标为传世。",
+          "spots": [
+            {
+              "box": [
+                0.774,
+                0.017,
+                0.208,
+                0.365
+              ],
+              "name": "膝上的筝",
+              "detail": "右上陶俑双臂伸向膝上横置的筝。再看同排其他人如何安放腿与手，可检验坐姿也有变化。图中没有共同可定位的观者。"
+            },
+            {
+              "box": [
+                0.528,
+                0.38,
+                0.236,
+                0.355
+              ],
+              "name": "肩旁的弦乐器",
+              "detail": "第二排第三格是奈良 Aramaki 古坟的残俑。作者据肩旁所持物推为小型弦乐器。比较它和右上陶俑的器物位置，可辨认图像给出的两种持器姿势。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "act3_hardKnots": {
+    "arguments": [
+      {
+        "id": "zither",
+        "title": "筝声传得更远，听众就多了吗？",
+        "graph": {
+          "boundary": "最早的跳步是把可听范围当成实际到场人数。还要分别估算听众和奏者。即使有专门的奏者或能组织大活动的人，也要再查奏者的常业、指令能否越过本聚落，以及这种权力何时形成。",
+          "challenges": [
+            {
+              "id": "qa",
+              "label": "侧饰给谁看",
+              "refs": [
+                "182.6",
+                "182.7",
+                "196.3",
+                "196.4"
+              ],
+              "target": "rb",
+              "test": "假想用有独立证据的持筝姿态复原侧饰朝向。若纹样演奏时朝外且在相应距离仍可辨，观看的读法更可行。若大多被遮挡、只在陈列时可见，就该撤下这一理由。可见性只检验这一推法的一个前提。",
+              "why": "声响突出和纹样可见未必发生在同一情境。侧板纹样也可能供手持者近赏，或只在仪式陈列时显露。即使有增音，后两种情形也会削弱由侧饰推到演奏时有人观看的理由。"
+            },
+            {
+              "id": "qb",
+              "label": "墓主是否亲奏",
+              "refs": [
+                "120.3",
+                "120.8",
+                "120.9",
+                "120.10",
+                "121.1"
+              ],
+              "target": "cc",
+              "test": "先对照作者讨论的单鼓贴近原置骨处的墓，她据此推测墓主可能是奏者。假想新见同类葬仪图像。若墓主面对另列奏者，听赏说增强。若能辨认墓主亲奏，就保留他作为合奏者的解释。",
+              "why": "器组需多人同时演奏，墓主也可能只奏其中一件。足端成组摆放也可表现占有，或由大件器物的摆放条件所致。"
+            },
+            {
+              "id": "qc",
+              "label": "人物还是象征",
+              "refs": [
+                "193.2",
+                "193.5",
+                "210.2",
+                "210.3"
+              ],
+              "target": "rd",
+              "test": "假想有多场本地仪式记录与俑像相互印证。若承担特定职责者交接后仍负责奏筝，固定的分工解释增强。若侍从和精英经常交换奏者与听者，分工应限于个别场合。专职仍需另查给养和日常劳动。",
+              "why": "乐俑可能沿用其他地方的造型来表现一场理想葬礼。假如造型与当地实践无关，就难用它为当地真实的奏乐角色提供独立证据。"
+            },
+            {
+              "id": "qd",
+              "label": "出土集中在哪里",
+              "target": "rh",
+              "why": "深入发掘会增加找到小型木构件的机会，交换也会集中未必在现场演奏的乐器。即使聚落面积较大，这两种情形都会削弱从出土地推断集会的说法。",
+              "test": "假想用相近的木器保存和回收条件比较中心与周边。若中心优势消失，或筝多在储存和交换情境中出现，大集会解释变弱。若中心有成组器物和独立的多人活动遗迹，场合解释更强，仍待查它们是否用于同一次活动。",
+              "refs": [
+                "182.5",
+                "186.1",
+                "186.2"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "detail": "作者从近处可奏的绳文小筝和古坟筝的平均尺寸推想场合逐渐扩大。开阔的场地或突出某个声部也可需要增音。就算观演人数比上升，听众总数也可以持平。",
+              "id": "ca",
+              "kind": "研读推论",
+              "label": "听众未必增多",
+              "refs": []
+            },
+            {
+              "detail": "作者合看共鸣箱、侧板纹饰和筝的平均尺寸，推测到中期弥生后段，已有特定人演奏、旁人既听又看的场合。这种安排还须有社会关系容许一人或数人突出。",
+              "id": "cb",
+              "kind": "作者解释",
+              "label": "有人奏，有人看",
+              "refs": [
+                "196.3",
+                "196.4",
+                "210.1"
+              ]
+            },
+            {
+              "detail": "作者结合器组操作和墓中摆位，推测陶寺早期的葬仪设想死后可供墓主听赏，或由墓主作主的演出。M3002 留存的下半身提示墓主朝向，视线仍是重建。",
+              "id": "cc",
+              "kind": "作者解释",
+              "label": "墓主或为听者",
+              "refs": [
+                "120.1",
+                "120.7",
+                "120.8",
+                "120.9"
+              ]
+            },
+            {
+              "detail": "一场活动或一座墓葬所见的演奏角色，可以提示怎样分工。要判定奏者是否以演奏为常业，还需能识别长期职责和生计的依据。",
+              "id": "cd",
+              "kind": "研读推论",
+              "label": "谁奏与是否专职",
+              "refs": []
+            },
+            {
+              "detail": "较晚的弥生筝多见于中心聚落，作者推测当地可能有大型集会，古坟筝又集中见于交通枢纽。两种迹象都可供研究组织活动，要判断权力何时集中，以及演奏在其中起什么作用，需要各自的证据。",
+              "id": "ce",
+              "kind": "研读推论",
+              "label": "集权和成因须另证",
+              "refs": []
+            },
+            {
+              "detail": "陶寺墓葬的线索是墓主与器组的位置，弥生筝的线索是让演者的声音和器物更醒目。两案共同帮助解释观演双方如何开始分开，两案的读法都无需先假定听众总数增加。",
+              "id": "cf",
+              "kind": "研读推论",
+              "label": "两地怎样分开观演",
+              "refs": []
+            },
+            {
+              "detail": "全书把观演双方在空间上初步分开与后来分工制度化分作两步。作者把日本的制度化置于通行的国家形成期之前。听众总数、奏者是否以此为常业、权力是否集中及其成因需要分别检验。",
+              "id": "cg",
+              "kind": "研读推论",
+              "label": "从观演分开到制度",
+              "refs": []
+            },
+            {
+              "id": "ch",
+              "label": "中心可能有大集会",
+              "kind": "作者解释",
+              "detail": "作者从一些较晚弥生筝出土地的规模、中心位置和持续占用，推测筝可能在大型公共集会上奏响。她也提醒大型遗址受发掘偏重。",
+              "refs": [
+                "186.1",
+                "186.2"
+              ]
+            }
+          ],
+          "field": {
+            "title": "从器物到人，再到权力",
+            "form": "对照",
+            "columns": [
+              "陶寺早期墓葬",
+              "绳文与弥生的筝",
+              "较晚弥生筝的聚落",
+              "古坟与全篇对照"
+            ],
+            "rows": [
+              "器物怎样留下",
+              "谁参与，谁观看",
+              "谁有权组织"
+            ],
+            "note": "并排看墓中摆位与筝的构造如何指向不同的观演关系。再沿各列看，能讨论场合的材料还能否用来谈角色和权力。列是证据的语境，陶寺与日本各自有时间线。空格表示本次取材留有缺口。"
+          },
+          "lead": "作者从尺寸推测场面渐大。即使如此，听众也未必增加。两地材料可说明观演怎样分开，奏者是否专职、权力何处集中及其成因仍须分别核查。",
+          "next": "弥生人采用一体式共鸣箱后，筝声可能传到更远，也可能更易从同场声部中听出。若能独立估计人数和场地大小，辨认同奏声部，就可查选用有箱筝更随哪项条件改变。两种用途也可能并存。",
+          "root": "cg",
+          "rules": [
+            {
+              "from": [
+                "sj",
+                "sc"
+              ],
+              "id": "ra",
+              "label": "拆开比值与总数",
+              "to": "ca",
+              "warrant": "先用尺寸变化核清作者怎样推测场合。再用增音需要检验能否反推人数。假想听众始终十二人，奏者从四人变两人，每位奏者对应的听众由三人增到六人。比值翻倍时，听众仍是十二人。"
+            },
+            {
+              "from": [
+                "sa",
+                "sb"
+              ],
+              "id": "rb",
+              "label": "合看声响与外观",
+              "to": "cb",
+              "warrant": "一体式共鸣箱和尺寸变化若有助于突出筝声，侧饰又能在奏时被旁人看见，声响与视觉才共同支持作者对指定奏者和观众的解释。还要有容许这些声音突出的安排。完整筝和鹿纹侧板属于不同遗物，各自提供线索。"
+            },
+            {
+              "from": [
+                "sg",
+                "sh"
+              ],
+              "id": "rc",
+              "label": "合看人手与摆位",
+              "to": "cc",
+              "warrant": "器组全奏的操作条件让墓主一人包办显得困难。还需看墓主和器组的位置，并假定随葬有意表现一种表演安排，才可设想演出供他听赏或由他作主。他仍可能奏其中一件。"
+            },
+            {
+              "from": [
+                "sf"
+              ],
+              "id": "rd",
+              "label": "俑呈现角色",
+              "to": "cd",
+              "warrant": "如果古坟俑反映当地实际表演，精英墓中的奏筝形象可以提示何种人曾在仪式中奏乐。图像所见的一项活动没有交代他们平时的职责和生计。"
+            },
+            {
+              "from": [
+                "ch",
+                "se",
+                "sk"
+              ],
+              "id": "re",
+              "label": "区分集中与成因",
+              "to": "ce",
+              "warrant": "公共集会可由地方自行组织，交通枢纽也可因交换而聚集器物。即使合奏反映领袖的协调能力，尚需管辖范围的证据，才能推到集权。还要比较时间与组织过程，才可判断是旧有权力组织了演奏，还是演奏促成了权力变化。"
+            },
+            {
+              "from": [
+                "ca",
+                "cb",
+                "cc"
+              ],
+              "id": "rf",
+              "label": "对读两种观演线索",
+              "to": "cf",
+              "warrant": "陶寺的摆位解释指向假想的观演角色，弥生的器物解释指向声响和视觉的安排。合起来显示一种相似变化能从不同材料发问。增音还有其他用途，所以这两条线索可以在听众数不明时成立。"
+            },
+            {
+              "from": [
+                "cf",
+                "cd",
+                "ce",
+                "si"
+              ],
+              "id": "rg",
+              "label": "将两步放回全书",
+              "to": "cg",
+              "warrant": "用两章对读核查最初的空间分离，再看总论指出日本的制度化早于通行的国家形成期。不同材料能辨认的职责、职业、权力范围和成因各异，不能用场面规模一并判断。"
+            },
+            {
+              "id": "rh",
+              "label": "聚落提供场合线索",
+              "from": [
+                "sd"
+              ],
+              "to": "ch",
+              "warrant": "大型中心聚落若确有更多容纳集会的场合，而且出土差异并非主要由回收机会造成，出土筝的地方特征可以支持大型集会的推测。"
+            },
+            {
+              "id": "rdgrave",
+              "label": "操作提示分工",
+              "from": [
+                "sh"
+              ],
+              "to": "cd",
+              "warrant": "器组的操作条件可支持一次合奏需要怎样分配演奏工作。熟练与协作可以出现在季节性活动中。只有人数和操作难度，无法判断这些人平时从事什么。"
+            }
+          ],
+          "sources": [
+            {
+              "detail": "中期弥生中段的 D 型残器可凭孔眼等推定一体式共鸣箱。到了中期后段，青谷上寺地有带箱的完整实例。",
+              "id": "sa",
+              "kind": "材料",
+              "label": "一体式共鸣箱",
+              "refs": [
+                "182.3",
+                "182.4",
+                "182.5"
+              ],
+              "x": 1,
+              "y": 0
+            },
+            {
+              "detail": "青谷上寺地另出带鹿纹的侧板，其他弥生遗址也有疑似筝构件的侧饰。作者指出同期筝平均尺寸增大。鹿纹板与完整筝是独立遗物，图案给谁看仍待检验。",
+              "id": "sb",
+              "kind": "材料",
+              "label": "侧饰与尺寸",
+              "refs": [
+                "182.6",
+                "182.7",
+                "196.3"
+              ],
+              "x": 1,
+              "y": 0
+            },
+            {
+              "detail": "作者指出，观众相对奏者越多、场地越大越开阔，或某个声音越需要被听清，增音就越有必要。本段未提供分别估计听众和奏者人数的记录。",
+              "id": "sc",
+              "kind": "作者解释",
+              "label": "什么场合需要增音",
+              "refs": [
+                "195.9",
+                "196.1"
+              ],
+              "x": 1,
+              "y": 1
+            },
+            {
+              "detail": "较晚的弥生筝出土地往往是大型中心聚落。作者说这些地方可能有大型集会，也更常被深入发掘。她把带箱的大型筝视为可讨论当地分层的一项线索。",
+              "id": "sd",
+              "kind": "作者解释",
+              "label": "大聚落更易见",
+              "refs": [
+                "186.1",
+                "186.2",
+                "186.3"
+              ],
+              "x": 2,
+              "y": 0
+            },
+            {
+              "detail": "古坟时代的筝集中见于琵琶湖、大阪等交通枢纽。作者把古坟分层加快与集权时间分开。地方仍自主、中央组织到七世纪才成形，是她转述的一种意见。",
+              "id": "se",
+              "kind": "作者解释",
+              "label": "器物集中与政权年代",
+              "refs": [
+                "187.1",
+                "187.2",
+                "187.3",
+                "187.5"
+              ],
+              "x": 3,
+              "y": 2
+            },
+            {
+              "detail": "古坟晚期精英墓葬有奏筝俑和筝模型。学者通常把人形俑理解为负责丧仪、日常侍奉精英的人员。作者提醒这些形象经过理想化，须配合别的证据解释。",
+              "id": "sf",
+              "kind": "作者解释",
+              "label": "俑呈现谁在奏筝",
+              "refs": [
+                "192.2",
+                "193.1",
+                "193.2",
+                "193.5"
+              ],
+              "x": 3,
+              "y": 1
+            },
+            {
+              "detail": "陶寺早期 M3002 墓主的腿足尚存。图上两面鼍皮鼓的遗迹与一件石磬位于足端，论文记其中一面保存较差、未从墓中收取。陶鼓 M3002:53 从扰坑 H3001 出土，原位难定。",
+              "id": "sg",
+              "kind": "材料",
+              "label": "墓主足端的鼓磬",
+              "refs": [
+                "109.1",
+                "109.4",
+                "110.2",
+                "110.5",
+                "110.6"
+              ],
+              "x": 0,
+              "y": 0
+            },
+            {
+              "detail": "作者据石磬须悬挂、鼓可能夹在腿间敲奏，估计全组同时演奏至少要两名熟练奏者，多半三名以上。几座墓的器组靠近墓室右下角，她认为摆位似有用意。",
+              "id": "sh",
+              "kind": "作者解释",
+              "label": "合奏人手与摆位",
+              "refs": [
+                "120.6",
+                "120.7",
+                "120.8"
+              ],
+              "x": 0,
+              "y": 1
+            },
+            {
+              "detail": "作者把陶寺和中期弥生后段视作观演初步分开，在古坟奏筝俑中读出精英观众与专业仪式人员、乐师的分工已制度化。她将日本的制度化置于通行的国家形成期之前，明晰的中国材料在国家形成之后。",
+              "id": "si",
+              "kind": "作者解释",
+              "label": "分开如何成了制度",
+              "refs": [
+                "210.1",
+                "210.2",
+                "210.3",
+                "210.5"
+              ],
+              "x": 3,
+              "y": 1
+            },
+            {
+              "detail": "现有绳文单板筝未见一体式共鸣箱，演奏时可能临时加装。作者认为绳文小筝适合近处奏乐，并据古坟时代筝的平均尺寸持续增大，推测表演规模渐增。",
+              "id": "sj",
+              "kind": "作者解释",
+              "label": "由尺寸推场面",
+              "refs": [
+                "177.1",
+                "177.2",
+                "195.7",
+                "196.5"
+              ],
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "sk",
+              "label": "合奏可表现协调",
+              "kind": "作者解释",
+              "detail": "作者指出弥生及古坟时期既有带箱的 D 型筝，也有无箱的 C 型。她由类型的并存提出，合奏有可能表现领袖协调乐器和人的能力。共同出土还需另证曾同场演奏。",
+              "refs": [
+                "196.6",
+                "196.7",
+                "196.8",
+                "196.9"
+              ],
+              "x": 2,
+              "y": 2
+            }
+          ],
+          "title": "筝声传得更远，听众就多了吗？"
+        },
+        "version": "c8e88ac25133a794f032",
+        "refs": {
+          "182.3": {
+            "p": 182,
+            "q": "Type D zithers that show signs of having been built with integral resonators first appear in western Japan during the middle part of the Middle Yayoi (at Minamikata Saiseikai in Okayama, Koma in Ōsaka, Yōka in Ishikawa, Kakue in Shizuoka), but many of these objects are not well preserved, and the",
+            "section": "ch05-s05"
+          },
+          "182.4": {
+            "p": 182,
+            "q": "resonator boxes themselves have not remained. These fragmented Type D zithers are typically identified by, in addition to the presence of pegs, holes in the main body that would have facilitated the attachment of an integral resonator; sometimes fragments of the fibrous fastener also remain.",
+            "section": "ch05-s05"
+          },
+          "182.5": {
+            "p": 182,
+            "q": "The earliest and one of the only sites at which a complete zither with resonator intact was excavated is Aoyakamijichi in Tottori, a major trade hub of the period. The object is from the Late Middle Yayoi (Tottoriken 2002; fig.",
+            "section": "ch05-s05"
+          },
+          "182.6": {
+            "p": 182,
+            "q": "62) and comprises six parts: the top panel, bottom panel, and four side pieces. Several probable zithers or zither parts were excavated at this site, alongside a separate side panel decorated with a deer motif, which might also be the first zither with figural ornamentation excavated in Japan.",
+            "section": "ch05-s05"
+          },
+          "182.7": {
+            "p": 182,
+            "q": "Other Yayoi sites at which probable zither components with figural motifs have been found include Moto'oka・Kuwabara and Jōkansu, both in Fukuoka. Motifs on zithers from these sites are always found on the side panels, the significance of which I discuss further in the “Conclusions” (fig. 63).",
+            "section": "ch05-s05"
+          },
+          "196.3": {
+            "p": 196,
+            "q": "building of large structures occurring throughout the Yayoi universe. The development of zithers with integral resonators and figural decoration on side panels, as well as a general increase in average size, indicates a shift towards a type of music made with a designated *performer* and an",
+            "section": "ch05-s07"
+          },
+          "195.9": {
+            "p": 195,
+            "q": "necessary in public performance, should not be considered prerequisites to an object’s ability to function as a musical instrument. However, it stands to",
+            "section": "ch05-s07"
+          },
+          "196.1": {
+            "p": 196,
+            "q": "reason that amplification and volume become more necessary the higher the ratio of audience members to performers, the larger and more open the venue, the more important a particular voice or intended musical message be heard.",
+            "section": "ch05-s07"
+          },
+          "186.1": {
+            "p": 186,
+            "q": "Sites at which later Yayoi zithers are recovered, such as Aoyakamijichi*,* tend to be large, central settlements with strategic, topographical advantages, places that served as nodes for broader social networks (Mizoguchi 2010).",
+            "section": "ch05-s06"
+          },
+          "186.2": {
+            "p": 186,
+            "q": "While such large sites also tend to be more heavily and carefully excavated, perhaps creating some bias in the record, the size, centrality, and long occupation periods of these settlements may be an indication that zithers were played at major communal gatherings.",
+            "section": "ch05-s06"
+          },
+          "186.3": {
+            "p": 186,
+            "q": "Or, if musical instruments themselves may be interpreted as signs of social complexity, the presence of large instruments with resonators (Types D and E) may be considered yet another indication of social stratification at the sites from which they have been excavated.",
+            "section": "ch05-s06"
+          },
+          "187.1": {
+            "p": 187,
+            "q": "cylindrical and abstracted through the Early Kofun and then, by the Middle Kofun, representative of weapons, buildings, animals, people, and other objects, were arranged on and around tombs. Whether or not state-level society developed during this period remains a topic of debate.",
+            "section": "ch05-s06"
+          },
+          "187.2": {
+            "p": 187,
+            "q": "Some hold that local independence remained and centralized political organization did not cohere until the 7<sup>th</sup> century (for example, Sasaki 2004), but it is clear that the Kofun period was characterized by an acceleration and instantiation of social stratification, even into the",
+            "section": "ch05-s06"
+          },
+          "187.3": {
+            "p": 187,
+            "q": "landscape itself. ## Kofun zithers Many aspects of Yayoi ritual culture, such as dōtaku bells, are no longer found in Kofun contexts.",
+            "section": "ch05-s06"
+          },
+          "187.5": {
+            "p": 187,
+            "q": "Yayoi zithers are found in sites along the coast or in Kyūshū, but during the Kofun period, distribution clusters tightly around major transportation hubs of Lake Biwa and in Ōsaka (fig. 64).",
+            "section": "ch05-s06"
+          },
+          "192.2": {
+            "p": 192,
+            "q": "3, 147) Another important distinction between Yayoi and Kofun zither culture, signaling the self- conscious ritualization of the zither during the latter period, is the Late Kofun innovation of *haniwa* (clay figurine) zither models, found in Kofun as part of the most elite mortuary",
+            "section": "ch05-s06"
+          },
+          "193.1": {
+            "p": 193,
+            "q": "assemblages (fig. 68).48 These models represent both zither musicians with their instruments and clay zithers themselves.",
+            "section": "ch05-s06"
+          },
+          "193.2": {
+            "p": 193,
+            "q": "*Haniwa* representing human beings are an average of about a meter high and classically interpreted as specialists who conducted mortuary rituals and directly served the elite in daily contexts as well (Mizuno 1974), wearing rich dress with jewelry and hats with other accoutrements indicative of",
+            "section": "ch05-s06"
+          },
+          "193.5": {
+            "p": 193,
+            "q": "Of course, abstracted, idealized interpretations should not be taken as literal representations of human action as it occurred in life, but the existence of *haniwa* zithers and zither musicians may provide at least some preliminary clues as to a range of possibilities regarding physical posture,",
+            "section": "ch05-s06"
+          },
+          "109.1": {
+            "p": 109,
+            "q": "M3002: Alligator-skin drums (2), earthenware drum (1), stone chime (1) (fig. 30) **Figure 30: Taosi M3002** M3002 was the earliest excavated of all the Taosi “royal” tombs, discovered in the winter of 1979.",
+            "section": "ch03-s06"
+          },
+          "109.4": {
+            "p": 109,
+            "q": "wide, and covered in a large quantity of cinnabar. The legs and feet of the occupant were preserved in extended supine position, a male",
+            "section": "ch03-s06"
+          },
+          "110.2": {
+            "p": 110,
+            "q": "and the complete Taosi trio: a pair of alligator-skin drums, one earthenware drum, and one stone chime. The two alligator-skin drums and stone chime were located near one another below the feet of the occupant (figs. 30, 31).",
+            "section": "ch03-s06"
+          },
+          "110.5": {
+            "p": 110,
+            "q": "M3002: 28, which was less well preserved and not recovered from the tomb, was 52-44 cm. in diameter. Fourteen small, black cones were inside the frame (Zhongguo, Shanxisheng, and Linfenshi 2015c, 637).",
+            "section": "ch03-s06"
+          },
+          "110.6": {
+            "p": 110,
+            "q": "Although the earthenware drum (M3002: 53) was excavated in fragments from H3001 and its original position is difficult to know, enough pieces remained for it to be reconstructed. Made of relatively low-fired, brown and brown-red pottery, the long and narrow drum is 84.14 cm.",
+            "section": "ch03-s06"
+          },
+          "120.6": {
+            "p": 120,
+            "q": "The Taosi stone chimes no doubt required a stationary suspension system, and the size and form of the earthenware and alligator-skin drums strongly suggest that they were held or balanced between several players’ legs, played with the hands while seated or at least relatively still.",
+            "section": "ch03-s08"
+          },
+          "120.7": {
+            "p": 120,
+            "q": "I estimate that at least two but probably three or more skilled percussionists would have been required to manage the Taosi trio ensemble at a given time.",
+            "section": "ch03-s08"
+          },
+          "120.8": {
+            "p": 120,
+            "q": "Moreover, the relatively consistent placement of musical instruments towards the bottom right corner of the tomb chamber (as visible in M3073, M3016, M3015, and M3002) appears purposeful.",
+            "section": "ch03-s08"
+          },
+          "210.1": {
+            "p": 210,
+            "q": "performance to management. The Early to Middle Bronze Age – specifically the Taosi period in China, and the Late Middle Yayoi in Japan – is therefore the most appropriate point I see to mark the beginnings of a new, spectacle-oriented engagement with music in East Asia.",
+            "section": "ch06-s01"
+          },
+          "210.2": {
+            "p": 210,
+            "q": "This incipient spatial separation between performer and audience is a development that becomes institutionalized in the subsequent “Performer-Audience” phase, which I address to some extent in discussion of Kofun period *haniwa* zither players (Chapter 5).",
+            "section": "ch06-s01"
+          },
+          "210.3": {
+            "p": 210,
+            "q": "This phase is characterized by the clear emergence of divisions between an elite audience and professional, ritual specialists and musicians, as evident in *haniwa* figural depictions in Japan.",
+            "section": "ch06-s01"
+          },
+          "210.5": {
+            "p": 210,
+            "q": "Interestingly, in Japan this transition occurs during the Kofun, *before* the period during which most archaeologists have come to agree that state-level society begins; in China, we only have clear evidence of such developments (at Anyang, ca. 1250 BC) well after the establishment the state.",
+            "section": "ch06-s01"
+          },
+          "177.1": {
+            "p": 177,
+            "q": "For the purposes of the present analysis, the most important distinction between Jōmon proto-zithers and later zithers from the Middle to Late Yayoi forward is the absence of any integral resonator or resonance chamber.",
+            "section": "ch05-s04"
+          },
+          "177.2": {
+            "p": 177,
+            "q": "It is necessary to concede that temporary resonators absent from the archaeological record could have been affixed to the bottom of single-board instruments when played.",
+            "section": "ch05-s04"
+          },
+          "195.7": {
+            "p": 195,
+            "q": "The small, quiet, easily portable instruments of the Jōmon would have been suitable for the musical needs of groups where music was played in close quarters.",
+            "section": "ch05-s07"
+          },
+          "196.5": {
+            "p": 196,
+            "q": "The fact that zithers only continued to become larger, on average, throughout the Kofun period would additionally imply gradual increase in scale of performance over time.",
+            "section": "ch05-s07"
+          },
+          "196.6": {
+            "p": 196,
+            "q": "The fact that not *all* instruments from the Late Middle Yayoi and thereafter include resonators, however, also demonstrates that the music of complexifying societies is characterized by another important factor: the coordination of diverse elements.",
+            "section": "ch05-s07"
+          },
+          "196.7": {
+            "p": 196,
+            "q": "After the Yayoi period, it is not uncommon to find more than one type of instrument from the same period at the same site.",
+            "section": "ch05-s07"
+          },
+          "196.8": {
+            "p": 196,
+            "q": "The fact that multiple, distinct types of stringed instruments, especially Type D zithers with resonators and Type C *zhu* type zithers without, were used during the Yayoi and continued to be used throughout the Kofun may be related not only to the music, but also to the metaphorical value of",
+            "section": "ch05-s07"
+          },
+          "196.9": {
+            "p": 196,
+            "q": "ensemble performance – which can reflect a leader’s ability to coordinate multiple types of instruments and, therein, people. While it is difficult to know what functions and associations various types of stringed instruments might have held in the minds of the Yayoi and the Kofun",
+            "section": "ch05-s07"
+          },
+          "196.4": {
+            "p": 196,
+            "q": "*audience* the members of whom both listened and watched, also necessitating a social structure in which one or several voices might be allowed to rise above the rest.",
+            "section": "ch05-s07"
+          },
+          "120.1": {
+            "p": 120,
+            "q": "This is a narrative with very broad temporal scope and must be interpreted cautiously, but I believe that the contents and structure of tombs of the early phase cemetery of Taosi hint that the afterlife may have been a venue for postmortem musical performance as early as ca.",
+            "section": "ch03-s08"
+          },
+          "120.9": {
+            "p": 120,
+            "q": "The instruments remain within the “sightline” of the deceased (suggested by the position of the remaining lower half of the occupant ofM3002), positioning the occupant as either audience or master of the performance.",
+            "section": "ch03-s08"
+          },
+          "120.3": {
+            "p": 120,
+            "q": "Although we often interpret the contents of mortuary assemblages as personal property, and the occupants of M3072, M3073, M3016, M3015, and M3002 may have in some sense “owned” the instrument sets in their assemblages, it is doubtful that they were responsible for playing them.",
+            "section": "ch03-s08"
+          },
+          "120.10": {
+            "p": 120,
+            "q": "In contrast, M3032, which contains a single earthenware drum and jade tablet, may represent the tomb of a musician, as the instrument was",
+            "section": "ch03-s08"
+          },
+          "121.1": {
+            "p": 121,
+            "q": "located directly adjacent to where the bones of the owner originally were placed as a secondary burial.",
+            "section": "ch03-s08"
+          },
+          "193.3": {
+            "p": 193,
+            "q": "their professions. Over 30 *haniwa* zithers, zither playing *haniwa* figurines, and fragments thereof have been discovered, far more than any other musical instrument represented in *haniwa* form (Miyazaki 1993).",
+            "section": "ch05-s06"
+          },
+          "121.2": {
+            "p": 121,
+            "q": "In Chapter 4, I will discuss how increase in instrument size alone can be indicative of a physical distancing between performer and audience; in the case of Taosi, this distancing is visible in the structure of the assemblage itself.",
+            "section": "ch03-s08"
+          }
+        },
+        "figures": [
+          {
+            "p": 109,
+            "box": [
+              0.165,
+              0.14,
+              0.677,
+              0.411
+            ],
+            "caption": "图 30｜M3002 器物图与发掘平面。右图 A 为鳄皮鼓，S 为石磬，E 标示发现陶鼓碎片的后扰坑 H3001。",
+            "spots": [
+              {
+                "box": [
+                  0.578,
+                  0.058,
+                  0.246,
+                  0.399
+                ],
+                "name": "陶鼓碎片的坑",
+                "detail": "图上 E 连着 H3001，标出碎片所出的后扰坑。旁边绘出的陶鼓器形来自重组，不能据此补画陶鼓原位。"
+              },
+              {
+                "box": [
+                  0.713,
+                  0.419,
+                  0.239,
+                  0.343
+                ],
+                "name": "足端的三件器",
+                "detail": "从图中的足骨向下找两个 A 和一个 S，分别是两面鳄皮鼓与一件石磬。保留这个能定位的组合，另记陶鼓位置存疑。"
+              },
+              {
+                "box": [
+                  0.005,
+                  0.035,
+                  0.17,
+                  0.671
+                ],
+                "name": "陶鼓的开口",
+                "detail": "左图同时画了器身与从一端看到的轮廓。开口启发作者比较多种奏法。器形图本身缺少在墓内的位置与生前的持器动作。"
+              }
+            ]
+          }
+        ],
+        "illustration": null,
+        "sensitivity": {
+          "root": "cg",
+          "claimIds": [
+            "ca",
+            "cb",
+            "cc",
+            "cd",
+            "ce",
+            "cf",
+            "cg",
+            "ch"
+          ],
+          "claimLabels": {
+            "ca": "听众未必增多",
+            "cb": "有人奏，有人看",
+            "cc": "墓主或为听者",
+            "cd": "谁奏与是否专职",
+            "ce": "集权和成因须另证",
+            "cf": "两地怎样分开观演",
+            "cg": "从观演分开到制度",
+            "ch": "中心可能有大集会"
+          },
+          "rootSupports": [
+            [
+              "sa",
+              "sb",
+              "sc",
+              "sd",
+              "se",
+              "sg",
+              "sh",
+              "si",
+              "sj",
+              "sk"
+            ]
+          ],
+          "rootCuts": [
+            [
+              "sa"
+            ],
+            [
+              "sb"
+            ],
+            [
+              "sc"
+            ],
+            [
+              "sd"
+            ],
+            [
+              "se"
+            ],
+            [
+              "sg"
+            ],
+            [
+              "sh"
+            ],
+            [
+              "si"
+            ],
+            [
+              "sj"
+            ],
+            [
+              "sk"
+            ]
+          ],
+          "interventions": [
+            {
+              "id": "sa",
+              "label": "一体式共鸣箱",
+              "type": "source",
+              "kind": "材料",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sb",
+              "label": "侧饰与尺寸",
+              "type": "source",
+              "kind": "材料",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sc",
+              "label": "什么场合需要增音",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 0,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ca",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sd",
+              "label": "大聚落更易见",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 0
+              },
+              "brokenClaims": [
+                "ce",
+                "cg",
+                "ch"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "se",
+              "label": "器物集中与政权年代",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ce",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 2,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sf",
+              "label": "俑呈现谁在奏筝",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 2,
+                "cg": 2,
+                "ch": 2
+              },
+              "brokenClaims": [],
+              "contestedClaims": [],
+              "impactCount": 0,
+              "collapsesRoot": false
+            },
+            {
+              "id": "sg",
+              "label": "墓主足端的鼓磬",
+              "type": "source",
+              "kind": "材料",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 0,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cc",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sh",
+              "label": "合奏人手与摆位",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 0,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cc",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "si",
+              "label": "分开如何成了制度",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 2,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 1,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sj",
+              "label": "由尺寸推场面",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 0,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ca",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sk",
+              "label": "合奏可表现协调",
+              "type": "source",
+              "kind": "作者解释",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ce",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 2,
+              "collapsesRoot": true
+            },
+            {
+              "id": "ra",
+              "label": "拆开比值与总数",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 0,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ca",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rb",
+              "label": "合看声响与外观",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rc",
+              "label": "合看人手与摆位",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 0,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cc",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rd",
+              "label": "俑呈现角色",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 2,
+                "cg": 2,
+                "ch": 2
+              },
+              "brokenClaims": [],
+              "contestedClaims": [],
+              "impactCount": 0,
+              "collapsesRoot": false
+            },
+            {
+              "id": "re",
+              "label": "区分集中与成因",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ce",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 2,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rf",
+              "label": "对读两种观演线索",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 2,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rg",
+              "label": "将两步放回全书",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 2,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 1,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rh",
+              "label": "聚落提供场合线索",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 0
+              },
+              "brokenClaims": [
+                "ce",
+                "cg",
+                "ch"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rdgrave",
+              "label": "操作提示分工",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 2,
+                "cg": 2,
+                "ch": 2
+              },
+              "brokenClaims": [],
+              "contestedClaims": [],
+              "impactCount": 0,
+              "collapsesRoot": false
+            }
+          ],
+          "loadBearing": [
+            {
+              "id": "ra",
+              "label": "拆开比值与总数",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 0,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "ca",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rb",
+              "label": "合看声响与外观",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rc",
+              "label": "合看人手与摆位",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 0,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cc",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "rh",
+              "label": "聚落提供场合线索",
+              "type": "rule",
+              "kind": "推法",
+              "states": {
+                "ca": 2,
+                "cb": 2,
+                "cc": 2,
+                "cd": 2,
+                "ce": 0,
+                "cf": 2,
+                "cg": 0,
+                "ch": 0
+              },
+              "brokenClaims": [
+                "ce",
+                "cg",
+                "ch"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sa",
+              "label": "一体式共鸣箱",
+              "type": "source",
+              "kind": "材料",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            },
+            {
+              "id": "sb",
+              "label": "侧饰与尺寸",
+              "type": "source",
+              "kind": "材料",
+              "states": {
+                "ca": 2,
+                "cb": 0,
+                "cc": 2,
+                "cd": 2,
+                "ce": 2,
+                "cf": 0,
+                "cg": 0,
+                "ch": 2
+              },
+              "brokenClaims": [
+                "cb",
+                "cf",
+                "cg"
+              ],
+              "contestedClaims": [],
+              "impactCount": 3,
+              "collapsesRoot": true
+            }
+          ],
+          "claimResilience": [
+            {
+              "id": "ca",
+              "label": "听众未必增多",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sc",
+                "sj"
+              ]
+            },
+            {
+              "id": "cb",
+              "label": "有人奏，有人看",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sa",
+                "sb"
+              ]
+            },
+            {
+              "id": "cc",
+              "label": "墓主或为听者",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sg",
+                "sh"
+              ]
+            },
+            {
+              "id": "cd",
+              "label": "谁奏与是否专职",
+              "supportRouteCount": 2,
+              "minCutSize": 2,
+              "singlePointsOfFailure": []
+            },
+            {
+              "id": "ce",
+              "label": "集权和成因须另证",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sd",
+                "se",
+                "sk"
+              ]
+            },
+            {
+              "id": "cf",
+              "label": "两地怎样分开观演",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sa",
+                "sb",
+                "sc",
+                "sg",
+                "sh",
+                "sj"
+              ]
+            },
+            {
+              "id": "cg",
+              "label": "从观演分开到制度",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sa",
+                "sb",
+                "sc",
+                "sd",
+                "se",
+                "sg",
+                "sh",
+                "si",
+                "sj",
+                "sk"
+              ]
+            },
+            {
+              "id": "ch",
+              "label": "中心可能有大集会",
+              "supportRouteCount": 1,
+              "minCutSize": 1,
+              "singlePointsOfFailure": [
+                "sd"
+              ]
+            }
+          ]
+        },
+        "argdown": "===\ntitle: \"筝声传得更远，听众就多了吗？\"\nsubTitle: \"早期中国和日本的音乐与政治权威\"\nmodel:\n  mode: strict\n===\n\n// 作者从尺寸推测场面渐大。即使如此，听众也未必增加。两地材料可说明观演怎样分开，奏者是否专职、权力何处集中及其成因仍须分别核查。\n\n[sa]: 一体式共鸣箱 — 中期弥生中段的 D 型残器可凭孔眼等推定一体式共鸣箱。到了中期后段，青谷上寺地有带箱的完整实例。 #evidence {\"refs\": [\"182.3\", \"182.4\", \"182.5\"]}\n\n[sb]: 侧饰与尺寸 — 青谷上寺地另出带鹿纹的侧板，其他弥生遗址也有疑似筝构件的侧饰。作者指出同期筝平均尺寸增大。鹿纹板与完整筝是独立遗物，图案给谁看仍待检验。 #evidence {\"refs\": [\"182.6\", \"182.7\", \"196.3\"]}\n\n[sc]: 什么场合需要增音 — 作者指出，观众相对奏者越多、场地越大越开阔，或某个声音越需要被听清，增音就越有必要。本段未提供分别估计听众和奏者人数的记录。 #author-claim {\"refs\": [\"195.9\", \"196.1\"]}\n\n[sd]: 大聚落更易见 — 较晚的弥生筝出土地往往是大型中心聚落。作者说这些地方可能有大型集会，也更常被深入发掘。她把带箱的大型筝视为可讨论当地分层的一项线索。 #author-claim {\"refs\": [\"186.1\", \"186.2\", \"186.3\"]}\n\n[se]: 器物集中与政权年代 — 古坟时代的筝集中见于琵琶湖、大阪等交通枢纽。作者把古坟分层加快与集权时间分开。地方仍自主、中央组织到七世纪才成形，是她转述的一种意见。 #author-claim {\"refs\": [\"187.1\", \"187.2\", \"187.3\", \"187.5\"]}\n\n[sf]: 俑呈现谁在奏筝 — 古坟晚期精英墓葬有奏筝俑和筝模型。学者通常把人形俑理解为负责丧仪、日常侍奉精英的人员。作者提醒这些形象经过理想化，须配合别的证据解释。 #author-claim {\"refs\": [\"192.2\", \"193.1\", \"193.2\", \"193.5\"]}\n\n[sg]: 墓主足端的鼓磬 — 陶寺早期 M3002 墓主的腿足尚存。图上两面鼍皮鼓的遗迹与一件石磬位于足端，论文记其中一面保存较差、未从墓中收取。陶鼓 M3002\\:53 从扰坑 H3001 出土，原位难定。 #evidence {\"refs\": [\"109.1\", \"109.4\", \"110.2\", \"110.5\", \"110.6\"]}\n\n[sh]: 合奏人手与摆位 — 作者据石磬须悬挂、鼓可能夹在腿间敲奏，估计全组同时演奏至少要两名熟练奏者，多半三名以上。几座墓的器组靠近墓室右下角，她认为摆位似有用意。 #author-claim {\"refs\": [\"120.6\", \"120.7\", \"120.8\"]}\n\n[si]: 分开如何成了制度 — 作者把陶寺和中期弥生后段视作观演初步分开，在古坟奏筝俑中读出精英观众与专业仪式人员、乐师的分工已制度化。她将日本的制度化置于通行的国家形成期之前，明晰的中国材料在国家形成之后。 #author-claim {\"refs\": [\"210.1\", \"210.2\", \"210.3\", \"210.5\"]}\n\n[sj]: 由尺寸推场面 — 现有绳文单板筝未见一体式共鸣箱，演奏时可能临时加装。作者认为绳文小筝适合近处奏乐，并据古坟时代筝的平均尺寸持续增大，推测表演规模渐增。 #author-claim {\"refs\": [\"177.1\", \"177.2\", \"195.7\", \"196.5\"]}\n\n[sk]: 合奏可表现协调 — 作者指出弥生及古坟时期既有带箱的 D 型筝，也有无箱的 C 型。她由类型的并存提出，合奏有可能表现领袖协调乐器和人的能力。共同出土还需另证曾同场演奏。 #author-claim {\"refs\": [\"196.6\", \"196.7\", \"196.8\", \"196.9\"]}\n\n[ca]: 听众未必增多 — 作者从近处可奏的绳文小筝和古坟筝的平均尺寸推想场合逐渐扩大。开阔的场地或突出某个声部也可需要增音。就算观演人数比上升，听众总数也可以持平。 #inference\n\n[cb]: 有人奏，有人看 — 作者合看共鸣箱、侧板纹饰和筝的平均尺寸，推测到中期弥生后段，已有特定人演奏、旁人既听又看的场合。这种安排还须有社会关系容许一人或数人突出。 #author-claim {\"refs\": [\"196.3\", \"196.4\", \"210.1\"]}\n\n[cc]: 墓主或为听者 — 作者结合器组操作和墓中摆位，推测陶寺早期的葬仪设想死后可供墓主听赏，或由墓主作主的演出。M3002 留存的下半身提示墓主朝向，视线仍是重建。 #author-claim {\"refs\": [\"120.1\", \"120.7\", \"120.8\", \"120.9\"]}\n\n[cd]: 谁奏与是否专职 — 一场活动或一座墓葬所见的演奏角色，可以提示怎样分工。要判定奏者是否以演奏为常业，还需能识别长期职责和生计的依据。 #inference\n\n[ce]: 集权和成因须另证 — 较晚的弥生筝多见于中心聚落，作者推测当地可能有大型集会，古坟筝又集中见于交通枢纽。两种迹象都可供研究组织活动，要判断权力何时集中，以及演奏在其中起什么作用，需要各自的证据。 #inference\n\n[cf]: 两地怎样分开观演 — 陶寺墓葬的线索是墓主与器组的位置，弥生筝的线索是让演者的声音和器物更醒目。两案共同帮助解释观演双方如何开始分开，两案的读法都无需先假定听众总数增加。 #inference\n\n[cg]: 从观演分开到制度 — 全书把观演双方在空间上初步分开与后来分工制度化分作两步。作者把日本的制度化置于通行的国家形成期之前。听众总数、奏者是否以此为常业、权力是否集中及其成因需要分别检验。 #root\n\n[ch]: 中心可能有大集会 — 作者从一些较晚弥生筝出土地的规模、中心位置和持续占用，推测筝可能在大型公共集会上奏响。她也提醒大型遗址受发掘偏重。 #author-claim {\"refs\": [\"186.1\", \"186.2\"]}\n\n<ra>: 拆开比值与总数\n\n<ra>\n\n(1) [sj]\n(2) [sc]\n-- 先用尺寸变化核清作者怎样推测场合。再用增音需要检验能否反推人数。假想听众始终十二人，奏者从四人变两人，每位奏者对应的听众由三人增到六人。比值翻倍时，听众仍是十二人。 --\n(3) [ca]\n\n<rb>: 合看声响与外观\n\n<rb>\n\n(1) [sa]\n(2) [sb]\n-- 一体式共鸣箱和尺寸变化若有助于突出筝声，侧饰又能在奏时被旁人看见，声响与视觉才共同支持作者对指定奏者和观众的解释。还要有容许这些声音突出的安排。完整筝和鹿纹侧板属于不同遗物，各自提供线索。 --\n(3) [cb]\n\n<rc>: 合看人手与摆位\n\n<rc>\n\n(1) [sg]\n(2) [sh]\n-- 器组全奏的操作条件让墓主一人包办显得困难。还需看墓主和器组的位置，并假定随葬有意表现一种表演安排，才可设想演出供他听赏或由他作主。他仍可能奏其中一件。 --\n(3) [cc]\n\n<rd>: 俑呈现角色\n\n<rd>\n\n(1) [sf]\n-- 如果古坟俑反映当地实际表演，精英墓中的奏筝形象可以提示何种人曾在仪式中奏乐。图像所见的一项活动没有交代他们平时的职责和生计。 --\n(2) [cd]\n\n<re>: 区分集中与成因\n\n<re>\n\n(1) [ch]\n(2) [se]\n(3) [sk]\n-- 公共集会可由地方自行组织，交通枢纽也可因交换而聚集器物。即使合奏反映领袖的协调能力，尚需管辖范围的证据，才能推到集权。还要比较时间与组织过程，才可判断是旧有权力组织了演奏，还是演奏促成了权力变化。 --\n(4) [ce]\n\n<rf>: 对读两种观演线索\n\n<rf>\n\n(1) [ca]\n(2) [cb]\n(3) [cc]\n-- 陶寺的摆位解释指向假想的观演角色，弥生的器物解释指向声响和视觉的安排。合起来显示一种相似变化能从不同材料发问。增音还有其他用途，所以这两条线索可以在听众数不明时成立。 --\n(4) [cf]\n\n<rg>: 将两步放回全书\n\n<rg>\n\n(1) [cf]\n(2) [cd]\n(3) [ce]\n(4) [si]\n-- 用两章对读核查最初的空间分离，再看总论指出日本的制度化早于通行的国家形成期。不同材料能辨认的职责、职业、权力范围和成因各异，不能用场面规模一并判断。 --\n(5) [cg]\n\n<rh>: 聚落提供场合线索\n\n<rh>\n\n(1) [sd]\n-- 大型中心聚落若确有更多容纳集会的场合，而且出土差异并非主要由回收机会造成，出土筝的地方特征可以支持大型集会的推测。 --\n(2) [ch]\n\n<rdgrave>: 操作提示分工\n\n<rdgrave>\n\n(1) [sh]\n-- 器组的操作条件可支持一次合奏需要怎样分配演奏工作。熟练与协作可以出现在季节性活动中。只有人数和操作难度，无法判断这些人平时从事什么。 --\n(2) [cd]\n\n[qa]: 侧饰给谁看 — 声响突出和纹样可见未必发生在同一情境。侧板纹样也可能供手持者近赏，或只在仪式陈列时显露。即使有增音，后两种情形也会削弱由侧饰推到演奏时有人观看的理由。 #challenge {\"refs\": [\"182.6\", \"182.7\", \"196.3\", \"196.4\"]}\n\n[qa]\n  _> <rb>\n\n// 假想用有独立证据的持筝姿态复原侧饰朝向。若纹样演奏时朝外且在相应距离仍可辨，观看的读法更可行。若大多被遮挡、只在陈列时可见，就该撤下这一理由。可见性只检验这一推法的一个前提。\n\n[qb]: 墓主是否亲奏 — 器组需多人同时演奏，墓主也可能只奏其中一件。足端成组摆放也可表现占有，或由大件器物的摆放条件所致。 #challenge {\"refs\": [\"120.3\", \"120.8\", \"120.9\", \"120.10\", \"121.1\"]}\n\n[qb]\n  -> [cc]\n\n// 先对照作者讨论的单鼓贴近原置骨处的墓，她据此推测墓主可能是奏者。假想新见同类葬仪图像。若墓主面对另列奏者，听赏说增强。若能辨认墓主亲奏，就保留他作为合奏者的解释。\n\n[qc]: 人物还是象征 — 乐俑可能沿用其他地方的造型来表现一场理想葬礼。假如造型与当地实践无关，就难用它为当地真实的奏乐角色提供独立证据。 #challenge {\"refs\": [\"193.2\", \"193.5\", \"210.2\", \"210.3\"]}\n\n[qc]\n  _> <rd>\n\n// 假想有多场本地仪式记录与俑像相互印证。若承担特定职责者交接后仍负责奏筝，固定的分工解释增强。若侍从和精英经常交换奏者与听者，分工应限于个别场合。专职仍需另查给养和日常劳动。\n\n[qd]: 出土集中在哪里 — 深入发掘会增加找到小型木构件的机会，交换也会集中未必在现场演奏的乐器。即使聚落面积较大，这两种情形都会削弱从出土地推断集会的说法。 #challenge {\"refs\": [\"182.5\", \"186.1\", \"186.2\"]}\n\n[qd]\n  _> <rh>\n\n// 假想用相近的木器保存和回收条件比较中心与周边。若中心优势消失，或筝多在储存和交换情境中出现，大集会解释变弱。若中心有成组器物和独立的多人活动遗迹，场合解释更强，仍待查它们是否用于同一次活动。\n\n// 最早的跳步是把可听范围当成实际到场人数。还要分别估算听众和奏者。即使有专门的奏者或能组织大活动的人，也要再查奏者的常业、指令能否越过本聚落，以及这种权力何时形成。\n\n// 弥生人采用一体式共鸣箱后，筝声可能传到更远，也可能更易从同场声部中听出。若能独立估计人数和场地大小，辨认同奏声部，就可查选用有箱筝更随哪项条件改变。两种用途也可能并存。\n",
+        "review": "据原版图 30、62、68 及正文复核，页码按 PDF 计。109–110 页的墓图标出两个鼍皮鼓遗迹和石磬，正文另记一鼓未取出，陶鼓来自扰坑。120–121 页的听者或主人是作者从摆位和器组操作推出的角色。177、182–184、195–196 页把临时共鸣、构造变化、声部或场地需要分开。把观演比例与实际出席人数分别推算。192–194 页把一般人形俑的侍奉解释、奏筝图像的理想化以及现实中的长期职业分开，210 页的制度化和专业角色是作者的综合。186–188 页的大聚落、交通枢纽与发掘差异限定器物分布的读法。196 页提出合奏可能表现组织能力，从组织能力到集权及成因需要独立材料。两条职业边界的理由分别来自器组操作与奏筝俑。陶寺和弥生的空间比较仍须两案合看。",
+        "phrases": {
+          "limit": "要判断听众是否随时间增多，还缺能分别估算不同时期同类演出中到场听众和奏者人数的材料。这两段也没有给出筝声实际能传多远的测量结果。",
+          "rows": [
+            {
+              "a": {
+                "gloss": "作者讨论增音的一般条件，认为场地越大、越开阔，就越需要增音。",
+                "quote": "the larger and more open the venue",
+                "ref": "196.1"
+              },
+              "b": {
+                "gloss": "作者指出，整个古坟时代，日本筝的平均尺寸持续增大。",
+                "quote": "zithers only continued to become larger, on average, throughout the Kofun period",
+                "ref": "196.5"
+              },
+              "finding": "两处都说“大”，前一处说的是场地，后一处说的是筝。筝的尺寸变化本身不能证实演出场地也随之扩大。",
+              "name": "什么变大了"
+            },
+            {
+              "a": {
+                "gloss": "作者认为，听众人数与奏者人数之比越高，就越需要增音。",
+                "quote": "the higher the ratio of audience members to performers",
+                "ref": "196.1"
+              },
+              "b": {
+                "gloss": "作者据筝的平均尺寸推测，演出规模随时间逐渐扩大。她没有说明听众和奏者各增加了多少。",
+                "quote": "would additionally imply gradual increase in scale of performance over time",
+                "ref": "196.5"
+              },
+              "finding": "作者把器物尺寸的变化解释为演出规模的变化，并未据此断定人数比上升。即使比例上升，也可能是听众人数持平、奏者减少。",
+              "name": "演出规模与人数比"
+            },
+            {
+              "a": {
+                "gloss": "作者还说，越需要让人听清某个声部或音乐要传达的意思，增音就越有必要。",
+                "quote": "the more important a particular voice or intended musical message be heard",
+                "ref": "196.1"
+              },
+              "b": {
+                "gloss": "这段关于古坟筝尺寸的论述没有说明，演奏时是否需要突出某个声部。",
+                "quote": "",
+                "ref": ""
+              },
+              "finding": "即使场地和人数都不变，突出某个声部也可能需要增音。原文没有判定这是否促使古坟筝变大。",
+              "name": "还有什么理由增音"
+            }
+          ],
+          "sides": [
+            "作者论演出中何时需要增音",
+            "作者据古坟筝尺寸推测演出规模"
+          ],
+          "take": "即使筝声传得更远，也不能把能听见声音的范围换算成实际到场人数。作者推测古坟时代的演出规模渐大，听众总数是否增加仍待查证。",
+          "target": "ca",
+          "title": "古坟筝变大，能否推知听众增多？"
+        },
+        "contrast": {
+          "common": "在假想聚落，同一广场上先后两场演奏留下的记录显示，后一场的筝更大，能听清筝声的最远距离从十步增至二十步，听众与奏者的人数比从三比一升至六比一。",
+          "favors": "a",
+          "names": [
+            "听众增加",
+            "奏者减少"
+          ],
+          "question": "能分清是听众增多还是奏者减少吗？",
+          "reason": "若计数条目可靠，后一场至少有十三名听众，便可排除B 设定的十二人。按六比一计算，听众至少有十八人。A 的二十四人与此相容，但十八名听众、三名奏者也相容。即使首场确如两案所设，听众增加和奏者减少仍可能同时发生。首场人数若未经独立核实，连听众是否增加也无法确定。",
+          "reveal": "再加入一项虚构发现。后一场的计数记录残存一条，记下同一时刻广场东侧有十三名只听不奏的人。只数到广场一侧，够不够排除其中一种过程？",
+          "stages": [
+            {
+              "a": "四人奏，十二人听，都在十步内",
+              "b": "四人奏，十二人听，都在十步内",
+              "name": "首场人数与站位"
+            },
+            {
+              "a": "为让后排听清，换用更大的筝",
+              "b": "为让分散站立的人听清，换用更大的筝",
+              "name": "次场选筝的缘由"
+            },
+            {
+              "a": "四人奏，二十四人听，后排距筝二十步",
+              "b": "两人奏，十二人听，最远者距筝二十步",
+              "name": "次场人数与站位"
+            }
+          ],
+          "target": "ca"
+        },
+        "further": []
+      }
+    ],
+    "probes": []
+  },
+  "act4_labs": {
+    "nativeLab": {
+      "type": "cast",
+      "edge": "scale",
+      "title": "同一件铜铎怎样连向三种不同的关系？",
+      "thread": "materials",
+      "case": "dotaku",
+      "intro": "从松帆 4 号开始。图中高度采用论文表 6 的记录。逐层查看入藏时谁和它套在一起，谁的铎身与它同模，谁的铃舌与它同模。",
+      "insight": "松帆 4 号入藏时套合 3 号，铎身与 2 号同模，铃舌却与 7 号同模。把器物的制作、配件和埋藏分别记下来，才有办法追问哪些关系可能产生于奏乐。原有配件是否在不同铎之间流动，还须查铃舌的磨痕、尺寸与悬挂方式。",
+      "focus": 4,
+      "bells": [
+        {
+          "id": 1,
+          "type": "I-2",
+          "height": 26.7
+        },
+        {
+          "id": 2,
+          "type": "II-1",
+          "height": 22.4
+        },
+        {
+          "id": 3,
+          "type": "II-1",
+          "height": 31.3
+        },
+        {
+          "id": 4,
+          "type": "II-1",
+          "height": 22.5
+        },
+        {
+          "id": 5,
+          "type": "II-1",
+          "height": 23.5,
+          "condition": "以碎片出土"
+        },
+        {
+          "id": 6,
+          "type": "II-1",
+          "height": 32.2
+        },
+        {
+          "id": 7,
+          "type": "II-1",
+          "height": 22.1
+        }
+      ],
+      "layers": [
+        {
+          "id": "nest",
+          "label": "入藏套合",
+          "pairs": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "empty": "无套合记录",
+          "note": "三组套合记的是入藏状态。5 号分开出土。"
+        },
+        {
+          "id": "body",
+          "label": "铎身同模",
+          "pairs": [
+            [
+              2,
+              4
+            ]
+          ],
+          "external": [
+            {
+              "bells": [
+                2,
+                4
+              ],
+              "label": "Keino Nakanomidō 1 号"
+            },
+            {
+              "bells": [
+                3
+              ],
+              "label": "加茂岩仓 27 号"
+            },
+            {
+              "bells": [
+                7
+              ],
+              "label": "Nakamura"
+            }
+          ],
+          "empty": "该口径下无配对记录",
+          "note": "铎身同模可追查共用模具。异地配对也可在器物栏查看。"
+        },
+        {
+          "id": "tongue",
+          "label": "铃舌同模",
+          "pairs": [
+            [
+              4,
+              7
+            ]
+          ],
+          "empty": "原页未列同模对象",
+          "note": "七件都记录了青铜铃舌，正文只点明 4 号与 7 号同模。"
+        }
+      ],
+      "conflict": {
+        "label": "荒神谷 6 号",
+        "intro": "保留表 6 的其他直接配对，只改荒神谷 6 号的松帆伙伴。有异地同模器的松帆铎，会增加一件吗？",
+        "pending": "器号仍待核查。可将原报告的器号、铎身纹样和重复铸痕并列检查。",
+        "variants": [
+          {
+            "bell": 5,
+            "label": "按表 6 与表 7",
+            "ref": "table",
+            "detail": "两张表把荒神谷 6 号连到松帆 5 号。第 151 页的正文也写作 5 号。"
+          },
+          {
+            "bell": 4,
+            "label": "按第 141 页正文",
+            "ref": "first",
+            "detail": "松帆一节的正文写作 4 号。若采用这项记录，4 号除了本组与其他地点的联系，还会连向荒神谷。"
+          },
+          {
+            "bell": 3,
+            "label": "按第 143 页正文",
+            "ref": "second",
+            "detail": "荒神谷一节的正文写作 3 号。同页表 7 却写作 5 号。"
+          }
+        ]
+      },
+      "refs": [
+        {
+          "p": 138,
+          "q": "deposited intentionally in nested pairs (nos. 1- 2, 3-4, and 6-7; fig. 36)",
+          "why": "三组套合，5 号分开",
+          "use": "nest",
+          "key": "944f8a7353782b40",
+          "ch": "ch04"
+        },
+        {
+          "p": 140,
+          "q": "|4|II-1|22.5|3|Matsuho (Hyōgo) 2",
+          "why": "表 6 高度、套合、铎身",
+          "use": "sizes",
+          "key": "73cffdc7d4fea678",
+          "ch": "ch04"
+        },
+        {
+          "p": 141,
+          "q": "clappers #4 and #7 were also cast from the same mold",
+          "why": "同模的零件是铃舌",
+          "use": "tongue",
+          "key": "d8de45697c15fccf",
+          "ch": "ch04"
+        },
+        {
+          "p": 143,
+          "q": "|6|II-1|23.7|Matsuho (Hyōgo) 5",
+          "why": "表 7 写松帆 5 号",
+          "use": "table",
+          "key": "9eb933dc6114a12d",
+          "ch": "ch04"
+        },
+        {
+          "p": 141,
+          "q": "Matsuho #4 = Kōjindani #6",
+          "why": "正文写松帆 4 号",
+          "use": "first",
+          "key": "24689e74716f6726",
+          "ch": "ch04"
+        },
+        {
+          "p": 143,
+          "q": "Kōjindani #6*=* Matsuho #3",
+          "why": "同页正文写松帆 3 号",
+          "use": "second",
+          "key": "5be9d0935d1363f6",
+          "ch": "ch04"
+        },
+        {
+          "p": 151,
+          "q": "Kōjindani #6 = Matusho #5",
+          "why": "后文再写松帆 5 号",
+          "use": "later",
+          "key": "9e190e90e7a4962b",
+          "ch": "ch04"
+        }
+      ],
+      "figure": {
+        "p": 139,
+        "box": [
+          0.261,
+          0.269,
+          0.441,
+          0.493
+        ],
+        "caption": "图 42｜松帆铜铎与铃舌。左下角图标出器号，5 号只存碎片（南淡路市，2020，卷首图）。",
+        "spots": [
+          {
+            "box": [
+              0.1,
+              0.029,
+              0.883,
+              0.662
+            ],
+            "name": "同类铎的外形",
+            "detail": "对照几件铎的环纽、轮廓和纹样。相似外形只是线索。确认同模需对照重复铸痕和模具裂纹，照片大小也不能替代实测。"
+          },
+          {
+            "box": [
+              0.408,
+              0.576,
+              0.431,
+              0.222
+            ],
+            "name": "铜铃舌",
+            "detail": "留意前方成排的长形构件。它们与部分残绳为发声机制提供线索。铃舌位置是整理后的图像，无从直接确定多铎怎样共同奏响。"
+          },
+          {
+            "box": [
+              0.016,
+              0.689,
+              0.36,
+              0.293
+            ],
+            "name": "整理图里的器号",
+            "detail": "左下线图给照片中的器物编号。可找到碎片标记 5。图上的相邻关系来自整理后的摆放，原埋藏套合关系另见图 36 与表 6。"
+          }
+        ]
+      }
+    }
+  },
+  "act5_retention": {
+    "recallQuestions": [
+      {
+        "id": "whole",
+        "title": "重建全篇",
+        "prompt": "论文借八音读出土材料，最后却讨论政治权威。请用三个不同章节，说明作者怎样从可见的物证走到关于人和社会的判断，以及哪一步还需要证据。",
+        "reading": "导言借八音组织材质证据。第二章把框架带到八音未列的骨材上，提出可用痕迹核查的发声假设。第三章改看组合、位置和尺寸，追问不同的人如何参与。第六章比较中日材料和制度变化的对应，提出有例外的趋势。材料能让历史问题变得可问，音乐与权力的因果方向仍待区分。",
+        "anchors": [
+          {
+            "id": "method",
+            "text": "解释作者为何用八音整理物证，并以三个章节的具体推理连成从材质、实践到社会关系的链条。",
+            "required": true
+          },
+          {
+            "id": "scope",
+            "text": "明确指出比较揭示的是对应或趋势，并说明至少一个从器物推到制度时尚缺的环节。"
+          }
+        ],
+        "errors": [
+          {
+            "id": "classification",
+            "text": "把后世八音体系当作史前人确实通用的分类。"
+          },
+          {
+            "id": "causation",
+            "text": "把作者的比较结论写成音乐必然促成权力集中。"
+          }
+        ],
+        "refs": [
+          {
+            "p": 21,
+            "label": "导言如何使用八音"
+          },
+          {
+            "p": 47,
+            "label": "第二章的骨材问题"
+          },
+          {
+            "p": 84,
+            "label": "怎样用磨损核查发声"
+          },
+          {
+            "p": 88,
+            "label": "第三章怎样读器组"
+          },
+          {
+            "p": 203,
+            "label": "比较要回答什么"
+          }
+        ]
+      },
+      {
+        "id": "connection",
+        "title": "贯通远处两章",
+        "prompt": "第三章由陶寺墓葬提出观演距离的问题。第四章回到晚陶寺的铜铃，这个问题在那里推进了多少？第五章提供了哪一种新证据？请说清三章怎样接上。",
+        "reading": "第三章用墓中位置、组合与尺寸提出观演距离的推测。第四章开头以陶寺铜铃比较早期金属年代。同模铎的分布把各地器物联系起来，后来大铎缺少奏响痕迹，则为视觉展示提供另一项线索。这两点都还无法定位同时的观者。第五章用共鸣箱与尺寸推测声音能传多远，也用陶俑考察奏乐姿势。",
+        "anchors": [
+          {
+            "id": "handoff",
+            "text": "分清观演距离问题与第四章铜铃的年代回引。指出第四章另外推进的一种判断，例如由同模分布看制作联系，或由大铎与使用痕迹看视觉展示。",
+            "required": true
+          },
+          {
+            "id": "new-evidence",
+            "text": "指出第五章的一种新证据与观演问题的具体关系，并解释它仍不能直接恢复哪项表演事实。"
+          }
+        ],
+        "errors": [
+          {
+            "id": "distance",
+            "text": "把跨地出土同模铜铎说成已测得的观众距离。"
+          },
+          {
+            "id": "identity",
+            "text": "把墓内摆放直接当作演出人的实际站位。"
+          }
+        ],
+        "refs": [
+          {
+            "p": 121,
+            "label": "第三章提出的距离问题"
+          },
+          {
+            "p": 122,
+            "label": "第四章铜铃的年代回引"
+          },
+          {
+            "p": 127,
+            "label": "同模证据及其解释"
+          },
+          {
+            "p": 160,
+            "label": "后来大铎的视觉展示"
+          },
+          {
+            "p": 196,
+            "label": "共鸣器如何改变推测"
+          }
+        ]
+      },
+      {
+        "id": "transfer",
+        "title": "换一处材料",
+        "prompt": "假想发掘。三座相邻而且同时的墓，各在墓主腰侧放一枚小铜铃。同层的聚落灰坑出有同模铃和可摆动的铃舌。有人由此复原三人固定合演。现有材料最能支持什么？提出另一种可解释现象的实践。",
+        "reading": "腰侧位置说明入葬的身体关系，灰坑的铃与铃舌提供发声可能，同模把制作联系起来。三种证据可以并存。即使它们属于同一传统，也可能各人在不同场合用铃，其他铃后来集中丢弃，或由同一批制作者供应给各人。已有记录不确定每枚铃曾否使用或几个人是否同时发声。",
+        "anchors": [
+          {
+            "id": "observations",
+            "text": "分别用腰侧、可动铃舌和同模关系说明可支持什么，并说明为何这些证据不能确定三个人同时演奏。",
+            "required": true
+          },
+          {
+            "id": "rival",
+            "text": "提出一种能同时解释腰侧单铃和灰坑材料的实际用铃及入藏情境。"
+          }
+        ],
+        "errors": [
+          {
+            "id": "three-people",
+            "text": "以三座墓或同模器件的数量直接确证合演人数。"
+          }
+        ],
+        "refs": [
+          {
+            "p": 121,
+            "label": "腰侧位置怎样限制推论"
+          },
+          {
+            "p": 127,
+            "label": "同模怎样支持制作关系"
+          },
+          {
+            "p": 208,
+            "label": "结论如何处理反例"
+          }
+        ]
+      },
+      {
+        "id": "revision",
+        "title": "什么会让你改判",
+        "prompt": "沿用假想发掘。在「分别持铃」和「固定合演」之间，选一项有机会查到的新材料。写明怎样查，什么观察会让你的暂判断向哪一边移动，再说明论文哪一处启发了你。",
+        "reading": "若发现有同地同期、有可辨动作的成套图像，可逐图登记是否同时出现多名响铃者、是否有相互协调的动作，再与只在一人身上的铃图比较。反复出现多名响铃者的互相配合，会抬高固定合演的可能。若多幅画法足以表现多人、却反复只画单个用铃者，则削弱它。图像惯例需要独立比较。第五章用陶俑和姿态推进观演问题，也提醒我们图像所见的动作与制度分工之间还有一步。",
+        "anchors": [
+          {
+            "id": "test",
+            "text": "指定可搜集的材料和具体观察，解释两种可能结果会如何改变对两个解释的相对判断。",
+            "required": true
+          },
+          {
+            "id": "basis",
+            "text": "将你的方法连回论文一个可辨认的案例或章节，并说明该证据自身尚有哪一种偏差或局限。"
+          }
+        ],
+        "errors": [
+          {
+            "id": "identical-proof",
+            "text": "以再发现同模铃作为判别同时合演的充分证据。"
+          }
+        ],
+        "refs": [
+          {
+            "p": 121,
+            "label": "位置为何引出观演假设"
+          },
+          {
+            "p": 198,
+            "label": "怎样从陶俑读姿态"
+          },
+          {
+            "p": 210,
+            "label": "分工所需的另一类证据"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "p": 138,
+        "q": "deposited intentionally in nested pairs (nos. 1- 2, 3-4, and 6-7; fig. 36)",
+        "why": "三组套合，5 号分开",
+        "use": "nest",
+        "key": "944f8a7353782b40",
+        "ch": "ch04"
+      },
+      {
+        "p": 140,
+        "q": "|4|II-1|22.5|3|Matsuho (Hyōgo) 2",
+        "why": "表 6 高度、套合、铎身",
+        "use": "sizes",
+        "key": "73cffdc7d4fea678",
+        "ch": "ch04"
+      },
+      {
+        "p": 141,
+        "q": "clappers #4 and #7 were also cast from the same mold",
+        "why": "同模的零件是铃舌",
+        "use": "tongue",
+        "key": "d8de45697c15fccf",
+        "ch": "ch04"
+      },
+      {
+        "p": 143,
+        "q": "|6|II-1|23.7|Matsuho (Hyōgo) 5",
+        "why": "表 7 写松帆 5 号",
+        "use": "table",
+        "key": "9eb933dc6114a12d",
+        "ch": "ch04"
+      },
+      {
+        "p": 141,
+        "q": "Matsuho #4 = Kōjindani #6",
+        "why": "正文写松帆 4 号",
+        "use": "first",
+        "key": "24689e74716f6726",
+        "ch": "ch04"
+      },
+      {
+        "p": 143,
+        "q": "Kōjindani #6*=* Matsuho #3",
+        "why": "同页正文写松帆 3 号",
+        "use": "second",
+        "key": "5be9d0935d1363f6",
+        "ch": "ch04"
+      },
+      {
+        "p": 151,
+        "q": "Kōjindani #6 = Matusho #5",
+        "why": "后文再写松帆 5 号",
+        "use": "later",
+        "key": "9e190e90e7a4962b",
+        "ch": "ch04"
+      },
+      {
+        "p": 74,
+        "q": "over 200 pig mandibles placed in three layers below the foot of the occupant.",
+        "why": "墓内层叠的位置",
+        "key": "0eb6b278cffb6cfa",
+        "ch": "ch02"
+      },
+      {
+        "p": 84,
+        "q": "may have been suspended laterally or vertically near a communal performance space",
+        "why": "悬挂与活动假说",
+        "key": "26bd1fa7807ce2f8",
+        "ch": "ch02"
+      },
+      {
+        "p": 85,
+        "q": "serving as sensory triggers of the sounds of sacrifice",
+        "why": "骨件与献祭声记忆",
+        "key": "449ddfc3fc307a56",
+        "ch": "ch02"
+      },
+      {
+        "p": 110,
+        "q": "The two alligator-skin drums and stone chime were located near one another below the feet of the occupant",
+        "why": "三件器的实见位置",
+        "key": "450d7ec73b110e1b",
+        "ch": "ch03"
+      },
+      {
+        "p": 110,
+        "q": "was excavated in fragments from H3001 and its original position is difficult to know",
+        "why": "陶鼓位置难以恢复",
+        "key": "709c4379cb25a546",
+        "ch": "ch03"
+      },
+      {
+        "p": 120,
+        "q": "positioning the occupant as either audience or master of the performance.",
+        "why": "作者提出墓主角色",
+        "key": "6254045ecfe097e9",
+        "ch": "ch03"
+      },
+      {
+        "p": 114,
+        "q": "a small copper bell, located just below the occupant’s pelvis, likely attached to a belt or otherwise affixed to his waist",
+        "why": "原位与佩附假说",
+        "key": "2f499a984b06785e",
+        "ch": "ch03"
+      },
+      {
+        "p": 121,
+        "q": "its direct relationship between the body of the occupant may be evidence",
+        "why": "身体关系的解释",
+        "key": "0b68aa9f9e3f3e1a",
+        "ch": "ch03"
+      },
+      {
+        "p": 121,
+        "q": "increase in instrument size alone can be indicative of a physical distancing between performer and audience",
+        "why": "第三章末的预告",
+        "key": "5e6a2579c0f31dbf",
+        "ch": "ch03"
+      },
+      {
+        "p": 122,
+        "q": "Bronze objects enter the Japanese archipelago roughly a millennium after small metal objects such as the Taosi M3296 copper bell",
+        "why": "第四章实际回引",
+        "key": "0fa79e5702eec425",
+        "ch": "ch04"
+      },
+      {
+        "p": 127,
+        "q": "may employ idioms of pre-existing institutions, such as kinship",
+        "why": "共享声音的社会解释",
+        "key": "4e88fe5bd00c127b",
+        "ch": "ch04"
+      },
+      {
+        "p": 140,
+        "q": "Kōjindani (Shimane) 6|fragmented; clapper",
+        "why": "表中对应松帆 5 号",
+        "key": "4d3b531f612b0358",
+        "ch": "ch04"
+      },
+      {
+        "p": 141,
+        "q": "Matsuho #4 = Kōjindani #6",
+        "why": "这里写成松帆 4 号",
+        "key": "24689e74716f6726",
+        "ch": "ch04"
+      },
+      {
+        "p": 143,
+        "q": "Matsuho (Hyōgo) 5|4 panel kasaya sash pattern",
+        "why": "同页表写 5、文写 3",
+        "key": "b98818f0aa4e77bf",
+        "ch": "ch04"
+      },
+      {
+        "p": 160,
+        "q": "large, type IV ornamental bells cast in clay molds predominate",
+        "why": "后来大型装饰铜铎",
+        "key": "46c8b495fa3242af",
+        "ch": "ch04"
+      },
+      {
+        "p": 182,
+        "q": "a complete zither with resonator intact was excavated is Aoyakamijichi",
+        "why": "完整箱体的个案",
+        "key": "fb3c451926eb5c5c",
+        "ch": "ch05"
+      },
+      {
+        "p": 196,
+        "q": "the higher the ratio of audience members to performers, the larger and more open the venue",
+        "why": "响度与场面尺度",
+        "key": "086769f0a8d6cfa5",
+        "ch": "ch05"
+      },
+      {
+        "p": 196,
+        "q": "Type D zithers with resonators and Type C *zhu* type zithers without",
+        "why": "同时存在的另一构造",
+        "key": "4020dbbf0789de78",
+        "ch": "ch05"
+      },
+      {
+        "p": 193,
+        "q": "The majority of *haniwa* zither musicians are depicted seated with the instrument placed across the lap",
+        "why": "图像中的多数坐姿",
+        "key": "74e6febd5ef5aa1b",
+        "ch": "ch05"
+      },
+      {
+        "p": 198,
+        "q": "As we do not have depictions of the most elite personages themselves",
+        "why": "精英观者的画面缺席",
+        "key": "e2c97f76cfb267dc",
+        "ch": "ch05"
+      },
+      {
+        "p": 210,
+        "q": "clear emergence of divisions between an elite audience and professional, ritual specialists and musicians",
+        "why": "结论中的观演分工",
+        "key": "26df74e2784197f3",
+        "ch": "ch06"
+      },
+      {
+        "p": 42,
+        "q": "one might simply turn one’s attention to the marvelous suggestion that materials are musical",
+        "why": "八音的材质设问",
+        "key": "872527f06548e923",
+        "ch": "ch01"
+      },
+      {
+        "p": 47,
+        "q": "Bone is not one of the eight sonorous substances of the Late Bronze Age",
+        "why": "骨扩展研究范围",
+        "key": "9c4a3fb90ea7794d",
+        "ch": "ch02"
+      },
+      {
+        "p": 84,
+        "q": "it is unlikely that use as rattles would leave visible marks.",
+        "why": "磨痕检验的界限",
+        "key": "ce76b10fa64d1153",
+        "ch": "ch02"
+      },
+      {
+        "p": 80,
+        "q": "Mandibles are never associated with the highest status burials containing musical instruments",
+        "why": "第二章的排除判断",
+        "key": "21802d9dea00d28a",
+        "ch": "ch02"
+      },
+      {
+        "p": 110,
+        "q": "Scattered pig bones and a set of 8 mandibles",
+        "why": "第三章的共出记录",
+        "key": "0498ce84ae96cd74",
+        "ch": "ch03"
+      },
+      {
+        "p": 111,
+        "q": "One hole perforates the top of the body.",
+        "why": "石磬穿孔",
+        "key": "9aa8687aaa1e9bd0",
+        "ch": "ch03"
+      },
+      {
+        "p": 119,
+        "q": "the simultaneous use of three (or potentially more) sonorous substances as ensemble",
+        "why": "材料协同的解释",
+        "key": "1bf6569704e81ba0",
+        "ch": "ch03"
+      },
+      {
+        "p": 114,
+        "q": "may have allowed for attachment of a clapper, although a clapper was not discovered",
+        "why": "连接构造与所缺",
+        "key": "fb7f8428245f79e5",
+        "ch": "ch03"
+      },
+      {
+        "p": 209,
+        "q": "The earliest bells of China and Japanese dōtaku both served as reifications of the novel acoustics",
+        "why": "末章的材质联系",
+        "key": "8efee4f682f953df",
+        "ch": "ch06"
+      },
+      {
+        "p": 138,
+        "q": "all were found with bronze clappers",
+        "why": "七件铃舌的记录",
+        "key": "4e5e89c4481f4f2d",
+        "ch": "ch04"
+      },
+      {
+        "p": 139,
+        "q": "fragments of rope that connected",
+        "why": "连接方式的残留",
+        "key": "7b1440d36032e734",
+        "ch": "ch04"
+      },
+      {
+        "p": 140,
+        "q": "Matsuho (Hyōgo) 2; Keino Nakanomidō (Hyōgo) 1",
+        "why": "4 号器身同模关系",
+        "key": "fa6cc68212761b44",
+        "ch": "ch04"
+      },
+      {
+        "p": 141,
+        "q": "clappers #4 and #7 were also cast from the same mold",
+        "why": "铃舌有另一组关系",
+        "key": "d8de45697c15fccf",
+        "ch": "ch04"
+      },
+      {
+        "p": 127,
+        "q": "stone molds develop cracks with use and require frequent repair",
+        "why": "同模与修模线索",
+        "key": "c5a0f41eacf3a520",
+        "ch": "ch04"
+      },
+      {
+        "p": 182,
+        "q": "sometimes fragments of the fibrous fastener also remain",
+        "why": "箱体线索与残留",
+        "key": "8c8be0c1bca265b9",
+        "ch": "ch05"
+      },
+      {
+        "p": 199,
+        "q": "no zither strings have survived in the material record.",
+        "why": "弦并未保存",
+        "key": "cd5f0f11a450b65e",
+        "ch": "ch05"
+      },
+      {
+        "p": 199,
+        "q": "would become synecdoche for stringed instruments",
+        "why": "丝与材质框架",
+        "key": "58dd071d3e5e6a8c",
+        "ch": "ch05"
+      },
+      {
+        "p": 193,
+        "q": "These models represent both zither musicians with their instruments and clay zithers themselves.",
+        "why": "图像与器物模型",
+        "key": "62ed5cee4baf0e9c",
+        "ch": "ch05"
+      },
+      {
+        "p": 193,
+        "q": "abstracted, idealized interpretations should not be taken as literal representations of human action",
+        "why": "模型的解释边界",
+        "key": "61e248eecb38a4ac",
+        "ch": "ch05"
+      },
+      {
+        "p": 74,
+        "q": "over 1600 pig mandibles have been excavated from 87 Qujialing culture tombs",
+        "why": "大型组合的地区背景",
+        "key": "0ea8cf7000cb3943",
+        "ch": "ch02"
+      },
+      {
+        "p": 208,
+        "q": "begins before the Bronze Age in China, manifesting in the large mandible sets of the Qujialing",
+        "why": "末章引入早现反例",
+        "key": "b0ff353187f123e7",
+        "ch": "ch06"
+      },
+      {
+        "p": 116,
+        "q": "Three tombs contained a pair of alligator-skin drums each (M3016, M3015, M3002).",
+        "why": "三墓的双鼓记录",
+        "key": "112ab76868319cd2",
+        "ch": "ch03"
+      },
+      {
+        "p": 209,
+        "q": "The increase in size of instruments and necessity of suspension devices for chimes and bells",
+        "why": "末章从大器推展演",
+        "key": "54030117d7fc6a64",
+        "ch": "ch06"
+      },
+      {
+        "p": 210,
+        "q": "mark the beginnings of a new, spectacle-oriented engagement with music",
+        "why": "展演趋势的时段",
+        "key": "ae289d4c86d82905",
+        "ch": "ch06"
+      },
+      {
+        "p": 114,
+        "q": "It was the only late phase tomb at Taosi with a musical instrument",
+        "why": "晚期记录的样本",
+        "key": "ef106ffb1b9b776c",
+        "ch": "ch03"
+      },
+      {
+        "p": 208,
+        "q": "The elite tombs at Erlitou with their turquoise accoutrements are also visually stimulating",
+        "why": "末章的近身参照",
+        "key": "0948b9b4e900d660",
+        "ch": "ch06"
+      },
+      {
+        "p": 208,
+        "q": "may be due to a bias in the record",
+        "why": "保留记录偏差",
+        "key": "6a83d721f98d3f71",
+        "ch": "ch06"
+      },
+      {
+        "p": 138,
+        "q": "to 400-200 BC;³⁵ potentially centuries earlier than was expected for such early bell types",
+        "why": "埋藏年代及注释",
+        "key": "121acc35868090a9",
+        "ch": "ch04"
+      },
+      {
+        "p": 159,
+        "q": "More direct dating of dōtaku interments will be necessary to confirm the Matsuho results",
+        "why": "作者保留的年代疑问",
+        "key": "90eac9419e482dad",
+        "ch": "ch04"
+      },
+      {
+        "p": 208,
+        "q": "It is not until the late middle Yayoi in Japan that a dōtaku bell network including multi-bell sets",
+        "why": "末章对展演的概括",
+        "key": "3af8b001e7ebcab3",
+        "ch": "ch06"
+      },
+      {
+        "p": 182,
+        "q": "Type D zithers that show signs of having been built with integral resonators first appear in western Japan during the middle part of the Middle Yayoi",
+        "why": "较早箱痕与完整箱体",
+        "key": "0d0cab5077393fca",
+        "ch": "ch05"
+      },
+      {
+        "p": 196,
+        "q": "The fact that zithers only continued to become larger, on average, throughout the Kofun period",
+        "why": "平均尺寸变化",
+        "key": "a96a7d0e267fe77f",
+        "ch": "ch05"
+      },
+      {
+        "p": 196,
+        "q": "the coordination of diverse elements",
+        "why": "作者解释器形多样性",
+        "key": "8db00e1b304ff8c9",
+        "ch": "ch05"
+      },
+      {
+        "p": 193,
+        "q": "classically interpreted as specialists who conducted mortuary rituals and directly served the elite",
+        "why": "陶俑身份的解释传统",
+        "key": "d256f6b9ce05c960",
+        "ch": "ch05"
+      },
+      {
+        "p": 210,
+        "q": "we only have clear evidence of such developments (at Anyang, ca. 1250 BC) well after the establishment the state",
+        "why": "中日证据与年代差",
+        "key": "13d951e702012b47",
+        "ch": "ch06"
+      },
+      {
+        "p": 80,
+        "q": "Mandibles are never associated with the highest status burials",
+        "why": "第 2 章排除了猪下颌骨与最高等级鼓磬墓共出的情况。",
+        "key": "8ed8834666f5477c",
+        "ch": "ch02"
+      },
+      {
+        "p": 110,
+        "q": "Scattered pig bones and a set of 8 mandibles",
+        "why": "M3002 的逐墓叙述同时记录了一组八件下颌骨和鼓磬。",
+        "key": "0498ce84ae96cd74",
+        "ch": "ch03"
+      },
+      {
+        "p": 121,
+        "q": "the development of the Chinese ritual musical ensemble was not linear",
+        "why": "晚陶寺出现近身单铃，与早期多器组合有别。",
+        "key": "43d21d00770fb92c",
+        "ch": "ch03"
+      },
+      {
+        "p": 210,
+        "q": "in Japan this transition occurs during the Kofun, *before*",
+        "why": "观演分工在日本国家形成前已有线索，在中国作者把清楚的证据放到国家形成之后。",
+        "key": "3251b54e8e02744a",
+        "ch": "ch06"
+      },
+      {
+        "p": 159,
+        "q": "70% of known type II dōtaku have siblings",
+        "why": "第 4 章比较同模铸造，同模者可埋在异地。比例的分母是已知 II 型铜铎。",
+        "key": "bf5963d6563c2498",
+        "ch": "ch04"
+      },
+      {
+        "p": 205,
+        "q": "Increase in the size, number, and diversity of instruments in an assemblage",
+        "why": "结论讨论同一组合内乐器尺寸、件数和类型的变化。",
+        "key": "c3b92729970c9f73",
+        "ch": "ch06"
+      },
+      {
+        "p": 42,
+        "q": "They have a voice of their own, independent from form.",
+        "why": "作者从后出的八音论取出“材质有声音”这一观念。",
+        "key": "c0ed162531cb3500",
+        "ch": "ch01"
+      },
+      {
+        "p": 47,
+        "q": "Bone is not one of the eight sonorous substances",
+        "why": "骨不在名单里，却是极早能保存下来的制乐材料。",
+        "key": "6b0266c95e7455d1",
+        "ch": "ch02"
+      },
+      {
+        "p": 121,
+        "q": "In Chapter 4, I will discuss how increase in instrument size alone",
+        "why": "第 3 章预告第 4 章将用尺寸讨论观演距离。",
+        "key": "c90e855b705ed2d1",
+        "ch": "ch03"
+      },
+      {
+        "p": 122,
+        "q": "roughly a millennium after small metal objects such as the Taosi M3296 copper bell",
+        "why": "第 4 章开头再提 M3296，用它标定两地早期金属器的相对年代。",
+        "key": "b04e226494e0e91c",
+        "ch": "ch04"
+      },
+      {
+        "p": 126,
+        "q": "By the late Yayoi, dōtaku show no evidence of having been used as musical instruments or sound makers.",
+        "why": "第 4 章讨论铜铎增大，也把早期的使用痕迹与晚弥生铜铎比较。",
+        "key": "67b5dd97dcd7c42b",
+        "ch": "ch04"
+      },
+      {
+        "p": 196,
+        "q": "The development of zithers with integral resonators and figural decoration on side panels",
+        "why": "第 5 章并读筝的增大、共鸣箱和图饰，讨论远处观者如何看见和听见演奏。",
+        "key": "a696258fc60ae42b",
+        "ch": "ch05"
+      },
+      {
+        "p": 121,
+        "q": "the small bell below the pelvis of the occupant",
+        "why": "墓图给的是死者和铃的位置。死者生前是否亲自摇铃，还要推断。",
+        "key": "132d1edfa4437051",
+        "ch": "ch03"
+      },
+      {
+        "p": 193,
+        "q": "The majority of *haniwa* zither musicians are depicted seated with the instrument placed across the lap",
+        "why": "陶俑给的是奏者和筝的位置。奏者是否也是主持仪式的人，还要推断。",
+        "key": "74e6febd5ef5aa1b",
+        "ch": "ch05"
+      },
+      {
+        "p": 196,
+        "q": "one or several voices might be allowed to rise above the rest",
+        "why": "第 5 章把扩音与少数声音可以突出联系起来。",
+        "key": "dad581070e05444c",
+        "ch": "ch05"
+      },
+      {
+        "p": 209,
+        "q": "coordinate the musicians, dancers, and an audience into a coherent event",
+        "why": "第 6 章把组织演奏者、舞者和观众视作领导者的本领。",
+        "key": "a01766760b803d06",
+        "ch": "ch06"
+      },
+      {
+        "p": 21,
+        "q": "the physical, material, embodied making of music",
+        "why": "引言先限定所研究的是实际制作音乐的活动。",
+        "key": "b2afa29e5a3bc193",
+        "ch": "intro"
+      },
+      {
+        "p": 203,
+        "q": "my priority is correlating the material remains of musical practice with major shifts",
+        "why": "结论仍以制度变化与音乐实践的对应为研究目标。",
+        "key": "ccccaabb07400045",
+        "ch": "ch06"
+      }
+    ]
+  }
+}

@@ -44,13 +44,22 @@ def hash_file(path):
 
 def roots():
     value = os.environ.get("PALACE_READINGS", "")
-    return [Path(s).expanduser().resolve() for s in value.split(os.pathsep) if s] or [WORKSPACE / "deep-reading"]
+    local = HOME / "palace" / "readings"
+    if value:
+        return [local, *(Path(s).expanduser().resolve() for s in value.split(os.pathsep) if s)]
+    return [local, WORKSPACE / "deep-reading"]
 
 
 def archive_dirs():
     found = {}
     for root in roots():
-        for p in sorted(root.glob("*/checkpoint.json")):
+        try:
+            if not root.exists():
+                continue
+            candidates = sorted(root.glob("*/checkpoint.json"))
+        except OSError:
+            continue
+        for p in candidates:
             if p.parent.name in found and p.parent.resolve() != found[p.parent.name]:
                 raise ValueError(f"档案目录名重复 {p.parent.name}，请分别指定 PALACE_READINGS")
             found[p.parent.name] = p.parent.resolve()
@@ -79,31 +88,40 @@ def pages_for(path):
 
 class Archive:
     def __init__(self, root):
-        self.root = root
-        state = read_json(root / "checkpoint.json")
-        if str(state.get("schema_version")) != "2":
-            raise ValueError(f"不支持的 checkpoint 版本 {root.name}")
+        self.root = Path(root)
+        state = read_json(self.root / "checkpoint.json")
+        if str(state.get("schema_version")) not in {"1", "2"}:
+            raise ValueError(f"不支持的 checkpoint 版本 {self.root.name}")
+        self.schema_version = str(state.get("schema_version"))
         self.meta = state["source"]
-        self.sections = state["reading_plan"]["section_order"]
+        plan = state["reading_plan"]
+        self.sections = plan["section_order"]
+        if (self.schema_version == "1" and self.meta.get("format") == "markdown"
+                and plan.get("purpose") == "Universal Memory Palace ingestion"):
+            # Old Markdown intake wrote extracted paragraphs as if they were reviewed notes.
+            self.sections = [dict(row, status="unread") for row in self.sections]
         self.unreadable = set(state.get("extraction", {}).get("unreadable_pages", []))
         self.progress = state.get("progress", {})
+        self.rolling_state = state.get("rolling_state", {})
         self.notes = {}
-        for path in sorted((root / "sections").glob("*.md")):
-            if path.name.startswith("."):
-                continue
-            stem = path.stem
-            # Section IDs vary across books. Prefer longest matching ID.
-            ids = [s["section_id"] for s in self.sections if stem == s["section_id"] or stem.startswith(s["section_id"] + "-")]
-            if ids:
-                key = max(ids, key=len)
-                if key in self.notes:
-                    raise ValueError(f"同一节有多份笔记 {root.name}/{key}")
-                self.notes[key] = path
+        sec_dir = self.root / "sections"
+        if sec_dir.is_dir():
+            for path in sorted(sec_dir.glob("*.md")):
+                if path.name.startswith("."):
+                    continue
+                stem = path.stem
+                # Section IDs vary across books. Prefer longest matching ID.
+                ids = [s["section_id"] for s in self.sections if stem == s["section_id"] or stem.startswith(s["section_id"] + "-")]
+                if ids:
+                    key = max(ids, key=len)
+                    if key in self.notes:
+                        raise ValueError(f"同一节有多份笔记 {self.root.name}/{key}")
+                    self.notes[key] = path
         for s in self.sections:
             declared = s.get("note_path")
             if declared:
-                path = (root / declared).resolve()
-                if path.is_relative_to(root) and path.is_file():
+                path = (self.root / declared).resolve()
+                if path.is_relative_to(self.root) and path.is_file():
                     self.notes[s["section_id"]] = path
 
     def original(self):

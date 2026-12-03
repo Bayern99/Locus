@@ -124,7 +124,7 @@ def _events(stream, stats):
     return answer if completed else None
 
 
-def run(prompt_text, model, effort, timeout, schema=None):
+def run(prompt_text, model, effort, timeout, schema=None, *, images=()):
     """Run matched prompts and return (candidate or None, cost). Caller decides on retries."""
     start = time.perf_counter()
     stats = {"at": datetime.now(timezone.utc).isoformat(), "ok": False,
@@ -142,6 +142,8 @@ def run(prompt_text, model, effort, timeout, schema=None):
             cmd = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--skip-git-repo-check",
                    "--sandbox", "read-only", "--json", "-m", model,
                    "-c", "model_reasoning_effort="+json.dumps(effort), "-c", 'web_search="disabled"']
+            for image in images:
+                cmd.extend(["--image", str(image)])
             if schema:
                 schema_file = Path(work) / "answer.json"
                 schema_file.write_text(_encoded(schema), encoding="utf-8")

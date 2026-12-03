@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,7 +17,7 @@ from engine.releases import assemble, edit_lock, folder, impact, publish, releas
 from engine.service import APP_ID, listed_topics, warm_pages
 from engine.reader import serve
 from engine import synthesis
-from engine import atlas, diagrams, inquiries, reasons
+from engine import atlas, composition, diagrams, inquiries, reasons, wiki
 
 DEFAULT_PORT = 8427
 
@@ -75,6 +74,21 @@ def running_url(port):
 
 
 def launch(port, show):
+    # Leave an older running reader (and any test participants on it) alone.
+    if port == DEFAULT_PORT:
+        import socket
+        for candidate in range(port,port+16):
+            address=running_url(candidate)
+            if address:
+                with urllib.request.urlopen(address+"health",timeout=2) as response:
+                    if json.load(response).get("notebook")==1:
+                        port=candidate
+                        break
+            else:
+                with socket.socket() as sock:
+                    if sock.connect_ex(("127.0.0.1",candidate)):
+                        port=candidate
+                        break
     url = running_url(port)
     if not url:
         import socket
@@ -98,10 +112,11 @@ def launch(port, show):
             time.sleep(.1)
         if not url:
             raise ValueError(f"启动未成功，见 {logs / 'server.log'}")
-    route = "atlas" if atlas.catalog() else "inquiry" if any(inquiries.ROOT.glob("*/current")) else ""
+    route = "studio" if wiki.CORPUS_PATH.is_file() or wiki.list_works() else ("atlas" if atlas.catalog() else "inquiry" if any(inquiries.ROOT.glob("*/current")) else "")
     if route:
         with urllib.request.urlopen(url + "health", timeout=2) as response:
-            if not json.load(response).get("reasons" if route == "atlas" else "inquiries"):
+            key = "notebook" if route == "studio" else ("reasons" if route == "atlas" else "inquiries")
+            if not json.load(response).get(key):
                 raise ValueError("此端口正在运行旧版。请重启服务或使用 launch --open --port 8428。")
         url += route
     print(url)
@@ -176,12 +191,66 @@ def main():
         p.add_argument("topic")
         if action == "build":
             p.add_argument("--reviewer", required=True); p.add_argument("--reason", required=True)
+    group.add_parser("compile", help="本地索引精读、原文和已核读图谱")
+    c=group.add_parser("compose", help="用已登录的 Codex 通读精读档案，编创并复核本作的视觉研读")
+    c.add_argument("work")
+    c.add_argument("--question", default="", help="保存一条单独的续读")
+    c.add_argument("--edition", default="", help="续读所承接的研读版本")
+    c.add_argument("--ref", default="", help="续问的精读或原文片段")
+    c.add_argument("--whole",action="store_true",help="从 --question 重读全篇，独立保存为个人版本")
+    c.add_argument("--against",default="",help="全篇重读时比较同书另一版的推理与内容")
+    c.add_argument("--figure",default="",help="从指定的本书图版开始续读")
+    c.add_argument("--entry",default="",help="从指定的作品底稿条目继续思考")
+    c.add_argument("--variant",default="",help="用新名称从统筹全篇重新编排。重试时使用同名")
+    c.add_argument("--transfer",default="",help="借用另一作品的演练方法。填来源作品 id 并指定 --question")
+    c.add_argument("--packets", action="store_true",help="本地生成待处理任务。在各 task.json 旁填写 answer.json 后重跑")
+    c.add_argument("--check",action="store_true",help="核查当前版本的所有引用、图与论证，不调用模型")
+    ing = group.add_parser("ingest", help="导入任意 Markdown/文本作品并立即编译进入知识宫殿")
+    ing.add_argument("file", help="Markdown 或文本文件路径")
+    ing.add_argument("--title", required=True, help="作品标题")
+    ing.add_argument("--creator", default="", help="作者")
+    ing.add_argument("--domain", default="通用材料", help="学科或主题领域")
+    ing.add_argument("--year", default="", help="年份或版本")
+    ing.add_argument("--slug", default="", help="可选唯一标识")
+    arg_cmd = group.add_parser("argdown", help="导出指定作品的标准 .argdown 纯文本论证源码")
+    arg_cmd.add_argument("work", help="作品 id")
+    arg_cmd.add_argument("--arg", default=None, help="可选推演 id")
+    arg_cmd.add_argument("--part", type=int, help="导出编创读法的第几段（从1开始）")
+    arg_cmd.add_argument("--edition", default="")
     for action in ("serve","launch"):
         p = group.add_parser(action)
         p.add_argument("--port", default=DEFAULT_PORT, type=int)
         if action == "launch": p.add_argument("--open", action="store_true", help="打开默认浏览器")
     args = cmd.parse_args()
-    if args.action == "scan":
+    if args.action == "compile":
+        res = composition.compile_all()
+        out({"compiled": res["compiled"], "works": len(res["corpus"]["works"]),
+             "bridges": len(res["corpus"]["crossWork"]["bridges"]),
+             "methodTransfers": len(res["corpus"]["crossWork"]["methodTransfers"])})
+    elif args.action == "ingest":
+        text = Path(args.file).read_text(encoding="utf-8")
+        created = wiki.ingest_markdown(args.slug, args.title, args.creator, text, domain=args.domain, year=args.year)
+        out({"id": created["id"], "title": created["title"], "arguments": len(created["arguments"]),
+             "concepts": len(created["concepts"]), "explorables": len(created["explorables"])})
+    elif args.action == "compose":
+        try:
+            if args.check:
+                result=composition.open_edition(args.work,args.edition)
+                if not result:
+                    raise ValueError("尚无编创版本")
+                composition.check_edition(result["content"], composition.folio.build(args.work))
+            else:
+                result=composition.produce(args.work,question=args.question,token=args.edition,ref=args.ref,
+                                           whole=args.whole,against=args.against,figure=args.figure,entry=args.entry,
+                                           transfer={"work":args.transfer} if args.transfer else None,
+                                           fresh=args.variant,packets=args.packets,verbose=not args.packets)
+            out({"edition":result["id"],"steps":len(result["content"]["parts"]),
+                 "url":f"/studio?id={args.work}&edition={result['id']}"})
+        except composition.PacketsNeeded as err:
+            out({"tasks": err.paths})
+    elif args.action == "argdown":
+        print(composition.argument(args.work,args.arg,args.edition,args.part))
+    elif args.action == "scan":
         out([Archive(path).descriptor() for path in archive_dirs().values()])
     elif args.action == "inquiries":
         out(inquiries.catalog())

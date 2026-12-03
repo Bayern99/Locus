@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source": {
+    "source_id": "sha256:explorable-interactive-media-corpus-2026",
+    "fingerprint_strength": "weak",
+    "title": "交互式解释与抽象阶梯：从被动阅读到可操纵认知媒介",
+    "creators": ["Bret Victor", "Fred Hohman", "Matthew Conlen", "Jeffrey Heer", "Duen Horng Chau"],
+    "edition": "2011–2020 经典文献合读",
+    "format": "markdown",
+    "path_or_url": "https://worrydream.com/LadderOfAbstraction/ ; https://worrydream.com/ExplorableExplanations/ ; https://distill.pub/2020/communicating-with-interactive-articles/",
+    "extraction_method": "structured-web-deep-reading",
+    "locator_policy": "Essay title > Section heading"
+  },
+  "reading_plan": {
+    "purpose": "提炼交互式解释、抽象阶梯与科学交互文章的认知机制，检验其作为通用知识理解媒介的适用边界。",
+    "user_questions": [
+      "主动阅读为何在静态文本中被抑制？",
+      "在抽象阶梯上自由升降为何比停留在单一抽象层更易产生洞见？",
+      "交互式文章在何种条件下反而增加认知负担而非提升理解？"
+    ],
+    "scope": "whole work",
+    "mode": "sequential",
+    "section_order": [
+      {
+        "section_id": "s01",
+        "heading_path": "Explorable Explanations > Active Reading & Reactive Documents",
+        "source_span": "Victor 2011 (Explorable Explanations §1)",
+        "status": "read"
+      },
+      {
+        "section_id": "s02",
+        "heading_path": "Up and Down the Ladder of Abstraction > Concrete to Parameter Space",
+        "source_span": "Victor 2011 (Ladder of Abstraction §1–3)",
+        "status": "read"
+      },
+      {
+        "section_id": "s03",
+        "heading_path": "Communicating with Interactive Articles > Design Patterns & Cognitive Theory",
+        "source_span": "Hohman et al. 2020 (Distill §2–4)",
+        "status": "read"
+      },
+      {
+        "section_id": "s04",
+        "heading_path": "Communicating with Interactive Articles > Empirical Limits & Authoring Cost",
+        "source_span": "Hohman et al. 2020 (Distill §5–6)",
+        "status": "read"
+      }
+    ]
+  },
+  "progress": {
+    "status": "completed",
+    "next_section_id": null,
+    "last_verified_locator": "Hohman et al. 2020 (Distill §6)",
+    "updated_at": "2026-12-02T14:30:00Z"
+  },
+  "rolling_state": {}
+}
