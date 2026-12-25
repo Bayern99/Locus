@@ -340,6 +340,7 @@ def main():
     kv.add_argument("draft", help="草稿路径，或 - 读标准输入")
     kv.add_argument("--mask", action="append", default=[], help="撤证：列出依赖这条依据的句子（可多次）")
     kv.add_argument("--brief", action="store_true", help="只输出摘要和有问题的句子")
+    kv.add_argument("--packet", action="store_true", help="输出给无工具复核会话用的 Markdown 复核包（句子+所引原文）")
     ks = group.add_parser("k-save", help="内核：原子归档草稿、证据快照与核验报告；--check 查已存稿是否失效")
     ks.add_argument("target", help="草稿路径（保存）或已存目录（配 --check）")
     ks.add_argument("--name", help="保存名（字母数字）")
@@ -437,10 +438,13 @@ def main():
                             raw=args.raw))
         elif args.action == "k-verify":
             text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+            if args.packet:
+                print(kernel.packet(text))
+                return
             res = kernel.verify(text, mask=args.mask)
             if args.brief:
                 res["sentences"] = [r for r in res["sentences"] if r["issues"] or
-                                    any(not q["state"].startswith("verbatim") for q in r["quotes"])]
+                                    any(not q["state"].startswith("verbatim") and q["state"] != "own-wording" for q in r["quotes"])]
             out(res)
         elif args.check:
             out(kernel.check_saved(args.target))

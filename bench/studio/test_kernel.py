@@ -90,14 +90,57 @@ class SourceOnlyKernelTest(TestCase):
         self.assertIn("含数字但无出处标记", hints)
         self.assertTrue(any("R3" in i for r in res["sentences"] for i in r["issues"]))
 
-    def test_project_files_terms_and_uncited_quotes_are_not_errors(self):
+    def test_project_files_terms_and_own_wording_are_not_errors(self):
         res = kernel.verify(self.draft(
             "Keep the split〔analysis-plan.md §1；Points-v2.csv〕. A “hard” split is tempting〔@:p1〕.\n\n"
-            "Add the line “the holdout is a mirror of the fit set” to §1.\n"))
+            "〔编者〕Add the line “the holdout is a mirror of the fit set” to §1.\n"))
         self.assertEqual(res["status"], "mechanical-ok-support-unreviewed")
         self.assertEqual(res["sentences"][0]["external"], ["analysis-plan.md §1", "Points-v2.csv"])
-        self.assertEqual(res["summary"]["verbatim"]["uncited"], 1)
+        self.assertEqual(res["summary"]["verbatim"]["ownWording"], 1)
         self.assertEqual(res["summary"]["verbatim"]["checked"], 1, "a 4-character term is not a quotation")
+
+    def test_uncited_quotes_are_errors_outside_own_voices(self):
+        res = kernel.verify("The paper says “a wholly invented sentence”.\n")
+        self.assertEqual((res["status"], res["summary"]["verbatim"]["failed"]), ("mechanical-errors", 1))
+
+    def test_carbon_counterexamples_r4(self):
+        cases = [
+            # straight quotes are quotations too
+            ('The paper says "a wholly invented sentence"〔@:p1〕.\n', "not-found"),
+            # a changed number, sign or relation is never loosened away
+            ("“Harmonic order N arrives later”〔@:p2〕.\n", "not-found"),
+            # pieces may not be stitched in reverse order across pages
+            ("“Distortion products separate……The sweep rises exponentially”〔@:p2〕.\n", "not-found"),
+        ]
+        for text, state in cases:
+            with self.subTest(text=text):
+                q = kernel.verify(self.draft(text))["sentences"][0]["quotes"][0]
+                self.assertEqual(q["state"], state)
+        self.assertIsNone(kernel.quote_in("“+35 dB and error > 15 dB”", "-3.5 dB and error < 1.5 dB"))
+        self.assertIsNone(kernel.quote_in("该方法（完全适用于低频）在混响室有效", "该方法（不适用于低频）在混响室有效"))
+
+    def test_marker_after_full_stop_stays_with_its_sentence(self):
+        rows = kernel.verify(self.draft("原文写“完全捏造的假引文”且长 999 厘米。〔@:p1〕因此方案不变。\n"))["sentences"]
+        self.assertEqual([r["cites"] for r in rows], [[f"{self.slug}:p1"], []])
+        self.assertEqual(rows[0]["quotes"][0]["state"], "not-found")
+
+    def test_dotted_archive_ids_are_addresses_not_files(self):
+        row = kernel.verify("Claim〔legit.book:badref〕.\n")["sentences"][0]
+        self.assertEqual(row["cites"], ["legit.book:badref"])
+        self.assertTrue(row["issues"])
+
+    def test_duplicate_pdfs_are_one_work_and_printed_pages_check_each_page(self):
+        shutil.copy(self.src / "paper.pdf", self.src / "copy.pdf")
+        rows = kernel.index()["sources"]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows[0]["copies"]), 1)
+        page = kernel.read(self.slug, printed=103)["pages"][0]
+        self.assertEqual((page["page"], page["printedSeen"]), (3, True))
+
+    def test_packet_lists_sentences_and_cited_text(self):
+        out = kernel.packet(self.draft("The slip is 9.9 cm long〔@:p2〕.\n"))
+        self.assertIn("1. The slip is 9.9 cm long.", out)
+        self.assertIn("The short slip is 9.9 cm long.", out)
 
     def test_clean_draft_is_never_reported_as_fully_passed(self):
         res = kernel.verify(self.draft("The slip is 9.9 cm long〔@:p2〕。\n"))
@@ -152,6 +195,25 @@ class SourceOnlyKernelTest(TestCase):
             kernel.check_saved(outside)
 
 
+class ArchivePathSafetyTest(TestCase):
+    def test_symlinked_archive_or_note_outside_the_archive_is_refused(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        root, outside = tmp / "readings", tmp / "outside"
+        shutil.copytree(FIXTURES / "fx-technical", root / "fx-technical")
+        shutil.copytree(FIXTURES / "fx-technical", outside / "fx-elsewhere")
+        (outside / "secret.md").write_text("secret")
+        os.symlink(outside / "fx-elsewhere", root / "fx-linked")
+        os.symlink(outside / "secret.md", root / "fx-technical" / "sections" / "s09.md")
+        with mock.patch.object(config, "reading_roots", return_value=[root.resolve()]):
+            with self.assertRaises(ValueError):
+                kernel.check_archive((root / "fx-linked").resolve())
+            with self.assertRaises(ValueError):
+                kernel.check_archive(root / "fx-technical")
+            os.unlink(root / "fx-technical" / "sections" / "s09.md")
+            self.assertEqual(kernel.check_archive(root / "fx-technical"), (root / "fx-technical").resolve())
+
+
 class QuoteMatchingTest(TestCase):
     def test_relaxations_are_named_never_silent(self):
         page = "前文“ 浊文王之\n\n( 逝) 宫” ;\n■厀（次）之下■厀（次）上【简 6】\n废一于堂, 废一于室, 音律同矣。夫或改调一弦"
@@ -173,8 +235,9 @@ class QuoteMatchingTest(TestCase):
 class ArchiveKernelTest(TestCase):
     def setUp(self):
         dirs = {"fx-humanities": FIXTURES / "fx-humanities"}
-        for target in (catalog, folio):
-            p = mock.patch.object(target, "archive_dirs", return_value=dirs)
+        patches = [mock.patch.object(t, "archive_dirs", return_value=dirs) for t in (catalog, folio)]
+        patches.append(mock.patch.object(config, "reading_roots", return_value=[FIXTURES.resolve()]))
+        for p in patches:
             p.start()
             self.addCleanup(p.stop)
         folio._build.cache_clear()

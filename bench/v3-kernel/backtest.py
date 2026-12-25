@@ -34,9 +34,9 @@ def pages_of(slug):
         out.append(dict(slug=slug, page=i, printed=i + doc["printed"]["offset"] if doc["printed"] else None,
                         a=kernel._body(a, doc["running"]), b=kernel._body(b, doc["running"])))
     for p in out:
-        p["text"] = p["a"] + "\f" + p["b"]
+        p["texts"] = [p["a"], p["b"]]  # the two extraction orders are checked separately, never stitched
     # Joined neighbours catch quotes that run across a page break.
-    joined = [dict(p, page=f"{p['page']}+{q['page']}", text=p["a"] + q["a"] + "\f" + p["b"] + q["b"])
+    joined = [dict(p, page=f"{p['page']}+{q['page']}", texts=[p["a"] + q["a"], p["b"] + q["b"]])
               for p, q in zip(out, out[1:])]
     return out, joined
 
@@ -55,18 +55,18 @@ def run(volume, slugs):
     details, tally = [], Counter()
     for line, sent in sentences(Path(volume).read_text(encoding="utf-8")):
         row = dict(line=line, text=sent, quotes=[], numbers=[], printed=[])
-        for q in (a or b for a, b in kernel.QUOTE.findall(sent)):
+        for q in (next(filter(None, g)) for g in kernel.QUOTE.findall(sent)):
             if len(kernel._norm(q)) < 4:
                 continue  # one- to three-character terms (音名) are names, not quotations
-            found = [(f"{p['slug']}:p{p['page']}", kernel.quote_in(q, p["text"])) for p in pages + joined]
+            found = [(f"{p['slug']}:p{p['page']}", next(filter(None, (kernel.quote_in(q, t) for t in p["texts"])), None))
+                     for p in pages + joined]
             hit = [f"{ref}({how})" for ref, how in found if how]
             row["quotes"].append(dict(text=q, foundIn=hit[:3]))
             tally["quotesRelaxed"] += bool(hit) and not any(how == "exact" for _, how in found)
             tally["quotes"] += 1
             tally["quotesFound"] += bool(hit)
         for num, unit in dict.fromkeys(MEASURE.findall(sent)):
-            hit = [f"{p['slug']}:p{p['page']}" for p in pages if num in kernel._norm(p["text"])
-                   and unit in p["text"]]
+            hit = [f"{p['slug']}:p{p['page']}" for p in pages if any(num in t and unit in t for t in p["texts"])]
             row["numbers"].append(dict(text=num + unit, foundIn=hit[:3]))
             tally["numbers"] += 1
             tally["numbersFound"] += bool(hit)
