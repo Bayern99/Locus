@@ -1,0 +1,2928 @@
+{
+  "id": "e61a8fdddd600e9a3dd29b08a39d99d7bc34f4f1",
+  "digest": "e61a8fdddd600e9a3dd29b08a39d99d7bc34f4f106edadbeb5e5724e908d713e",
+  "content": {
+    "schemaVersion": 2,
+    "work": "explorable-interactive-media",
+    "fingerprint": "4a87c33b7eae19a1fdbed4f758d9e17ca72c961fd345ea8a298567c27569525d",
+    "sourceStatus": "notes-only",
+    "survey": [],
+    "editorialDossier": {
+      "candidates": [
+        {
+          "id": "C1",
+          "entryKind": "distant_juxtaposition",
+          "question": "从前提可操纵到读者跳过复杂控件，主动阅读为何既需要开放探索，又需要作者安排探索的路径？",
+          "appeal": "把首节的阅读自主性与末节的交互负担并置，中间两节便显出新的作用：抽象阶梯通过并排呈现减少逐次试探，脚手架式探索通过默认案例帮助读者进入问题。由此可以追问，主动阅读的关键是否在于读者能够追查结论，而非始终亲手操作。整组材料也由媒介功能的扩展，转为对探索条件的辨析。",
+          "verification": "已核查 checkpoint.json、四节完整笔记及 synthesis.md；挂载目录未提供 source.md、chapters、argument-map.md、contradictions.md 或独立图版记录，无法核对原文与实际界面。笔记中的 R4、R7 将操纵前提与结论更新相连；R14、R17 记录将多次试探展开为并列结果；R25 记录先引导再开放探索；R34、R36 则记录复杂控件可能被跳过。四处材料共同支持这一跨节解释，但不构成已经测得的学习效果。",
+          "counterEvidence": "R5 对主动阅读的界定本就包含追问和检验，不能把 Victor 简化为主张增加操作次数。R25 的引导也服务于后续自由探索，并未否定自主性。R36 没有附研究设计、样本或效果数据，不能据此断言某种引导必然更有效。这是不同作者文本在合读中显出的张力，不能写成同一作者前后改口。",
+          "status": "primary",
+          "refs": [
+            "n78418047b910",
+            "nc682fd5704e0",
+            "n41b28819c95e",
+            "n087ceca31b7d",
+            "ncb6c9bcc413e",
+            "nf3ed787b7526",
+            "ncbf3cfabf281",
+            "nfebe3391567f"
+          ]
+        },
+        {
+          "id": "C2",
+          "entryKind": "epistemic_boundary",
+          "question": "结论能够随参数即时变化，究竟证明了推演关系可检查，还是证明了论证更可信？",
+          "appeal": "公园财政示例与小车控制示例表面上都以可见反馈建立说服力，但其证据性质不同：前者使用虚构数据演示机制，后者在确定性系统中展示行为边界。再与参与度不等于概念迁移的限制并读，可以区分模型内部的推演、对现实的解释，以及读者是否真正理解这三个问题。",
+          "verification": "核查 s01、s02、s03 的 Evidence 段及相关 Questions 段后，R6 明确限定示例不是真实财政评估，R16 明确限定确定性系统的适用范围，R26 明确区分吸引力与理解增益。R9、R19 所提出的人文论证与全篇前提扫掠仍是研读者的问题，不能算作已完成的方法。未附原件和图版，不能进一步检验示例数据、模型设定或效果研究。",
+          "counterEvidence": "R6 已将财政示例定位为机制演示，因此数据虚构并不构成对示例目的的反驳。R16 的局限也不否定它在所述系统中的展示作用。R26 只支持谨慎区分参与和理解，不能推出交互没有学习价值。若把这条线写成作者以可操纵性冒充真实性，便超出了材料。",
+          "status": "rejected",
+          "refs": [
+            "n0003204df821",
+            "na0718dee5366",
+            "nc4bf655b3c64",
+            "n8d5c55c5b847",
+            "nbb9821db8262"
+          ]
+        },
+        {
+          "id": "C3",
+          "entryKind": "lexical_drift",
+          "question": "首节受到批评的静态文本，为何在抽象阶梯中又出现了具有解释力的静态展开？",
+          "appeal": "静态一词在两处承担不同含义：首节的问题是读者无法在文本内改变前提并查看后果；第二节则把时间或参数的多种状态同时展开，让关系可以比较。这一区分使作品不能被概括为动态形式全面取代静态形式，也提示视觉编辑应重视并列关系与返回具体实例的通路。",
+          "verification": "对读 s01 的 Claims、Methods 与 s02 的 Claims、Methods，R4、R7 所述限制涉及前提与结论的响应关系，R14、R17 所述静态化涉及把连续变化转换为同时可见的排列。R16 提供了从动画到轨迹叠加、再到参数热图的笔记描述。目录中没有对应图像或版式记录，因此只能核查概念区别，不能把热图的实际布局作为视觉证据。",
+          "counterEvidence": "两处静态指向不同层面，并不足以证明同一概念发生了历史性的意义转变。R17 还保留返回具体实例的操作，不能把抽象阶梯理解为彻底放弃交互。材料支持对静态含义的辨析，却不支持宣称 Victor 推翻了早先立场。",
+          "status": "rejected",
+          "refs": [
+            "n78418047b910",
+            "n41b28819c95e",
+            "n087ceca31b7d",
+            "nc4bf655b3c64",
+            "ncb6c9bcc413e"
+          ]
+        },
+        {
+          "id": "C4",
+          "entryKind": "delayed_opening",
+          "question": "读到制作成本之后，前文供读者自由探索的环境，是否才显出其对作者组织知识与设计路径的依赖？",
+          "appeal": "末节的制作门槛可以反向照亮前文看似顺畅的探索过程：作者需要先决定哪些前提可变、哪些层级可以往返、哪些细节延后出现。阅读自由因而还涉及制作端的取舍。这条线能够将读者体验与知识表达的生产条件连接起来，并追问降低制作成本是否足以带来普及。",
+          "verification": "回查 R7、R17、R25，可确认前提选取、抽象层级与引导顺序都已包含设计安排；R33、R34、R35 将制作和维护成本列为障碍。R37 记载以结构化表示与声明式规格降低成本，但没有附比较数据；R39 关于大语言模型的内容属于研读者提问。R42 将这些内容连成普及路径，属于综合笔记，不能据此认定作者已经完成或验证该路径。未附原文或制作过程图版。",
+          "counterEvidence": "制作成本高，并不能单独证明读者自由与作者劳动之间存在固定的增减关系。材料也没有说明哪些制作环节可以省去、哪些判断必须保留。R37 的成本降幅缺少可复核依据，R42 所写的突破瓶颈不能充当实际成果。",
+          "status": "rejected",
+          "refs": [
+            "n41b28819c95e",
+            "ncb6c9bcc413e",
+            "nf3ed787b7526",
+            "n6462c2820a51",
+            "ncbf3cfabf281",
+            "n5925c45668c6",
+            "n8cfd93d2b696",
+            "n42d53232c823",
+            "s6f43c37bf45e"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "id": "C2",
+          "title": "可检查的推演与可信知识之间的界限",
+          "reason": "这一界限实质影响解释，应保留为正文的重要限制；但目前依据主要是笔记中已经明列的示例局限，缺少原始模型与研究资料，尚不足以独立支撑一篇关于交互式知识可信性的整篇解释。它能够约束主线，尚未与主线形成势均力敌的竞争。",
+          "refs": [
+            "n0003204df821",
+            "nc4bf655b3c64",
+            "nbb9821db8262"
+          ]
+        },
+        {
+          "id": "C3",
+          "title": "静态文本与静态展开的不同含义",
+          "reason": "区别明确且值得细读，但更适合成为主线中的关键转折：减少逐次操作也可能帮助读者主动比较。若独立成篇，容易把两个不同层面的静态夸大为思想反转；又因缺少图版，无法进一步发展为有实物细节支持的视觉论证。",
+          "refs": [
+            "n78418047b910",
+            "n087ceca31b7d",
+            "nc4bf655b3c64",
+            "ncb6c9bcc413e"
+          ]
+        },
+        {
+          "id": "C4",
+          "title": "探索环境背后的制作劳动",
+          "reason": "从制作成本反看前文设计选择有启发性，但关于自动生成如何保留这些判断，材料只有方法概述、研读者提问和综合建议，没有具体制作记录或验证。若以此统摄全篇，容易把尚待解决的生产问题写成已有的普及方案。",
+          "refs": [
+            "ncbf3cfabf281",
+            "n5925c45668c6",
+            "n8cfd93d2b696",
+            "n42d53232c823",
+            "s6f43c37bf45e"
+          ]
+        }
+      ],
+      "decision": "single",
+      "selectionReason": "C1 能把四节材料组织成一条有实质转折的阅读路线：操纵前提使追问获得反馈，跨维度展开使比较不必依赖反复试探，引导帮助读者进入探索，末节再说明操作本身可能成为负担。这条解释既修正了把交互数量等同于阅读主动性的直觉，又不需要假定作者立场发生年代性的转变。其余三条分别提供证据边界、概念辨析和生产条件，尚不足以导出同样完整且独立的全篇解释。全部判断以已核查的精读笔记为限，不将综合笔记当作作者原话，也不将示例操作或设计建议当作学习效果测量。",
+      "toolTrace": [
+        {
+          "tool": "ls",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace",
+          "summary": "ls /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace -> 3 entries"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/checkpoint.json",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/checkpoint.json -> 2078 chars"
+        },
+        {
+          "tool": "find",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/",
+          "summary": "find '**/*' in /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/ -> 4 entries"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/synthesis.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/synthesis.md -> 207 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s01-active-reading.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s01-active-reading.md -> 1597 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s02-ladder-of-abstraction.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s02-ladder-of-abstraction.md -> 1661 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s03-distill-patterns.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s03-distill-patterns.md -> 1793 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s04-limits-and-cost.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s04-limits-and-cost.md -> 1538 chars"
+        }
+      ]
+    },
+    "assets": [],
+    "title": "小车轨迹展开之后，读者还需要做什么",
+    "question": "当多次试探的结果已经并排可见，主动阅读还需要多少亲手操作？作者安排的比较与引导，怎样支持读者自己的追问？",
+    "opening": "小车驶过后，轨迹留在眼前；不同转角设定又被铺成一张热图。既然多次试探的结果已经摆出，读者还需要亲手改变什么？本次研读仅据精读笔记，从这辆小车出发，追问比较如何成为查验，以及作者给出的起点怎样容纳读者自己的疑问。",
+    "throughline": "这个读法选择沿着“读者凭什么继续追问”来合读这些作品。小车从动画变为轨迹，首先改变的是同一次运行中先后状态的比较条件；参数总览再把不同设定的结果放在一起。两次展开各有对象，不能混作同一种概括。公园附加费的响应式正文则提供另一条路径：改变前提，查看结论怎样回应。把这些安排合看，主动阅读便不必用操作次数衡量。已有对照若足以回答疑问，读者可以直接据此判断；当问题涉及另一种条件、某次运行或概括的例外时，才需要相应的改动与回查。这里依据的是笔记转述的方法，财政示例使用虚构数据，小车材料也没有提供可核验的轨迹与失效判据。\n\n从总览返回实例，还需要读者知道为何返回、该核对什么。霍曼等人的综述笔记因此把这条主线推进到阅读的组织：引导性案例提供起点，渐进揭示容纳后续疑问，对象与证据的对应使选择之后仍能查清来处。本次合读把这些方法接到小车总览上，是研读者提出的编辑安排。它同时保留一种张力：引导可以帮助读者进入问题，也可能使探索始终围绕作者预选的例子。因此，评价安排时应查看读者能否提出替代条件、寻找可能推翻概括的实例，并在新例中说明依据。隐藏控件的使用观察、制作维护的负担都值得考虑，但使用次数、可查验的条件与理解表现，需要分别取得证据。",
+    "returnTo": "再看最初留下轨迹的小车，值得带走的不是“把更多结果摆出来”这一条办法，而是先辨认每种呈现允许比较什么：一次运行的先后、不同设定的结果，还是某项概括与具体依据。已有对照足够时，少做一次操作也可以完成主动查验；问题超出对照时，就须找到改动条件、返回实例或取得新证据的途径。作者的引导应让读者看清什么会使判断改变，并容许他另找实例。这一方法以记录、判据和对应关系可查为条件；现有材料只有笔记，能据此审视阅读安排，尚不能断言它已经改善理解。",
+    "reopenRef": "ncb6c9bcc413e",
+    "pacing": {
+      "withheldReveals": [
+        {
+          "partIndex": 1,
+          "detail": "先呈现单次行驶与时间轨迹叠加的区别，暂不展开二维参数热图与完整的抽象层级。",
+          "whyDelayed": "让读者先理解同时看见多个状态有什么用，避免一开始便被抽象层级的名称和全景结构隔在示例之外。"
+        },
+        {
+          "partIndex": 2,
+          "detail": "回读可操纵前提的意义之后，再补出参数范围的展开与返回具体实例的通路。",
+          "whyDelayed": "先说明读者为什么需要追问，再说明作者如何组织可比较的结果，使静态展开与亲手操作的关系有具体依据。"
+        },
+        {
+          "partIndex": 3,
+          "detail": "先把默认案例、渐进揭示与联动各自解决的困难讲清，暂留复杂控件被跳过的记述到下一步。",
+          "whyDelayed": "先让引导作为一种有明确用途的设计安排得到理解，再讨论它的限制，避免仅凭控件可能被跳过便否定探索。"
+        },
+        {
+          "partIndex": 4,
+          "detail": "制作与维护成本到末段才进入，并用它回看前文的前提选择、比较范围与引导顺序。",
+          "whyDelayed": "读者先经历这些安排所服务的问题，才容易理解制作成本涉及哪些工作；同时保留其作为主线条件的分量，不将全篇改写为工具普及方案。"
+        }
+      ]
+    },
+    "boundaries": [
+      {
+        "label": "笔记描述与实际界面之间",
+        "gap": "材料只有精读笔记和综合读法，没有原文、原始图版或可操作界面。无法核对控件位置、图像细节、实际联动方式，也无法确认笔记所录引文的准确性。",
+        "neededEvidence": "对应原文段落、原始图版及图注、可核对的界面记录或演示。",
+        "refs": [
+          "n0003204df821",
+          "nc4bf655b3c64",
+          "nf3ed787b7526",
+          "nf96b42eb980b"
+        ]
+      },
+      {
+        "label": "机制演示与现实判断之间",
+        "gap": "公园财政示例据笔记使用虚构数据；小车示例属于确定性系统。两者可以说明所述呈现方法，不能直接支持真实财政结论，也不能证明方法适用于证据残缺或不确定的系统。",
+        "neededEvidence": "财政示例的数据与推算规则，小车模型的设定及判定条件，以及在不确定系统中表达误差和缺失信息的具体案例。",
+        "refs": [
+          "n0003204df821",
+          "nc4bf655b3c64"
+        ]
+      },
+      {
+        "label": "参与、点击与理解之间",
+        "gap": "笔记区分了参与度与概念迁移，但没有提供相关研究的样本、任务、比较条件或效果数据。复杂控件被跳过的记述也不足以判定哪种引导对何种读者更有效。",
+        "neededEvidence": "原研究设计、读者背景、理解与迁移的测量方式，以及引导程度和交互复杂度不同的比较结果。",
+        "refs": [
+          "n310c6486f38f",
+          "nbb9821db8262",
+          "ncbf3cfabf281",
+          "nfebe3391567f"
+        ]
+      },
+      {
+        "label": "制作方法与成本改善之间",
+        "gap": "材料记述了制作和维护的门槛，也介绍了降低手工制作负担的方法，但没有可复核的成本比较。不能把综合笔记中的普及路径当成已经完成的成果。",
+        "neededEvidence": "具体作品的制作与维护记录、采用不同方法的成本比较，以及前提选择和引导设计等工作如何完成的说明。",
+        "refs": [
+          "ncbf3cfabf281",
+          "n5925c45668c6",
+          "n8cfd93d2b696",
+          "s6f43c37bf45e"
+        ]
+      },
+      {
+        "label": "跨作者合读与作者立场之间",
+        "gap": "从可操纵前提读到交互负担，是本篇组织不同文本的解释路线。材料不能证明 Victor 曾将主动阅读等同于增加操作，也不能将 Hohman 等人的讨论写成对这一立场的直接反驳。",
+        "neededEvidence": "若要讨论明确的思想承接、争论或立场变化，需要作者之间的直接引用、回应及完整语境。",
+        "refs": [
+          "nc682fd5704e0",
+          "n087ceca31b7d",
+          "nf3ed787b7526",
+          "ncbf3cfabf281"
+        ]
+      }
+    ],
+    "palette": {
+      "paper": "#f7f3eb",
+      "paperAlt": "#ece5d9",
+      "ink": "#242b30",
+      "inkMuted": "#58616a",
+      "accent": "#21696b",
+      "counter": "#a34c35",
+      "voidTone": "#d8d2c8"
+    },
+    "typography": "editorial-serif",
+    "landscape": {
+      "topology": "dual_axis",
+      "title": "追问如何得到支持",
+      "subtitle": "读者的追问与作品的比较安排",
+      "centralTension": "追问需要可检查的前提与可进入的比较安排；理解增益仍须验证。",
+      "nodes": [
+        {
+          "id": "question_time",
+          "label": "怎样比较",
+          "sublabel": "先后看，还是同时看。",
+          "x": 10,
+          "y": 28,
+          "weight": 3,
+          "tone": "primary",
+          "targetPart": 1,
+          "refs": [
+            "n087ceca31b7d"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        },
+        {
+          "id": "question_premise",
+          "label": "检查前提",
+          "sublabel": "追问不能只按操作次数判断。",
+          "x": 36,
+          "y": 28,
+          "weight": 4,
+          "tone": "primary",
+          "targetPart": 2,
+          "refs": [
+            "nc682fd5704e0",
+            "nb09a374d04c2",
+            "nc4bf655b3c64"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        },
+        {
+          "id": "question_entry",
+          "label": "找到入口",
+          "sublabel": "看见结果后，怎样继续追问。",
+          "x": 63,
+          "y": 28,
+          "weight": 3,
+          "tone": "primary",
+          "targetPart": 3,
+          "refs": [
+            "n1be23edec5cf",
+            "nf96b42eb980b"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        },
+        {
+          "id": "question_understanding",
+          "label": "理解了什么",
+          "sublabel": "操作与理解须分别判断。",
+          "x": 90,
+          "y": 28,
+          "weight": 4,
+          "tone": "boundary",
+          "targetPart": 4,
+          "refs": [
+            "nbb9821db8262",
+            "ncbf3cfabf281"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        },
+        {
+          "id": "presentation_time",
+          "label": "并置先后状态",
+          "sublabel": "笔记记述时间轨迹的叠加。",
+          "x": 10,
+          "y": 72,
+          "weight": 3,
+          "tone": "counter",
+          "targetPart": 1,
+          "refs": [
+            "n087ceca31b7d"
+          ],
+          "figure": "",
+          "epistemicKind": "note"
+        },
+        {
+          "id": "presentation_range",
+          "label": "展开参数范围",
+          "sublabel": "笔记记述不同条件的并置。",
+          "x": 36,
+          "y": 72,
+          "weight": 4,
+          "tone": "counter",
+          "targetPart": 2,
+          "refs": [
+            "nb09a374d04c2",
+            "nc4bf655b3c64"
+          ],
+          "figure": "",
+          "epistemicKind": "note"
+        },
+        {
+          "id": "presentation_guidance",
+          "label": "安排探索入口",
+          "sublabel": "笔记涉及引导、渐进揭示与联动。",
+          "x": 63,
+          "y": 72,
+          "weight": 3,
+          "tone": "counter",
+          "targetPart": 3,
+          "refs": [
+            "n1be23edec5cf",
+            "nf96b42eb980b",
+            "n47647e733254"
+          ],
+          "figure": "",
+          "epistemicKind": "note"
+        },
+        {
+          "id": "presentation_cost",
+          "label": "考察使用与制作",
+          "sublabel": "相关条件不能替代理解效果证据。",
+          "x": 90,
+          "y": 72,
+          "weight": 4,
+          "tone": "boundary",
+          "targetPart": 4,
+          "refs": [
+            "ncbf3cfabf281",
+            "n5925c45668c6",
+            "nfebe3391567f",
+            "n8cfd93d2b696"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        }
+      ],
+      "edges": [
+        {
+          "from": "question_time",
+          "to": "presentation_time",
+          "label": "对照比较所需的观看条件",
+          "style": "contrast"
+        },
+        {
+          "from": "question_premise",
+          "to": "presentation_range",
+          "label": "两种安排都可供读者检查疑问",
+          "style": "contrast"
+        },
+        {
+          "from": "question_entry",
+          "to": "presentation_guidance",
+          "label": "探索范围与进入路径相互参照",
+          "style": "contrast"
+        },
+        {
+          "from": "question_understanding",
+          "to": "presentation_cost",
+          "label": "使用与制作条件不能替代理解效果的证据",
+          "style": "tension"
+        }
+      ],
+      "placement": "on_divergence",
+      "afterPart": 2,
+      "tracks": [
+        {
+          "id": "reader_time",
+          "label": "一、怎样比较 · 读者追问",
+          "tone": "primary",
+          "events": [
+            {
+              "id": "reader_time_event",
+              "pos": 50,
+              "label": "先后看，还是同时看",
+              "detail": "比较先后状态时，哪些需要记住？",
+              "ref": "n087ceca31b7d",
+              "figure": "",
+              "epistemicKind": "editor"
+            }
+          ]
+        },
+        {
+          "id": "work_time",
+          "label": "一、怎样比较 · 作品安排",
+          "tone": "counter",
+          "events": [
+            {
+              "id": "work_time_event",
+              "pos": 50,
+              "label": "并置先后状态",
+              "detail": "笔记记述时间轨迹的叠加。",
+              "ref": "n087ceca31b7d",
+              "figure": "",
+              "epistemicKind": "note"
+            }
+          ]
+        },
+        {
+          "id": "reader_premise",
+          "label": "二、检查前提 · 读者追问",
+          "tone": "primary",
+          "events": [
+            {
+              "id": "reader_premise_event",
+              "pos": 50,
+              "label": "检查自己的疑问",
+              "detail": "操作次数不能代替追问程度的判断。",
+              "ref": "nc682fd5704e0",
+              "figure": "",
+              "epistemicKind": "editor"
+            }
+          ]
+        },
+        {
+          "id": "work_range",
+          "label": "二、检查前提 · 作品安排",
+          "tone": "counter",
+          "events": [
+            {
+              "id": "work_range_event",
+              "pos": 50,
+              "label": "展开参数范围",
+              "detail": "笔记记述不同条件的并置。",
+              "ref": "nc4bf655b3c64",
+              "figure": "",
+              "epistemicKind": "note"
+            }
+          ]
+        },
+        {
+          "id": "reader_entry",
+          "label": "三、找到入口 · 读者追问",
+          "tone": "primary",
+          "events": [
+            {
+              "id": "reader_entry_event",
+              "pos": 50,
+              "label": "看见结果后怎样追问",
+              "detail": "读者还需要知道从何处继续。",
+              "ref": "n1be23edec5cf",
+              "figure": "",
+              "epistemicKind": "editor"
+            }
+          ]
+        },
+        {
+          "id": "work_guidance",
+          "label": "三、找到入口 · 作品安排",
+          "tone": "counter",
+          "events": [
+            {
+              "id": "work_guidance_event",
+              "pos": 50,
+              "label": "安排探索入口",
+              "detail": "笔记涉及引导、渐进揭示与联动。",
+              "ref": "nf96b42eb980b",
+              "figure": "",
+              "epistemicKind": "note"
+            }
+          ]
+        },
+        {
+          "id": "reader_understanding",
+          "label": "四、理解了什么 · 读者追问",
+          "tone": "primary",
+          "events": [
+            {
+              "id": "reader_understanding_event",
+              "pos": 50,
+              "label": "分别判断操作与理解",
+              "detail": "能够操作，是否也理解了问题？",
+              "ref": "nbb9821db8262",
+              "figure": "",
+              "epistemicKind": "editor"
+            }
+          ]
+        },
+        {
+          "id": "work_cost",
+          "label": "四、理解了什么 · 考察边界",
+          "tone": "boundary",
+          "events": [
+            {
+              "id": "work_cost_event",
+              "pos": 50,
+              "label": "考察使用与制作条件",
+              "detail": "这些条件不能替代理解效果证据。",
+              "ref": "ncbf3cfabf281",
+              "figure": "",
+              "epistemicKind": "editor"
+            }
+          ]
+        }
+      ],
+      "strata": [],
+      "voidSpans": [],
+      "sandbox": null
+    },
+    "parts": [
+      {
+        "paragraphs": [
+          {
+            "text": "小车沿路驶过，观看者跟随它的位置向前看；若想比较较早与较晚的状态，就需要记住先前所见，或重新观看。精读笔记记载，Victor以简化的自动驾驶小车转向控制为例，把单次行驶动画推进为时间轨迹叠加。值得先停下来辨认的，正是这两种呈现之间的变化：行驶仍有先后，但先后发生的状态可以留在眼前，成为彼此对照的依据。这里转述的是笔记所述的安排，材料没有附上可供逐段检查的行驶记录。",
+            "refs": [
+              "nc4bf655b3c64"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "据笔记，Victor把这种处理称为对时间的抽象。这个术语可以从比较的对象来理解：观看一次动画时，读者沿时间追随同一辆车；展开时间后，读者能够在同一次行驶的不同状态之间往返。被暂时放下的是必须按发生顺序观看的限制，留下的是过程各部分之间可供比较的关系。它仍然关乎一辆车的一次运行，并不因为多个状态同时出现，就已经包含了多种转向设定的结果。",
+            "refs": [
+              "n087ceca31b7d",
+              "nc4bf655b3c64"
+            ],
+            "voice": "author",
+            "epistemicKind": "author"
+          },
+          {
+            "text": "这一差别也限定了我们能从图中追问什么。时间轨迹叠加便于查考一次行驶中的偏摆怎样变化；笔记随后提到的转角参数二维热图，则用来显出振荡失效集中在哪些设定。前者比较同一次运行中的先后状态，后者比较不同设定下的运行结果。不能把热图所呈现的失效范围，全都归功于时间展开；也不能只凭一段轨迹出现偏摆，便认定它已经满足振荡失效的判据。现有笔记没有交代这一判据。",
+            "refs": [
+              "n087ceca31b7d",
+              "nc4bf655b3c64"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          },
+          {
+            "text": "因此，本步可以带走的判断，是时间展开为过程比较提供了可反复查看的依据。它与笔记概括的抽象阶梯相接：具体运行提供直觉，跨时间展开使过程关系更易比较，进一步的概括仍需返回具体案例核验。至于这种安排是否减少了读者的记忆负担、是否提高了辨认振荡的能力，还需要阅读观察来回答。状态留在眼前，说明查验的条件变了；读者实际看出了什么，仍是另一个有待检验的问题。",
+            "refs": [
+              "n0ddf4d138047",
+              "nc4bf655b3c64"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "quotation": {
+          "ref": "nc4bf655b3c64",
+          "excerpt": "从单次沿路行驶动画，升级为时间轨迹叠加，再升级为转角参数二维热图",
+          "translation": ""
+        },
+        "boundaryNote": {
+          "title": "我们依据的是精读笔记",
+          "text": "引句摘自精读笔记，不是经原文核验的作者原话。本节未附原文、原书图版或运行数据；下列比较只解释笔记所述的呈现关系，不能据此还原轨迹形状、转向数值或振荡失效判据，也无法确认读者的理解是否有所提高。笔记明确提到振荡失效区，未说明区外是否存在其他失效。",
+          "refs": [
+            "n0ddf4d138047",
+            "n087ceca31b7d",
+            "nc4bf655b3c64"
+          ]
+        },
+        "visual": {
+          "form": "comparison",
+          "title": "同一次行驶，怎样比较它的先后",
+          "instruction": "先用手遮住“把时间展开”一栏，读完“随行驶观看”，再移开手：比较较早与较晚的状态时，你能查看的依据发生了什么变化？这里只比较笔记描述的观看方式，不代画实际轨迹。",
+          "items": [
+            {
+              "id": "i1",
+              "label": "一次沿路行驶",
+              "detail": "笔记中的小车动画提供一次具体运行；两个角度都以这一次运行为比较范围。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i2",
+              "label": "先后出现的状态",
+              "detail": "这里指同一次行驶随时间出现的状态，不代表更换转向参数后的多次运行。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i3",
+              "label": "时间轨迹叠加",
+              "detail": "笔记记载的下一种呈现，把时间过程展开，使先后状态能够同时比较；材料未给出具体轨迹。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            }
+          ],
+          "views": [
+            {
+              "label": "随行驶观看",
+              "result": "观看沿一次运行的时间顺序推进。若较早状态没有另行保留，比较就要借助记忆或重看；笔记没有说明动画的回放功能，也没有测量这种观看的难度。",
+              "groups": [
+                {
+                  "label": "跟随的对象",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "读者跟随的是一组既定条件下的一次具体行驶。"
+                    }
+                  ]
+                },
+                {
+                  "label": "比较的两端",
+                  "entries": [
+                    {
+                      "item": "i2",
+                      "reading": "较早与较晚的状态先后到来，需要把两次所见联系起来。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i1",
+                  "to": "i2",
+                  "label": "随时间呈现"
+                }
+              ]
+            },
+            {
+              "label": "把时间展开",
+              "result": "同一次行驶中的先后状态成为同时可查的比较依据。这支持追问过程怎样变化，尚不能说明不同参数的失效范围，也不能证明读者已经理解振荡。",
+              "groups": [
+                {
+                  "label": "运行范围",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "比较仍限定在同一次具体行驶，没有增加新的转向设定。"
+                    }
+                  ]
+                },
+                {
+                  "label": "留在眼前的过程",
+                  "entries": [
+                    {
+                      "item": "i2",
+                      "reading": "较早与较晚的状态可放在一起查考，不必只依靠先前所见的记忆。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "时间轨迹叠加承载这些状态之间的关系，但具体形状仍需原始记录核验。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i1",
+                  "to": "i3",
+                  "label": "展开运行过程"
+                },
+                {
+                  "from": "i3",
+                  "to": "i2",
+                  "label": "保留先后供比较"
+                }
+              ]
+            }
+          ]
+        },
+        "graph": {
+          "root": "c1",
+          "sources": [
+            {
+              "id": "s1",
+              "kind": "精读转述",
+              "label": "动画转为轨迹",
+              "detail": "笔记记载，小车示例从单次沿路行驶动画推进为时间轨迹叠加，随后才进入转角参数二维热图。",
+              "refs": [
+                "nc4bf655b3c64"
+              ]
+            },
+            {
+              "id": "s2",
+              "kind": "作者解释",
+              "label": "分别展开两维",
+              "detail": "据笔记，维克托分别讨论时间维度与参数维度的静态展开；两者所组织的比较对象不同。",
+              "refs": [
+                "n087ceca31b7d"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "精读转述",
+              "label": "往返具体与抽象",
+              "detail": "笔记把具体运行、跨时间展开、跨参数比较及返回案例核验联系起来，强调不同层级之间的往返。",
+              "refs": [
+                "n0ddf4d138047"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "label": "时间展开支持过程比较",
+              "detail": "在笔记所述的小车案例中，时间轨迹叠加使同一次行驶的先后状态成为可反复查看的比较依据。它不能代替不同参数之间的比较，也不能单凭呈现形式证明理解有所提高；对过程的具体判断仍需查回实例。"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "label": "合看案例与解释",
+              "warrant": "动画到轨迹的案例说明呈现怎样改变，时间与参数的区分限定比较的范围，返回具体案例的原则保留查验要求。三者共同支持把本步理解为过程比较条件的改变；这些材料没有提供读者理解成效的测量，故判断不能扩展为学习效果的结论。",
+              "to": "c1",
+              "from": [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            }
+          ],
+          "boundary": "论证依据均为精读笔记。它说明一种呈现安排如何支持比较，不能核实轨迹形状、振荡失效的判据或读者的实际表现；关于非确定性系统的适用性也不能由这个确定性动力学案例直接推出。"
+        },
+        "challenge": {
+          "hypothesis": "从时间轨迹可以同时比较先后状态这一发现出发，编者猜想：即使允许反复回看动画，同时保留过程仍可能帮助读者更准确地指出偏摆从何处开始变化。这是关于阅读表现的待验判断。",
+          "rival": "另一种读法是，关键在于较早的状态能够重新查到；只要动画可以方便地回看，是否同时呈现未必影响读者定位变化。",
+          "observation": "假想取得同一次行驶的完整记录，并先约定何种变化算作可辨认。将经验相近的读者随机分组，一组可反复回看动画，另一组查看时间展开，保持记录内容和总观看时间一致，再请他们指出变化发生的时段并给出记录依据。若展开组更准确，便支持同时保留过程有额外帮助的猜想；若两组都能准确定位且表现相近，则更支持可回看已经足够的读法。若两组都难以定位，不能据此认定两种安排同样有效。",
+          "transfer": "假想一份温室监测简报，每隔一小时显示一次最新温度，旧读数随即消失。读者想知道一次降温是否持续，而不是只知道某一刻是否较冷。怎样改写这份简报，才能让这个问题有据可查？",
+          "response": "保留同一温室按时间排列的读数及时间标记，让读者比较相邻时刻，并标出记录缺口。先判断哪些已记录的时刻温度下降、下降读数是否接连出现，再决定是否需要更密集的记录。逐时读数的展开能支持离散时刻之间的比较，不能证明两次读数之间始终降温；若再比较不同温室，则已转入另一种比较，须另行交代各自条件。"
+        },
+        "exhibit": {
+          "kind": "aligned_timelines",
+          "title": "让驶过的过程留在眼前",
+          "instruction": "对照两侧，看看比较先后状态时，哪些内容需要记住，哪些可以回头查看。",
+          "epistemicNote": "据精读笔记整理的观看方式示意，非原图复原。材料未附原文、原图或运行数据；位置不表示时间、距离或认知负担。editor标记为研读者解释，所引笔记仅为整理依据。记忆与回看的解释未经阅读观察验证，不证明理解提高。本图只比较同一次运行的先后状态，不判断不同转向设定或振荡失效。",
+          "data": {
+            "tracks": [
+              {
+                "id": "sequential",
+                "label": "沿运行顺序观看",
+                "tone": "primary",
+                "events": [
+                  {
+                    "id": "观看运行",
+                    "pos": 14,
+                    "label": "观看运行",
+                    "detail": "笔记以一次行驶动画为起点，依次呈现状态。",
+                    "ref": "n087ceca31b7d",
+                    "figure": "",
+                    "epistemicKind": "note"
+                  },
+                  {
+                    "id": "保留所见",
+                    "pos": 50,
+                    "label": "保留先前所见",
+                    "detail": "比较先后状态，需要记住或重新查看先前所见。",
+                    "ref": "n087ceca31b7d",
+                    "figure": "",
+                    "epistemicKind": "editor"
+                  },
+                  {
+                    "id": "先后比较",
+                    "pos": 86,
+                    "label": "回看比较",
+                    "detail": "回到同一次运行，比较较早与较晚的状态。",
+                    "ref": "n087ceca31b7d",
+                    "figure": "",
+                    "epistemicKind": "editor"
+                  }
+                ]
+              },
+              {
+                "id": "simultaneous",
+                "label": "展开后同时查看",
+                "tone": "counter",
+                "events": [
+                  {
+                    "id": "状态并置",
+                    "pos": 50,
+                    "label": "先后状态并置",
+                    "detail": "笔记记述将行驶动画展开为叠加的时间轨迹。",
+                    "ref": "n087ceca31b7d",
+                    "figure": "",
+                    "epistemicKind": "note"
+                  },
+                  {
+                    "id": "同时比较",
+                    "pos": 86,
+                    "label": "往返查看",
+                    "detail": "先后状态可供回看；是否更易理解，仍待验证。",
+                    "ref": "n087ceca31b7d",
+                    "figure": "",
+                    "epistemicKind": "editor"
+                  }
+                ]
+              }
+            ],
+            "alignments": [
+              {
+                "fromTrack": "sequential",
+                "fromEvent": "保留所见",
+                "toTrack": "simultaneous",
+                "toEvent": "状态并置",
+                "relation": "先前状态如何留待比较",
+                "note": "一侧依靠记忆或重新观看，另一侧将先后状态并置；此处不测量记忆负担。"
+              },
+              {
+                "fromTrack": "sequential",
+                "fromEvent": "先后比较",
+                "toTrack": "simultaneous",
+                "toEvent": "同时比较",
+                "relation": "同一次运行中的状态比较",
+                "note": "两侧均比较同一次运行的先后状态，不据此判断不同转向设定的表现。"
+              }
+            ]
+          },
+          "sandbox": null
+        },
+        "review": {
+          "verdict": "pass",
+          "note": "对照 R13–R17 与 R16 案例链，候选正确区分「随时间观看」与「时间轨迹叠加」、时间展开与参数热图两种比较对象，并将振荡失效判据、轨迹形状与读者学习成效限于未记载的待验范围；与既往核改一致，不擅自断言区外失效或把并排/选点设计归给作者。引句取自 R16 证据句而非 R20 原引，boundaryNote 已标明笔记出处。本批仍为 notes-only，无法独立核对原文措辞、图注与失效边界处的实例。",
+          "edits": []
+        },
+        "imagePages": [],
+        "readRefs": [
+          "n8d84873075c2",
+          "nc909c0f137bf",
+          "n0ddf4d138047",
+          "n087ceca31b7d",
+          "nb09a374d04c2",
+          "nc4bf655b3c64",
+          "ncb6c9bcc413e",
+          "nfd655e775f9d",
+          "n8d5c55c5b847",
+          "n28f34cdd4907"
+        ],
+        "readFigures": [],
+        "layout": "split_compare",
+        "title": "让驶过的过程留在眼前",
+        "pivot": "一次运行需要沿时间观看；时间轨迹的叠加让多个状态可以同时比较。",
+        "sections": [
+          "s02"
+        ],
+        "design": "以短段正文直接进入小车示例，随后将笔记对单次动画与时间轨迹叠加的描述作一次简短并置，让读者看清先后观看与同时比较的区别。明确标示这是笔记描述，不补画未经核对的轨迹、道路或数值。本步不设全篇总览，也不先展示完整抽象阶梯。"
+      },
+      {
+        "paragraphs": [
+          {
+            "text": "把小车先后经过的位置留在眼前，解决的是怎样看清一次行驶；把不同转向设定的结果放在一起，才开始回答哪些条件下会出现振荡失效。这一变化把阅读中的问题推近了一层：读者需要的是不断操作，还是能够检验自己的疑问？精读笔记将主动阅读解释为追问、设想替代方案、检验前提，并在具体案例与一般规律之间往返。据此，操作次数并不适合直接充当主动程度的尺度；更值得辨认的是，一次改动究竟使什么问题得到了可查考的回应。",
+            "refs": [
+              "nc4bf655b3c64",
+              "nb09a374d04c2",
+              "nc682fd5704e0"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          },
+          {
+            "text": "据笔记，Victor以加州第21号提案的州立公园车辆牌照附加费，示范响应式文档。读者调整附加费比例与缴费群体后，关于预算和入园规则的结论随即在正文中改写。前提参数化的意义正在这里：读者不只读到作者作出的判断，也能改变其中一个条件，再看判断如何回应。不过，这个示例的数据由作者虚构。它展示的是条件与结论如何相连，不能充作真实财政评估；两次措辞不同，也还须辨认究竟是群体名称变了，还是预算或入园条件的判断变了。",
+            "refs": [
+              "n0003204df821",
+              "n41b28819c95e",
+              "n78418047b910"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "小车例子把另一种比较展开了。笔记记载，时间轨迹叠加之后，转角参数的二维总览进一步显示振荡失效区间；参数扫掠让不同设定的结果同时可见。读者因而可以先寻找值得细查的范围，不必完全依靠逐次改动和回忆。这里展开的是确定性动力学系统，材料没有提供具体数值、轨迹或失效判据，不能据此重画边界，也不能把振荡失效区之外一概视为运行成功。总览组织了比较，却没有代替对运行过程的解释。",
+            "refs": [
+              "n087ceca31b7d",
+              "nb09a374d04c2",
+              "nc4bf655b3c64"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "两例由此形成一种互补的读法：响应式正文让某项前提的后果可以追问，参数总览让一批结果可以共同考察。编者还可设想，在同一费率下保留两种缴费群体各自对应的结论，让比较不必全靠记忆；但这项安排并非笔记记载的原有功能。小车的方法则明确保留从总览一点返回相应实例的能力。已有对照是否足够，要看读者还想问什么：换一个费率会怎样，或某次行驶怎样出现振荡，都需要进一步查验。接着的问题便是，读者如何找到这次查验的入口。",
+            "refs": [
+              "n0003204df821",
+              "ncb6c9bcc413e",
+              "nc682fd5704e0"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "quotation": {
+          "ref": "nc682fd5704e0",
+          "excerpt": "读者不断追问、设想替代方案、检验前提与作者可信度，并在具体案例与一般规律间往返",
+          "translation": ""
+        },
+        "boundaryNote": {
+          "title": "这里能核对到哪里",
+          "text": "本节仅据Victor两篇文章的精读笔记展开，引句摘自笔记的概念释义，并非经原文核验的作者原话。材料未附原文、原图、财政推算规则、完整行驶记录或振荡失效判据，无法断定具体设定下结论怎样变化、失效边界位于何处，也不能判断这些安排是否已经提高理解。公园数据为作者虚构，小车为确定性系统；将不同缴费群体的结论并排保留，是本次研读提出的设想。",
+          "refs": [
+            "nc682fd5704e0",
+            "n0003204df821",
+            "nc4bf655b3c64",
+            "ncb6c9bcc413e"
+          ]
+        },
+        "visual": {
+          "form": "comparison",
+          "title": "一个疑问，需要看见哪些结果",
+          "instruction": "请把问题从“这一设定会怎样”改成“两种设定有何不同”，逐项对照：哪些材料已能回答，哪些还需要另选条件或返回实例。",
+          "items": [
+            {
+              "id": "i1",
+              "label": "附加费与缴费群体",
+              "detail": "响应式公园示例中可由读者调整的前提；材料未列出取值和计算规则。",
+              "ref": "n0003204df821",
+              "figure": ""
+            },
+            {
+              "id": "i2",
+              "label": "预算与入园结论",
+              "detail": "随前提调整而在正文中改写；需要区分措辞变化与判断变化。",
+              "ref": "n0003204df821",
+              "figure": ""
+            },
+            {
+              "id": "i3",
+              "label": "一次行驶的轨迹",
+              "detail": "时间轨迹叠加保留一次运行的过程，供读者考察小车怎样运动。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i4",
+              "label": "不同转角的结果",
+              "detail": "参数范围的结果并排展开，笔记称其显示振荡失效区间。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i5",
+              "label": "返回所选实例",
+              "detail": "从总览中的一点回到相应具体实例，保持概括结果与具体运行的对应。",
+              "ref": "ncb6c9bcc413e",
+              "figure": ""
+            }
+          ],
+          "views": [
+            {
+              "label": "问一个条件的后果",
+              "result": "公园示例提供改变前提、重读结论的途径；小车总览允许选定设定、回看运行。这里能检查示例对某个条件的回应，不能据此确认真实财政结果或普遍控制规律。",
+              "groups": [
+                {
+                  "label": "公园：改条件再读",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "先明确改的是附加费还是缴费群体，避免把两项同时变化的后果混在一起。"
+                    },
+                    {
+                      "item": "i2",
+                      "reading": "检查当前条件下的预算与入园结论，辨认其实际判断。"
+                    }
+                  ]
+                },
+                {
+                  "label": "小车：选设定再看",
+                  "entries": [
+                    {
+                      "item": "i4",
+                      "reading": "总览提供可选的参数位置，使追问落到某一具体设定。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "返回途径把选中的位置对应到那一次运行。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "轨迹呈现该次行驶的过程，供读者核对总览所概括的现象。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i1",
+                  "to": "i2",
+                  "label": "前提改变，正文重算"
+                },
+                {
+                  "from": "i4",
+                  "to": "i5",
+                  "label": "选定一个位置"
+                },
+                {
+                  "from": "i5",
+                  "to": "i3",
+                  "label": "回看对应运行"
+                }
+              ]
+            },
+            {
+              "label": "问两种条件的差别",
+              "result": "小车总览已经把多种设定留在眼前；公园结论的并排保留则是编者设想。这样的对照能帮助辨认已有结果的异同，不能单凭句意推算收入差额，也不能单凭总览解释振荡为何发生。",
+              "groups": [
+                {
+                  "label": "公园：假想保留两组结论",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "假定分析规则和费率不变，由编者预选两种缴费群体作为比较条件。"
+                    },
+                    {
+                      "item": "i2",
+                      "reading": "假想将两组对应结论并排留下，比较预算与入园判断是否不同，而非只看字词是否不同。"
+                    }
+                  ]
+                },
+                {
+                  "label": "小车：先比较再细查",
+                  "entries": [
+                    {
+                      "item": "i4",
+                      "reading": "不同设定的结果同时可见，比较不必全部依赖逐次试探。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "读者仍可另选一个位置，使总览中的差别成为可继续核对的问题。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "回看相应轨迹可补足运行过程，但材料没有提供足以在此实际比较的记录。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i1",
+                  "to": "i2",
+                  "label": "假想按同一费率保留"
+                },
+                {
+                  "from": "i4",
+                  "to": "i5",
+                  "label": "从差别中提出追问"
+                },
+                {
+                  "from": "i5",
+                  "to": "i3",
+                  "label": "按对应设定核对"
+                }
+              ]
+            }
+          ]
+        },
+        "graph": {
+          "root": "c2",
+          "sources": [
+            {
+              "id": "s1",
+              "kind": "精读转述",
+              "label": "主动阅读的含义",
+              "detail": "笔记将主动阅读界定为追问、设想替代方案、检验前提，并往返于案例与一般规律。",
+              "refs": [
+                "nc682fd5704e0"
+              ]
+            },
+            {
+              "id": "s2",
+              "kind": "精读转述",
+              "label": "改前提再读结论",
+              "detail": "公园示例允许调整附加费与缴费群体，使预算和入园规则结论即时改写；数据为虚构。",
+              "refs": [
+                "n0003204df821",
+                "n41b28819c95e"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "精读转述",
+              "label": "多种结果并排",
+              "detail": "小车由时间轨迹推进到参数范围的结果总览；笔记称其显示振荡失效区间，系统为确定性动力学系统。",
+              "refs": [
+                "n087ceca31b7d",
+                "nb09a374d04c2",
+                "nc4bf655b3c64"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "精读转述",
+              "label": "总览可返回实例",
+              "detail": "跨维度展开同时保留从任一点返回具体实例的能力，使范围比较之后仍可查看对应运行。",
+              "refs": [
+                "ncb6c9bcc413e"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "label": "两例组织不同追问",
+              "detail": "响应式正文支持改动前提后查看后果，参数总览支持比较已有的多种结果。这是对两例方法的合读，不表示二者具有相同计算规则。"
+            },
+            {
+              "id": "c2",
+              "label": "依追问判断操作",
+              "detail": "在这两例支持的读法中，应考察读者能否比较所需结果并继续查验条件或实例；不能单凭亲手操作的多少判断阅读是否主动，也不能把已有总览当作所有追问的答案。"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "label": "对照反馈与展开",
+              "warrant": "公园示例说明一次条件改动如何得到正文反馈，小车示例说明多种设定如何同时成为比较对象；两项材料共同构成对追问方式的区分。",
+              "to": "c1",
+              "from": [
+                "s2",
+                "s3"
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "检查能否继续查验",
+              "warrant": "主动阅读以追问和检验为内容；两例提供不同的比较途径，而返回实例又保留了深入查验的可能。三项理由共同支持按具体问题评估操作，操作次数本身没有说明这些条件是否具备。",
+              "to": "c2",
+              "from": [
+                "s1",
+                "c1",
+                "s4"
+              ]
+            }
+          ],
+          "boundary": "这是依据精读笔记提出的编辑判断，范围限于两例所展示的阅读途径。材料没有比较学习成效，不能据此确定最佳操作数量；财政示例不能验证现实预算，小车总览也不能独立证明失效机制。"
+        },
+        "challenge": {
+          "hypothesis": "从总览仍可返回实例这一安排出发，我猜想：亲自选择要核对的设定，可能帮助读者学会为一项概括寻找反例，而不只是认出图中已有的区域。这是本次研读的猜想，笔记没有报告相应测量。",
+          "rival": "也可能主要是具体轨迹之间的清楚对照帮助了读者；只要看到同样的实例，是否亲自选点，对后来寻找反例并无额外帮助。",
+          "observation": "可假想制作记录完整、振荡判据明确的材料，把经验相近的读者配对并随机决定谁选点。一人选择实例，另一人按相同顺序看到同样的位置，两人都能并排查看轨迹。随后给出陌生总览和同一项概括，请各自选择核对实例，并说明何种结果构成反例。若多组比较中自选者更能选出有效实例并说明反例条件，就支持猜想；若两组都能做到且表现相近，则更支持已有对照足够的读法。若两组都未能做到，表现相近不能支持后者。",
+          "transfer": "假想一份图书馆借阅报告允许选择是否计入续借。两种口径下，居首的都是同一类书。有人据此说：“续借怎样计算都不影响热门类别。”你会怎样检查这句话？",
+          "response": "先固定借阅记录的统计时段和排序规则，只改变是否计入续借，把两次排序并排保留。相同首位只能支持这两种口径下首位相同，不能证明全部名次不变，更不能推广到任何计算方式。若要检查其他类别是否换位，应返回各类书的初借数、续借数及并列排序规则；若要讨论其他计数方式，则须另行明确规则并计算。这沿用了从条件到结果、从总览回到具体依据的查验方法。"
+        },
+        "exhibit": {
+          "kind": "concept_drift",
+          "title": "怎样检查一个疑问",
+          "instruction": "对照两条阅读路径，留意它们提供了什么可供检查的回应，又留下了什么值得继续追问的问题。",
+          "epistemicNote": "本展台仅据所给精读笔记及研读者的整理构建，摘录未经原文核验，不作为作者原话引用。公园示例的数据由作者虚构；小车示例涉及确定性动力学系统，但材料未提供具体数值、完整轨迹或振荡失效判据。两条路径的对照属于关系整理，不能据此推定学习效果相同或不同，也不能从操作次数直接推断主动阅读的程度。",
+          "data": {
+            "concept": "检查疑问：从改动前提获得回应，到借助并置结果展开比较",
+            "stops": [
+              {
+                "id": "active-reading",
+                "workId": "victor-reading-notes",
+                "workTitle": "Victor文章精读笔记：主动阅读",
+                "operation": "anchor",
+                "meaning": "主动阅读指向读者提出和检验问题的过程。改动条件、比较结果以及返回具体案例，都可能支持这一过程；是否发生了操作，本身不足以说明疑问是否得到查考。",
+                "excerpt": "读者不断追问、设想替代方案、检验前提与作者可信度，并在具体案例与一般规律间往返",
+                "ref": "nc682fd5704e0",
+                "tension": "可见的操作容易被计数，疑问是否获得回应却需要结合具体内容辨认。",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "change-premise",
+                "workId": "victor-responsive-document-notes",
+                "workTitle": "Victor响应式文档示例精读笔记",
+                "operation": "split",
+                "meaning": "改动一个前提—查看相应回应—决定是否再问。调整附加费比例或缴费群体后，正文中的预算与入园规则判断随之更新。这里可以检查的是：某项条件改变时，相关判断怎样回应。",
+                "excerpt": "读者调整附加费比例与缴费群体后，关于预算和入园规则的结论随即在正文中改写。",
+                "ref": "n0003204df821",
+                "tension": "正文措辞发生变化后，仍须辨认变化涉及群体名称，还是预算或入园条件的判断；虚构数据不能支持真实财政评估。",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "compare-range",
+                "workId": "victor-car-parameter-notes",
+                "workTitle": "Victor小车参数展开示例精读笔记",
+                "operation": "reframe",
+                "meaning": "查看已展开的范围—比较不同条件—决定是否再问。不同转向设定的结果同时可见，使读者可以先寻找值得细查的范围。检查疑问因此也可以从已有比较出发，不必全部依赖逐次改动与回忆。",
+                "excerpt": "时间轨迹叠加之后，转角参数的二维总览进一步显示振荡失效区间；参数扫掠让不同设定的结果同时可见。",
+                "ref": "nc4bf655b3c64",
+                "tension": "一次行驶的位置叠加与不同设定的结果并置回答不同问题；看到总览仍不足以解释振荡怎样发生，也不能把失效区间之外一概视为运行成功。",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "continue-questioning",
+                "workId": "reading-comparison",
+                "workTitle": "本次研读：两条追问路径的对照",
+                "operation": "return_reread",
+                "meaning": "两条路径都到达“决定是否再问”。响应式正文提供某项前提变化后的回应，参数总览提供不同条件下可共同考察的结果。若疑问仍未解决，读者可能需要继续改动条件，或从总览返回相应实例；其中，小车总览返回实例的能力有笔记依据。",
+                "excerpt": "小车的方法则明确保留从总览一点返回相应实例的能力。",
+                "ref": "ncb6c9bcc413e",
+                "tension": "共同保留追问环节，不等于两种方式具有相同效果；比较已被组织起来，也不等于读者的问题已经得到解释。",
+                "epistemicKind": "editor"
+              }
+            ]
+          },
+          "sandbox": null
+        },
+        "review": {
+          "verdict": "pass",
+          "note": "对照 R5–R7、R14–R17 与既往核改意见复核：四段正文已把主动阅读界定为追问与可查验的回应，而非操作次数；公园例标明虚构数据并区分措辞变化与判断变化；小车例限定确定性系统、缺失数值与判据，且未把失效区外一概视为成功；并排保留两组缴费群体结论明标为编者设想，与 R6 即时改写及 R17 回看实例的笔记记载分工清楚。引句 R5 与边界说明已标明为概念释义而非经原文核验的原话，元信息“整部作品”与 Victor 两篇笔记的实际范围也在边界中收窄。图示两种视图的开放项与假想项划分、链路方向及 graph 中 c1/r1/r2 的联合理由均与材料一致。残存不确定性仍在于笔记未附原文图版、财政推算规则与可逐段核对轨迹，故任何具体失效边界或学习成效判断仍无法在此批材料内落定。",
+          "edits": []
+        },
+        "imagePages": [],
+        "readRefs": [
+          "n9f11c588085a",
+          "neb69bb2a1b8e",
+          "n50a72e081881",
+          "n78418047b910",
+          "nc682fd5704e0",
+          "n0003204df821",
+          "n41b28819c95e",
+          "n6398fbb6f593",
+          "na0718dee5366",
+          "n5b183cea8671",
+          "n8d84873075c2",
+          "nc909c0f137bf",
+          "n0ddf4d138047",
+          "n087ceca31b7d",
+          "nb09a374d04c2",
+          "nc4bf655b3c64",
+          "ncb6c9bcc413e",
+          "nfd655e775f9d",
+          "n8d5c55c5b847",
+          "n28f34cdd4907"
+        ],
+        "readFigures": [],
+        "layout": "stacked_pair",
+        "title": "读者获得的，是哪一种追问",
+        "pivot": "操纵前提使疑问能够得到反馈；展开参数范围则让比较不必全部依赖逐次改动。",
+        "sections": [
+          "s01",
+          "s02"
+        ],
+        "design": "先用正文说明主动阅读包含追问与检验，再横向并置两种安排：响应式文档改变一个前提后查看后果，参数展开同时呈现多种设定的结果。对照的是笔记中描述的方法，不制作可拖动的财政示例或虚构热图。到本步末尾才用一句短小的全篇路标提示后续问题：结果可以比较之后，读者还需要怎样的引导。就地说明财政数据虚构与小车系统确定性的限制。"
+      },
+      {
+        "paragraphs": [
+          {
+            "text": "把不同条件下的结果并排展开，解决的是怎样看见差异；初次面对总览的人，却还要决定从哪一个差异问起。关于Victor作品的精读笔记强调，展开参数范围时，应保留从任一点返回具体实例的能力。这使比较能够落回可查考的运行过程，却没有替读者规定下一次该选什么。由此转向霍曼等人的综述，问题便从“还有多少结果可看”，移到“怎样进入一个值得继续追问的问题”。这是本次合读建立的联系，并非两篇文章原有的共同论证。",
+            "refs": [
+              "ncb6c9bcc413e",
+              "n1be23edec5cf",
+              "nf3ed787b7526"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          },
+          {
+            "text": "据精读笔记，综述介绍的脚手架式探索，先提供引导性案例与默认视角，再开放自由参数探索。这里的起点不是一排等待摸索的选择，而是一个已经能够着手理解的例子。渐进揭示处理的则是另一层困难：先让核心结构清楚可见，再按需要展开细节与反例。前者安排读者怎样开始，后者安排信息怎样继续出现；笔记分别说明了它们的用途，没有把两者规定为不可更改的先后程序。",
+            "refs": [
+              "nf3ed787b7526",
+              "n47647e733254"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "当读者开始往返查看，困难又从信息多少转成了对象能否对得上。笔记所述的多视图联动，是在文本、图谱、矩阵与原始证据间同步高亮，让读者追踪同一对象。叙事与模型的耦合，则把可交互视图放在论证段落旁，使论点能够定位到相关节点与证据。二者关心的并不完全相同：同步标记维持对象的一致，段落旁的对应关系则让读者知道，眼前所查与正在阅读的论点有什么关系。",
+            "refs": [
+              "nf3ed787b7526",
+              "nf96b42eb980b",
+              "n47647e733254"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "把这些安排用于参数总览，可以拟出一条读法：先借一个实例说明当前问题，再让读者另选条件；选定之后，正文中的条件、总览中的位置与返回的实例相互对应，必要时才展开补充细节。这是编者提出的组合，不是笔记记载的原作界面。它的意义在于让自由选择仍有可追查的对象与问题。选择之后，读者可以说明自己改了什么、准备核对什么；至于这种安排是否使理解更深，还须观察其判断，现有方法说明不能代替验证。",
+            "refs": [
+              "ncb6c9bcc413e",
+              "nf3ed787b7526",
+              "nf96b42eb980b",
+              "n47647e733254"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "quotation": {
+          "ref": "nf3ed787b7526",
+          "excerpt": "先给出引导性案例与默认视角，再开放自由参数探索，防止读者在空白交互界面迷失",
+          "translation": ""
+        },
+        "boundaryNote": {
+          "title": "方法说明与实际阅读之间",
+          "text": "本节只有精读笔记，未附原文、原书图版或运行记录。引句摘自笔记中的概念说明，不作为作者原话。下方示意把不同笔记中的方法组合成一种假想读法，无法据此断定原作采用了相同的引导顺序、同步标记或细节展开方式，也不能确认读者实际如何选择及其理解是否改善。",
+          "refs": [
+            "ncb6c9bcc413e",
+            "nf3ed787b7526",
+            "nf96b42eb980b",
+            "n47647e733254"
+          ]
+        },
+        "visual": {
+          "form": "regroup",
+          "title": "同一次追问，怎样穿过总览与实例",
+          "instruction": "以下是假想阅读练习：把当前查看的实例由甲换成乙，逐项检查总览位置、具体实例与论点所指的证据是否一起对应到乙；再说出原来的问句是否仍适用。",
+          "items": [
+            {
+              "id": "i1",
+              "label": "引导性案例",
+              "detail": "笔记介绍先用案例与默认视角引导探索；这里假想以实例甲说明一个可继续核对的问题。",
+              "ref": "nf3ed787b7526",
+              "figure": ""
+            },
+            {
+              "id": "i2",
+              "label": "参数总览",
+              "detail": "展开原本需要反复试探的变量取值，并保留从所选位置返回实例的途径；此处不绘制未经提供的结果分布。",
+              "ref": "ncb6c9bcc413e",
+              "figure": ""
+            },
+            {
+              "id": "i3",
+              "label": "具体实例",
+              "detail": "与总览中所选条件对应的具体运行；甲、乙仅表示假想的两次选择，不预设它们的结果。",
+              "ref": "ncb6c9bcc413e",
+              "figure": ""
+            },
+            {
+              "id": "i4",
+              "label": "细节与反例",
+              "detail": "在核心结构已经可理解后，随追问展开的补充内容；材料没有提供可在此核实的实际反例。",
+              "ref": "nf3ed787b7526",
+              "figure": ""
+            },
+            {
+              "id": "i5",
+              "label": "论点与证据",
+              "detail": "笔记介绍从论点定位相关节点及证据的安排；此处假想让它随当前实例保持对应。",
+              "ref": "nf96b42eb980b",
+              "figure": ""
+            }
+          ],
+          "views": [
+            {
+              "label": "先看引导案例甲",
+              "result": "这个假想起点把一个问题与一个实例放在一起，说明接下来可以查什么；它不能证明甲最适合所有读者，也没有给出甲的实际运行结果。",
+              "groups": [
+                {
+                  "label": "先理解的问题",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "案例甲承载引导问句，读者先理解这一次准备核对什么。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "论点指出与案例甲有关的证据，使问句有具体所指。"
+                    }
+                  ]
+                },
+                {
+                  "label": "甲所对应的位置",
+                  "entries": [
+                    {
+                      "item": "i2",
+                      "reading": "总览暂以甲所在的位置说明一个结果怎样对应一组条件。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "返回的实例是甲，用来查考该位置所概括的具体运行。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i2",
+                  "to": "i3",
+                  "label": "按所选条件回看"
+                },
+                {
+                  "from": "i5",
+                  "to": "i3",
+                  "label": "核对所谈实例"
+                }
+              ]
+            },
+            {
+              "label": "读者另选实例乙",
+              "result": "改变的是所查条件与相应实例，引导问句可以留下接受检验；同步对应能帮助查清现在看的是什么，不能保证乙就是有助于检验该问句的选择。",
+              "groups": [
+                {
+                  "label": "留下的问题",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "案例甲留下一个参照，读者判断原问句是否也适用于乙。"
+                    }
+                  ]
+                },
+                {
+                  "label": "转向乙的查考",
+                  "entries": [
+                    {
+                      "item": "i2",
+                      "reading": "总览标出乙的位置，明确读者这次改选了哪些条件。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "具体运行改为乙，须与总览所选条件相符。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "论点旁所指的证据对应到乙，供读者核对自己的预期。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i2",
+                  "to": "i3",
+                  "label": "换点后对应换例"
+                },
+                {
+                  "from": "i5",
+                  "to": "i3",
+                  "label": "查考当前证据"
+                }
+              ]
+            },
+            {
+              "label": "为当前疑问展开细节",
+              "result": "此时增加的是回答疑问所需的细节，当前条件仍须可辨认；展开更多内容本身不能证明疑问已经解决，反例也须由实际材料确认。",
+              "groups": [
+                {
+                  "label": "继续保留的参照",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "引导案例仍供回看，以便说明新疑问从何而来。"
+                    },
+                    {
+                      "item": "i2",
+                      "reading": "总览保留当前选点，使补充内容不脱离所查条件。"
+                    }
+                  ]
+                },
+                {
+                  "label": "需要细查的内容",
+                  "entries": [
+                    {
+                      "item": "i3",
+                      "reading": "当前实例提供需要进一步解释的具体运行。"
+                    },
+                    {
+                      "item": "i4",
+                      "reading": "细节与可能的反例围绕当前问题展开，而非一开始全部铺陈。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "论点与证据的对应帮助读者说明补充内容支持或限制了什么。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i3",
+                  "to": "i4",
+                  "label": "由疑问展开细节"
+                },
+                {
+                  "from": "i4",
+                  "to": "i5",
+                  "label": "核对论点的范围"
+                }
+              ]
+            }
+          ]
+        },
+        "graph": {
+          "root": "c2",
+          "sources": [
+            {
+              "id": "s1",
+              "kind": "精读转述",
+              "label": "总览可返回实例",
+              "detail": "维克托的笔记把变量范围的展开与返回具体实例并列，保留从整体比较落回单例的途径。",
+              "refs": [
+                "ncb6c9bcc413e"
+              ]
+            },
+            {
+              "id": "s2",
+              "kind": "精读转述",
+              "label": "案例先引导探索",
+              "detail": "霍曼等人的笔记介绍先提供引导性案例与默认视角，再开放自由参数探索。",
+              "refs": [
+                "nf3ed787b7526"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "精读转述",
+              "label": "对象与证据对应",
+              "detail": "多视图联动维持同一对象的同步标记，叙事与模型的耦合使论点能够定位到相关节点和证据。",
+              "refs": [
+                "nf3ed787b7526",
+                "nf96b42eb980b",
+                "n47647e733254"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "精读转述",
+              "label": "按需展开细节",
+              "detail": "渐进揭示先呈现可理解的核心结构，再随需要展开细节与反例。",
+              "refs": [
+                "nf3ed787b7526",
+                "n47647e733254"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "label": "选择后仍可回查",
+              "detail": "在编者拟议的读法中，读者换选条件后，可以核对总览位置、具体实例与论点证据是否对应；这说明查考途径，并不保证选点恰当。"
+            },
+            {
+              "id": "c2",
+              "label": "引导衔接自由追问",
+              "detail": "这些方法共同支持一种具体安排：用案例建立起点，开放另选条件，保留回查对应，并按疑问展开细节；仅凭这套安排不能判定理解已经改善。"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "label": "返回并核对",
+              "warrant": "从选点返回实例提供查考对象，同步标记及论点与证据的对应提供核对关系；两项互补，才共同支持这里所说的选择后回查。",
+              "to": "c1",
+              "from": [
+                "s1",
+                "s3"
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "合成一种读法",
+              "warrant": "案例引导说明如何开始，可回查的选择说明如何继续核对，按需揭示说明如何处理后续细节；三者合起来支持这套编辑安排，但这些方法说明没有提供读者理解变化的观察结果。",
+              "to": "c2",
+              "from": [
+                "c1",
+                "s2",
+                "s4"
+              ]
+            }
+          ],
+          "boundary": "这里论证的是一种有材料依据的阅读安排。各项方法并非所有探索活动的必要条件，组合后的成效也尚待观察；图中任何一项理由都不单独证明学习效果。"
+        },
+        "challenge": {
+          "hypothesis": "从先给案例、再开放选择的做法出发，编者猜想：如果首例问句明确指出什么结果会迫使读者修改概括，读者在自由探索时可能更善于选择能够检验该概括的实例。",
+          "rival": "读者也可能主要依靠已经呈现的结果差异选择实例；只要总览与具体实例的对应足够清楚，首例问句是否提示反例，并不会改变其检验概括的能力。",
+          "observation": "可设计一项尚未实施的比较：让经验相近的读者随机阅读两种首例问句，一种提示寻找可能推翻概括的结果，另一种只说明案例；其余总览、实例、标记与查看权限相同。随后给出同一个新概括，先记录下一次选点，再询问选择理由及什么结果会使其改判。实例须有足以核验判断的记录。若前一组更常选出有检验作用的实例，并能正确说明反例条件，便支持猜想；若两组都能做到且表现相近，则更支持另一读法。若两组都难以做到，表现相近仍不足以说明现有对照已经足够。",
+          "transfer": "假想一篇介绍城市高温的文章：地图展示各站某日最高气温，读者可查看逐时记录。初读者想判断“最高气温相近的站点，高温持续情况也相近”，你会怎样安排引导、选择与细节？",
+          "response": "先用一个站点说明最高气温与逐时记录各自能回答什么，并明确比较高温所用的同一阈值。再让读者选择最高气温相近的另一站，使正文站名、地图位置和逐时记录同步对应；把同一时段的记录并排，比较超阈值读数出现在哪些时刻、连续出现几次。需要时展开缺测与记录精度。只有整点记录时，不能据此确知两次读数之间何时越过阈值，因此应把结论限于已记录时刻，或另行说明估算持续时长的假设。"
+        },
+        "exhibit": null,
+        "review": {
+          "verdict": "pass",
+          "note": "对读 R17、R23–R28 与既往核改记录：Victor 侧“展开参数并保留从任一点回查实例”有笔记依据；霍曼等人侧的脚手架式探索、渐进揭示、多视图联动与叙事—模型耦合均限于笔记转述，候选未把组合读法或甲/乙假想界面说成原作既定设计；第一段合读联系与第四段“须观察其判断”的边界表述得当。引句取自 R25 概念说明且边界说明已声明非作者原话；示意与图中理由未虚构结果分布或学习成效，挑战与迁移回应对记录精度、反例条件的限定与早前小车/水位核改一致。因 notes-only，仍无法独立核验英文原句出处、原图联动细节及任何实际运行或判据。",
+          "edits": []
+        },
+        "imagePages": [],
+        "readRefs": [
+          "n8d84873075c2",
+          "nc909c0f137bf",
+          "n0ddf4d138047",
+          "n087ceca31b7d",
+          "nb09a374d04c2",
+          "nc4bf655b3c64",
+          "ncb6c9bcc413e",
+          "nfd655e775f9d",
+          "n8d5c55c5b847",
+          "n28f34cdd4907",
+          "n77b94449091e",
+          "n324a1cdb75c9",
+          "n1be23edec5cf",
+          "n310c6486f38f",
+          "nf3ed787b7526",
+          "nbb9821db8262",
+          "nf96b42eb980b",
+          "n47647e733254",
+          "n6231d7763f34",
+          "n9d0ff756fc24"
+        ],
+        "readFigures": [],
+        "layout": "quiet_prose",
+        "title": "结果摆出来以后，从哪里开始",
+        "pivot": "可探索的范围已经存在，读者仍需要一个能够理解的起点，以及继续展开细节的办法。",
+        "sections": [
+          "s03",
+          "s02"
+        ],
+        "design": "本步适合纯正文单栏连续阅读，按进入问题、展开细节、追踪同一对象的顺序讲述。将这些顺序明确作为本篇对笔记的组织，不冒充作者原有的固定流程。正文已经能解释三种安排的用途，不另设可点击图台；只在谈到返回具体实例时回指 R17，让前一节的比较与本节的引导接续起来。"
+      },
+      {
+        "paragraphs": [
+          {
+            "text": "引导读者看过一个例子，再让他自行选择条件，仍留下一个问题：读者会不会使用这些选择？据精读笔记，霍曼等人指出，缺少引导或脱离核心论证的复杂控件可能增加认知负荷，读者会跳过它们，直接去读结论。笔记转述的出版观察则更具体：没有明确问题时，读者很少主动点击隐藏控件。这一观察限于控件的使用，尚不能说明读者是否发现了它的用途，也不能直接套用于小车总览中可见的选点。",
+            "refs": [
+              "ncbf3cfabf281",
+              "nfebe3391567f"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "因此，不能把主动阅读缩成操作次数。笔记将它解释为不断追问、设想替代方案、检验前提，并在案例与规律间往返。小车例子提供了一个具体区别：时间轨迹把先后经过的位置留下，参数总览把不同设定的结果放在一起；从总览回看单次行驶，则让读者核对概括所依据的过程。我据此认为，已有对照能够回答的问题，可以先由图文讲清；仍需查验某次运行的问题，再由相应选择接续。这里提出的是编辑取舍，并非效果排名。",
+            "refs": [
+              "nc682fd5704e0",
+              "nc4bf655b3c64",
+              "ncb6c9bcc413e"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          },
+          {
+            "text": "效果判断还须另找证据。笔记提醒，高阅读量与把概念用于新情境并不等价；把这一提醒延伸到控件，我认为，点击较多也不能单凭次数证明理解较深。制作方面，霍曼等人指出定制交互的手工制作与维护成本高昂。笔记还介绍了用结构化表示和统一规格生成交互的办法，却没有提供可核对的成本比较。因而，我们可以讨论它试图节省哪类工作，不能据此宣称实际节省了多少，更不能把制作省力当作读者理解的证据。",
+            "refs": [
+              "nbb9821db8262",
+              "ncbf3cfabf281",
+              "n8cfd93d2b696"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          },
+          {
+            "text": "回到小车，展开结果的价值在于使比较留在眼前，返回实例的价值在于让概括仍有可查的来处。假如只留下参数总览，读者也许仍能辨认笔记所述的振荡失效区，却失去了从某个设定直接查看对应行驶的途径；这并不推翻总览中的判断。我会据此逐项追问：保留这项操作，读者能查清什么；撤去以后，哪种核对无法在文内完成；所得帮助是否值得持续制作与维护。至于这样的安排是否改善理解，仍须观察读者面对新例时怎样判断。",
+            "refs": [
+              "nc4bf655b3c64",
+              "ncb6c9bcc413e",
+              "ncbf3cfabf281",
+              "nbb9821db8262"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "quotation": {
+          "ref": "nc682fd5704e0",
+          "excerpt": "读者不断追问、设想替代方案、检验前提与作者可信度，并在具体案例与一般规律间往返",
+          "translation": ""
+        },
+        "boundaryNote": {
+          "title": "笔记支持到哪里",
+          "text": "本节仅据精读笔记合读Victor的小车示例与霍曼等人的讨论；引句摘自笔记的概念释义，并非经原件核验的作者原话。未附原文、原图、运行数据或读者研究的具体记录，无法核实振荡失效判据、控件使用的统计条件及制作成本的比较口径。隐藏控件的使用观察不能直接解释可见选点的使用，关于阅读量的限制延伸到点击次数，也是本次研读的推论。",
+          "refs": [
+            "nc682fd5704e0",
+            "nc4bf655b3c64",
+            "nbb9821db8262",
+            "nfebe3391567f",
+            "n8cfd93d2b696"
+          ]
+        },
+        "visual": {
+          "form": "comparison",
+          "title": "总览留下结果，回看保留查验",
+          "instruction": "用纸遮住“回看单次行驶”与“对应轨迹”两项，再问：还能比较哪些结果，哪一次行驶已无法在文内查看？这是依据笔记作的假想删减，并非原作的另一版本。",
+          "items": [
+            {
+              "id": "i1",
+              "label": "参数总览",
+              "detail": "笔记记述的小车例子将不同转向设定的结果展开，呈现振荡失效区间。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i2",
+              "label": "对应轨迹",
+              "detail": "时间轨迹保留一次行驶中先后经过的位置；此处关注所选设定对应的运行过程。",
+              "ref": "nc4bf655b3c64",
+              "figure": ""
+            },
+            {
+              "id": "i3",
+              "label": "回看单次行驶",
+              "detail": "笔记所述方法保留从总览任一点返回相应具体实例的能力。",
+              "ref": "ncb6c9bcc413e",
+              "figure": ""
+            },
+            {
+              "id": "i4",
+              "label": "制作与维护",
+              "detail": "霍曼等人关于定制交互成本的提醒，用来审视保留一项操作需要承担的工作；不是小车项目的成本记录。",
+              "ref": "ncbf3cfabf281",
+              "figure": ""
+            },
+            {
+              "id": "i5",
+              "label": "新例中的判断",
+              "detail": "笔记区分阅读量与概念迁移；这里据此另问读者能否将所理解的关系用于新例。",
+              "ref": "nbb9821db8262",
+              "figure": ""
+            }
+          ],
+          "views": [
+            {
+              "label": "总览可以返回实例",
+              "result": "读者能够先比较不同设定的结果，再查看某个结果对应的行驶过程。笔记支持这条查验途径，尚不能证明读者实际使用了它，或因此更善于判断新例。",
+              "groups": [
+                {
+                  "label": "可比较与查验",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "不同设定的结果同时在场，读者可以定位笔记所述的振荡失效区。"
+                    },
+                    {
+                      "item": "i3",
+                      "reading": "选定一个设定后，读者有途径返回与它相应的具体运行。"
+                    },
+                    {
+                      "item": "i2",
+                      "reading": "返回后的过程记录可供核对该次行驶怎样表现，但仍需明确失效判据。"
+                    }
+                  ]
+                },
+                {
+                  "label": "另须查明",
+                  "entries": [
+                    {
+                      "item": "i4",
+                      "reading": "保留总览与实例的对应需要制作和维护，现有材料未给出这项工作的具体成本。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "读者是否能判断未见过的实例，需要另外观察，不能从操作的存在推出。"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "from": "i1",
+                  "to": "i3",
+                  "label": "选定一个设定"
+                },
+                {
+                  "from": "i3",
+                  "to": "i2",
+                  "label": "查看对应过程"
+                }
+              ]
+            },
+            {
+              "label": "假想：只保留总览",
+              "result": "设定之间的结果对照仍然存在，但从某一点查看对应行驶的文内途径被撤去。这只说明查验条件改变，不能据此判定总览有误、读者必然困惑，或制作成本降低了多少。",
+              "groups": [
+                {
+                  "label": "仍可比较",
+                  "entries": [
+                    {
+                      "item": "i1",
+                      "reading": "读者仍能比较已展开的结果，但无法仅从结果概括还原完整行驶过程。"
+                    }
+                  ]
+                },
+                {
+                  "label": "仍须另查",
+                  "entries": [
+                    {
+                      "item": "i4",
+                      "reading": "删去回看可能改变制作与维护工作，但没有成本记录便无法确定节省的范围。"
+                    },
+                    {
+                      "item": "i5",
+                      "reading": "能否在新例中作出判断仍是待检验的问题，不能由删去操作直接断定。"
+                    }
+                  ]
+                }
+              ],
+              "links": []
+            }
+          ]
+        },
+        "graph": {
+          "root": "c4",
+          "sources": [
+            {
+              "id": "s1",
+              "kind": "精读转述",
+              "label": "隐藏控件的使用",
+              "detail": "笔记转述：没有明确问题时，读者很少主动点击隐藏控件；复杂或脱离论证的控件可能被跳过。它记录使用情形，未说明读者是否理解用途。",
+              "refs": [
+                "ncbf3cfabf281",
+                "nfebe3391567f"
+              ]
+            },
+            {
+              "id": "s2",
+              "kind": "精读转述",
+              "label": "阅读量的限度",
+              "detail": "笔记明确区分高阅读量与深层概念迁移，提醒二者不能等同。",
+              "refs": [
+                "nbb9821db8262"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "精读转述",
+              "label": "主动阅读的含义",
+              "detail": "概念释义包括追问、替代方案、前提检验以及具体案例与一般规律之间的往返。",
+              "refs": [
+                "nc682fd5704e0"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "精读转述",
+              "label": "总览与具体运行",
+              "detail": "小车示例将时间与参数结果展开；方法笔记要求保留从总览上的一点返回相应实例的能力。",
+              "refs": [
+                "nc4bf655b3c64",
+                "ncb6c9bcc413e"
+              ]
+            },
+            {
+              "id": "s5",
+              "kind": "精读转述",
+              "label": "制作维护的负担",
+              "detail": "笔记将定制交互的手工制作与维护成本列为普及瓶颈，并提醒操作可能只增加界面复杂度。",
+              "refs": [
+                "ncbf3cfabf281",
+                "n5925c45668c6"
+              ]
+            },
+            {
+              "id": "s6",
+              "kind": "精读转述",
+              "label": "生成方法的提议",
+              "detail": "笔记介绍用结构化表示和统一规格替代逐篇手写的办法，但所给材料没有实际成本比较。",
+              "refs": [
+                "n8cfd93d2b696"
+              ]
+            }
+          ],
+          "claims": [
+            {
+              "id": "c1",
+              "label": "次数不足以证理解",
+              "detail": "将阅读量的限制延伸到操作次数，是研读者的推论：使用记录可描述行为，不能单凭次数判断读者能否在新例中运用概念。"
+            },
+            {
+              "id": "c2",
+              "label": "回看提供查验途径",
+              "detail": "在笔记所述的小车方法中，总览与实例相连，使读者能从结果返回具体运行；这说明一种可用的查验条件，尚不说明学习效果。"
+            },
+            {
+              "id": "c3",
+              "label": "成本须另作比较",
+              "detail": "制作与维护应纳入编辑取舍，但现有笔记不足以确定生成方法实际节省多少，也不足以比较各项操作的成本。"
+            },
+            {
+              "id": "c4",
+              "label": "按用途与证据取舍",
+              "detail": "本次研读主张分别说明操作回应什么疑问、读者实际能作出什么判断，以及需要何种制作维护；现有材料支持这样的审查方向，不能据此给交互形式作效果排名。"
+            }
+          ],
+          "rules": [
+            {
+              "id": "r1",
+              "label": "分开行为与理解",
+              "warrant": "使用观察只记录读者是否操作；主动阅读的释义涉及追问与检验，而阅读量又不等于概念迁移。三者合读，支持将使用次数与理解表现分开，但不构成关于次数和学习关系的实测结论。",
+              "to": "c1",
+              "from": [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "说明能查什么",
+              "warrant": "主动阅读包含在案例与规律间往返；小车方法具体保留了从总览回到实例的途径。因此可以说明该操作供读者查验什么，不能越过读者表现直接推出理解增益。",
+              "to": "c2",
+              "from": [
+                "s3",
+                "s4"
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "区分提议与成效",
+              "warrant": "高制作成本解释了为何提出统一生成的方法；缺少实际比较，则仍无法量定该方法的节省幅度。问题与办法须共同考察，办法的提出本身不足以证明成本成效。",
+              "to": "c3",
+              "from": [
+                "s5",
+                "s6"
+              ]
+            },
+            {
+              "id": "r4",
+              "label": "形成有限取舍",
+              "warrant": "查验途径说明操作的具体用途，行为与理解的区分规定效果证据的要求，成本判断则补入制作条件。三方面共同支持有范围的编辑取舍，任何一方面单独都不足以给出综合效果排名。",
+              "to": "c4",
+              "from": [
+                "c1",
+                "c2",
+                "c3"
+              ]
+            }
+          ],
+          "boundary": "这是依据笔记形成的局部编辑论证。隐藏控件的观察有其对象限制；从阅读量类推到操作次数须保留为研读判断。总览与实例之间的查验能力也不等于已经测得的理解增益。"
+        },
+        "challenge": {
+          "hypothesis": "从“缺少明确问题时，隐藏控件很少被使用”的记述，以及小车总览可以返回实例的方法出发，我猜想：若把回看的用途明确写成一个可核对的问题，初读者可能更善于选择相关实例，并据轨迹说明判断，而不只是增加点击。",
+          "rival": "另一种解释是，读者能否选择相关实例主要取决于既有的模型知识。明确问句可能只促使他们完成指定操作，未帮助他们理解结果与运行过程的关系。",
+          "observation": "可作一项假想比较：让背景知识相近的读者随机阅读材料相同的两个版本，一个明确说明回看要查的问题，另一个仅提示可以选择设定。先记录他们选择哪次行驶及理由，再给两组相同的新例，要求依据事先说明的判据作答。若明确问题的一组既更常选到相关实例，又能在新例中指出有效依据，猜想得到支持，但仍不能断定前一种改善导致后一种改善。若只增加操作，新例判断没有改善，就更符合提示只推动操作的读法；若表现主要随既有知识变化，两组差别不明显，则更支持知识差异的解释。",
+          "transfer": "假想一篇图书馆报告：同一时段的借阅记录可按“计入续借”或“不计入续借”排序，并可查看每类书的初借数与续借数。编辑准备删去其中一项操作。你如何判断应保留什么，才能让读者追问排序为何改变？",
+          "response": "先固定统计时段与排序规则，把两种计数口径的排序并排，区分仅看对照就能回答的“首位是否改变”，与还需数据回答的“为何改变”。若要解释变化，就应保留查看各类书初借数、续借数及并列处理规则的途径；两次首位相同也不能证明续借对其他名次没有影响。随后观察读者能否据另一组借阅记录解释排序变化，而不是只统计打开明细的次数。最后再比较保留明细所需的制作维护工作；没有成本记录，不宣称删去操作节省了多少。"
+        },
+        "exhibit": null,
+        "review": {
+          "verdict": "pass",
+          "note": "对读精读笔记，候选第一段对 R34、R36 的负荷与隐藏控件使用转述及与可见选点的区分成立；第二至四段对 R5 主动阅读、R16–R17 总览与回看、R26 阅读量与迁移的限度、R34/R37 制作与生成提议的边界表述与既往核改一致，编辑取舍与图式中的假想删减均未把未测效果或成本节约写成事实。全批未附原件，振荡判据与读者实测仍只能保持审慎；开头“先引导一例再开放选择”更接近 R25 而未单独标注出处，但不构成误归因或结构错误。",
+          "edits": []
+        },
+        "imagePages": [],
+        "readRefs": [
+          "n9f11c588085a",
+          "neb69bb2a1b8e",
+          "n50a72e081881",
+          "n78418047b910",
+          "nc682fd5704e0",
+          "n0003204df821",
+          "n41b28819c95e",
+          "n6398fbb6f593",
+          "na0718dee5366",
+          "n5b183cea8671",
+          "n8d84873075c2",
+          "nc909c0f137bf",
+          "n0ddf4d138047",
+          "n087ceca31b7d",
+          "nb09a374d04c2",
+          "nc4bf655b3c64",
+          "ncb6c9bcc413e",
+          "nfd655e775f9d",
+          "n8d5c55c5b847",
+          "n28f34cdd4907",
+          "n77b94449091e",
+          "n324a1cdb75c9",
+          "n1be23edec5cf",
+          "n310c6486f38f",
+          "nf3ed787b7526",
+          "nbb9821db8262",
+          "nf96b42eb980b",
+          "n47647e733254",
+          "n6231d7763f34",
+          "n9d0ff756fc24",
+          "n1dcf093bcbc2",
+          "nc8ed89f50faa",
+          "n6462c2820a51",
+          "ncbf3cfabf281",
+          "n5925c45668c6",
+          "nfebe3391567f",
+          "n8cfd93d2b696",
+          "n4cdc6842595d",
+          "n42d53232c823",
+          "nfa896de2797c"
+        ],
+        "readFigures": [],
+        "layout": "quiet_prose",
+        "title": "当控件被跳过，留下什么",
+        "pivot": "交互可能帮助追问，也可能成为额外负担；对它的判断需要落到具体用途、读者表现与制作条件。",
+        "sections": [
+          "s04",
+          "s03",
+          "s01",
+          "s02"
+        ],
+        "design": "先以小幅并置呈现笔记对引导用途和控件负担的记述，随后回到单栏正文，明确现有材料不足以给出效果排名。用一段交代制作与维护成本，以及 R37 所述方法仍缺成本比较依据。末尾回到开篇的小车轨迹，把展开结果与返回实例连起来，收束于读者可以继续追问的条件；不追加全景网络或操作任务。"
+      }
+    ],
+    "links": [
+      {
+        "a": 1,
+        "b": 4,
+        "left": "nc4bf655b3c64",
+        "right": "nfebe3391567f",
+        "title": "不点击也在比较",
+        "relation": "限定：从可见结果反观控件使用",
+        "reading": "小车轨迹把先后状态直接保留下来，比较未必需要再次操作；隐藏控件很少被点击，则只说明某类入口没有被使用。两处合看，低操作量可能对应已有材料足够，也可能对应读者没有发现查验途径。要区分二者，须查看他能否依据轨迹作答。隐藏控件的观察不能直接推广为可见总览的使用规律。",
+        "ask": "读者没有点击时，什么证据能区分“现有对照已经够用”与“尚未发现需要查验的问题”？"
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "left": "n0ddf4d138047",
+        "right": "nf3ed787b7526",
+        "title": "往返也需要起点",
+        "relation": "延伸：从抽象层级的往返到探索起点的安排",
+        "reading": "抽象阶梯保留具体与概括之间的往返，脚手架式探索则先提供案例，再开放选择。二者合看，可达的层级还需要一个可理解的进入理由。不过，首例也可能把后续选择牵引到作者熟悉的范围。因而应查验读者能否离开首例，选择足以挑战概括的实例；不能仅凭他顺利完成引导就认定探索已经自主。",
+        "ask": "怎样判断一个首例帮助读者形成了自己的问题，而没有把后续探索固定为重复作者的路线？"
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "left": "n41b28819c95e",
+        "right": "nf96b42eb980b",
+        "title": "可改动的前提之外",
+        "relation": "互补：前提的响应与论证依据的定位",
+        "reading": "前提参数化使条件改动得到正文反馈，论点与证据的对应则帮助读者追查反馈所依凭的材料。合看才能进一步追问：正文变化来自哪项假定，又有哪些假定没有开放给读者？但定位到证据不等于验证计算，能改动某个前提也不等于覆盖全部争议。两种安排共同暴露了可追问范围仍由作者选择的问题。",
+        "ask": "如果读者真正质疑的是一个没有做成控件的前提，文章还能提供什么可核对的回应？"
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "left": "ncb6c9bcc413e",
+        "right": "ncbf3cfabf281",
+        "title": "回查值得保留吗",
+        "relation": "张力：查验能力与制作维护的取舍",
+        "reading": "从总览返回实例，保留了核对某次运行的途径；制作维护成本则要求编辑说明这条途径承担什么任务。两处合看，可以先问撤去操作后哪种判断失去依据，再比较替代呈现与维护工作。若少量静态实例已覆盖当前问题，逐点回查未必必要；但这也不能证明它足以回答读者后来提出的新问题。",
+        "ask": "当编辑无法保留所有设定的回查时，应依据什么选择静态实例，并交代哪些问题仍无法核验？"
+      }
+    ],
+    "experiment": {
+      "title": "小车热图的同色区域，能否经得起回查",
+      "setup": "假想另制一份小车演示，不改写原作：只比较四个确定性设定，预先规定完整运行时段及振荡失效判据，并保存独立重算记录。三个版本初看完全相同：四格均标为非失效，默认设定的短轨迹也一致。以下版本互斥，除各自说明的一处差异外，其余记录与对应均正确；所有新发现都只是待观察的可能结果。",
+      "refs": [
+        "nc4bf655b3c64",
+        "ncb6c9bcc413e",
+        "nf3ed787b7526",
+        "ncbf3cfabf281"
+      ],
+      "possibilities": [
+        {
+          "id": "h1",
+          "label": "完整且对应",
+          "premise": "四个设定在约定的完整时段内均不满足失效判据；热图依据完整记录分类，返回的轨迹也对应所选设定。若任一设定在完整时段内失效，或回放与所选设定不符，本版本即被排除。"
+        },
+        {
+          "id": "h2",
+          "label": "后段被遗漏",
+          "premise": "热图只依据较短的前段记录分类，轨迹返回关系正确。指定的非默认设定在前段之后、完整时段结束之前满足失效判据，其余设定不失效。若分类实际覆盖完整时段，或指定设定的完整运行没有失效，本版本即被排除。"
+        },
+        {
+          "id": "h3",
+          "label": "回放错接",
+          "premise": "四个设定在完整时段内均不失效，热图也依据完整记录分类；但选择指定的非默认设定时，回放仍使用默认设定。两者真实轨迹在预先指定的时刻不同。若回放确实采用所选设定并与独立重算吻合，或任一设定在完整时段内失效，本版本即被排除。"
+        }
+      ],
+      "tests": [
+        {
+          "label": "独立重算指定的非默认设定，发现它在短记录结束后、约定的完整时段结束之前满足预先规定的失效判据。",
+          "excludes": [
+            {
+              "id": "h1",
+              "why": "本版本规定四个设定在完整时段内均不失效，该次运行构成直接反例。"
+            },
+            {
+              "id": "h3",
+              "why": "回放错接只能解释显示了哪条轨迹，不能容纳本版本明确排除的真实失效。"
+            }
+          ]
+        },
+        {
+          "label": "选择指定的非默认设定后，执行记录显示回放实际仍采用默认设定。",
+          "excludes": [
+            {
+              "id": "h1",
+              "why": "所选设定与实际执行设定不一致，违反正确对应的前提。"
+            },
+            {
+              "id": "h2",
+              "why": "本版本仅在分类时遗漏后段，明确规定返回关系正确，因此不能出现设定错接。"
+            }
+          ]
+        },
+        {
+          "label": "检查热图分类所用的记录清单，确认四格均采用了完整时段内的全部记录。",
+          "excludes": [
+            {
+              "id": "h2",
+              "why": "该版本以分类仅使用短记录为必要条件，完整记录清单与这一条件不相容。"
+            }
+          ]
+        },
+        {
+          "label": "在预先指定的差异时刻，非默认设定的回放位置与独立重算吻合，并且不同于默认设定的位置。",
+          "excludes": [
+            {
+              "id": "h3",
+              "why": "本版本规定该选择仍回放默认设定；观察到非默认设定独有的位置，足以排除这一具体错接。"
+            }
+          ]
+        }
+      ],
+      "insight": "在预设的三个互斥版本中，这些观察可以组合：完整分类记录与正确回放共同排除后两种版本；约定时段内的后段失效排除第一、第三种版本，因而支持第二种版本；执行设定错接则排除第一、第二种版本，指向第三种版本。第一项观察也为“同色区域内所有设定在完整时段内都不失效”提供了真正的反例。这些判断以三个版本的既定前提为限，不能仅凭后段失效，就在其他可能情形中认定分类记录遭到截短。实验提示，返回实例只有在记录范围、判据与设定对应均可查时，才能承担预期的核验任务。它检验的是这份假想演示的呈现与记录关系，不能证明读者因此理解更深，也不能推广到约定时段之外或未经表达不确定性的随机系统。"
+    },
+    "review": {
+      "verdict": "correct",
+      "note": "对读所给笔记及相邻的R14、R26、R35、R36、R37后，导读对时间展开与参数展开的区分、四组远处对读及其证据限度均有支持；未见将二级读法冒充作者原话、将假想观察写成实测或将撤去查验途径当作推翻结论的问题。情境辨别中的排除关系基本成立，但第一项观察须明确失效发生于约定的完整时段内，否则不足以排除只对该时段作出承诺的版本；综合判断也应明示其限于预设的三个版本。材料未附原件，作者署名、原文语气及笔记所述经验观察仍无法独立核实。\n[终审] 四处摘录均逐字见于对应精读笔记；材料未附原文、原始图版及图注，无法核验作者原话或图版细节，成稿已交代这些限制。正文未将笔记标作原文，假想安排与理解效果也保留了必要边界，未见结构性越界或将案头校错置于正文中心的问题。以下仅修改正文与边界说明中四处人物占位符，使用可定位的文本字段路径。",
+      "edits": [
+        {
+          "path": "/experiment/tests/0/label",
+          "text": "独立重算指定的非默认设定，发现它在短记录结束后、约定的完整时段结束之前满足预先规定的失效判据。",
+          "reason": "原表述只限定失效发生于短记录结束后，未排除其发生在完整时段之外的可能。补足时间上界后，该观察才与h1、h3关于完整时段内均不失效的前提直接矛盾，并与h2规定的失效时段一致。",
+          "before": "独立重算指定的非默认设定，发现它在短记录结束后满足预先规定的失效判据。"
+        },
+        {
+          "path": "/experiment/insight",
+          "text": "在预设的三个互斥版本中，这些观察可以组合：完整分类记录与正确回放共同排除后两种版本；约定时段内的后段失效排除第一、第三种版本，因而支持第二种版本；执行设定错接则排除第一、第二种版本，指向第三种版本。第一项观察也为“同色区域内所有设定在完整时段内都不失效”提供了真正的反例。这些判断以三个版本的既定前提为限，不能仅凭后段失效，就在其他可能情形中认定分类记录遭到截短。实验提示，返回实例只有在记录范围、判据与设定对应均可查时，才能承担预期的核验任务。它检验的是这份假想演示的呈现与记录关系，不能证明读者因此理解更深，也不能推广到约定时段之外或未经表达不确定性的随机系统。",
+          "reason": "明确各观察在给定版本中的排除作用，并区分版本内的辨别与一般诊断：后段失效本身不能普遍证明记录截短。将“第一项”明确为第一项观察，同时保持反例的时间范围与被反驳命题一致。",
+          "before": "这些观察可以组合：完整分类记录与正确回放共同排除后两种版本；后段失效支持记录截短的版本；执行设定错接则指向回放问题。第一项还为“同色区域内所有设定在完整时段内都不失效”提供了真正的反例。实验提示，返回实例只有在记录范围、判据与设定对应均可查时，才能承担预期的核验任务。它检验的是这份假想演示的呈现与记录关系，不能证明读者因此理解更深，也不能推广到约定时段之外或未经表达不确定性的随机系统。"
+        },
+        {
+          "path": "/parts/0/paragraphs/0/text",
+          "text": "小车沿路驶过，观看者跟随它的位置向前看；若想比较较早与较晚的状态，就需要记住先前所见，或重新观看。精读笔记记载，Victor以简化的自动驾驶小车转向控制为例，把单次行驶动画推进为时间轨迹叠加。值得先停下来辨认的，正是这两种呈现之间的变化：行驶仍有先后，但先后发生的状态可以留在眼前，成为彼此对照的依据。这里转述的是笔记所述的安排，材料没有附上可供逐段检查的行驶记录。",
+          "reason": "清除读者可见的人物占位符，以所附笔记明确列出的作者姓名替换。",
+          "before": "小车沿路驶过，观看者跟随它的位置向前看；若想比较较早与较晚的状态，就需要记住先前所见，或重新观看。精读笔记记载，维克托以简化的自动驾驶小车转向控制为例，把单次行驶动画推进为时间轨迹叠加。值得先停下来辨认的，正是这两种呈现之间的变化：行驶仍有先后，但先后发生的状态可以留在眼前，成为彼此对照的依据。这里转述的是笔记所述的安排，材料没有附上可供逐段检查的行驶记录。"
+        },
+        {
+          "path": "/parts/0/paragraphs/1/text",
+          "text": "据笔记，Victor把这种处理称为对时间的抽象。这个术语可以从比较的对象来理解：观看一次动画时，读者沿时间追随同一辆车；展开时间后，读者能够在同一次行驶的不同状态之间往返。被暂时放下的是必须按发生顺序观看的限制，留下的是过程各部分之间可供比较的关系。它仍然关乎一辆车的一次运行，并不因为多个状态同时出现，就已经包含了多种转向设定的结果。",
+          "reason": "清除人物占位符，保留经由笔记转述作者方法的归属说明。",
+          "before": "据笔记，维克托把这种处理称为对时间的抽象。这个术语可以从比较的对象来理解：观看一次动画时，读者沿时间追随同一辆车；展开时间后，读者能够在同一次行驶的不同状态之间往返。被暂时放下的是必须按发生顺序观看的限制，留下的是过程各部分之间可供比较的关系。它仍然关乎一辆车的一次运行，并不因为多个状态同时出现，就已经包含了多种转向设定的结果。"
+        },
+        {
+          "path": "/parts/2/paragraphs/0/text",
+          "text": "把不同条件下的结果并排展开，解决的是怎样看见差异；初次面对总览的人，却还要决定从哪一个差异问起。关于Victor作品的精读笔记强调，展开参数范围时，应保留从任一点返回具体实例的能力。这使比较能够落回可查考的运行过程，却没有替读者规定下一次该选什么。由此转向霍曼等人的综述，问题便从“还有多少结果可看”，移到“怎样进入一个值得继续追问的问题”。这是本次合读建立的联系，并非两篇文章原有的共同论证。",
+          "reason": "清除人物占位符，并避免将关于Victor作品的精读笔记表述为Victor本人撰写的笔记。",
+          "before": "把不同条件下的结果并排展开，解决的是怎样看见差异；初次面对总览的人，却还要决定从哪一个差异问起。维克托的精读笔记强调，展开参数范围时，应保留从任一点返回具体实例的能力。这使比较能够落回可查考的运行过程，却没有替读者规定下一次该选什么。由此转向霍曼等人的综述，问题便从“还有多少结果可看”，移到“怎样进入一个值得继续追问的问题”。这是本次合读建立的联系，并非两篇文章原有的共同论证。"
+        },
+        {
+          "path": "/parts/3/boundaryNote/text",
+          "text": "本节仅据精读笔记合读Victor的小车示例与霍曼等人的讨论；引句摘自笔记的概念释义，并非经原件核验的作者原话。未附原文、原图、运行数据或读者研究的具体记录，无法核实振荡失效判据、控件使用的统计条件及制作成本的比较口径。隐藏控件的使用观察不能直接解释可见选点的使用，关于阅读量的限制延伸到点击次数，也是本次研读的推论。",
+          "reason": "清除边界说明中的人物占位符，保留对材料缺失及研读者推论的明确交代。",
+          "before": "本节仅据精读笔记合读维克托的小车示例与霍曼等人的讨论；引句摘自笔记的概念释义，并非经原件核验的作者原话。未附原文、原图、运行数据或读者研究的具体记录，无法核实振荡失效判据、控件使用的统计条件及制作成本的比较口径。隐藏控件的使用观察不能直接解释可见选点的使用，关于阅读量的限制延伸到点击次数，也是本次研读的推论。"
+        }
+      ]
+    },
+    "visualConception": {
+      "centralRelation": "读者需要看见，亲手改动前提与阅读作者组织的并置结果，可以共同支持追问，而操作多少、能否进入问题与是否真正理解，是需要分别判断的事。",
+      "proposals": [
+        {
+          "id": "paired_paths",
+          "title": "追问与比较，沿两条线阅读",
+          "metaphor": "两条相邻的阅读线：一条跟随读者怎样提出并检查疑问，另一条跟随作品怎样把可比较的关系呈现出来。",
+          "topology": "dual_axis",
+          "palette": {
+            "paper": "#f7f3eb",
+            "paperAlt": "#ece5d9",
+            "ink": "#242b30",
+            "inkMuted": "#58616a",
+            "accent": "#21696b",
+            "counter": "#a34c35",
+            "voidTone": "#d8d2c8"
+          },
+          "typography": "editorial-serif",
+          "exhibitKinds": [
+            "aligned_timelines",
+            "concept_drift",
+            "none"
+          ],
+          "strength": "把读者的追问与作品的呈现安排放在相同议题下对照，能够解释为什么比较更充分时，逐次操作的需要可能减少。正文采用稳定的衬线排版，青色标示追问，赭色标示比较与引导，颜色不承担优劣判断。",
+          "whyChosenOrRejected": "选用。两条线能保留亲手改动、预先并置与阅读引导之间的区别，也能在末节同时容纳使用负担和制作条件。全景在第二节之后出现，先让读者读过小车与前提操纵的具体差别，再回看全篇关系；各节之间表示论述衔接，不表示作者立场的年代演变。",
+          "selected": true
+        },
+        {
+          "id": "evidence_layers",
+          "title": "从呈现方法读到判断边界",
+          "metaphor": "逐层翻阅的研究档案：笔记记述的呈现方法、研读者组织的解释，以及尚待核验的理解效果，各占一层。",
+          "topology": "strata",
+          "palette": {
+            "paper": "#f2f0e8",
+            "paperAlt": "#e4e1d5",
+            "ink": "#292d25",
+            "inkMuted": "#5e6356",
+            "accent": "#586c36",
+            "counter": "#895335",
+            "voidTone": "#d2d0c4"
+          },
+          "typography": "archival-plate",
+          "exhibitKinds": [
+            "stratigraphy_layers",
+            "negative_space_plate",
+            "none"
+          ],
+          "strength": "以档案式标题、分层边注和明确的证据说明，突出笔记描述、跨文本解释与效果判断之间的距离。开篇之后展开层位总览，第二节比较不同呈现方法，末节为尚无材料支持的效果与成本判断留出明确位置。",
+          "whyChosenOrRejected": "未选。它最擅长说明证据边界，却容易让四节正文变成材料可信程度的分类，削弱小车轨迹、前提操纵与引导之间的具体联系；上下层位还可能被读成理解深浅的等级。",
+          "selected": false
+        },
+        {
+          "id": "reading_pauses",
+          "title": "把比较留在阅读停顿处",
+          "metaphor": "一篇带有少量并读页的长文，让关系在相邻段落与留白之间逐步显现。",
+          "topology": "none",
+          "palette": {
+            "paper": "#faf4ef",
+            "paperAlt": "#eee3dc",
+            "ink": "#342a34",
+            "inkMuted": "#71616e",
+            "accent": "#77516f",
+            "counter": "#356d70",
+            "voidTone": "#ded4da"
+          },
+          "typography": "poetic-spacious",
+          "exhibitKinds": [
+            "concept_drift",
+            "none"
+          ],
+          "strength": "省略全景，采用宽松行距与段间停顿。首节用文字完成小车场景，第二节仅设一处静态概念对读，第三、四节继续正文，让问题在连续阅读中积累。",
+          "whyChosenOrRejected": "未选。它最贴近开篇的细读节奏，但读者进入引导与制作成本的讨论后，需要自行记住前两节关于追问和比较的区别，较难回看两者如何贯穿全篇。",
+          "selected": false
+        }
+      ],
+      "exhibitBlueprints": [
+        {
+          "partIndex": 1,
+          "kind": "aligned_timelines",
+          "focus": "先后观看与同时比较，怎样改变读者回看过程的方式。",
+          "designPrompt": "在开篇小车段落之后安排一处静态并置。左侧以阅读顺序纵向排列“观看运行”“记住先前状态”“回看比较”，右侧以等大的文字片段并排表示不同时刻的状态可以同时查看，两侧在“比较”处对齐。片段只说明观看关系，不画小车位置、道路形状、轨迹曲线、数值或时间刻度。题注写明“依据精读笔记整理的观看方式示意，并非原图复原”。左侧保持墨色，右侧用赭色细线标出并置关系；不用速度、效率或理解程度的视觉量尺。",
+          "layout": "split_compare",
+          "exhibitJustification": "正文可以说明时间轨迹被展开，却不容易让人同时看出比较所依赖的条件发生了什么变化。并置让读者直接对照：一侧需要保留先前所见，另一侧可以在同一视野中往返查看；它呈现观看关系，不宣称认知负担已经得到测量。"
+        },
+        {
+          "partIndex": 2,
+          "kind": "concept_drift",
+          "focus": "主动阅读可以通过操纵前提或检查并置结果展开，不能由操作次数直接推断。",
+          "designPrompt": "围绕同一个标题“怎样检查一个疑问”设置上下两组静态关系。上组写“改动一个前提—查看相应回应—决定是否再问”，下组写“查看已展开的范围—比较不同条件—决定是否再问”。让两组的“决定是否再问”垂直对齐，以青色强调读者的追问，以赭色强调可供检查的回应或范围。两组等宽、等字号，不设排名、进度、次数或效果刻度，也不要求读者先完成操作才能看到全部内容。附注说明这是研读者对笔记材料的关系整理，不能据此推定两种方式具有相同或不同的学习效果。",
+          "layout": "stacked_pair",
+          "exhibitJustification": "把两条阅读路径放在同一问题下，才能清楚看见它们共享的追问环节，以及回应由逐次改动产生或由作者预先组织的区别。正文中的连续说明容易把后者读成前者的替代或升级，这种对齐能保留两者共同支持探索的可能。"
+        }
+      ]
+    },
+    "visualAudit": {
+      "method": "chrome",
+      "verdict": "revise",
+      "note": "已逐张检查六张截图。两幕桌面展台的正文均完整可读；宏观图桌面态的部分说明越出轨道底边，窄屏态则出现明显的文字相互覆盖与右侧内容裁切，须修补。建议将宏观图四组对应关系拆成依次相邻的读者追问与作品安排，每条轨道只保留一个简短条目，保留材料层位。此项数据修补后仍须复核窄屏容器与页脚能否随内容正常换行。两幕切换均能看见焦点框移动，但未展示位置、显隐或连线变化，所能确认的是阅读焦点转移。第2幕边界说明略长，可供后续编辑精炼，不作为阻断项。页脚下方的空白属于正常视口余量。",
+      "rounds": [
+        {
+          "round": 1,
+          "method": "chrome",
+          "verdict": "revise",
+          "note": "六张截图中，宏观图桌面态与第1幕两种状态均有节点说明越过所在带区底边，第1幕下排说明还与对应关系注记发生碰撞。窄屏宏观图存在明显文字叠压与右侧内容截断。第2幕两张图的卡片内容完整，层位边界清楚。两幕切换都只改变描边与底色强调，未见结构、位置、显隐或连线的实质变化。以下补丁收短越界文字，并为第1幕所有事件保留非空的既有依据编号；研读者解释仍标为editor，引用笔记编号不表示这些解释是作者原话。窄屏布局与状态切换仍需在渲染层修复，不能视为已由文字补丁解决。各页页脚下方的空白属于正常视口余量。",
+          "checks": {
+            "focalClarity": "宏观桌面图的上下两条带区与四组对应主题容易辨认，等重并列合理。第1幕能辨认先后观看与同时查看两种安排，但说明文字越过带区边界，削弱了分组。第2幕两种状态均保持四卡并列，当前卡的青色描边清楚，卡片之间的具体关系仍主要依靠正文说明。窄屏宏观图的节点文字互相覆盖，无法一眼分辨四组主题。",
+            "overlapClipping": "宏观桌面图上排首、次节点的说明越过带区底边，下排第三、第四节点的说明也向外溢出，第四节点的文字穿过页脚上方分隔线。第1幕默认态与切换态的上排中间说明越界，下排中间说明与第一条对应关系注记叠压。第2幕两种状态未见文字碰撞或横向截断。390×844宏观图的副标题、右侧节点及页脚文字存在横向截断，多个节点标题与说明互相叠压。未见未解析模板标记或明显的内嵌滚动箱；仅凭截图不能精确确认最小字号是否低于12px。",
+            "whitespaceRhythm": "桌面页眉、舞台和页脚的层次基本清楚，第2幕卡片内部留白较稳定。宏观图与第1幕的带区容不下现有说明，造成局部拥挤。第1幕对应关系中直接显示retain、states-together等内部标识，第2幕也保留anchor、split等英文操作标签，可供编辑复读。边界说明虽长，但承担必要限定，不应仅因长度删去。所有桌面截图页脚以下的空白均不构成缺陷。",
+            "stateTransition": "第1幕从上排高亮切换为下排高亮，第2幕从首卡高亮切换为次卡高亮，描边和底色变化可见。但两组截图中的节点、文字、位置与对应关系均保持不变，尚未显示本次要求的结构、位置、显隐或连线变化。给定数据结构未说明如何控制这些变化，不能通过添加未定义字段补足。",
+            "epistemicBoundary": "宏观图页脚明确标为结构导览而非一手材料。第1幕说明注明据精读笔记整理、非原图复原，并排除时间刻度、距离与认知负担的测量含义。第2幕区分note与editor，页脚明确摘录未经原文核验、公园数据属虚构且学习效果未获验证。未见将示意位置当作实测或将研读者解释冒充作者原话的情况。第1幕个别层位标记随长说明溢出，影响辨认；补丁保留层位，并为所有事件补全既有笔记依据编号。"
+          },
+          "repairsCount": 2
+        },
+        {
+          "round": 2,
+          "method": "chrome",
+          "verdict": "revise",
+          "note": "已逐张检查六张截图。两幕桌面展台的正文均完整可读；宏观图桌面态的部分说明越出轨道底边，窄屏态则出现明显的文字相互覆盖与右侧内容裁切，须修补。建议将宏观图四组对应关系拆成依次相邻的读者追问与作品安排，每条轨道只保留一个简短条目，保留材料层位。此项数据修补后仍须复核窄屏容器与页脚能否随内容正常换行。两幕切换均能看见焦点框移动，但未展示位置、显隐或连线变化，所能确认的是阅读焦点转移。第2幕边界说明略长，可供后续编辑精炼，不作为阻断项。页脚下方的空白属于正常视口余量。",
+          "checks": {
+            "focalClarity": "宏观图桌面态以深色的读者追问和赭色的作品安排构成上下对应，四组关系等重，主次明确。第1幕两条轨道的观看方式可直接区分，第2幕四张卡片以描边标出当前焦点。窄屏宏观图的文字覆盖破坏了四组关系的辨识。",
+            "overlapClipping": "宏观图桌面态上排首项说明逼近下一轨道，下排末项说明越出卡片并穿过页脚分隔线。390×844截图中，两排多个条目的标题与说明相互覆盖，最右一组内容及页脚右侧文字被截断。第1幕两个状态和第2幕两个状态未见正文碰撞、横向裁切或未解析占位符；未见内嵌滚动箱。",
+            "whitespaceRhythm": "两幕桌面展台的页眉、主体和边界注记之间有清楚间隔，第2幕四卡内部虽较密集，仍保有段落层次。宏观图轨道内部的纵向余量不足以容纳现有说明。页脚以下留白正常，无须填满窗口或增加装饰。英文类型名称和状态编号略显技术化，但不构成内容阻断。",
+            "stateTransition": "第1幕由上方顺序观看轨道获得描边，切换为下方同时查看轨道获得描边；第2幕由第一张主动阅读卡切换为第二张响应式示例卡获得描边。焦点与底色变化可辨，条目位置、正文、显隐和连线均未改变，因此只能确认关注对象的变化，不能据此声称已演示运行过程或认知效果。",
+            "epistemicBoundary": "宏观图页脚标明结构导览而非一手材料。第1幕条目区分note与editor，页脚明确非原图复原、位置不代表测量，也不证明理解提高。第2幕区分笔记与本次研读，页脚明确未核验原文、示例数据虚构以及学习效果证据不足。引文样式可能让读者短暂联想到原文，但卡片标题与边界说明已提供限制，未见将二级读法直接冒充作者原话的明确越界。"
+          },
+          "repairsCount": 1
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "landscape-s0",
+          "label": "宏观拓扑（默认）",
+          "assetName": "landscape-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/landscape-s0.png"
+        },
+        {
+          "id": "exhibit-1-s0",
+          "label": "第 1 幕 aligned_timelines（默认）",
+          "assetName": "exhibit-1-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/exhibit-1-s0.png"
+        },
+        {
+          "id": "exhibit-1-s1",
+          "label": "第 1 幕 aligned_timelines（切换状态）",
+          "assetName": "exhibit-1-s1.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/exhibit-1-s1.png"
+        },
+        {
+          "id": "exhibit-2-s0",
+          "label": "第 2 幕 concept_drift（默认）",
+          "assetName": "exhibit-2-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/exhibit-2-s0.png"
+        },
+        {
+          "id": "exhibit-2-s1",
+          "label": "第 2 幕 concept_drift（切换状态）",
+          "assetName": "exhibit-2-s1.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/exhibit-2-s1.png"
+        },
+        {
+          "id": "landscape-s0-narrow",
+          "label": "宏观拓扑（默认） · 窄屏 390×844",
+          "assetName": "landscape-s0-narrow.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/landscape-s0-narrow.png"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-12-04T10:01:25.057911+00:00",
+  "model": "magpie/codex/gpt-6.1-sol",
+  "effort": "high",
+  "calls": {
+    "586366c3b7218f195cde64a84a7a14669aad9ed68293d65f51880ad37136d42e": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "distilled": false,
+      "usage": {
+        "input": 27843,
+        "output": 3421,
+        "cacheRead": 22272,
+        "cacheWrite": 0,
+        "reasoning": 516,
+        "totalTokens": 53536,
+        "cost": {
+          "total": 0.0921232
+        }
+      },
+      "elapsedSeconds": 87.427,
+      "toolTrace": [
+        {
+          "tool": "ls",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace",
+          "summary": "ls /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace -> 3 entries"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/checkpoint.json",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/checkpoint.json -> 2078 chars"
+        },
+        {
+          "tool": "find",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/",
+          "summary": "find '**/*' in /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/ -> 4 entries"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/synthesis.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/synthesis.md -> 207 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s01-active-reading.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s01-active-reading.md -> 1597 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s02-ladder-of-abstraction.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s02-ladder-of-abstraction.md -> 1661 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s03-distill-patterns.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s03-distill-patterns.md -> 1793 chars"
+        },
+        {
+          "tool": "read",
+          "path": "/private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s04-limits-and-cost.md",
+          "summary": "read /private/var/folders/8m/9_83rlkx0mnblrcqr9z_vn7w0000gn/T/locus-explore-zhtypbyt/workspace/sections/s04-limits-and-cost.md -> 1538 chars"
+        }
+      ],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 11046,
+      "promptSha256": "586366c3b7218f195cde64a84a7a14669aad9ed68293d65f51880ad37136d42e",
+      "at": "2026-12-04T09:40:06.569493+00:00"
+    },
+    "1de2d198688baf7d7db7c25cb2ce439fda2c04bc697794e23da1155bc5cf52f4": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 9084,
+        "output": 3488,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 649,
+        "totalTokens": 16540,
+        "cost": {
+          "total": 0.0534448
+        }
+      },
+      "elapsedSeconds": 98.697,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 15124,
+      "promptSha256": "1de2d198688baf7d7db7c25cb2ce439fda2c04bc697794e23da1155bc5cf52f4",
+      "at": "2026-12-04T09:41:45.268410+00:00",
+      "imagePages": []
+    },
+    "ab0a29caef26ae365559f644c02cc81af05c7630be029ec5d78953ff36999e30": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 12528,
+        "output": 6881,
+        "cacheRead": 7936,
+        "cacheWrite": 0,
+        "reasoning": 577,
+        "totalTokens": 27345,
+        "cost": {
+          "total": 0.0946596
+        }
+      },
+      "elapsedSeconds": 157.27,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 6385,
+      "promptSha256": "ab0a29caef26ae365559f644c02cc81af05c7630be029ec5d78953ff36999e30",
+      "at": "2026-12-04T09:44:22.541802+00:00",
+      "imagePages": []
+    },
+    "08bd5c2d082a395ff661db1b34c07dedd8fa893b101a848c4c73d625fed043dc": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 9157,
+        "output": 3607,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 913,
+        "totalTokens": 16732,
+        "cost": {
+          "total": 0.0547808
+        }
+      },
+      "elapsedSeconds": 85.591,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 11031,
+      "promptSha256": "08bd5c2d082a395ff661db1b34c07dedd8fa893b101a848c4c73d625fed043dc",
+      "at": "2026-12-04T09:45:48.136574+00:00",
+      "imagePages": []
+    },
+    "402164fcba975ea880e6db15cfe44f9a267fc4e4c8bb0a1c8742d7f121988f94": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "fast",
+      "provider": "magpie",
+      "model": "cursor/composer-2.5-fast",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 6924,
+        "output": 3049,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 2909,
+        "totalTokens": 9973,
+        "cost": {
+          "total": 0.0
+        }
+      },
+      "elapsedSeconds": 21.319,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 11920,
+      "promptSha256": "402164fcba975ea880e6db15cfe44f9a267fc4e4c8bb0a1c8742d7f121988f94",
+      "at": "2026-12-04T09:46:09.457165+00:00",
+      "imagePages": []
+    },
+    "bbffa558c78ba5df9e79e7ce3f3b3a5ae67dadf813ddc03e56e7a95d69d4b57a": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 2440,
+        "output": 1210,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 433,
+        "totalTokens": 7618,
+        "cost": {
+          "total": 0.0173768
+        }
+      },
+      "elapsedSeconds": 30.657,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 2865,
+      "promptSha256": "bbffa558c78ba5df9e79e7ce3f3b3a5ae67dadf813ddc03e56e7a95d69d4b57a",
+      "at": "2026-12-04T09:46:40.115876+00:00",
+      "imagePages": []
+    },
+    "051a575f6784b8b599432173a6841aac30acc482092ab2001317e461f5a53013": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 10781,
+        "output": 4365,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 849,
+        "totalTokens": 19114,
+        "cost": {
+          "total": 0.0656088
+        }
+      },
+      "elapsedSeconds": 98.576,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 13995,
+      "promptSha256": "051a575f6784b8b599432173a6841aac30acc482092ab2001317e461f5a53013",
+      "at": "2026-12-04T09:48:18.695025+00:00",
+      "imagePages": []
+    },
+    "191c2afa5fa45a4e87db80af98aa4a801169dce2889e6fa603e7fbf5bfeb5ce6": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "fast",
+      "provider": "magpie",
+      "model": "cursor/composer-2.5-fast",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 8745,
+        "output": 2722,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 2492,
+        "totalTokens": 11467,
+        "cost": {
+          "total": 0.0
+        }
+      },
+      "elapsedSeconds": 17.276,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 15873,
+      "promptSha256": "191c2afa5fa45a4e87db80af98aa4a801169dce2889e6fa603e7fbf5bfeb5ce6",
+      "at": "2026-12-04T09:48:35.972347+00:00",
+      "imagePages": []
+    },
+    "4cce556ae663e6cbf4133971acd11bb77c1a39fd2aecc7174b30c380d737577d": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 6243,
+        "output": 2390,
+        "cacheRead": 7936,
+        "cacheWrite": 0,
+        "reasoning": 431,
+        "totalTokens": 16569,
+        "cost": {
+          "total": 0.0371796
+        }
+      },
+      "elapsedSeconds": 54.598,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 3055,
+      "promptSha256": "4cce556ae663e6cbf4133971acd11bb77c1a39fd2aecc7174b30c380d737577d",
+      "at": "2026-12-04T09:49:30.572242+00:00",
+      "imagePages": []
+    },
+    "0e991add8c94c263a80fd288e848299183f86753adbda0bf488cf940625ec945": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 10818,
+        "output": 4462,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 845,
+        "totalTokens": 19248,
+        "cost": {
+          "total": 0.0666528
+        }
+      },
+      "elapsedSeconds": 109.246,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 14091,
+      "promptSha256": "0e991add8c94c263a80fd288e848299183f86753adbda0bf488cf940625ec945",
+      "at": "2026-12-04T09:51:19.820384+00:00",
+      "imagePages": []
+    },
+    "ed5ed5b167660b1d6e98740a4ed7efa3b376711a58f6a62bf30197f20fe53331": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "fast",
+      "provider": "magpie",
+      "model": "cursor/composer-2.5-fast",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 8924,
+        "output": 2052,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 1863,
+        "totalTokens": 10976,
+        "cost": {
+          "total": 0.0
+        }
+      },
+      "elapsedSeconds": 16.185,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 16193,
+      "promptSha256": "ed5ed5b167660b1d6e98740a4ed7efa3b376711a58f6a62bf30197f20fe53331",
+      "at": "2026-12-04T09:51:36.005977+00:00",
+      "imagePages": []
+    },
+    "cb0c89fa3fb1a7a88f54f5363f36b3fb97b663164f2b4d4cd8aabbc3f6f8861a": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 12988,
+        "output": 4581,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 742,
+        "totalTokens": 21537,
+        "cost": {
+          "total": 0.0721828
+        }
+      },
+      "elapsedSeconds": 98.958,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 18485,
+      "promptSha256": "cb0c89fa3fb1a7a88f54f5363f36b3fb97b663164f2b4d4cd8aabbc3f6f8861a",
+      "at": "2026-12-04T09:53:14.965433+00:00",
+      "imagePages": []
+    },
+    "2814b6a74933209e02413357f020a0b7dfa52c6826f46d27283a45aede972060": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "fast",
+      "provider": "magpie",
+      "model": "cursor/composer-2.5-fast",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 10974,
+        "output": 3391,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 3234,
+        "totalTokens": 14365,
+        "cost": {
+          "total": 0.0
+        }
+      },
+      "elapsedSeconds": 18.364,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 20888,
+      "promptSha256": "2814b6a74933209e02413357f020a0b7dfa52c6826f46d27283a45aede972060",
+      "at": "2026-12-04T09:53:33.330086+00:00",
+      "imagePages": []
+    },
+    "6fb434aba9c6c47a6f7042755a43fb7bc0d17233221a0f2793212e44aec1c7ec": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 10479,
+        "output": 3603,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 1034,
+        "totalTokens": 18050,
+        "cost": {
+          "total": 0.0573848
+        }
+      },
+      "elapsedSeconds": 99.95,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 14906,
+      "promptSha256": "6fb434aba9c6c47a6f7042755a43fb7bc0d17233221a0f2793212e44aec1c7ec",
+      "at": "2026-12-04T09:55:13.281670+00:00",
+      "imagePages": []
+    },
+    "33bd321b4bf64a127cae117cf5beaa63fd9de9459bb1fb9a14b38a7cfb787bc3": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 12329,
+        "output": 1580,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 935,
+        "totalTokens": 17877,
+        "cost": {
+          "total": 0.0408548
+        }
+      },
+      "elapsedSeconds": 49.709,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 18054,
+      "promptSha256": "33bd321b4bf64a127cae117cf5beaa63fd9de9459bb1fb9a14b38a7cfb787bc3",
+      "at": "2026-12-04T09:56:02.991738+00:00",
+      "imagePages": []
+    },
+    "1cdaf0bba64a2a7017ede662c9f0353d2ad543901e1190752aeb963a46d7b1ff": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 29204,
+        "output": 6375,
+        "cacheRead": 7936,
+        "cacheWrite": 0,
+        "reasoning": 1549,
+        "totalTokens": 43515,
+        "cost": {
+          "total": 0.1229516
+        }
+      },
+      "elapsedSeconds": 158.923,
+      "toolTrace": [],
+      "imagePaths": [
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/landscape-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/exhibit-1-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/exhibit-1-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/exhibit-2-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/exhibit-2-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-1/landscape-s0-narrow.png"
+      ],
+      "assets": [],
+      "promptChars": 6439,
+      "promptSha256": "1cdaf0bba64a2a7017ede662c9f0353d2ad543901e1190752aeb963a46d7b1ff",
+      "at": "2026-12-04T09:58:46.469176+00:00",
+      "imagePages": []
+    },
+    "2af583ed8a6065819b8caef6d1e14cf665e20078d8d94c17b9dc878d95377633": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 13236,
+        "output": 3043,
+        "cacheRead": 3968,
+        "cacheWrite": 0,
+        "reasoning": 1466,
+        "totalTokens": 20247,
+        "cost": {
+          "total": 0.0572988
+        }
+      },
+      "elapsedSeconds": 87.429,
+      "toolTrace": [],
+      "imagePaths": [
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/landscape-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/exhibit-1-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/exhibit-1-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/exhibit-2-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/exhibit-2-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/studio/explorable-interactive-media/visuals/round-2/landscape-s0-narrow.png"
+      ],
+      "assets": [],
+      "promptChars": 6182,
+      "promptSha256": "2af583ed8a6065819b8caef6d1e14cf665e20078d8d94c17b9dc878d95377633",
+      "at": "2026-12-04T10:00:18.706407+00:00",
+      "imagePages": []
+    },
+    "573246cc54310be79d9fcdd43d266fc4d41ee79dbbc6a094d19df74bc90ea4e8": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "codex/gpt-6.1-sol",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 20659,
+        "output": 2716,
+        "cacheRead": 7936,
+        "cacheWrite": 0,
+        "reasoning": 752,
+        "totalTokens": 31311,
+        "cost": {
+          "total": 0.0692716
+        }
+      },
+      "elapsedSeconds": 61.637,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 15196,
+      "promptSha256": "573246cc54310be79d9fcdd43d266fc4d41ee79dbbc6a094d19df74bc90ea4e8",
+      "at": "2026-12-04T10:01:25.053512+00:00",
+      "imagePages": []
+    }
+  },
+  "surveyFrom": "",
+  "notesCount": 43
+}

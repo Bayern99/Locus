@@ -20,6 +20,15 @@ WHOLE_FIELDS = {
     "research": "研究理解",
     "lenses": "读法",
     "review": "全篇复核",
+    "editorialDossier": "选题档案",
+    "landscape": "全篇地形",
+    "palette": "配色",
+    "typography": "版式",
+    "pacing": "揭晓节奏",
+    "boundaries": "材料边界",
+    "rivalReadings": "并存读法",
+    "revisionDiff": "修订对照",
+    "assets": "辅助图版",
 }
 PART_FIELDS = {
     "title": "标题",
@@ -31,6 +40,8 @@ PART_FIELDS = {
     "quotation": "引文",
     "paragraphs": "释读",
     "visual": "局部图",
+    "exhibit": "交互展台",
+    "boundaryNote": "材料边界",
     "graph": "推导",
     "challenge": "待检验的解释",
     "review": "复核",
@@ -118,21 +129,51 @@ def visible_editions(work, row):
     return result
 
 
+def _nested_refs(node):
+    found = []
+    if isinstance(node, list):
+        for item in node:
+            found.extend(_nested_refs(item))
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            if k == "ref" and isinstance(v, str) and v:
+                found.append(v)
+            elif k == "refs" and isinstance(v, list):
+                found.extend(r for r in v if isinstance(r, str) and r)
+            elif isinstance(v, (dict, list)):
+                found.extend(_nested_refs(v))
+    return found
+
+
 def selected_refs(part):
     refs = [(part.get("quotation") or {}).get("ref")]
     for item in part.get("paragraphs", []) + (part.get("graph") or {}).get("sources", []):
         refs.extend(item.get("refs", []))
     refs.extend(item.get("ref") for item in (part.get("visual") or {}).get("items", []))
+    if part.get("exhibit"):
+        refs.extend(_nested_refs(part["exhibit"]))
+    if isinstance(part.get("boundaryNote"), dict):
+        refs.extend(part["boundaryNote"].get("refs", []))
     return strings(refs)
 
 
 def used_refs(content):
     refs = [ref for part in content.get("parts", []) for ref in selected_refs(part)]
+    for rival in content.get("rivalReadings", []):
+        for part in rival.get("parts", []):
+            refs.extend(selected_refs(part))
+        if rival.get("landscape"):
+            refs.extend(_nested_refs(rival["landscape"]))
     refs.extend((content.get("experiment") or {}).get("refs", []))
     for link in content.get("links", []):
         refs.extend([link.get("left"), link.get("right")])
     for frame in (content.get("art") or {}).get("frames", []):
         refs.extend(frame.get("refs", []))
+    for container_key in ("editorialDossier", "landscape", "boundaries", "assets", "revisionDiff"):
+        if content.get(container_key):
+            refs.extend(_nested_refs(content[container_key]))
+    if content.get("reopenRef"):
+        refs.append(content["reopenRef"])
     research = content.get("research") or {}
     for item in research.get("findings", []) + research.get("issues", []):
         refs.extend(item.get("refs", []))
@@ -171,6 +212,11 @@ def fix_refs(edit, data, fallback):
             break
     if path.startswith("/quotation/"):
         return [(data.get("quotation") or {}).get("ref")]
+    if path.startswith("/boundaryNote/"):
+        bn = data.get("boundaryNote")
+        return bn.get("refs", []) or fallback if isinstance(bn, dict) else fallback
+    if path.startswith("/exhibit/"):
+        return strings(_nested_refs(data.get("exhibit"))) or fallback
     match = REVIEW_PATH.match(path)
     if not match:
         return fallback
@@ -519,6 +565,52 @@ class Index:
                 question=link.get("ask", ""),
                 relatedParts=[link.get("a"), link.get("b")],
             )
+        dossier = content.get("editorialDossier") or {}
+        for idx, cand in enumerate(dossier.get("candidates", [])):
+            self.add(
+                "选题档案",
+                f"{cand.get('entryKind', '候选')} · {cand.get('status', '')}",
+                paragraphs(cand.get("question"), cand.get("appeal"), cand.get("verification"), cand.get("counterEvidence")),
+                cand.get("refs", []),
+                origin=origin,
+                identity=(context, "cand", idx, cand.get("id")),
+                location=location,
+                status=cand.get("status", "模型读法"),
+                question=cand.get("question", ""),
+            )
+        for idx, rej in enumerate(dossier.get("rejected", [])):
+            self.add(
+                "淘汰角度",
+                rej.get("title", "淘汰角度"),
+                rej.get("reason", ""),
+                rej.get("refs", []),
+                origin=origin,
+                identity=(context, "rej", idx, rej.get("id")),
+                location=location,
+                status="rejected",
+            )
+        for idx, bd in enumerate(content.get("boundaries", [])):
+            self.add(
+                "材料边界",
+                bd.get("label", "材料边界"),
+                paragraphs(bd.get("gap"), bd.get("neededEvidence")),
+                bd.get("refs", []),
+                origin=origin,
+                identity=(context, "boundary", idx),
+                location=location,
+                status="原档记录",
+            )
+        rev_diff = content.get("revisionDiff")
+        if isinstance(rev_diff, dict):
+            self.add(
+                "修订对照",
+                rev_diff.get("againstTitle") or "前版对照",
+                paragraphs(rev_diff.get("summary"), rev_diff.get("before"), rev_diff.get("after")),
+                origin=origin,
+                identity=(context, "revisionDiff", rev_diff.get("againstEdition")),
+                location=location,
+                status="模型复核",
+            )
         self.review(content, refs, location=location, origin=origin, context=context)
         if content.get("art"):
             self.review(content["art"], refs, location=location, origin=origin, context=context, art=True)
@@ -647,6 +739,46 @@ class Index:
                 location=here,
                 status="待研究",
                 question=challenge.get(key, "") if key == "observation" else "",
+            )
+        bn = part.get("boundaryNote")
+        if isinstance(bn, dict):
+            self.add(
+                "材料边界",
+                bn.get("title") or part.get("title", "材料边界"),
+                bn.get("text", ""),
+                bn.get("refs", refs) or refs,
+                part.get("sections", []),
+                origin=origin,
+                identity=(context, "boundaryNote"),
+                location=here,
+                status="原档记录",
+            )
+        elif isinstance(bn, str) and bn.strip():
+            self.add(
+                "材料边界",
+                part.get("title", "材料边界"),
+                bn,
+                refs,
+                part.get("sections", []),
+                origin=origin,
+                identity=(context, "boundaryNote"),
+                location=here,
+                status="原档记录",
+            )
+        exhibit = part.get("exhibit")
+        if isinstance(exhibit, dict):
+            ex_refs = strings(_nested_refs(exhibit)) or refs
+            self.add(
+                "交互展台",
+                exhibit.get("title") or exhibit.get("kind", "交互展台"),
+                paragraphs(exhibit.get("instruction"), exhibit.get("epistemicNote")),
+                ex_refs,
+                part.get("sections", []),
+                origin=origin,
+                identity=(context, "exhibit", exhibit.get("kind")),
+                location=here,
+                status="模型读法",
+                exhibitKind=exhibit.get("kind", ""),
             )
         self.review(part, refs, location=here, origin=origin, context=context)
 
@@ -853,11 +985,11 @@ def compare(folio, before_row, after_row):
             findings = [
                 item
                 for item in report.get("findings", [])
-                if any(x["edition"] == target["id"] for x in item["previous"])
+                if any(x["edition"] == target["id"] for x in item.get("previous", []))
             ]
             if findings:
                 readings.append(dict(edition=main["id"], findings=findings))
-    return dict(
+    out = dict(
         before=previous,
         after=current,
         comparable=same_sources and not previous["stale"],
@@ -865,4 +997,8 @@ def compare(folio, before_row, after_row):
         readings=readings,
         materials=materials,
         changed=[label for key, label in WHOLE_FIELDS.items() if before.get(key) != after.get(key)],
+        schemaVersions={"before": before.get("schemaVersion", 1), "after": after.get("schemaVersion", 1)},
     )
+    if after.get("revisionDiff") is not None:
+        out["revisionDiff"] = after["revisionDiff"]
+    return out

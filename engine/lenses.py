@@ -149,11 +149,29 @@ def available(f, row):
     if not row or row["content"]["fingerprint"] != f["fingerprint"]:
         return []
     result = list(row["content"].get("lenses", []))
+    for lens in result:
+        check(lens, f["references"], f["figures"], row["content"].get("art"))
     path = HOME / "atlas" / "lenses" / (safe_id(f["id"]) + ".json")
     if path.is_file():
         attached = read_json(path)
-        if attached["edition"] == row["id"] and attached["fingerprint"] == f["fingerprint"]:
-            result += attached["lenses"]
-    for lens in result:
-        check(lens, f["references"], f["figures"], row["content"].get("art"))
+        if attached.get("fingerprint") == f["fingerprint"]:
+            seen = {r.get("id") for r in result}
+            extra = [x for x in attached.get("lenses", []) if x.get("id") not in seen]
+            if attached.get("edition") == row["id"]:
+                art = row["content"].get("art")
+                for lens in extra:
+                    check(lens, f["references"], f["figures"], art)
+                result += extra
+            elif row["content"].get("schemaVersion", 1) >= 2:
+                from . import composition
+
+                base_row = None
+                try:
+                    base_row = composition.open_edition(f["id"], attached.get("edition", ""))
+                except (ValueError, OSError):
+                    base_row = None
+                art = (base_row or {}).get("content", {}).get("art") if base_row else row["content"].get("art")
+                for lens in extra:
+                    check(lens, f["references"], f["figures"], art)
+                result += extra
     return result

@@ -124,16 +124,22 @@ class Archive:
         raw = self.meta.get("path_or_url")
         if not raw or "://" in raw:
             return None
+        def _ok(cand):
+            try:
+                return cand.is_file()
+            except OSError:
+                return False
+
         p = Path(raw).expanduser()
         if p.is_absolute():
-            if p.is_file():
+            if _ok(p):
                 return p.resolve()
             candidates = [sroot / p.name for sroot in config.source_roots(self.root, HOME)]
         else:
             candidates = [self.root.parent.parent / p, self.root / p]
             for sroot in config.source_roots(self.root, HOME):
                 candidates.extend((sroot / p, sroot / p.name))
-        return next((c.resolve() for c in candidates if c.is_file()), None)
+        return next((c.resolve() for c in candidates if _ok(c)), None)
 
     def descriptor(self):
         return {"archive": self.root.name, "title": self.meta["title"], "creator": "、".join(self.meta.get("creators", [])),

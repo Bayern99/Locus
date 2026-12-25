@@ -2,11 +2,81 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import threading
 
+DEFAULT_BACKEND = "pi"
+DEFAULT_DEEP_PROVIDER = "magpie"
+DEFAULT_DEEP_MODEL = "kimi-code-cn/k3.1-pro"
+DEFAULT_DEEP_FALLBACK_MODEL = "opendesign/deepseek-v4.1-flash"
+DEFAULT_DEEP_EFFORT = "high"
+DEFAULT_FAST_PROVIDER = "magpie"
+DEFAULT_FAST_MODEL = "opendesign/deepseek-v4.1-flash"
+DEFAULT_FAST_FALLBACK_MODEL = "workbuddy/deepseek-v4.1-flash"
+DEFAULT_FAST_EFFORT = "high"
+DEFAULT_CODEX_MODEL = "gpt-6.2-astra"
+_MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+_KNOWN_PROVIDERS = frozenset({
+    "magpie",
+    "collabosm",
+    "openai",
+    "openai-codex",
+    "anthropic",
+    "google",
+    "google-vertex",
+    "gemini",
+    "deepseek",
+    "openrouter",
+    "kimi-code",
+    "kimi-coding",
+    "moonshotai",
+    "moonshotai-cn",
+    "xai",
+    "groq",
+    "cerebras",
+    "mistral",
+    "together",
+    "fireworks",
+    "baseten",
+    "nvidia",
+    "azure",
+    "amazon-bedrock",
+    "github-copilot",
+    "huggingface",
+    "minimax",
+    "minimax-cn",
+    "zai",
+    "zai-coding-cn",
+    "opencode",
+    "opencode-go",
+    "cloudflare-ai-gateway",
+    "cloudflare-workers-ai",
+    "vercel-ai-gateway",
+    "ant-ling",
+    "meta",
+    "qwen-token-plan",
+    "qwen-token-plan-cn",
+    "qwen-token-plan-individual",
+    "qwen-token-plan-individual-cn",
+    "xiaomi",
+    "xiaomi-token-plan-ams",
+    "xiaomi-token-plan-cn",
+    "xiaomi-token-plan-sgp",
+})
+
 _LOCK = threading.Lock()
-_OVERRIDES = {"projects": (), "readings": (), "sources": ()}
+_OVERRIDES = {
+    "projects": (),
+    "readings": (),
+    "sources": (),
+    "backend": None,
+    "model": None,
+    "fast_model": None,
+    "effort": None,
+    "fast_effort": None,
+}
 
 
 def env(locus_key, palace_key="", default=""):
@@ -37,12 +107,34 @@ def _split_paths(items):
     return tuple(out)
 
 
-def configure(projects=(), readings=(), sources=()):
-    """Set runtime project, reading-root, and source-root overrides."""
+def configure(
+    projects=None,
+    readings=None,
+    sources=None,
+    backend=None,
+    model=None,
+    fast_model=None,
+    effort=None,
+    fast_effort=None,
+):
+    """Set runtime project/root and model/backend overrides."""
     with _LOCK:
-        _OVERRIDES["projects"] = _split_paths(projects)
-        _OVERRIDES["readings"] = _split_paths(readings)
-        _OVERRIDES["sources"] = _split_paths(sources)
+        if projects is not None:
+            _OVERRIDES["projects"] = _split_paths(projects)
+        if readings is not None:
+            _OVERRIDES["readings"] = _split_paths(readings)
+        if sources is not None:
+            _OVERRIDES["sources"] = _split_paths(sources)
+        if backend is not None:
+            _OVERRIDES["backend"] = str(backend).strip() or None
+        if model is not None:
+            _OVERRIDES["model"] = str(model).strip() or None
+        if fast_model is not None:
+            _OVERRIDES["fast_model"] = str(fast_model).strip() or None
+        if effort is not None:
+            _OVERRIDES["effort"] = str(effort).strip() or None
+        if fast_effort is not None:
+            _OVERRIDES["fast_effort"] = str(fast_effort).strip() or None
 
 
 def reset():
@@ -51,15 +143,137 @@ def reset():
         _OVERRIDES["projects"] = ()
         _OVERRIDES["readings"] = ()
         _OVERRIDES["sources"] = ()
+        _OVERRIDES["backend"] = None
+        _OVERRIDES["model"] = None
+        _OVERRIDES["fast_model"] = None
+        _OVERRIDES["effort"] = None
+        _OVERRIDES["fast_effort"] = None
 
 
 def _get_overrides():
     with _LOCK:
-        return {k: list(v) for k, v in _OVERRIDES.items()}
+        return {k: list(v) if isinstance(v, tuple) else v for k, v in _OVERRIDES.items()}
+
+
+def parse_model_spec(spec, default_provider=DEFAULT_DEEP_PROVIDER):
+    """Split a model spec into (provider, model_id), preserving slash-containing model IDs."""
+    text = str(spec or "").strip()
+    if not text:
+        return (default_provider, "")
+    slash_count = text.count("/")
+    if slash_count == 0:
+        return (default_provider, text)
+    prefix, rest = text.split("/", 1)
+    if slash_count >= 2 or prefix.lower() in _KNOWN_PROVIDERS or prefix == default_provider:
+        return (prefix, rest)
+    return (default_provider, text)
+
+
+def _detect_chrome(override=None):
+    if override and str(override).strip():
+        return str(override).strip()
+    from_env = env("LOCUS_CHROME")
+    if from_env and from_env.strip():
+        return from_env.strip()
+    for binary in ("google-chrome", "chromium"):
+        found = shutil.which(binary)
+        if found:
+            return found
+    try:
+        if Path(_MAC_CHROME).is_file():
+            return _MAC_CHROME
+    except OSError:
+        pass
+    return ""
+
+
+def runtime_config(overrides=None):
+    """Resolve active backend, two-tier model specs/efforts, and Chrome binary path."""
+    ov = dict(overrides) if isinstance(overrides, dict) else {}
+    cfg_ov = _get_overrides()
+
+    def pick(ov_keys, cfg_key, env_key, legacy_env="", default=""):
+        if isinstance(ov_keys, str):
+            ov_keys = (ov_keys,)
+        for key in ov_keys:
+            val = ov.get(key)
+            if val is not None and str(val).strip():
+                return str(val).strip()
+        if cfg_key and cfg_ov.get(cfg_key):
+            return str(cfg_ov[cfg_key]).strip()
+        if env_key:
+            val = env(env_key, legacy_env)
+            if val and str(val).strip():
+                return str(val).strip()
+        return default
+
+    backend = pick(("backend",), "backend", "LOCUS_BACKEND", default=DEFAULT_BACKEND).lower()
+    legacy_model = "PALACE_MODEL" if backend == "codex" else ""
+    legacy_effort = "PALACE_EFFORT" if backend == "codex" else ""
+
+    if backend == "codex":
+        deep_spec = pick(("model", "deep_model", "deepModel"), "model", "LOCUS_MODEL", legacy_model, DEFAULT_CODEX_MODEL)
+        deep_provider, deep_model = parse_model_spec(deep_spec, default_provider="codex")
+        deep_fallback = pick(("deep_fallback_model", "deepFallbackModel"), None, "LOCUS_DEEP_FALLBACK_MODEL", default="")
+        deep_effort = pick(("effort", "deep_effort", "deepEffort"), "effort", "LOCUS_EFFORT", legacy_effort, DEFAULT_DEEP_EFFORT)
+
+        fast_spec = pick(("fast_model", "fastModel"), "fast_model", "LOCUS_FAST_MODEL", default=deep_spec)
+        fast_provider, fast_model = parse_model_spec(fast_spec, default_provider="codex")
+        fast_effort = pick(("fast_effort", "fastEffort"), "fast_effort", "LOCUS_FAST_EFFORT", default=DEFAULT_FAST_EFFORT)
+        fast_fallback = pick(("fallback_model", "fallbackModel"), None, "LOCUS_FAST_FALLBACK_MODEL", default="")
+    else:
+        deep_spec = pick(("model", "deep_model", "deepModel"), "model", "LOCUS_MODEL", default=DEFAULT_DEEP_MODEL)
+        deep_provider, deep_model = parse_model_spec(deep_spec, default_provider=DEFAULT_DEEP_PROVIDER)
+        default_deep_fb = (
+            DEFAULT_DEEP_FALLBACK_MODEL
+            if (deep_provider, deep_model) == (DEFAULT_DEEP_PROVIDER, DEFAULT_DEEP_MODEL)
+            else ""
+        )
+        deep_fallback = pick(
+            ("deep_fallback_model", "deepFallbackModel"),
+            None,
+            "LOCUS_DEEP_FALLBACK_MODEL",
+            default=default_deep_fb,
+        )
+        deep_effort = pick(("effort", "deep_effort", "deepEffort"), "effort", "LOCUS_EFFORT", default=DEFAULT_DEEP_EFFORT)
+
+        fast_spec = pick(("fast_model", "fastModel"), "fast_model", "LOCUS_FAST_MODEL", default="")
+        if fast_spec:
+            fast_provider, fast_model = parse_model_spec(fast_spec, default_provider=DEFAULT_FAST_PROVIDER)
+            default_fb = (
+                DEFAULT_FAST_FALLBACK_MODEL
+                if (fast_provider, fast_model) == (DEFAULT_FAST_PROVIDER, DEFAULT_FAST_MODEL)
+                else ""
+            )
+        else:
+            fast_provider, fast_model = DEFAULT_FAST_PROVIDER, DEFAULT_FAST_MODEL
+            default_fb = DEFAULT_FAST_FALLBACK_MODEL
+        fast_fallback = pick(("fallback_model", "fallbackModel"), None, "LOCUS_FAST_FALLBACK_MODEL", default=default_fb)
+        fast_effort = pick(("fast_effort", "fastEffort"), "fast_effort", "LOCUS_FAST_EFFORT", default=DEFAULT_FAST_EFFORT)
+
+    return {
+        "backend": backend,
+        "deep": {
+            "provider": deep_provider,
+            "model": deep_model,
+            "fallbackModel": deep_fallback,
+            "effort": deep_effort,
+        },
+        "fast": {
+            "provider": fast_provider,
+            "model": fast_model,
+            "fallbackModel": fast_fallback,
+            "effort": fast_effort,
+        },
+        "chrome": _detect_chrome(ov.get("chrome")),
+    }
 
 
 def _load_json(path):
-    if not path.is_file():
+    try:
+        if not path.is_file():
+            return None
+    except OSError:
         return None
     try:
         return json.loads(path.read_text(encoding="utf-8"))

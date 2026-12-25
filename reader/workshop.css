@@ -1,0 +1,302 @@
+/* Editorial Workshop Mode (5 tabs + 6-layer X-ray toggle) */
+
+.wp-shell {
+  --wp-paper: var(--locus-paper, #faf8f2);
+  --wp-paper-alt: var(--locus-paper-alt, #f2eee3);
+  --wp-ink: var(--locus-ink, #172e31);
+  --wp-muted: var(--locus-ink-muted, #526663);
+  --wp-accent: var(--locus-accent, #17655c);
+  --wp-counter: var(--locus-counter, #99402b);
+  --wp-line: color-mix(in srgb, var(--wp-muted) 25%, transparent);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.wp-return-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.72rem 1rem;
+  background: color-mix(in srgb, var(--wp-accent) 9%, var(--wp-paper));
+  border: 1px solid color-mix(in srgb, var(--wp-accent) 32%, transparent);
+  border-radius: 8px;
+}
+
+.wp-return-btn {
+  font-size: max(13px, 0.9rem);
+}
+
+.wp-return-meta {
+  font-size: max(12px, 0.84rem);
+  color: var(--wp-muted);
+}
+
+.wp-advisories {
+  border-inline-start: 3px solid var(--wp-accent);
+}
+
+.wp-advisory-item {
+  border-inline-start-color: var(--wp-muted);
+}
+
+.wp-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.4rem;
+  padding: 1rem 1.25rem;
+  background: var(--wp-paper-alt);
+  border: 1px solid var(--wp-line);
+  border-radius: 8px;
+}
+
+.wp-ribbon-title h1 {
+  margin: 0.15rem 0 0;
+  font: 750 clamp(1.35rem, 2.5vw, 1.85rem)/1.3 var(--serif, Georgia, serif);
+}
+
+.wp-ribbon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  align-items: center;
+}
+
+.wp-xray-btn {
+  border: 1.5px solid var(--wp-accent);
+  background: var(--wp-paper);
+  color: var(--wp-accent);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font: 650 0.86rem/1.3 system-ui, "PingFang SC", sans-serif;
+}
+
+.wp-xray-btn[aria-pressed="true"] {
+  background: var(--wp-accent);
+  color: #fff;
+}
+
+.wp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-tab {
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.35rem;
+  margin-bottom: -1px;
+  color: var(--wp-muted);
+  border-bottom: 2.5px solid transparent;
+  font: 600 0.94rem/1.35 system-ui, "PingFang SC", sans-serif;
+}
+
+.wp-tab:hover {
+  color: var(--wp-ink);
+}
+
+.wp-tab[aria-pressed="true"] {
+  color: var(--wp-accent);
+  border-bottom-color: var(--wp-accent);
+  font-weight: 700;
+}
+
+.wp-panel {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.wp-card {
+  background: var(--wp-paper-alt);
+  border: 1px solid var(--wp-line);
+  border-radius: 8px;
+  padding: 1.15rem 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.wp-card h2,
+.wp-card h3 {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+}
+
+.wp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.wp-proposals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1rem;
+}
+
+.wp-proposal {
+  background: var(--wp-paper);
+  border: 1px solid var(--wp-line);
+  border-radius: 7px;
+  padding: 0.95rem 1.05rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.wp-proposal.is-selected {
+  border: 2px solid var(--wp-accent);
+  box-shadow: 0 6px 20px rgba(15, 30, 30, 0.08);
+}
+
+.wp-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--wp-muted) 15%, var(--wp-paper));
+  color: var(--wp-ink);
+}
+
+.wp-pill.is-chosen {
+  background: color-mix(in srgb, var(--wp-accent) 16%, var(--wp-paper));
+  color: var(--wp-accent);
+}
+
+.wp-pill.is-rejected {
+  background: color-mix(in srgb, var(--wp-counter) 14%, var(--wp-paper));
+  color: var(--wp-counter);
+}
+
+.wp-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wp-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--wp-line);
+  border-radius: 5px;
+  background: var(--wp-paper);
+  font-size: 0.78rem;
+}
+
+.wp-swatch-chip {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.wp-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.wp-shot {
+  background: var(--wp-paper);
+  border: 1px solid var(--wp-line);
+  border-radius: 7px;
+  padding: 0.7rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wp-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--wp-line);
+  cursor: zoom-in;
+}
+
+.wp-compare-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.wp-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.wp-subtab {
+  border: 1px solid var(--wp-line);
+  background: var(--wp-paper);
+  border-radius: 999px;
+  padding: 0.34rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.wp-subtab[aria-pressed="true"] {
+  background: var(--wp-ink);
+  border-color: var(--wp-ink);
+  color: var(--wp-paper);
+  font-weight: 640;
+}
+
+.wp-model-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.wp-model-table th,
+.wp-model-table td {
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-trace-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wp-trace-item {
+  background: var(--wp-paper);
+  border-inline-start: 3px solid var(--wp-accent);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 5px 5px 0;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 740px) {
+  .wp-grid-2,
+  .wp-compare-bar {
+    grid-template-columns: 1fr;
+  }
+  .wp-tabs,
+  .wp-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+  }
+  .wp-tab,
+  .wp-subtab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

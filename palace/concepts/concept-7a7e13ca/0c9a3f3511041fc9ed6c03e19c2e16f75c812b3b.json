@@ -1,0 +1,1810 @@
+{
+  "id": "0c9a3f3511041fc9ed6c03e19c2e16f75c812b3b",
+  "digest": "0c9a3f3511041fc9ed6c03e19c2e16f75c812b3b854dde71e2a9d45f10fbdc77",
+  "content": {
+    "schemaVersion": 2,
+    "slug": "concept-7a7e13ca",
+    "concept": "边界",
+    "title": "边界：从感知限度到传统与范畴的划定",
+    "question": "边界",
+    "opening": "《鹿柴》先以「不見」与「但聞」限定感知，再以「入深林」与「照青苔上」收紧位置。沿这一问题进入另外两部考古学作品，边界不再只是视线或山林的边缘：它可以表现为技术流通与象征选择之间的差异，也可以是后世分类框架与出土实物之间需要不断校准的界线。",
+    "throughline": "三部作品共同显示，边界未必意味着隔绝。《鹿柴》中的声音越过视觉限度，光又进入林中；《中国早期的社会记忆与国家形成》所讨论的组合差异出现在持续互动之中；《早期中国和日本的音乐与政治权威》则让后出的八音框架跨越时代与地域，同时限制其解释效力。由此可把边界理解为一种安排：限定何者可见、可闻、可承继，以及何者能被纳入同一范畴。",
+    "returnTo": "回到《鹿柴》C5对「入」与「照」的精读，并以C13的末两句核对：光越过林的边界之后，诗并未停在笼统的深林，而是继续落到青苔这一可辨认的表面。",
+    "works": [
+      "luchai",
+      "memory",
+      "music"
+    ],
+    "fingerprints": {
+      "luchai": "f2361cec53751d2fdd616b826f3cc0166a7f1a04b7ffe8dfa980e10e3a8431da",
+      "memory": "88fef8d95400aba17654dccdd0e4a1533feee11b8df6cc807dbd4dbfb47744ed",
+      "music": "cccdf88d440bc44a338595f70a388e8ea6b309ccd1631758629a6fa342ccab7b"
+    },
+    "selectionDossier": {
+      "scopeDecision": "cross-work",
+      "selectedWorks": [
+        {
+          "workId": "luchai",
+          "title": "鹿柴",
+          "role": "起点：把边界读成一次可见性与位置的收束",
+          "reason": "全诗从「不見」起手，先立起看得见与看不见之间的界限，再让「返景」穿入深林、落到青苔上，使诗末的位置越收越窄。笔记中的两处争点恰好把「边界」具体化：把「空」读成景物给人的感受，还是读成关于山中有无他人的断言，会改变第二句承担的作用；停在「深林」还是继续读到「青苔上」，决定诗末对位置的收紧能否交代。它篇幅极短而界限问题最集中，适合作为第一部，待读完另外两部后再回来重读。"
+        },
+        {
+          "workId": "memory",
+          "title": "中国早期的社会记忆与国家形成",
+          "role": "把边界制度化的历史个案",
+          "reason": "该书追问不同地方的过去如何被选择、重组为三代经典传统，实际上是在问区域历史记忆之间的界限由谁划定、又怎样被跨越。「排他性接触」、区域化的历史记忆，以及器物、地景与文献各有年代和证据效力等提法，把边界同时放在政治地景与证据效力的层面。与《鹿柴》那种由光与视线划出的界限不同，这里的界限可被编纂、挪用和重划，两者并置能把「边界由谁设定」这一问题推开一层。"
+        },
+        {
+          "workId": "music",
+          "title": "早期中国和日本的音乐与政治权威",
+          "role": "范畴与地域的双重边界",
+          "reason": "以八音材质分类切入比较中日制乐实践，实际在测试「音乐」这一范畴的边界：无声器物能否纳入、「复杂但包容的音乐定义」如何自我限定；中国墓葬系统性纳入乐器与日本非墓葬埋藏之间如何可比，则是地域与埋藏实践的边界。骨制乐器在龙山之后「不再使用」究竟是历史断裂还是考古缺证，「现代遗产政治与史前解释的分层」又把古今解释之间的界限摆上台面。这些争点与《鹿柴》的可见性界限、社会记忆一书的编纂界限构成可互相改写的关系。"
+        }
+      ],
+      "excludedWorks": [
+        {
+          "workId": "explorable-interactive-media",
+          "title": "交互式解释与抽象阶梯：从被动阅读到可操纵认知媒介",
+          "reason": "其问题域是认知负担、制作成本与交互表达形式的选择，核心争点在于响应式文档如何避免把人文推论压成武断的滑块、如何按作品自身的知识结构选取表达形式。文中出现的抽象阶梯、渐进揭示、多视图联动属于表述层级与界面组织的比喻，并未把「边界」当作可争论的对象来界定、跨越或失效。若仅因「层级」「界面」这类词面相近而纳入，会稀释上述三部作品围绕界限之划定与失效形成的实质交锋。"
+        }
+      ],
+      "invited": [
+        {
+          "workId": "luchai",
+          "title": "鹿柴",
+          "why": "全诗从「不見」起手，先立起看得见与看不见之间的界限，再让「返景」穿入深林、落到青苔上，使诗末的位置越收越窄。笔记中的两处争点恰好把「边界」具体化：把「空」读成景物给人的感受，还是读成关于山中有无他人的断言，会改变第二句承担的作用；停在「深林」还是继续读到「青苔上」，决定诗末对位置的收紧能否交代。它篇幅极短而界限问题最集中，适合作为第一部，待读完另外两部后再回来重读。"
+        },
+        {
+          "workId": "memory",
+          "title": "中国早期的社会记忆与国家形成",
+          "why": "该书追问不同地方的过去如何被选择、重组为三代经典传统，实际上是在问区域历史记忆之间的界限由谁划定、又怎样被跨越。「排他性接触」、区域化的历史记忆，以及器物、地景与文献各有年代和证据效力等提法，把边界同时放在政治地景与证据效力的层面。与《鹿柴》那种由光与视线划出的界限不同，这里的界限可被编纂、挪用和重划，两者并置能把「边界由谁设定」这一问题推开一层。"
+        },
+        {
+          "workId": "music",
+          "title": "早期中国和日本的音乐与政治权威",
+          "why": "以八音材质分类切入比较中日制乐实践，实际在测试「音乐」这一范畴的边界：无声器物能否纳入、「复杂但包容的音乐定义」如何自我限定；中国墓葬系统性纳入乐器与日本非墓葬埋藏之间如何可比，则是地域与埋藏实践的边界。骨制乐器在龙山之后「不再使用」究竟是历史断裂还是考古缺证，「现代遗产政治与史前解释的分层」又把古今解释之间的界限摆上台面。这些争点与《鹿柴》的可见性界限、社会记忆一书的编纂界限构成可互相改写的关系。"
+        }
+      ],
+      "excluded": [
+        {
+          "workId": "explorable-interactive-media",
+          "title": "交互式解释与抽象阶梯：从被动阅读到可操纵认知媒介",
+          "reason": "其问题域是认知负担、制作成本与交互表达形式的选择，核心争点在于响应式文档如何避免把人文推论压成武断的滑块、如何按作品自身的知识结构选取表达形式。文中出现的抽象阶梯、渐进揭示、多视图联动属于表述层级与界面组织的比喻，并未把「边界」当作可争论的对象来界定、跨越或失效。若仅因「层级」「界面」这类词面相近而纳入，会稀释上述三部作品围绕界限之划定与失效形成的实质交锋。"
+        }
+      ],
+      "toolTrace": [
+        {
+          "tool": "ls",
+          "path": "works/luchai/",
+          "summary": "ls works/luchai/ -> 3 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/",
+          "summary": "ls works/memory/ -> 8 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/",
+          "summary": "ls works/music/ -> 7 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/memory/",
+          "summary": "find 'sections/**/*' in works/memory/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/music/",
+          "summary": "find 'sections/**/*' in works/music/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/memory/",
+          "summary": "find 'chapters/**/*' in works/memory/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/music/",
+          "summary": "find 'chapters/**/*' in works/music/ -> 1 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/sections/",
+          "summary": "ls works/memory/sections/ -> 108 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/sections/",
+          "summary": "ls works/music/sections/ -> 43 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/chapters/",
+          "summary": "ls works/memory/chapters/ -> 9 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/chapters/",
+          "summary": "ls works/music/chapters/ -> 6 entries"
+        },
+        {
+          "tool": "grep",
+          "path": "works/memory/source.md",
+          "summary": "grep 'exclusive|exclusiv|boundar|memory communit|interaction' in works/memory/source.md -> 242 lines"
+        },
+        {
+          "tool": "grep",
+          "path": "works/music/source.md",
+          "summary": "grep 'boundar|definition of music|eight sonorous|ba yin|bayin|no longer used|disappear' in works/music/source.md -> 104 lines"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/sections/ch02-s01-physical-cultural-space.md",
+          "summary": "read works/memory/sections/ch02-s01-physical-cultural-space.md -> 11337 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/sections/ch01-s05-sonorous-substances.md",
+          "summary": "read works/music/sections/ch01-s05-sonorous-substances.md -> 5393 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/source.md",
+          "summary": "read works/memory/source.md (offset=340, limit=14) -> 1551 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/source.md",
+          "summary": "read works/music/source.md (offset=540, limit=38) -> 10427 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/checkpoint.json",
+          "summary": "read works/memory/checkpoint.json (offset=1, limit=120) -> 3083 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/checkpoint.json",
+          "summary": "read works/music/checkpoint.json (offset=1, limit=120) -> 3729 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/sections/ch06-s12-limits-shang-hegemony-conclusion.md",
+          "summary": "read works/memory/sections/ch06-s12-limits-shang-hegemony-conclusion.md (offset=1, limit=180) -> 13254 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/sections/intro-s01-introduction.md",
+          "summary": "read works/music/sections/intro-s01-introduction.md (offset=1, limit=180) -> 5055 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/contradictions.md",
+          "summary": "read works/music/contradictions.md (offset=1, limit=220) -> 5803 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/contradictions.md",
+          "summary": "read works/memory/contradictions.md (offset=1, limit=180) -> 8626 chars"
+        }
+      ]
+    },
+    "shifts": [
+      {
+        "id": "s1",
+        "workId": "luchai",
+        "workTitle": "鹿柴",
+        "operation": "anchor",
+        "heading": "先立感知的边界，再收紧落点",
+        "detail": "诗的第一句给出视觉限度，第二句以「但」把注意力收束到听觉所得。后两句转向返照之光：「入」交代穿越，「照」交代落处，空间由山到林再到青苔。这里可确认的是感知方式与书写位置的变化，而不是山中绝对无人，也不是观者完成了一次可复原的行旅。",
+        "refs": [
+          "luchai:sb2f74c83dbf9",
+          "luchai:n15a5f00992c8",
+          "luchai:n6204b89b2475",
+          "luchai:nd14ff98bd3eb",
+          "luchai:n09406008bc65"
+        ],
+        "tension": "「空」若被读成景物给人的感受，第二句是在视觉与听觉之间转换；若被读成山中有无他人的断言，第二句便容易被误作对人的实际存在的证明。停在「深林」与读到「青苔上」，也会形成不同宽度的诗末空间。",
+        "quotation": {
+          "ref": "luchai:sb2f74c83dbf9",
+          "excerpt": "空山不見人，但聞人語響。",
+          "translation": "空山中看不见人，只听到人的话语声。"
+        },
+        "paragraphs": [
+          {
+            "text": "空山不見人，但聞人語響。返景入深林，復照青苔上。",
+            "refs": [
+              "luchai:sb2f74c83dbf9"
+            ],
+            "voice": "source",
+            "epistemicKind": "source"
+          },
+          {
+            "text": "精读笔记指出，同一个「人」先作为视线所及的对象出现，随后从声音中得知；诗没有交代说话人的所在、话语内容或声音是否回荡。因此，「不見」只宜先就当前视野理解，不能直接扩展成对整座山的断言。",
+            "refs": [
+              "luchai:n15a5f00992c8",
+              "luchai:nd14ff98bd3eb"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "本幕据此把边界锚定在感知安排上：声音可以越过视觉的限度，光可以进入林中，但每一次越过都伴随新的收束。诗末的「上」尤其重要，它使光不只具有经过之处，也有了具体落处。",
+            "refs": [
+              "luchai:n6204b89b2475",
+              "luchai:n09406008bc65"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "boundaryNote": {
+          "title": "诗内证据只到感官与位置",
+          "text": "字面没有说明人语与返照是否同时发生，也没有说明观者是否移动。「復」究竟表示再次发生还是继续述说，同样不能单凭一个字确定。因此不能把四句改写成一段完整的现场事件记录。",
+          "refs": [
+            "luchai:n6204b89b2475",
+            "luchai:nd14ff98bd3eb"
+          ]
+        },
+        "title": "先立感知的边界，再收紧落点",
+        "exhibit": {
+          "kind": "negative_space_plate",
+          "title": "留白中的感知边界：从深林到青苔上",
+          "instruction": "先展开视觉与听觉的边界，并比较「空」的两种读法；再切换「深林」与「青苔上」两个停点，观察诗末空间如何收紧。图中留白与细线仅为阅读示意，不以虚构人物或景物补全现场。",
+          "epistemicNote": "本图式仅以 C13 的诗面为文本依据；C4、C7 是精读笔记中的读法提示，C5、C9 用于本幕对「入」「照」「上」及空间收紧的编辑性组织，均不冒充作者原话。视觉不可见的留白、进入听觉层的细线及两个空间停点都是非实证的阅读图式，不是山中实景测绘，也不假定量测、声音定位或现场复原。诗面没有说明人语与返照是否同时发生、观者是否移动；「不見」不能直接扩展为整座山绝对无人，「但聞人語響」也不能被当作现场实际有人的证明。「復」表示再次发生还是继续述说，同样不能单凭一字确定。",
+          "data": {
+            "lines": [
+              {
+                "id": "l1",
+                "text": "诗面以「空山不見人，但聞人語響」开端：先标出____，再让____进入听觉层。",
+                "gaps": [
+                  {
+                    "id": "g1",
+                    "placeholder": "视觉不可见的区域",
+                    "reveal": "「不見」先就当前视野理解，不宜直接扩展成对整座山绝无他人的断言。",
+                    "epistemicKind": "note",
+                    "ref": "luchai:n15a5f00992c8",
+                    "note": "依据诗面与精读笔记，留白只标示视觉限度，不测绘整座山。"
+                  },
+                  {
+                    "id": "g2",
+                    "placeholder": "代表人语的细线",
+                    "reveal": "「但聞人語響」给出诗中的听觉陈述；说话人的所在、话语内容及声音是否回荡，诗均未交代。",
+                    "epistemicKind": "note",
+                    "ref": "luchai:nd14ff98bd3eb",
+                    "note": "细线只表示书写中的声音，不表示声源定位或现场实测。"
+                  }
+                ]
+              },
+              {
+                "id": "l2",
+                "text": "「空」可并置两种读法：____；即便采取____，第二句也不能充当现场实际有人的证明。",
+                "gaps": [
+                  {
+                    "id": "g3",
+                    "placeholder": "空山作为景物给人的感受",
+                    "reveal": "若把「空」读作景物给人的感受，重点在视觉与听觉之间的转换，而不是由「不見」推出山中绝对无人。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:n15a5f00992c8",
+                    "note": "本幕对读法差异的编辑性整理。"
+                  },
+                  {
+                    "id": "g4",
+                    "placeholder": "关于山中有人与否的断言",
+                    "reveal": "即使把「空」理解为关于山中有无他人的断言，也不能把「但聞人語響」改写成对现场实际有人的实证；它仍只是诗内的听觉书写。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:nd14ff98bd3eb",
+                    "note": "区分诗内陈述与现场事实，避免以第二种读法越出材料边界。"
+                  }
+                ]
+              },
+              {
+                "id": "l3",
+                "text": "后两句转向返照之光：「入」交代____，「照」与「上」使光具有____。",
+                "gaps": [
+                  {
+                    "id": "g5",
+                    "placeholder": "穿越而进入深林的方向",
+                    "reveal": "「返景入深林」以「入」交代光穿越并进入林中的书写方向，但未提供可复原的路线。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:n6204b89b2475",
+                    "note": "只确认动词所组织的位置变化，不推演观者的行旅。"
+                  },
+                  {
+                    "id": "g6",
+                    "placeholder": "返照所落的具体位置",
+                    "reveal": "「復照青苔上」不只写出光的经过，还以「照」与「上」把落处收紧到青苔之上。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:n09406008bc65",
+                    "note": "此处讨论诗末书写位置，而非实测光照范围。"
+                  }
+                ]
+              },
+              {
+                "id": "l4",
+                "text": "阅读停点一：停在「深林」，____。",
+                "gaps": [
+                  {
+                    "id": "g7",
+                    "placeholder": "保留较宽的诗末空间",
+                    "reveal": "视线暂不停在青苔的具体落点，而保留由空山、人语到返照入林所构成的较宽空间层次。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:n6204b89b2475",
+                    "note": "这是可切换的阅读停点，不是删改诗句或断定作者有意中止。"
+                  }
+                ]
+              },
+              {
+                "id": "l5",
+                "text": "阅读停点二：读到「青苔上」，____。",
+                "gaps": [
+                  {
+                    "id": "g8",
+                    "placeholder": "把视线收紧到返照所落之处",
+                    "reveal": "读至句末，空间由山到林再到青苔，「上」使返照的落处成为诗末最具体的视觉停点。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:n09406008bc65",
+                    "note": "空间收紧是对诗句次第与位置词的读法说明。"
+                  }
+                ]
+              },
+              {
+                "id": "l6",
+                "text": "图版保留未被诗面填满的空白，不把四句排成____。",
+                "gaps": [
+                  {
+                    "id": "g9",
+                    "placeholder": "一段完整的现场事件记录",
+                    "reveal": "不能据此认定人语与返照同时发生、观者曾经移动，或复原一次完整行旅；「復」究竟是再次发生还是继续述说，也不能单凭该字确定。",
+                    "epistemicKind": "editor",
+                    "ref": "luchai:nd14ff98bd3eb",
+                    "note": "明确本图式不补写时序、行动与现场因果。"
+                  }
+                ]
+              }
+            ],
+            "states": [
+              {
+                "id": "deep_forest",
+                "label": "停于深林：较宽的诗末空间",
+                "revealedGapIds": [
+                  "g1",
+                  "g2",
+                  "g3",
+                  "g4",
+                  "g5",
+                  "g7",
+                  "g9"
+                ],
+                "caption": "展开感知边界与「空」的两种读法，让代表人语的细线进入听觉层；停在「深林」，保留较宽的诗末空间，不提前坐实返照的最后落点。"
+              },
+              {
+                "id": "moss_surface",
+                "label": "落于青苔上：收紧返照落点",
+                "revealedGapIds": [
+                  "g1",
+                  "g2",
+                  "g3",
+                  "g4",
+                  "g5",
+                  "g6",
+                  "g7",
+                  "g8",
+                  "g9"
+                ],
+                "caption": "在相同的感知边界上续显「照」与「上」，把诗末视线收紧到青苔上的返照落点；仍不推断人语与返照同时、观者移动或现场实际有人。"
+              }
+            ]
+          },
+          "sandbox": null
+        }
+      },
+      {
+        "id": "s2",
+        "workId": "memory",
+        "workTitle": "中国早期的社会记忆与国家形成",
+        "operation": "split",
+        "heading": "接触之中，技术共享与象征选择可以分道",
+        "detail": "这一站把《鹿柴》的感知界线改写成历史组合的界线。全书综合所概括的三星堆、金沙与商核心组合表明，相关冶金技术的流通并不自动带来相同的核心器形与象征。边界因而不是互动停止之处，而可能在互动中通过采用、拒绝、重排与遗忘被划出。",
+        "refs": [
+          "memory:s8c2a9b55bcbc",
+          "memory:se9edc2f1cc4c",
+          "memory:sf118f46f20ef",
+          "memory:s69963f398cfb",
+          "memory:sa80bbcf756c2"
+        ],
+        "tension": "若把青铜技术、器物组合和政治共同体视作同一件事，缺席便容易被解释成孤立或落后；若把三者分开，缺鼎与缺璋才可能显示象征选择。但「拒绝借用」仍是针对特定考古组合的解释，不能未经核验就扩大为所有社群的一致意志。",
+        "quotation": {
+          "ref": "memory:s69963f398cfb",
+          "excerpt": "三星堆、金沙可以使用相关冶金技术却不采用鼎，商核心组合又缺璋，说明技术共享与象征拒绝可以并存",
+          "translation": "技术交流并不取消象征选择；共享与拒绝可以同时构成文化边界。"
+        },
+        "paragraphs": [
+          {
+            "text": "全书综合把空间概括为多重分类，而非自然容器：禹迹中国、三代中国与帝制中国并非同一张地图，中原也是在盆地、山口和通道的政治整合中形成。这里需要追踪的不只是地域范围，还有分类本身如何移动。",
+            "refs": [
+              "memory:sf118f46f20ef"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "关于商与周边传统，综合笔记把技术共享和象征拒绝并置：三星堆、金沙可以采用相关冶金技术而不采用鼎，商核心组合又缺少璋。边界由此被拆成两个不必重合的层面——制作知识的流通与权威器形的承纳。",
+            "refs": [
+              "memory:s69963f398cfb"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "这一区分回头改写了《鹿柴》的「不見」：看不见或不见某物，并不必然意味着不存在或没有接触。不过，两者只能形成读法上的互照；诗中的视觉限度不能直接证明考古组合中的缺席具有主动拒绝的含义。",
+            "refs": [
+              "luchai:sb2f74c83dbf9",
+              "memory:s69963f398cfb"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "boundaryNote": {
+          "title": "器物缺席不等于固定国界",
+          "text": "本幕引文来自全书综合，是研读者的概括，不是作者原话。其证据范围限于所讨论的器物组合；保存、发掘和器类功能仍可能影响缺席。由此不能直接推定精确政治疆域，也不能宣称所有相关社群始终拒绝同一器形。",
+          "refs": [
+            "memory:s69963f398cfb",
+            "memory:sf118f46f20ef"
+          ]
+        },
+        "title": "接触之中，技术共享与象征选择可以分道",
+        "exhibit": {
+          "kind": "assemblage_swap",
+          "title": "技术仍在流动，器形不必相同",
+          "instruction": "保持“相关冶金技术共享”锚层不动，切换三星堆、金沙与商核心两种器物组合；分别拆看鼎与璋的缺席，观察论点如何改变。政治共同体栏另置，不随器物层替换自动更新；读到“拒绝借用”时，必须同时阅读其限定签。",
+          "epistemicNote": "本图式依据全书综合的研读笔记，尤其C4123，所引概括不是作者原话，也不替代原始考古材料。C4115仅用于提醒空间分类并不重合，C13仅提供“不见”的读法互照，不能证明考古缺席出于主动拒绝。拆换组合是非实证的图式操作，不是发掘、实验或测量；“象征选择”与“拒绝借用”只是针对所述特定考古组合的解释，缺席仍可能受保存、发掘和器类功能影响。缺鼎或缺璋不能单独推出孤立、落后、精确政治疆域，也不能扩大为所有相关社群始终一致拒绝同一器形。",
+          "data": {
+            "anchor": {
+              "id": "shared-metallurgy",
+              "label": "固定层｜相关冶金技术共享",
+              "detail": "综合笔记将三星堆、金沙使用相关冶金技术与商核心组合的器形差异并置。本展台把技术流通设为固定层；切换器物组合时不撤除这一层，也不据此测量交流强度或推定政治从属。",
+              "ref": "memory:s69963f398cfb",
+              "figure": "memory:f7587e54988c5"
+            },
+            "contexts": [
+              {
+                "id": "sanxingdui-jinsha-no-ding",
+                "label": "三星堆、金沙｜采用技术而未采用鼎",
+                "caption": "保留技术共享层，将“鼎的缺席”作为可拆看的器物层；政治共同体栏显示“未由此判定”，而不是自动填入孤立或落后。",
+                "claimShift": "论点由“未采用鼎，所以缺乏接触”转为“制作知识的流通与权威器形的承纳可以分道；缺席是否属于象征选择，仍须限定在特定组合中讨论”。",
+                "neighbors": [
+                  {
+                    "label": "相关冶金技术",
+                    "role": "固定共享层：说明制作知识可以流通，不要求核心器形随之相同。",
+                    "epistemicKind": "note",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:f963c4304fedc"
+                  },
+                  {
+                    "label": "鼎的缺席",
+                    "role": "可替换器物层：只描述所讨论组合中的未采用，不等于接触停止。",
+                    "epistemicKind": "note",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:fa601ed053736"
+                  },
+                  {
+                    "label": "拒绝借用｜限定签",
+                    "role": "一种象征选择的解释，仅针对上述特定考古组合；不能扩大为所有社群的一致意志，也不能排除保存、发掘与器类功能的影响。",
+                    "epistemicKind": "hypothesis",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:fa601ed053736"
+                  },
+                  {
+                    "label": "政治共同体｜另置栏",
+                    "role": "保持未判定；空间分类并不重合，本图式不凭鼎的缺席自动填写疆域、孤立或落后。",
+                    "epistemicKind": "note",
+                    "ref": "memory:sf118f46f20ef",
+                    "figure": "memory:f4999471762d0"
+                  }
+                ],
+                "boundary": "技术共享与鼎的缺席可以同时成立，但二者不能单独划定政治共同体。主动拒绝只是有限解释，不是所有相关社群的一致意志。"
+              },
+              {
+                "id": "shang-core-no-zhang",
+                "label": "商核心组合｜共享背景下缺璋",
+                "caption": "仍保留技术共享层，把器物层换成“商核心组合缺璋”；政治共同体栏继续保持独立，不因璋的缺席而改写。",
+                "claimShift": "论点由“缺璋即象征系统落后或彼此隔绝”转为“同一互动背景下可以出现不同的核心器形组合，共享与拒绝可能并存”。",
+                "neighbors": [
+                  {
+                    "label": "技术共享背景",
+                    "role": "沿用固定层，不因器物层由鼎换成璋而消失。",
+                    "epistemicKind": "note",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:f7587e54988c5"
+                  },
+                  {
+                    "label": "璋的缺席",
+                    "role": "可替换器物层：仅指综合笔记所说的商核心组合，不直接证明没有接触。",
+                    "epistemicKind": "note",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:f4999471762d0"
+                  },
+                  {
+                    "label": "象征拒绝｜限定签",
+                    "role": "与共享并存的可能解释，不是已由本图式验证的社群心理或共同决策。",
+                    "epistemicKind": "hypothesis",
+                    "ref": "memory:s69963f398cfb",
+                    "figure": "memory:f4999471762d0"
+                  },
+                  {
+                    "label": "政治共同体与空间分类｜另置栏",
+                    "role": "不由璋的缺席自动推定；禹迹中国、三代中国与帝制中国并非同一张地图，分类本身也需追踪。",
+                    "epistemicKind": "note",
+                    "ref": "memory:sf118f46f20ef",
+                    "figure": "memory:f963c4304fedc"
+                  },
+                  {
+                    "label": "政治判断回查口",
+                    "role": "编辑设置：保留引据但不添加材料之外的疆域结论，切换器物时此栏不自动变化。",
+                    "epistemicKind": "editor",
+                    "ref": "memory:sa80bbcf756c2",
+                    "figure": "memory:f7587e54988c5"
+                  }
+                ],
+                "boundary": "缺璋不能单独证明隔绝、落后或精确国界。保存、发掘和器类功能仍可能影响缺席；诗中“不见”的读法只能互照，不能为考古缺席赋予主动拒绝的含义。"
+              }
+            ]
+          },
+          "sandbox": null
+        }
+      },
+      {
+        "id": "s3",
+        "workId": "music",
+        "workTitle": "早期中国和日本的音乐与政治权威",
+        "operation": "collide",
+        "heading": "当后出的分类框架碰到不齐备的出土实物",
+        "detail": "八音提供按材质组织乐器的办法，但出土组合并不能整齐实现八类齐备。这一碰撞把边界移到研究范畴内部：框架可以帮助排列材料、提出问题，却不能被当作史前乐队或史前人分类观念的直接描述。范畴的包容力越强，越需要说明它允许哪些推论、禁止哪些推论。",
+        "refs": [
+          "music:sb0c5fa321121",
+          "music:sc1cc4f6ca9e6",
+          "music:sb30722a59e66",
+          "music:se0da879ce2e7",
+          "music:s825447de4916"
+        ],
+        "tension": "一方面，八音作为启发式框架能把材质、身体与声音带入讨论；另一方面，它来自后出的文本传统，可能把史前材料修剪成后世范畴的例证。类似地，下颌骨的收藏、维护和结构性埋藏能够确立，却不能仅凭这些现象确认其音乐用途。",
+        "quotation": {
+          "ref": "music:se0da879ce2e7",
+          "excerpt": "No excavated orchestra neatly instantiates all eight categories.",
+          "translation": "没有任何出土乐队能整齐地齐备并体现全部八个类别。"
+        },
+        "paragraphs": [
+          {
+            "text": "综合笔记梳理了八音的文本形成过程：《左传》把八音与舞蹈和八风相连，后来的《周礼》列出材质，《白虎通》再把材质与具体乐器对应。没有出土乐队整齐实现八类齐备，因此八音不宜被读成现成古代乐队的清单。",
+            "refs": [
+              "music:se0da879ce2e7"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "论文把八音放在解释结构的外层，发掘资料则处于底层；这意味着框架负责组织问题，而不是取代实物证据。其关于身体化、景观化和表演者—观众关系的模型也被限定为理想类型，不能当作普遍的年代定律。",
+            "refs": [
+              "music:sb0c5fa321121",
+              "music:sc1cc4f6ca9e6"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "与《鹿柴》并置，分类框架有点像诗中的视野：它使一些对象进入注意，同时也形成限度。差别在于，研究者可以公开检查并调整自己的框架，而诗只呈现「不見」「但聞」「入」「照」的次序，并未附上一套分类说明。",
+            "refs": [
+              "luchai:sb2f74c83dbf9",
+              "music:sb0c5fa321121",
+              "music:se0da879ce2e7"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "boundaryNote": {
+          "title": "启发式框架与声音假说都须限权",
+          "text": "本幕引文来自英文综合笔记，不应作为论文作者的逐字原文另行引用。未发现八类齐备的乐队不证明它从未存在；下颌骨的收藏与埋藏也不直接证明发声。跨地域比较还须计入保存条件和埋藏实践的差别。",
+          "refs": [
+            "music:sb30722a59e66",
+            "music:se0da879ce2e7",
+            "music:s825447de4916"
+          ]
+        },
+        "title": "当后出的分类框架碰到不齐备的出土实物",
+        "exhibit": {
+          "kind": "plate_dissection",
+          "title": "八音框架与出土实物：在证据边界处拆解图版",
+          "instruction": "先切换可移除的八音覆层，再逐区放大阅读。比较覆层与实物层时，请分别查看“材料可确立”与“解释仍待证”的标牌：不要用后世八类补齐出土组合，也不要由下颌骨的收藏、维护或结构性埋藏直接推定其音乐用途。",
+          "epistemicNote": "本图式仅依据所给英文综合笔记、精读提示与研读者建议，不把研读者表述当作论文作者的逐字原文。热点、覆层、分区及坐标均为编辑性叠加，不是对 CF151 的测量，也不表示原图已有这些标记；CF152、CF153、CF154 仅作并列图版提示，未据未提供的图像细节补写器物名称、年代或用途。八音是后出文本传统中的启发式框架，出土组合不齐备不证明八类齐备的乐队从未存在；下颌骨的收藏、维护和结构性埋藏不直接证明发声或音乐用途，声音解释仅列为待证假说。跨地域比较还须计入保存条件和埋藏实践的差别。",
+          "data": {
+            "figure": "music:f7a101f73e35a",
+            "caption": "以 CF151 为底版，并将 CF152、CF153、CF154 作为同一拆解单元的并列放大图版。可移除覆层代表后出的八音分类，实物层保留出土组合的不齐备；所有热点均为研读者的阅读辅助，而非原图标记。",
+            "hotspots": [
+              {
+                "id": "textual-frame",
+                "label": "覆层｜八音的文本形成",
+                "x": 0.04,
+                "y": 0.04,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "综合笔记分层叙述八音的形成：《左传》把它与舞蹈、八风相连，后来的《周礼》列出材质，《白虎通》再把材质与具体乐器对应。",
+                "tension": "这一后出传统可以帮助排列材料，却不能直接充当史前人的分类观念或现成古代乐队的清单。",
+                "ref": "music:se0da879ce2e7",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "heuristic-layer",
+                "label": "启发层｜组织问题而非取代实物",
+                "x": 0.53,
+                "y": 0.04,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "笔记所述论文结构把八音置于解释结构的外层，把发掘资料置于底层。",
+                "tension": "框架可把材质、身体与声音带入讨论，但不能取代实物证据，也不能把出土组合修剪成后世范畴的例证。",
+                "ref": "music:sb0c5fa321121",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "ideal-types",
+                "label": "模型层｜理想类型的适用范围",
+                "x": 0.04,
+                "y": 0.28,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "综合笔记把身体化、景观化及表演者—观众关系模型限定为理想类型。",
+                "tension": "理想类型可以组织比较，却不能被当作普遍的年代定律，或用来替代具体出土材料。",
+                "ref": "music:sc1cc4f6ca9e6",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "incomplete-assemblages",
+                "label": "实物层｜八类并不整齐齐备",
+                "x": 0.53,
+                "y": 0.28,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "综合笔记明确指出，没有任何出土乐队整齐地齐备并体现全部八个类别。",
+                "tension": "这一不齐备禁止用后世范畴补齐缺项，但也不证明八类齐备的乐队从未存在。",
+                "ref": "music:se0da879ce2e7",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "mandible-practices",
+                "label": "实物层｜下颌骨的收藏与埋藏",
+                "x": 0.04,
+                "y": 0.52,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "所给材料把下颌骨的收藏、维护和结构性埋藏列为可以确立的现象，并把音乐用途另行留在问题之中。",
+                "tension": "可确立的处置过程不等于可确立的发声功能，不能仅凭这些现象确认其音乐用途。",
+                "ref": "music:s825447de4916",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "sound-hypothesis",
+                "label": "假说层｜声音解释停在哪里",
+                "x": 0.53,
+                "y": 0.52,
+                "w": 0.43,
+                "h": 0.19,
+                "observation": "研读者把“下颌骨具有音乐用途”保留为待证假说，而非由收藏、维护或结构性埋藏直接推出的事实。",
+                "tension": "若把假说写成实物已经证明的结论，就越过证据边界；标牌因此分置可观察现象与用途解释。",
+                "ref": "music:s825447de4916",
+                "epistemicKind": "hypothesis"
+              },
+              {
+                "id": "comparison-limit",
+                "label": "边界层｜比较须计入保存与埋藏",
+                "x": 0.04,
+                "y": 0.76,
+                "w": 0.43,
+                "h": 0.18,
+                "observation": "边界提示要求跨地域比较计入保存条件和埋藏实践的差别。",
+                "tension": "出土组合的异同不能脱离这些条件，直接换算为音乐实践或分类观念的异同。",
+                "ref": "music:sb30722a59e66",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "frame-limit",
+                "label": "边界层｜与《鹿柴》的有限并置",
+                "x": 0.53,
+                "y": 0.76,
+                "w": 0.43,
+                "h": 0.18,
+                "observation": "研读者以《鹿柴》中“不見”“但聞”“入”“照”的次序，对照分类框架使对象进入注意、同时形成限度的方式。",
+                "tension": "诗只呈现这一感知次序，并未附上一套分类说明；并置用于辨析视野与框架，不能证明二者共享某种分类观念。",
+                "ref": "luchai:sb2f74c83dbf9",
+                "epistemicKind": "editor"
+              }
+            ]
+          },
+          "sandbox": null
+        }
+      },
+      {
+        "id": "s4",
+        "workId": "luchai",
+        "workTitle": "鹿柴",
+        "operation": "return_reread",
+        "heading": "重读「入」与「照」：越界之后仍有选择性的落点",
+        "detail": "经过技术共享与象征拒绝的区分，再经过八音框架的证据限权，诗末不再只是光线逐渐深入的画面。「入」表示穿过一层限度，「照」则把光安置在特定表面；边界既被越过，也通过落点重新形成。诗的收束不是把世界关在外面，而是逐步限定此刻能够辨认的事物。",
+        "refs": [
+          "luchai:n6204b89b2475",
+          "luchai:n09406008bc65",
+          "luchai:sb2f74c83dbf9",
+          "memory:s69963f398cfb",
+          "music:se0da879ce2e7"
+        ],
+        "tension": "若只强调穿越，容易把「返景入深林」读成不断扩张；若只强调收束，又会漏掉光确实越过林界这一动作。两句连续阅读，才能同时保留穿越与定位，而不把任何一面夸大为完整的空间理论。",
+        "quotation": {
+          "ref": "luchai:sb2f74c83dbf9",
+          "excerpt": "返景入深林，復照青苔上。",
+          "translation": "返照的光进入深林，又照在青苔之上。"
+        },
+        "paragraphs": [
+          {
+            "text": "返景入深林，復照青苔上。",
+            "refs": [
+              "luchai:sb2f74c83dbf9"
+            ],
+            "voice": "source",
+            "epistemicKind": "source"
+          },
+          {
+            "text": "精读笔记把「入」解释为光越过林的边界，把「照」解释为给出所落之处，并指出地点由「山」收到「林」，最后停在「青苔上」。人至此仍没有成为可见形象。",
+            "refs": [
+              "luchai:n6204b89b2475"
+            ],
+            "voice": "note",
+            "epistemicKind": "note"
+          },
+          {
+            "text": "跨书重读之后，诗末的边界不再等同于阻断：它更像对进入视野之物的连续筛选。这个判断是研读者建立的比较关系，不是王维对两部考古学作品的预见，也不是三部作品共享某一历史观念的证据。",
+            "refs": [
+              "luchai:n6204b89b2475",
+              "memory:s69963f398cfb",
+              "music:se0da879ce2e7"
+            ],
+            "voice": "editor",
+            "epistemicKind": "editor"
+          }
+        ],
+        "boundaryNote": {
+          "title": "比较读法不是影响史",
+          "text": "三部作品之间没有由本组材料建立的传承或因果关系。「边界」作为贯穿概念属于本次研读的组织方式；回到诗中时，仍须以「不見」「但」「入」「照」「上」等字面次序约束解释。",
+          "refs": [
+            "luchai:sb2f74c83dbf9",
+            "luchai:n6204b89b2475",
+            "memory:s69963f398cfb",
+            "music:se0da879ce2e7"
+          ]
+        },
+        "title": "重读「入」与「照」：越界之后仍有选择性的落点",
+        "exhibit": {
+          "kind": "concept_drift",
+          "title": "边界：重读「入」与「照」",
+          "instruction": "沿五个停靠站依次阅读：先辨认把「入」缩成深入、把「照」扩成扩张的两种偏读，再拆分越界与落点；随后查看前两幕留下的两条回程注记，最后回到诗句，观察穿越与定位如何连续发生而不可互相替代。",
+          "epistemicNote": "本图式只依据所给 C13 诗句、C5 精读笔记及本幕对 C4123、C7787 的回程提示；两部考古学作品均未附原书正文，相关停靠站只呈现研读者的比较限制，不引作作者原话。「入」为越界、「照」为定位的依据来自精读笔记；「边界被越过，又通过落点重新形成」是本次研读的解释性综合，不是王维的理论自述，也不是对空间的测量。材料没有建立三部作品之间的传承、因果、预见或共享历史观念；图中轨迹与落点只是帮助重读的非实证图式。",
+          "data": {
+            "concept": "边界",
+            "stops": [
+              {
+                "id": "s1",
+                "workId": "luchai",
+                "workTitle": "鹿柴",
+                "operation": "anchor",
+                "meaning": "字面锚点：返景先「入深林」，再「照青苔上」。两个动词相续，却不能因此被视为同一种空间动作。",
+                "excerpt": "返景入深林，復照青苔上。",
+                "ref": "luchai:sb2f74c83dbf9",
+                "tension": "把「入」只读成深入，会遮住穿越；把「照」只读成光线扩张，又会遮住落点。",
+                "epistemicKind": "source"
+              },
+              {
+                "id": "s2",
+                "workId": "luchai",
+                "workTitle": "鹿柴",
+                "operation": "split",
+                "meaning": "笔记将「入」与「照」拆开：前者是光越过林界，后者给出所落之处；地点由「山」收到「林」，最后停在「青苔上」，人仍没有成为可见形象。",
+                "excerpt": "精读笔记把「入」解释为光越过林的边界，把「照」解释为给出所落之处，并指出地点由「山」收到「林」，最后停在「青苔上」。",
+                "ref": "luchai:n6204b89b2475",
+                "tension": "拆分不是割裂：只有连续阅读，才能同时保存越界动作与选择性落点。",
+                "epistemicKind": "note"
+              },
+              {
+                "id": "s3",
+                "workId": "C4123",
+                "workTitle": "C4123 所指考古学作品（题名未附）",
+                "operation": "boundary",
+                "meaning": "前幕留下的回程注记是「接触不等于采用」。C4123 只调整研读者重读时的问题意识，不能据此证明王维预见或采用相关观念。",
+                "excerpt": "接触不等于采用。",
+                "ref": "memory:s69963f398cfb",
+                "tension": "若把接触直接写成采用，概念比较就会滑向没有材料支撑的影响史。",
+                "epistemicKind": "editor"
+              },
+              {
+                "id": "s4",
+                "workId": "C7787",
+                "workTitle": "C7787 所指考古学作品（题名未附）",
+                "operation": "narrow",
+                "meaning": "另一条回程注记是「框架不等于证据」。八音框架至多组织研读的问题，不能替诗句提供证明，也不能决定返景的意义。",
+                "excerpt": "框架不等于证据。",
+                "ref": "music:se0da879ce2e7",
+                "tension": "若把框架当作证据，返照就会被套入现成图式，字面的穿越与落点反而消失。",
+                "epistemicKind": "editor"
+              },
+              {
+                "id": "s5",
+                "workId": "luchai",
+                "workTitle": "鹿柴",
+                "operation": "return_reread",
+                "meaning": "重读后的「边界」同时包含两种动作：「入」保持穿越，「照」把光安置在青苔这一特定表面。越界之后仍有筛选与定位；收束不是把世界关在外面，而是逐步限定此刻能够辨认的事物。",
+                "excerpt": "返景入深林，復照青苔上。",
+                "ref": "luchai:sb2f74c83dbf9",
+                "tension": "只强调穿越会夸大扩张，只强调收束会漏掉越界；二者连续而不可互相替代，也不足以构成完整的空间理论。",
+                "epistemicKind": "editor"
+              }
+            ]
+          },
+          "sandbox": null
+        }
+      }
+    ],
+    "returnTrip": {
+      "workId": "luchai",
+      "workTitle": "鹿柴",
+      "ref": "luchai:n6204b89b2475",
+      "excerpt": "「入」写光越过林的边界，「照」给出所落之处。",
+      "beforeReading": "初读时容易把边界理解成内外之分：人在空山中不可见，返照则穿过树林，最后照亮青苔。这样虽能抓住空间由山、林到青苔的收束，却容易把「入」只看成深入，把「不見」只看成遮蔽。",
+      "afterReading": "重读后，边界同时包含限定与穿越。人语越过视觉限度，返照越过林界；但每一次越过都没有取消边界，而是重新安排可感知的对象与位置。诗末既有光的进入，也有落点的选定，两者不可互相替代。",
+      "whyChanged": "社会记忆一书所概括的技术共享与象征拒绝，使「没有接触」与「没有采用」必须分开；音乐研究所展示的八音框架，则使分类的启发作用与证据限度必须分开。带着这两重区分回来，诗中「不見」不再等于绝对无有，「入」也不再等于无限制通过，而成为感知和位置被逐层安排的过程。",
+      "page": null,
+      "locator": "L3–L4 · 精读 L11–11"
+    },
+    "boundaries": [
+      {
+        "label": "笔记概括不能冒充作者原话",
+        "gap": "memory幕的C4123与music幕的C7787均为综合笔记，只适合标明其研读概括的性质；《鹿柴》C13才是本组可直接标为原文的引文。若把两段综合文字放入作者引号，出处层级就会错位。",
+        "neededEvidence": "若需正式引用两位作者的原话，应回到相应原书与论文的具体页段，逐字核对英文正文、上下文和页码，并另附明确标示的译文。",
+        "refs": [
+          "memory:s99cf3be639b5",
+          "memory:s69963f398cfb",
+          "music:s04b6e67e876b",
+          "music:se0da879ce2e7",
+          "luchai:sb2f74c83dbf9"
+        ]
+      },
+      {
+        "label": "感知边界不能证明历史边界",
+        "gap": "《鹿柴》的视觉、听觉和落点安排，与考古学中的区域传统、器物组合和分类框架属于不同证据类型。并置可以产生新的读法，却不能证明诗人与这些历史过程存在观念传承，也不能用诗句解释具体遗址。",
+        "neededEvidence": "要建立影响或传承关系，需要可独立核验的文本接受史、年代链条与具体传播媒介；目前只能维持受字面约束的跨书比较。",
+        "refs": [
+          "luchai:n15a5f00992c8",
+          "luchai:n6204b89b2475",
+          "memory:sf118f46f20ef",
+          "music:se0da879ce2e7"
+        ]
+      },
+      {
+        "label": "缺席不自动等于拒绝或断裂",
+        "gap": "《鹿柴》的「不見人」是当前视野中的不可见；器物组合中的缺鼎、缺璋，以及易腐乐器可能未获保存，分别涉及视野、器类组合与保存条件，不能共享一个无须区分的「消失」解释。",
+        "neededEvidence": "需要扩大且可比的出土样本、保存与埋藏过程分析、完整器类清单；对主动拒绝还需排除功能与取样因素，对声音用途则需使用痕迹等独立检验。",
+        "refs": [
+          "luchai:nd14ff98bd3eb",
+          "memory:s69963f398cfb",
+          "music:sb30722a59e66",
+          "music:s825447de4916"
+        ]
+      },
+      {
+        "label": "中日比较不能直接换算为社会阶段",
+        "gap": "音乐研究的材料来自不同地域、保存条件与埋藏实践，中国墓葬材料与日本非墓葬埋藏不能被视为同质样本。身体化、景观化、表演者—观众等阶段是柔性理想类型，时间上的先后也不足以证明技术或社会因果。",
+        "neededEvidence": "需要可比情境的埋藏学说明、区域保存偏差评估、独立年代证据和反例检验；对阶段模型还需逐项检查例外，而不能用少数组合代替整体音乐实践。",
+        "refs": [
+          "music:sc1cc4f6ca9e6",
+          "music:sb30722a59e66",
+          "music:s8f908bb539a9",
+          "music:s7eb66300d258"
+        ]
+      }
+    ],
+    "palette": {
+      "paper": "#f4f0e6",
+      "paperAlt": "#e7e0d2",
+      "ink": "#20241f",
+      "inkMuted": "#686b60",
+      "accent": "#a55338",
+      "counter": "#35656b",
+      "voidTone": "#d4cec1"
+    },
+    "typography": "editorial-serif",
+    "landscape": {
+      "topology": "dual_axis",
+      "title": "边界双轨：限定、穿越与落点",
+      "subtitle": "从《鹿柴》的感知限度出发，经由考古组合与八音框架，再回到「入」与「照」",
+      "centralTension": "边界不是隔绝与无限通过的二选一，而是限定、穿越与重新定位的连续安排；每次穿越都必须留下仍未被取消的限度。",
+      "nodes": [
+        {
+          "id": "limit-perception",
+          "label": "视觉的限度",
+          "sublabel": "「不见」只界定可见，不能独自证明山中无人",
+          "x": 10,
+          "y": 28,
+          "weight": 4,
+          "tone": "boundary",
+          "targetPart": 1,
+          "refs": [
+            "luchai:sb2f74c83dbf9",
+            "luchai:n15a5f00992c8"
+          ],
+          "figure": "",
+          "epistemicKind": "note"
+        },
+        {
+          "id": "cross-sound",
+          "label": "声音越过",
+          "sublabel": "人语可闻，使不可见不再等于不可闻",
+          "x": 10,
+          "y": 72,
+          "weight": 4,
+          "tone": "counter",
+          "targetPart": 1,
+          "refs": [
+            "luchai:n15a5f00992c8",
+            "luchai:sb2f74c83dbf9"
+          ],
+          "figure": "",
+          "epistemicKind": "note"
+        },
+        {
+          "id": "limit-assemblage",
+          "label": "组合差异",
+          "sublabel": "技术、器物组合与政治共同体必须分开",
+          "x": 37,
+          "y": 28,
+          "weight": 5,
+          "tone": "boundary",
+          "targetPart": 2,
+          "refs": [
+            "memory:s8c2a9b55bcbc",
+            "memory:se9edc2f1cc4c",
+            "memory:s69963f398cfb"
+          ],
+          "figure": "memory:f963c4304fedc",
+          "epistemicKind": "author"
+        },
+        {
+          "id": "cross-choice",
+          "label": "互动中的选择",
+          "sublabel": "技术共享与特定象征不采用可以同时成立",
+          "x": 37,
+          "y": 72,
+          "weight": 5,
+          "tone": "counter",
+          "targetPart": 2,
+          "refs": [
+            "memory:sf118f46f20ef",
+            "memory:s69963f398cfb",
+            "memory:sa80bbcf756c2"
+          ],
+          "figure": "memory:fa601ed053736",
+          "epistemicKind": "author"
+        },
+        {
+          "id": "limit-framework",
+          "label": "后出的八音",
+          "sublabel": "框架可以启发讨论，也把解释效力限制在证据之内",
+          "x": 65,
+          "y": 28,
+          "weight": 5,
+          "tone": "boundary",
+          "targetPart": 3,
+          "refs": [
+            "music:sb0c5fa321121",
+            "music:sc1cc4f6ca9e6",
+            "music:se0da879ce2e7"
+          ],
+          "figure": "music:f7a101f73e35a",
+          "epistemicKind": "author"
+        },
+        {
+          "id": "cross-evidence",
+          "label": "实物不替框架作证",
+          "sublabel": "收藏、维护与结构性埋藏不能独自确认音乐用途",
+          "x": 65,
+          "y": 72,
+          "weight": 5,
+          "tone": "tension",
+          "targetPart": 3,
+          "refs": [
+            "music:sb30722a59e66",
+            "music:se0da879ce2e7",
+            "music:s825447de4916"
+          ],
+          "figure": "music:f4fdf4543e647",
+          "epistemicKind": "author"
+        },
+        {
+          "id": "limit-return",
+          "label": "照：选定落点",
+          "sublabel": "「照」给出光所落之处，越界之后仍有定位",
+          "x": 90,
+          "y": 28,
+          "weight": 4,
+          "tone": "origin",
+          "targetPart": 4,
+          "refs": [
+            "luchai:n6204b89b2475",
+            "luchai:n09406008bc65"
+          ],
+          "figure": "",
+          "epistemicKind": "source"
+        },
+        {
+          "id": "cross-return",
+          "label": "入：越过林界",
+          "sublabel": "「入」写光越过林的边界，不把穿越抹成静态遮蔽",
+          "x": 90,
+          "y": 72,
+          "weight": 4,
+          "tone": "primary",
+          "targetPart": 4,
+          "refs": [
+            "luchai:n6204b89b2475",
+            "luchai:sb2f74c83dbf9"
+          ],
+          "figure": "",
+          "epistemicKind": "source"
+        },
+        {
+          "id": "editor-arrangement",
+          "label": "边界作为安排",
+          "sublabel": "限定与穿越并存，分类与证据不得互相替代",
+          "x": 50,
+          "y": 50,
+          "weight": 5,
+          "tone": "tension",
+          "targetPart": 4,
+          "refs": [
+            "luchai:n6204b89b2475",
+            "memory:s69963f398cfb",
+            "music:se0da879ce2e7"
+          ],
+          "figure": "",
+          "epistemicKind": "editor"
+        }
+      ],
+      "edges": [
+        {
+          "from": "limit-perception",
+          "to": "cross-sound",
+          "label": "不见不妨碍但闻",
+          "style": "tension"
+        },
+        {
+          "from": "limit-assemblage",
+          "to": "cross-choice",
+          "label": "共享与特定拒绝并置",
+          "style": "contrast"
+        },
+        {
+          "from": "limit-framework",
+          "to": "cross-evidence",
+          "label": "启发作用与证据限度互相牵制",
+          "style": "tension"
+        },
+        {
+          "from": "cross-return",
+          "to": "limit-return",
+          "label": "先写越界，再写落点",
+          "style": "sequence"
+        },
+        {
+          "from": "limit-perception",
+          "to": "editor-arrangement",
+          "label": "感知限度不等于绝对无有",
+          "style": "tension"
+        },
+        {
+          "from": "cross-choice",
+          "to": "editor-arrangement",
+          "label": "接触不等于采用",
+          "style": "contrast"
+        },
+        {
+          "from": "cross-evidence",
+          "to": "editor-arrangement",
+          "label": "框架启发不等于实物证明",
+          "style": "tension"
+        },
+        {
+          "from": "editor-arrangement",
+          "to": "limit-return",
+          "label": "带着两重区分返回诗句",
+          "style": "return"
+        }
+      ],
+      "tracks": [
+        {
+          "id": "limit",
+          "label": "限定：可见、组合与范畴",
+          "tone": "boundary",
+          "events": [
+            {
+              "id": "limit-event-1",
+              "pos": 8,
+              "label": "不见",
+              "detail": "视觉限度只限定可见，不能独自证明山中无人。",
+              "targetPart": 1,
+              "ref": "luchai:sb2f74c83dbf9",
+              "figure": "",
+              "epistemicKind": "note"
+            },
+            {
+              "id": "limit-event-2",
+              "pos": 36,
+              "label": "组合差异",
+              "detail": "技术共享、器物组合与政治共同体被分开，缺席不直接等于孤立或落后。",
+              "targetPart": 2,
+              "ref": "memory:s69963f398cfb",
+              "figure": "memory:f963c4304fedc",
+              "epistemicKind": "author"
+            },
+            {
+              "id": "limit-event-3",
+              "pos": 64,
+              "label": "八音的后出限度",
+              "detail": "八音可组织材质、身体与声音，但后出的文本传统同时限制其解释效力。",
+              "targetPart": 3,
+              "ref": "music:se0da879ce2e7",
+              "figure": "music:f7a101f73e35a",
+              "epistemicKind": "author"
+            },
+            {
+              "id": "limit-event-4",
+              "pos": 90,
+              "label": "照的落点",
+              "detail": "照把光落在青苔上，穿越之后仍有位置的选择。",
+              "targetPart": 4,
+              "ref": "luchai:n6204b89b2475",
+              "figure": "",
+              "epistemicKind": "source"
+            }
+          ]
+        },
+        {
+          "id": "crossing",
+          "label": "穿越：声音、光、互动与框架",
+          "tone": "counter",
+          "events": [
+            {
+              "id": "cross-event-1",
+              "pos": 8,
+              "label": "但闻人语",
+              "detail": "声音越过视觉限度，使不可见与不可闻不再同义。",
+              "targetPart": 1,
+              "ref": "luchai:n15a5f00992c8",
+              "figure": "",
+              "epistemicKind": "note"
+            },
+            {
+              "id": "cross-event-2",
+              "pos": 36,
+              "label": "共享与选择分道",
+              "detail": "持续互动之中可以出现技术共享与特定象征不采用；拒绝借用仅是针对特定考古组合的解释。",
+              "targetPart": 2,
+              "ref": "memory:sa80bbcf756c2",
+              "figure": "memory:fa601ed053736",
+              "epistemicKind": "author"
+            },
+            {
+              "id": "cross-event-3",
+              "pos": 64,
+              "label": "框架移动，证据止步",
+              "detail": "八音跨越时代与地域发挥启发作用；下颌骨的音乐用途却不能仅凭收藏、维护和结构性埋藏确认。",
+              "targetPart": 3,
+              "ref": "music:s825447de4916",
+              "figure": "music:f4fdf4543e647",
+              "epistemicKind": "author"
+            },
+            {
+              "id": "cross-event-4",
+              "pos": 90,
+              "label": "入而复照",
+              "detail": "入保留越过林界的动作，照保留选择性落点，两者不可互相替代。",
+              "targetPart": 4,
+              "ref": "luchai:n6204b89b2475",
+              "figure": "",
+              "epistemicKind": "source"
+            }
+          ]
+        }
+      ],
+      "strata": [],
+      "voidSpans": [],
+      "sandbox": null
+    },
+    "assets": [],
+    "visualConception": {
+      "centralRelation": "读者要看到每一条边界都同时做着两件事：它限定何者可见、可闻、可承继或可归类，又让声音、光、持续互动中的技术共享与后出框架留下穿越的轨迹，而穿越之后仍须辨认象征选择与证据落点。",
+      "proposals": [
+        {
+          "id": "crossing-register",
+          "title": "双轨：限度与穿越",
+          "metaphor": "一张逐幕展开的对照长卷：上轨保留不可见、组合差异与后出范畴的限定，下轨记录声音、光、技术共享与分类框架的移动；两轨在每幕终点以落点标记相应，却不合并为无边界的一片。",
+          "topology": "dual_axis",
+          "palette": {
+            "paper": "#f4f0e6",
+            "paperAlt": "#e7e0d2",
+            "ink": "#20241f",
+            "inkMuted": "#686b60",
+            "accent": "#a55338",
+            "counter": "#35656b",
+            "voidTone": "#d4cec1"
+          },
+          "typography": "editorial-serif",
+          "exhibitKinds": [
+            "negative_space_plate",
+            "assemblage_swap",
+            "plate_dissection",
+            "concept_drift"
+          ],
+          "strength": "双轨能在每一幕同时保留限定与穿越，避免把三部作品压成同一条年代线；第四幕还可以沿原轨返回诗句，清楚显示重读如何改变「不见」「入」与「照」的关系。",
+          "whyChosenOrRejected": "胜出方案。它最直接地承载专题的核心区分：接触不等于采用，分类不等于证明，越界也不等于边界消失；同时能把每幕不同的证据限度保留在对应位置。",
+          "selected": true
+        },
+        {
+          "id": "absent-stage",
+          "title": "留白舞台：不可见者如何仍有作用",
+          "metaphor": "以大片空山式留白为共同舞台，声音、光、器物缺项和分类框线依次进入；每次进入都只留下局部痕迹，让观众从空白的形状辨认边界，而非从满幅图像寻找结论。",
+          "topology": "void_stage",
+          "palette": {
+            "paper": "#f7f4ec",
+            "paperAlt": "#e9e4da",
+            "ink": "#25221f",
+            "inkMuted": "#716b62",
+            "accent": "#8d3f32",
+            "counter": "#4b6171",
+            "voidTone": "#ded8cc"
+          },
+          "typography": "poetic-spacious",
+          "exhibitKinds": [
+            "negative_space_plate",
+            "counterfactual_stage",
+            "spatial_constellation",
+            "concept_drift"
+          ],
+          "strength": "对《鹿柴》的视觉不可见与声音可闻尤其敏感，也能让后出框架无法覆盖的实物缺项保持沉默，不用解释性文字填满所有空白。",
+          "whyChosenOrRejected": "未选用。它容易把考古缺项与证据不足也统一舞台化为空白，使「尚不能确认」在视觉上滑向「已经证实缺席」；对第二幕技术、器物组合与象征选择的逐项对换也不如双轨方案精确。",
+          "selected": false
+        },
+        {
+          "id": "layered-boundaries",
+          "title": "层位剖面：范畴如何覆盖材料",
+          "metaphor": "把全篇做成一部可翻动的剖面档案：感知语句、考古组合、后出文本传统与出土实物分层叠放，读者掀开上层范畴时，下层材料仍保留不能被框架吸收的差异。",
+          "topology": "strata",
+          "palette": {
+            "paper": "#eee9df",
+            "paperAlt": "#ddd4c5",
+            "ink": "#242827",
+            "inkMuted": "#666c68",
+            "accent": "#9a5a36",
+            "counter": "#3f6670",
+            "voidTone": "#cfc7ba"
+          },
+          "typography": "archival-plate",
+          "exhibitKinds": [
+            "stratigraphy_layers",
+            "assemblage_swap",
+            "plate_dissection",
+            "aligned_timelines"
+          ],
+          "strength": "适合展示八音框架与不齐备实物之间的覆盖关系，也能把考古论证中可确立的现象和仍待核验的解释拆成不同层级。",
+          "whyChosenOrRejected": "未选用。层位隐喻容易把后出文本、考古实物与诗句读成固定而单向的年代堆积，并把第四幕的返照压成由深至浅的进程；它不如双轨方案能同时保留限定与穿越。",
+          "selected": false
+        }
+      ],
+      "exhibitBlueprints": [
+        {
+          "partIndex": 1,
+          "kind": "negative_space_plate",
+          "focus": "把视觉不可见、声音可闻与诗末空间落点的收紧放在同一张留白图版中。",
+          "designPrompt": "以空山纸面为留白，先标出视觉不可见的区域，再让代表人语的细线进入听觉层；并排空山作为景物感受与山中有人与否两种读法，明确第二种读法也不能把第二句当成实际有人的证明。设置「深林」与「青苔上」两个可切换的阅读停点：前者保留较宽的诗末空间，后者把视线收紧到返照所落之处。文字引据 C13、C4、C5、C7、C9，不用虚构景物或人物填满空白。"
+        },
+        {
+          "partIndex": 2,
+          "kind": "assemblage_swap",
+          "focus": "让技术共享、器物组合与政治共同体分道，从而使缺鼎与缺璋不再自动等于孤立或落后。",
+          "designPrompt": "以三组可拆换的组合关系呈现论证：青铜技术共享保持为一层，鼎与璋在特定器物组合中的出现或缺席作为可替换层，政治共同体的判断另置一栏，不随器物替换自动变化。对照 CF1、CF10、CF19、CF28，让缺鼎与缺璋开放为象征选择的解释，而非直接给出孤立结论；在「拒绝借用」旁固定限定签，注明它仅针对特定考古组合，不能扩大为所有社群的一致意志。引据 C4108、C4110、C4115、C4123、C4125。"
+        },
+        {
+          "partIndex": 3,
+          "kind": "plate_dissection",
+          "focus": "拆开八音框架的启发能力与出土实物的证据限度，使二者相接而不互相替代。",
+          "designPrompt": "将 CF151、CF152、CF153、CF154 分置为可局部放大的图版，上方叠加可移除的八音框架：一层标出它如何把材质、身体与声音带入讨论，另一层保留出土实物的不齐备，不用后世范畴补齐缺项。下颌骨部分把可确立的收藏、维护和结构性埋藏，与不能仅凭这些现象确认的音乐用途分成不同标牌。后出文本传统的框线可以跨越图版，但必须在证据边界处停止。引据 C7780、C7783、C7786、C7787、C7792。"
+        },
+        {
+          "partIndex": 4,
+          "kind": "concept_drift",
+          "focus": "重读「入」与「照」，同时保留越界动作和选择性落点，并显示前两幕带来的读法变化。",
+          "designPrompt": "以「入」和「照」为两个相邻词位，左侧展示初读中的两种偏缩：把「入」只看成深入，或把返照读成不断扩张；右侧展示重读后的关系：人语越过视觉限度，返景越过林界，光又落在青苔上。让「入」的轨迹保持穿越，让「照」的标记固定落点，二者连续而不可互相替代。旁置两条回程注记：接触不等于采用，框架不等于证据，用 C4123 与 C7787 解释重读为何改变，再以 C5、C9、C13 收束到诗句本身。"
+        }
+      ]
+    },
+    "visualAudit": {
+      "method": "chrome",
+      "verdict": "pass",
+      "note": "逐张核看宏观拓扑与三幕展台的默认、切换截图，未见实质性文字碰撞、未解析模板标记或证据层位混用；各幕切换均产生可直接辨认的内容与结构变化，阅读示意、编辑组织和一手图版之间的边界说明充分。",
+      "rounds": [
+        {
+          "round": 1,
+          "method": "chrome",
+          "verdict": "pass",
+          "note": "逐张核看宏观拓扑与三幕展台的默认、切换截图，未见实质性文字碰撞、未解析模板标记或证据层位混用；各幕切换均产生可直接辨认的内容与结构变化，阅读示意、编辑组织和一手图版之间的边界说明充分。",
+          "checks": {
+            "focalClarity": "宏观页以“限定”“穿越”上下双轨及四组对应停点建立清楚主次，中心张力在标题、副题与边界注记中收束。第1幕围绕深林与青苔上两个停点展开，第2幕以左侧固定共享层对照右侧可替换器物层，第3幕以左侧出土图版和热点对照右侧分层标牌；无需另读图例即可辨认各幕重心。",
+            "overlapClipping": "七张图均未发现文字互相覆盖、卡片碰撞或前背景对比不足，也没有 {{...}}、【...】等未解析标记。第1幕默认态的虚线框是有意保留的待揭示空位，切换后正常补出文字，并非模板错误。第3幕右侧第7项在窗口下缘自然续接，属于长展台滚动延续，不构成内容裁切。",
+            "whitespaceRhythm": "页眉、状态栏、舞台卡片及底部注记之间留有稳定间距，双轨节点和分层卡片的行距、内边距总体均衡。宏观页页脚以下及各幕固定截图窗口中的剩余纸面均为正常视口余量，没有因此形成需要填补的布局问题。",
+            "stateTransition": "第1幕从“停于深林”切到“落于青苔上”，选中停点、说明文字及两个返照落点空位均发生可见变化；第2幕由“鼎的缺席”换成“璋的缺席”，右侧层卡、限定签、政治共同体说明与推论变化同步改写；第3幕当前焦区由第1项“覆层”移至第2项“启发层”，右侧高亮卡片与图版上的对应区域高亮同步转移。三组差异均直观且有意义。",
+            "epistemicBoundary": "各幕页脚的材料与推演边界明确区分诗面、精读笔记、编辑组织、假说和原始图版；note、editor、hypothesis 等层位签在图面中持续可辨。第1幕声明留白与细线不是实景测绘，第2幕声明拆换组合不是发掘、实验或测量，第3幕明确热点、覆层和坐标是编辑性叠加而非 CF151 原图标记，并将下颌骨音乐用途保留为待证假说，未冒充实测或原证。"
+          },
+          "repairsCount": 0
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "landscape-s0",
+          "label": "宏观拓扑（默认）",
+          "assetName": "landscape-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/landscape-s0.png"
+        },
+        {
+          "id": "exhibit-1-s0",
+          "label": "第 1 幕 negative_space_plate（默认）",
+          "assetName": "exhibit-1-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-1-s0.png"
+        },
+        {
+          "id": "exhibit-1-s1",
+          "label": "第 1 幕 negative_space_plate（切换状态）",
+          "assetName": "exhibit-1-s1.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-1-s1.png"
+        },
+        {
+          "id": "exhibit-2-s0",
+          "label": "第 2 幕 assemblage_swap（默认）",
+          "assetName": "exhibit-2-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-2-s0.png"
+        },
+        {
+          "id": "exhibit-2-s1",
+          "label": "第 2 幕 assemblage_swap（切换状态）",
+          "assetName": "exhibit-2-s1.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-2-s1.png"
+        },
+        {
+          "id": "exhibit-3-s0",
+          "label": "第 3 幕 plate_dissection（默认）",
+          "assetName": "exhibit-3-s0.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-3-s0.png"
+        },
+        {
+          "id": "exhibit-3-s1",
+          "label": "第 3 幕 plate_dissection（切换状态）",
+          "assetName": "exhibit-3-s1.png",
+          "path": "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/exhibit-3-s1.png"
+        }
+      ]
+    },
+    "review": {
+      "verdict": "correct",
+      "note": "各引文及 returnTrip.excerpt 均逐字见于所引片段；source 声部仅用于《鹿柴》原文，其余综合材料均标为笔记或编辑声部，跨书比较也保留了证据边界。仅有两处证据说明需局部修正：一处误称作品题名未附并宣称 C9 无可核内容，另一处增添了所附材料未支持的材质记录说法。",
+      "edits": [
+        {
+          "path": "/shifts/3/exhibit/epistemicNote",
+          "text": "本图式只依据所给 C13 诗句、C5 精读笔记及本幕对 C4123、C7787 的回程提示；两部考古学作品均未附原书正文，相关停靠站只呈现研读者的比较限制，不引作作者原话。「入」为越界、「照」为定位的依据来自精读笔记；「边界被越过，又通过落点重新形成」是本次研读的解释性综合，不是王维的理论自述，也不是对空间的测量。材料没有建立三部作品之间的传承、因果、预见或共享历史观念；图中轨迹与落点只是帮助重读的非实证图式。",
+          "reason": "两部作品题名已见于成稿，所附《鹿柴》笔记也有可核内容；应只声明考古学作品的原书正文未附，并删去无依据的 C9 不可核说法。",
+          "before": "本图式只依据所给 C13 诗句、C5 精读笔记及本幕对 C4123、C7787 的回程提示；两部考古学作品的原文与题名均未附，相关停靠站只呈现研读者的比较限制，不引作作者原话。C9 虽列于本幕参照，但未附可核内容，本图不为其补写解释。「入」为越界、「照」为定位的依据来自精读笔记；「边界被越过，又通过落点重新形成」是本次研读的解释性综合，不是王维的理论自述，也不是对空间的测量。材料没有建立三部作品之间的传承、因果、预见或共享历史观念；图中轨迹与落点只是帮助重读的非实证图式。"
+        },
+        {
+          "path": "/boundaries/2/gap",
+          "text": "《鹿柴》的「不見人」是当前视野中的不可见；器物组合中的缺鼎、缺璋，以及易腐乐器可能未获保存，分别涉及视野、器类组合与保存条件，不能共享一个无须区分的「消失」解释。",
+          "reason": "所附片段未提到「某些材质后来不见于记录」；改用 music:sb30722a59e66 关于保存条件可能排除大量易腐乐器的明确限定，避免增添材料事实。",
+          "before": "「不見人」是当前视野中的不可见；器物组合中的缺鼎、缺璋，以及某些材质后来不见于记录，也受保存、发掘范围、埋藏选择和功能差异影响。它们不能共享一个无须区分的「消失」解释。"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-12-03T22:55:16.046264+00:00",
+  "model": "magpie/kimi-code-cn/k3.1-pro",
+  "effort": "high",
+  "calls": {
+    "92a12eff39d55ef2999187e6b1d5c95630605f092b5c26488fd7fe5c0f7d83b7": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "fast",
+      "provider": "magpie",
+      "model": "opendesign/deepseek-v4.1-flash",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 2583,
+        "output": 2126,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 1519,
+        "totalTokens": 4709,
+        "cost": {
+          "total": 0.00166305
+        }
+      },
+      "elapsedSeconds": 21.387,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 3749,
+      "promptSha256": "92a12eff39d55ef2999187e6b1d5c95630605f092b5c26488fd7fe5c0f7d83b7",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.686059+00:00"
+    },
+    "f9cccfeaaa06db5a06c0b8619feeb5820d7687976ce2eb54ff94f534faa30beb": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "distilled": false,
+      "usage": {
+        "input": 57972,
+        "output": 8075,
+        "cacheRead": 118045,
+        "cacheWrite": 0,
+        "reasoning": 3040,
+        "totalTokens": 184092,
+        "cost": {
+          "total": 0.220303
+        }
+      },
+      "elapsedSeconds": 225.882,
+      "toolTrace": [
+        {
+          "tool": "ls",
+          "path": "works/luchai/",
+          "summary": "ls works/luchai/ -> 3 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/",
+          "summary": "ls works/memory/ -> 8 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/",
+          "summary": "ls works/music/ -> 7 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/memory/",
+          "summary": "find 'sections/**/*' in works/memory/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/music/",
+          "summary": "find 'sections/**/*' in works/music/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/memory/",
+          "summary": "find 'chapters/**/*' in works/memory/ -> 1 entries"
+        },
+        {
+          "tool": "find",
+          "path": "works/music/",
+          "summary": "find 'chapters/**/*' in works/music/ -> 1 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/sections/",
+          "summary": "ls works/memory/sections/ -> 108 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/sections/",
+          "summary": "ls works/music/sections/ -> 43 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/memory/chapters/",
+          "summary": "ls works/memory/chapters/ -> 9 entries"
+        },
+        {
+          "tool": "ls",
+          "path": "works/music/chapters/",
+          "summary": "ls works/music/chapters/ -> 6 entries"
+        },
+        {
+          "tool": "grep",
+          "path": "works/memory/source.md",
+          "summary": "grep 'exclusive|exclusiv|boundar|memory communit|interaction' in works/memory/source.md -> 242 lines"
+        },
+        {
+          "tool": "grep",
+          "path": "works/music/source.md",
+          "summary": "grep 'boundar|definition of music|eight sonorous|ba yin|bayin|no longer used|disappear' in works/music/source.md -> 104 lines"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/sections/ch02-s01-physical-cultural-space.md",
+          "summary": "read works/memory/sections/ch02-s01-physical-cultural-space.md -> 11337 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/sections/ch01-s05-sonorous-substances.md",
+          "summary": "read works/music/sections/ch01-s05-sonorous-substances.md -> 5393 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/source.md",
+          "summary": "read works/memory/source.md (offset=340, limit=14) -> 1551 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/source.md",
+          "summary": "read works/music/source.md (offset=540, limit=38) -> 10427 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/checkpoint.json",
+          "summary": "read works/memory/checkpoint.json (offset=1, limit=120) -> 3083 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/checkpoint.json",
+          "summary": "read works/music/checkpoint.json (offset=1, limit=120) -> 3729 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/sections/ch06-s12-limits-shang-hegemony-conclusion.md",
+          "summary": "read works/memory/sections/ch06-s12-limits-shang-hegemony-conclusion.md (offset=1, limit=180) -> 13254 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/sections/intro-s01-introduction.md",
+          "summary": "read works/music/sections/intro-s01-introduction.md (offset=1, limit=180) -> 5055 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/music/contradictions.md",
+          "summary": "read works/music/contradictions.md (offset=1, limit=220) -> 5803 chars"
+        },
+        {
+          "tool": "read",
+          "path": "works/memory/contradictions.md",
+          "summary": "read works/memory/contradictions.md (offset=1, limit=180) -> 8626 chars"
+        }
+      ],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 22335,
+      "promptSha256": "f9cccfeaaa06db5a06c0b8619feeb5820d7687976ce2eb54ff94f534faa30beb",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.996363+00:00"
+    },
+    "59f4d486ccde16c1bb5e0c0676d73850849e27a6ac5777c6254d7e91ed08f354": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 3115,
+        "output": 8637,
+        "cacheRead": 256,
+        "cacheWrite": 0,
+        "reasoning": 4729,
+        "totalTokens": 12008,
+        "cost": {
+          "total": 0.0926512
+        }
+      },
+      "elapsedSeconds": 154.003,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 4329,
+      "promptSha256": "59f4d486ccde16c1bb5e0c0676d73850849e27a6ac5777c6254d7e91ed08f354",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.997288+00:00"
+    },
+    "c60a1db48325c113a764a326348c29e18597835548dd8da1fcc7a1ff6867e897": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 4276,
+        "output": 4850,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "reasoning": 2040,
+        "totalTokens": 9638,
+        "cost": {
+          "total": 0.0571544
+        }
+      },
+      "elapsedSeconds": 42.74,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 2019,
+      "promptSha256": "c60a1db48325c113a764a326348c29e18597835548dd8da1fcc7a1ff6867e897",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.997976+00:00"
+    },
+    "941a689efeec5cc657d88248688151aca09d26d1d7e23f0cb262c907c15634b7": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 4201,
+        "output": 4805,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "reasoning": 2637,
+        "totalTokens": 9518,
+        "cost": {
+          "total": 0.0565544
+        }
+      },
+      "elapsedSeconds": 84.041,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 2404,
+      "promptSha256": "941a689efeec5cc657d88248688151aca09d26d1d7e23f0cb262c907c15634b7",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.998403+00:00"
+    },
+    "a71c743b261af3d3eaeaf60f6cece9b939afc32b3c5cd743c298cb39a2d101bb": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 4176,
+        "output": 6531,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "reasoning": 4201,
+        "totalTokens": 11219,
+        "cost": {
+          "total": 0.0737644
+        }
+      },
+      "elapsedSeconds": 140.136,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 2338,
+      "promptSha256": "a71c743b261af3d3eaeaf60f6cece9b939afc32b3c5cd743c298cb39a2d101bb",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.998806+00:00"
+    },
+    "5aa44d00efd8da6ecac9225d402ba1656cb13f6d15f6d1df1ea7520bbb0f12ae": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 2,
+      "usage": {
+        "input": 3822,
+        "output": 4813,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "reasoning": 2963,
+        "totalTokens": 9147,
+        "cost": {
+          "total": 0.0558764
+        }
+      },
+      "elapsedSeconds": 104.734,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 2080,
+      "promptSha256": "5aa44d00efd8da6ecac9225d402ba1656cb13f6d15f6d1df1ea7520bbb0f12ae",
+      "cached": true,
+      "at": "2026-12-03T22:51:24.999171+00:00"
+    },
+    "df306966b0d3aa5592cce0bf2e530b97458555161fe29084bc2d18ed0cd62fb5": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 18161,
+        "output": 1723,
+        "cacheRead": 256,
+        "cacheWrite": 0,
+        "reasoning": 1149,
+        "totalTokens": 20140,
+        "cost": {
+          "total": 0.0536032
+        }
+      },
+      "elapsedSeconds": 78.769,
+      "toolTrace": [],
+      "imagePaths": [
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/landscape-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-1-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-1-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-2-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-2-s1.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-3-s0.png",
+        "/Users/dmus/Documents/Locus/.cache/concepts/concept-7a7e13ca/visuals/round-1/exhibit-3-s1.png"
+      ],
+      "assets": [],
+      "promptChars": 8117,
+      "promptSha256": "df306966b0d3aa5592cce0bf2e530b97458555161fe29084bc2d18ed0cd62fb5",
+      "at": "2026-12-03T22:52:49.411929+00:00"
+    },
+    "401fbc68e511e68d50601bc0b06afd4604d17c11426d9621a9bf6f00a9139cf5": {
+      "ok": true,
+      "backend": "pi",
+      "tier": "deep",
+      "provider": "magpie",
+      "model": "kimi-code-cn/k3.1-pro",
+      "effort": "high",
+      "fallbackUsed": false,
+      "attempts": 1,
+      "usage": {
+        "input": 7583,
+        "output": 5399,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 4975,
+        "totalTokens": 12982,
+        "cost": {
+          "total": 0.069156
+        }
+      },
+      "elapsedSeconds": 146.626,
+      "toolTrace": [],
+      "imagePaths": [],
+      "assets": [],
+      "promptChars": 16219,
+      "promptSha256": "401fbc68e511e68d50601bc0b06afd4604d17c11426d9621a9bf6f00a9139cf5",
+      "at": "2026-12-03T22:55:16.042916+00:00"
+    }
+  }
+}

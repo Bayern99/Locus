@@ -253,6 +253,25 @@ class LocusConfigTest(TestCase):
                 server.shutdown()
                 server.server_close()
 
+    def test_find_locus_server_pids_filters_only_locus_and_palace_serve(self):
+        import os
+        import locus
+
+        self_pid = os.getpid()
+        sample = "\n".join(
+            [
+                f" 20866 /opt/homebrew/bin/Python /Users/researcher/projects/memory-palace/palace.py serve --port 8427",
+                f" 96729 /opt/homebrew/bin/Python /Users/researcher/Locus/locus.py serve --port 8431",
+                f" {self_pid} /opt/homebrew/bin/Python /Users/researcher/Locus/locus.py serve --port 8427",
+                " 55100 grep -E (locus|palace)\\.py serve",
+                " 55101 python3 -m unittest bench/studio/test_locus_config.py",
+                " 55102 /usr/bin/python3 /Users/researcher/Locus/locus.py compile",
+            ]
+        )
+        self.assertEqual(locus._find_locus_server_pids(sample), [20866, 96729])
+        self.assertEqual(locus._find_locus_server_pids(sample, port=8427), [20866])
+        self.assertEqual(locus._find_locus_server_pids(sample, port=8431), [96729])
+
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,313 @@
+/* Theater Hall (/studio landing page) */
+
+.th-shell {
+  display: grid;
+  gap: clamp(2rem, 4.5vw, 3.4rem);
+}
+
+.th-hero {
+  padding-block: 0.6rem 0.2rem;
+  max-width: 46rem;
+}
+
+.th-kicker {
+  font: 650 0.8rem/1.4 system-ui, "PingFang SC", sans-serif;
+  letter-spacing: 0.12em;
+  color: var(--ember, #99402b);
+  margin-bottom: 0.5rem;
+}
+
+.th-hero h1 {
+  margin: 0;
+  font: 800 clamp(2rem, 3.8vw, 3.1rem)/1.28 var(--serif, Georgia, serif);
+  color: var(--ink, #172e31);
+  text-wrap: balance;
+}
+
+.th-lead {
+  margin: 0.85rem 0 0;
+  font: 450 clamp(1.04rem, 1.45vw, 1.2rem)/1.8 var(--serif, Georgia, serif);
+  color: var(--soft, #526663);
+}
+
+/* Primary Dual Entry Cards */
+.th-entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.5vw, 1.8rem);
+}
+
+.th-entry-card {
+  background: #f4f0e5;
+  border: 1px solid #d8d3c5;
+  border-top: 3px solid var(--accent, #17655c);
+  border-radius: 10px;
+  padding: clamp(1.25rem, 2.8vw, 1.9rem);
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.th-entry-card.is-concept {
+  border-top-color: var(--ember, #99402b);
+}
+
+.th-entry-card h2 {
+  margin: 0;
+  font: 750 clamp(1.3rem, 2.1vw, 1.68rem)/1.35 var(--serif, Georgia, serif);
+}
+
+.th-entry-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--soft, #526663);
+}
+
+.th-field {
+  display: grid;
+  gap: 0.38rem;
+  font-size: 0.86rem;
+  color: var(--soft, #526663);
+}
+
+.th-field select,
+.th-field input,
+.th-field textarea {
+  width: 100%;
+  padding: 0.58rem 0.78rem;
+  border: 1px solid #c6c1b3;
+  border-radius: 6px;
+  background: #fffdf7;
+  color: var(--ink, #172e31);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.th-field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.th-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  align-items: center;
+}
+
+.th-btn-primary {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.6rem 1.15rem;
+  background: var(--accent, #17655c);
+  color: #fff;
+  font-weight: 620;
+  font-size: 0.92rem;
+}
+
+.th-btn-primary:hover:not(:disabled) {
+  background: var(--ink, #172e31);
+}
+
+.th-btn-primary.is-ember {
+  background: var(--ember, #99402b);
+}
+
+.th-btn-primary.is-ember:hover:not(:disabled) {
+  background: #732c1c;
+}
+
+.th-btn-secondary {
+  border: 1px solid #c2bdb0;
+  border-radius: 6px;
+  padding: 0.56rem 1rem;
+  background: #faf8f2;
+  color: var(--ink, #172e31);
+  font-size: 0.88rem;
+}
+
+.th-btn-secondary:hover {
+  border-color: var(--accent, #17655c);
+  color: var(--accent, #17655c);
+}
+
+.th-drawers {
+  border-top: 1px solid #dbd6c8;
+  padding-top: 0.7rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.th-drawer > summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent, #17655c);
+  padding: 0.25rem 0;
+}
+
+.th-drawer-body {
+  padding: 0.65rem 0 0.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.th-work-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.th-work-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid #cbc5b7;
+  border-radius: 999px;
+  padding: 0.24rem 0.68rem;
+  background: #faf8f2;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.th-work-chip input {
+  accent-color: var(--ember, #99402b);
+}
+
+/* Resonance Banner */
+.th-resonance {
+  background: linear-gradient(135deg, #f3ede0 0%, #eaf0eb 100%);
+  border: 1px solid #d2cfc1;
+  border-inline-start: 4px solid var(--ember, #99402b);
+  border-radius: 8px;
+  padding: 1.15rem 1.35rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.th-resonance-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+}
+
+.th-resonance-head h2 {
+  margin: 0;
+  font: 700 1.2rem/1.35 var(--serif, Georgia, serif);
+}
+
+.th-resonance-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.85rem;
+}
+
+.th-resonance-item {
+  background: rgba(250, 248, 242, 0.9);
+  border: 1px solid #dad5c8;
+  border-radius: 6px;
+  padding: 0.85rem 0.95rem;
+  display: grid;
+  gap: 0.38rem;
+}
+
+.th-resonance-item strong {
+  font: 700 1rem/1.4 var(--serif, Georgia, serif);
+}
+
+/* Galleries */
+.th-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line, #cfcdc2);
+  padding-bottom: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.th-section-head h2 {
+  margin: 0;
+  font: 750 clamp(1.25rem, 2vw, 1.55rem)/1.35 var(--serif, Georgia, serif);
+}
+
+.th-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+  gap: 1.15rem;
+}
+
+.th-card {
+  background: #f5f2e8;
+  border: 1px solid #dad5c6;
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+  align-content: space-between;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.th-card:hover {
+  border-color: var(--accent, #17655c);
+  transform: translateY(-1px);
+}
+
+.th-card-meta {
+  font-size: 0.78rem;
+  color: var(--soft, #526663);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.th-card-badge {
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: #e2ebe6;
+  color: #16554c;
+  font-weight: 600;
+}
+
+.th-card h3 {
+  margin: 0;
+  font: 700 1.18rem/1.38 var(--serif, Georgia, serif);
+}
+
+.th-card-q {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--soft, #526663);
+}
+
+.th-card-foot {
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2ddd0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+}
+
+.th-footer-links {
+  margin-top: 0.8rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line, #cfcdc2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  font-size: 0.88rem;
+  color: var(--soft, #526663);
+}
+
+@media (max-width: 780px) {
+  .th-entries {
+    grid-template-columns: 1fr;
+  }
+}
