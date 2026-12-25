@@ -27,6 +27,13 @@
         "source_span": "L9–L11",
         "status": "read",
         "note_path": "sections/s02.md"
+      },
+      {
+        "section_id": "s03",
+        "heading_path": "Exponential sweeps > Result",
+        "source_span": "L9–L11",
+        "status": "read",
+        "note_path": "sections/s03.md"
       }
     ]
   },

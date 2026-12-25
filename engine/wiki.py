@@ -107,9 +107,22 @@ def parse_section_note(text, section_id="", heading_path="", source_span=""):
     narrative_lines = []
     reader_lines = []
     other = None
+    fence = None
 
     for raw in lines:
         line = raw.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", line)
+        if marker:
+            run = marker[1]
+            fence = None if fence and run[0] == fence[0] and len(run) >= len(fence) else (fence or run)
+        if fence or marker:
+            if current == "narrative":
+                narrative_lines.append(raw)
+            elif current == "reader":
+                reader_lines.append(raw)
+            elif current == "other" and other is not None:
+                other["lines"].append(raw)
+            continue
         if not line:
             if current == "narrative":
                 narrative_lines.append("")

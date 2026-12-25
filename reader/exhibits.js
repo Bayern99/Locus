@@ -399,7 +399,8 @@ function renderNegativeSpacePlate(stage, data, ctx) {
             renderPlate();
           }, isRev ? "ex-neg-gap is-revealed" : "ex-neg-gap");
           b.setAttribute("aria-pressed", String(activeGap?.id === chunk.id));
-          applyEpistemicLayer(b, isRev ? chunk.epistemicKind || "editor" : "source");
+          // Before reveal the placeholder stands for the cited passage; after reveal, for the reveal's claim.
+          applyEpistemicLayer(b, claimedLayer(isRev ? chunk.epistemicKind || "editor" : "source", chunk.ref ? [chunk.ref] : [], ctx.resolver));
           p.append(b);
         }
       }
@@ -463,7 +464,7 @@ function renderAssemblageSwap(stage, data, ctx) {
         : null,
     ),
   );
-  applyEpistemicLayer(anchorCard, "source");
+  applyEpistemicLayer(anchorCard, claimedLayer(anchor.epistemicKind || "source", anchor.ref ? [anchor.ref] : [], ctx.resolver));
 
   const neighborsBox = el("div", "ex-assemblage-neighbors");
   grid.append(anchorCard, neighborsBox);

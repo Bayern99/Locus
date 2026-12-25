@@ -68,6 +68,8 @@ missing 写问题里哪些主张或路径在所给材料下尚缺证据。向读
 
 def edition(row):
     w = atlas.current(row)
+    if "diagram" not in atlas.features(w["id"]):
+        raise ValueError("这部作品未登记图读生成功能")
     a = Archive(archive_dirs()[w["book"]])
     if not source_pages(a):
         raise ValueError("按节生成图读需要带原页标记的精读档案")

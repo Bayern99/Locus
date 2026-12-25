@@ -1944,15 +1944,16 @@ function renderV2WorkImmersive() {
       const q = p.quotation;
       const qRef = f.references[q.ref];
       const isSrc = qRef?.kind === "source";
+      const isReader = qRef?.layer === "reader";
       const qBlock = el(
         "blockquote",
         inSpread ? (isSrc ? "ed-quote" : "ed-note") : isSrc ? "ed-quote ed-column" : "ed-note ed-column",
-        el("div", "ed-kicker", isSrc ? "原文节选" : "精读摘录"),
+        el("div", "ed-kicker", isSrc ? "原文节选" : isReader ? "读者分析摘录" : "精读摘录"),
         el("p", "ed-excerpt", q.excerpt),
         q.translation ? prose("研读译文　" + q.translation) : null,
         qRef ? proofButton(q.ref, q.excerpt, true) : null,
       );
-      applyEpistemicLayer(qBlock, isSrc ? "source" : "note");
+      applyEpistemicLayer(qBlock, isSrc ? "source" : isReader ? "reader" : "note");
       return qBlock;
     };
 

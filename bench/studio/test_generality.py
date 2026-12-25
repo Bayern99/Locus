@@ -141,6 +141,34 @@ class ReaderLayerIsNeverRaisedTest(TestCase):
         narrative = next(r for r in refs if "作者把礼器与日用器分开讨论" in r["text"])
         self.assertNotIn("layer", narrative)
 
+    def test_code_fences_do_not_reset_heading_context(self):
+        refs = [r for r in self.build("fx-technical")["references"].values()
+                if r["kind"] == "note" and "s03" in r["sectionIds"]]
+        after = next(r for r in refs if "our own choice" in r["text"])
+        self.assertEqual(after.get("layer"), "reader")
+        code = next(r for r in refs if "log(sweep)" in r["text"])
+        self.assertEqual(code.get("layer"), "reader")
+        self.assertFalse(code.get("headingOnly"))
+        note = wiki.parse_section_note((FIXTURES / "fx-technical" / "sections" / "s03.md").read_text(), "s03")
+        self.assertEqual(note["narrative"], "")
+        self.assertIn("our own choice", note["readerNotes"])
+
+    def test_rival_readings_are_checked_for_raised_layers(self):
+        source = (ROOT / "engine" / "composition.py").read_text(encoding="utf-8")
+        self.assertIn('f["references"], "rivalReadings"', source)
+
+    def test_real_exhibits_do_not_show_reader_analysis_as_source(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        script = Path(__file__).resolve().parent / "js" / "render_layers.mjs"
+        out = subprocess.run([node, str(script), str(ROOT / "reader" / "exhibits.js")],
+                             capture_output=True, text=True, check=True)
+        shown = json.loads(out.stdout)
+        self.assertEqual(shown["assemblageAnchorReader"][0], "reader")
+        self.assertEqual(shown["negativeGapReader"], ["reader"])
+        self.assertEqual(shown["assemblageAnchorSource"], ["source"])
+
     def test_backend_rejects_items_that_raise_their_own_layer(self):
         references = {"s1": {"kind": "source"}, "n1": {"kind": "note"}, "r1": {"kind": "note", "layer": "reader"}}
         visual_conception.check_layer_claims({"a": {"epistemicKind": "source", "refs": ["s1", "n1"]}}, references)
@@ -175,6 +203,31 @@ console.log(JSON.stringify([
 """ % json.dumps(module.as_uri())
             out = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(out.stdout), ["note", "reader", "reader", "source", "editor", "source"])
+
+
+class DiagramGenerationIsGatedTest(TestCase):
+    def test_backend_refuses_unregistered_works_before_any_generation(self):
+        from engine import atlas, diagrams
+        with mock.patch.object(atlas, "current", return_value={"id": "music", "book": "x"}), \
+                mock.patch.object(diagrams, "call", side_effect=AssertionError("model must not be called")):
+            with self.assertRaisesRegex(ValueError, "未登记图读"):
+                diagrams.start({"id": "music", "release": "r", "section": "ch01-s01"}, mock.Mock())
+        self.assertIn("diagram", atlas.features("memory"))
+        self.assertNotIn("diagram", atlas.features("music"))
+
+
+class RelabelTest(TestCase):
+    def test_lowers_unsupported_labels_and_leaves_everything_else(self):
+        from engine import relabel
+        content = {"parts": [{"paragraphs": [{"text": "t", "voice": "source", "refs": ["n1"]},
+                                             {"text": "u", "voice": "source", "refs": ["s1", "n1"]}]}],
+                   "landscape": {"nodes": [{"label": "a", "epistemicKind": "note", "refs": ["r1"]}]}}
+        references = {"s1": {"kind": "source"}, "n1": {"kind": "note"}, "r1": {"kind": "note", "layer": "reader"}}
+        changes = []
+        relabel._walk(content, references, "c", changes)
+        self.assertEqual([(c["from"], c["to"]) for c in changes], [("source", "note"), ("note", "reader")])
+        self.assertEqual(content["parts"][0]["paragraphs"][1]["voice"], "source")
+        visual_conception.check_layer_claims(content, references)
 
 
 if __name__ == "__main__":

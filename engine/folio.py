@@ -15,6 +15,7 @@ REVISION = 1
 LINE_RANGE = re.compile(r"^(?:source\.md[ #:]*)?(?:L|lines?\s+)(\d+)\s*(?:[–—-]\s*L?(\d+))?$", re.I)
 MAX_PASSAGE = 1480
 HEADING_LINE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
+FENCE_LINE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 # Derived annotations: computed only from text and order that the fingerprint already covers.
 DERIVED_KEYS = ("headingOnly", "noteSection", "layer", "mixedLayers")
 
@@ -75,12 +76,22 @@ def _note_parts(markdown):
     def reader_now():
         return any(READER_HEADING.search(text) for _, text in stack)
 
+    fence = None
     for part, lo, hi in _parts(markdown):
         lines = [line for line in part.splitlines() if line.strip()]
         layers = []
         headings = 0
         for line in lines:
-            match = HEADING_LINE.match(line)
+            marker = FENCE_LINE.match(line)
+            if marker:
+                run = marker[1]
+                if fence and run[0] == fence[0] and len(run) >= len(fence):
+                    fence = None
+                elif not fence:
+                    fence = run
+                layers.append("reader" if reader_now() else "note")
+                continue
+            match = None if fence else HEADING_LINE.match(line)
             if match:
                 level = len(match[1])
                 while stack and stack[-1][0] >= level:

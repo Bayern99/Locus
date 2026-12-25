@@ -320,6 +320,9 @@ def main():
             p.add_argument("--reviewer", required=True)
             p.add_argument("--reason", required=True)
     group.add_parser("compile", help="本地索引精读、原文和已核读图谱")
+    rl = group.add_parser("relabel", help="按所引依据确定性纠正成稿的声部标签，不调用模型（默认只预览）")
+    rl.add_argument("work")
+    rl.add_argument("--apply", action="store_true", help="保存纠正后的新版本，旧版本保留")
     c = group.add_parser("compose", help="通读精读档案，自主策划、实渲自检并核对本作的视觉研读（默认 Pi Agent v2）")
     c.add_argument("work")
     c.add_argument("--question", default="", help="保存一条单独的续读")
@@ -402,6 +405,13 @@ def main():
         out(config.project_status(catalog.HOME))
     elif args.action == "link":
         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
+    elif args.action == "relabel":
+        from engine import relabel
+        if args.apply:
+            out(relabel.apply(args.work))
+        else:
+            row, _, changes, _ = relabel.plan(args.work)
+            out(dict(work=args.work, edition=row["id"], changes=changes, applied=False))
     elif args.action == "compile":
         res = composition.compile_all()
         out({"compiled": res["compiled"], "works": len(res["corpus"]["works"]),

@@ -1137,6 +1137,9 @@ def check_edition(content, f):
                 require(isinstance(rival.get(key), str) and rival[key].strip(), f"rivalReading.{key} 不能为空")
             r_matches = _check_v2_parts(rival["parts"], f)
             visual_conception.check_landscape(rival.get("landscape"), len(rival["parts"]), f["references"], f["figures"])
+            visual_conception.check_layer_claims(
+                {"parts": rival.get("parts", []), "landscape": rival.get("landscape")}, f["references"], "rivalReadings"
+            )
             if "links" in rival and "experiment" in rival:
                 check_join(rival, r_matches)
     if content.get("revisionDiff") is not None:
