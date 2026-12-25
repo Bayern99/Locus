@@ -1,0 +1,123 @@
+"""Locus must work for any topic: no per-work code branches, and note shapes from other fields survive."""
+from pathlib import Path
+import re
+import sys
+from unittest import TestCase, main, mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from engine import composition, folio, wiki
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "domains"
+
+# Frozen or locked zones keep their history: the study and topic pages are SHA-locked, and the
+# v1 inquiry and reason-trial instruments carry study wording for one book. They are not extended.
+FROZEN = {
+    "engine/service.py",
+    "engine/reader.py",  # only the locked "/" topic route defaults to the taosi study release
+    "reader/inquiry.js",
+    "reader/reason-trial.js",
+    "reader/studio-viz.js",
+}
+
+
+def known_work_ids():
+    ids = set()
+    for base in ("palace/works", "palace/readings", "topics"):
+        folder = ROOT / base
+        if folder.is_dir():
+            ids.update(p.name for p in folder.iterdir() if p.is_dir())
+    ids.update(p.stem for p in (ROOT / "atlas").glob("*.json"))
+    return sorted(ids)
+
+
+class NoWorkSpecificBranchesTest(TestCase):
+    def test_engine_and_reader_do_not_branch_on_work_ids_or_author_names(self):
+        ids = "|".join(re.escape(i) for i in known_work_ids())
+        literal = rf"[\"']({ids})[\"']"
+        patterns = [
+            re.compile(rf"(?:==|!=|===|!==)\s*{literal}"),
+            re.compile(rf"{literal}\s*(?:==|!=|===|!==)"),
+            re.compile(rf"\.get\(\s*[\"']\w+[\"']\s*,\s*{literal}\s*\)"),
+            re.compile(r"李旻|Li Min|Stromberg|斯特龙伯格"),
+        ]
+        offenders = []
+        for path in sorted([*ROOT.glob("engine/*.py"), *ROOT.glob("reader/*.js"), ROOT / "locus.py"]):
+            rel = path.relative_to(ROOT).as_posix()
+            if rel in FROZEN:
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if any(p.search(line) for p in patterns):
+                    offenders.append(f"{rel}:{n}: {line.strip()[:100]}")
+        self.assertEqual(offenders, [], "按作品或作者写死的分支：\n" + "\n".join(offenders))
+
+
+class NoteShapesFromOtherFieldsTest(TestCase):
+    def parse(self, slug, name):
+        return wiki.parse_section_note((FIXTURES / slug / "sections" / name).read_text(encoding="utf-8"), name)
+
+    def test_technical_note_keeps_narrative_reader_notes_blockquotes_and_unknown_headings(self):
+        note = self.parse("fx-technical", "s01.md")
+        self.assertIn("window distortion", note["narrative"])
+        self.assertIn("chapel", note["readerNotes"])
+        self.assertTrue(any(q.get("form") == "blockquote" and "T ln N" in q["quote"] for q in note["quotations"]))
+        self.assertEqual([o["heading"] for o in note["other"]], ["Measurement notes"])
+        self.assertIn("1.0 s earlier", note["other"][0]["text"])
+
+    def test_drawing_note_in_chinese_keeps_narrative_and_dimensions(self):
+        note = self.parse("fx-drawing", "d01.md")
+        self.assertIn("轴向模态", note["narrative"])
+        self.assertIn("9.3 Hz", note["readerNotes"])
+        self.assertEqual([o["heading"] for o in note["other"]], ["尺寸读数"])
+
+    def test_humanities_note_separates_reader_analysis_from_the_work(self):
+        note = self.parse("fx-humanities", "ch01-s01.md")
+        self.assertIn("礼器形制", note["narrative"])
+        self.assertIn("两家", note["readerNotes"])
+        self.assertNotIn("两家", note["narrative"])
+        self.assertEqual([o["heading"] for o in note["other"]], ["页级覆盖"])
+
+
+class FolioAcrossDomainsTest(TestCase):
+    def build(self, slug):
+        with mock.patch.object(folio, "archive_dirs", return_value={slug: FIXTURES / slug}):
+            folio._build.cache_clear()
+            return folio.build(slug)
+
+    def test_every_fixture_builds_with_line_locators_and_tagged_note_passages(self):
+        for slug in ("fx-technical", "fx-drawing", "fx-humanities"):
+            with self.subTest(fixture=slug):
+                work = self.build(slug)
+                self.assertEqual(work["sourceStatus"], "text-only")
+                refs = list(work["references"].values())
+                sources = [r for r in refs if r["kind"] == "source"]
+                self.assertTrue(sources and all(r["locator"].startswith("原文 L") for r in sources))
+                notes = [r for r in refs if r["kind"] == "note"]
+                bare = [r for r in notes if r.get("headingOnly")]
+                self.assertTrue(bare, "bare headings are tagged")
+                self.assertTrue(all(re.match(r"^\s{0,3}#{1,6}\s", r["text"]) and "\n" not in r["text"] for r in bare))
+                readers = [r for r in notes if r.get("layer") == "reader"]
+                self.assertTrue(readers, "the reader's own analysis is tagged as the reader layer")
+
+    def test_annotations_do_not_change_the_fingerprint(self):
+        work = self.build("fx-technical")
+        stripped = folio._fingerprint_view(work)
+        self.assertTrue(all(not set(folio.DERIVED_KEYS) & set(r) for r in stripped["references"].values()))
+        self.assertTrue(any(set(folio.DERIVED_KEYS) & set(r) for r in work["references"].values()))
+
+    def test_composer_skips_bare_headings_and_labels_reader_layer(self):
+        slug = "fx-humanities"
+        work = self.build(slug)
+        with mock.patch.object(composition.folio, "build", return_value=work):
+            book = composition.Book(slug)
+        notes = book.notes()
+        self.assertTrue(notes)
+        self.assertTrue(all(not book.refs[r].get("headingOnly") for r in notes))
+        reader = [r for r in notes if book.refs[r].get("layer") == "reader"]
+        self.assertTrue(reader)
+        self.assertIn(" reader ", book.line(reader[0]).splitlines()[0])
+
+
+if __name__ == "__main__":
+    main()

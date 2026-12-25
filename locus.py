@@ -541,7 +541,7 @@ def main():
             work_diagrams = {}
             for f in sorted(diagrams.EXAMPLES.glob("*.json")):
                 raw = read_json(f)
-                if raw.get("work", "memory") == ident:
+                if raw.get("work") == ident:
                     work_diagrams[f.stem] = diagrams.inspect(result, raw)["version"]
             if work_diagrams:
                 result["diagrams"] = work_diagrams

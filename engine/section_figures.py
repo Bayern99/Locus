@@ -17,9 +17,9 @@ def _inside_page(box):
 def figures(work, pages):
     """Return the original figure rectangles and captions on the supplied PDF pages.
 
-    Catalogs bind positions to one PDF fingerprint. The Li Min catalog was made from the
-    publisher's placed image rectangles and caption blocks on the same page. Figures
-    4.1, 6.16 and 8.9 were also checked against rendered pages to locate the full artwork.
+    Catalogs bind positions to one PDF fingerprint. A catalog is made from the publisher's
+    placed image rectangles and caption blocks on the same page; doubtful figures are checked
+    against rendered pages. How each catalog was made is recorded in the catalog file itself.
     """
     selected = {page for page in pages if type(page) is int and page > 0}
     if not selected:

@@ -72,11 +72,12 @@ class Book:
     def line(self, r):
         row = self.refs[r]
         ids = ",".join(row["sectionIds"]) if row["kind"] != "chapter" else ""
-        label = f"{r} {row['kind']} {ids} {row['locator']}"
+        kind = "reader" if row.get("layer") == "reader" else row["kind"]
+        label = f"{r} {kind} {ids} {row['locator']}"
         return f"{label}\n{row['text']}\n" + (row["quote"] + "\n" if row.get("quote") else "")
 
     def notes(self):
-        rows = [r for r, v in self.refs.items() if v["kind"] != "source"]
+        rows = [r for r, v in self.refs.items() if v["kind"] != "source" and not v.get("headingOnly")]
         if not any(self.refs[r]["kind"] == "note" for r in rows):
             rows.extend(r for r, v in self.refs.items() if v["kind"] == "source")
         return rows
@@ -1803,6 +1804,7 @@ def catalog():
     listing = wiki.load_corpus()
     for w in listing["works"]:
         w["composed"] = (destination(w["id"]) / "current.json").is_file()
+        w["reference"] = monograph.is_reference_work(w["id"])
     return listing
 
 

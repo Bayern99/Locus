@@ -174,7 +174,7 @@ export function renderBoundaryNote(note, resolver, onInspect) {
     el("div", "ep-boundary-head", typeof note === "object" && note.title ? note.title : "材料边界"),
     text ? el("p", "", text) : null,
   );
-  applyEpistemicLayer(aside, "source", "材料边界 · 原文限度");
+  applyEpistemicLayer(aside, "editor", "材料边界 · 编读说明");
   if (refs.length && onInspect) {
     const strip = el("div", "ed-refs");
     for (const r of [...new Set(refs)]) {
@@ -386,7 +386,7 @@ export function createProvenanceDrawer({
       return;
     }
     const { workId, book, refId, ref } = resolved;
-    const layer = normalizeLayer(meta.epistemicKind || ref.kind);
+    const layer = normalizeLayer(meta.epistemicKind || ref.layer || ref.kind);
     const layerInfo = EPISTEMIC_LAYERS[layer];
     const badge = el("span", "ep-badge", layerInfo.label);
     badge.dataset.layer = layer;

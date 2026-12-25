@@ -6,6 +6,17 @@ from .material import normalize
 from .work_reader import audit_notes, source_pages, structure, verified_pdf
 
 ROOT = HOME / "atlas"
+REGISTRY = ROOT / "registry" / "features.json"
+
+
+def registered(work_id):
+    """Curated per-work facts and features are declared as data, never as code branches."""
+    return read_json(REGISTRY).get("works", {}).get(work_id, {}) if REGISTRY.is_file() else {}
+
+
+def features(work_id):
+    """Diagrams need only a paginated edition; other features must be registered."""
+    return ["diagram", *registered(work_id).get("features", [])]
 
 
 def catalog():
@@ -15,7 +26,7 @@ def catalog():
         try:
             work = read_json(path)
             if work["book"] in dirs and path.stem == work["id"]:
-                entries.append({k: work[k] for k in ("id", "book", "name", "year")})
+                entries.append(dict({k: work[k] for k in ("id", "book", "name", "year")}, features=features(work["id"])))
         except (KeyError, ValueError):
             continue
     return sorted(entries, key=lambda item: item["book"])
@@ -190,6 +201,7 @@ def load(ident):
     offsets = read_json(arch.root / "checkpoint.json")["extraction"].get("printed_page_offsets", [])
     work.update(chapters=chapters, edges=plan["edges"], source=arch.descriptor(), offsets=offsets)
     release = digest([work, audit_notes(arch), pages, page_chapter])[:20]
+    work["features"] = features(ident)
     return dict(work=work, release=release, pages=sorted(used))
 
 

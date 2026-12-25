@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from . import argdown, atlas, catalog, discovery, reasons
-from .catalog import Archive, HOME, READ, archive_dirs, allowed_notes, read_json, safe_id
+from .catalog import Archive, HOME, READ, READER_HEADING, archive_dirs, allowed_notes, read_json, safe_id
 from .releases import edit_lock, write_atomic, write_json
 
 PALACE_ROOT = HOME / "palace"
@@ -20,6 +20,10 @@ SCHEMA_VERSION = 3
 
 HEADING_ALIASES = {
     "原文脉络": "narrative",
+    "section narrative": "narrative",
+    "narrative": "narrative",
+    "本节叙述": "narrative",
+    "叙述": "narrative",
     "section précis": "precis",
     "section precis": "precis",
     "précis": "precis",
@@ -68,6 +72,14 @@ def _extract_field(line, key):
     return m.group(1).strip() if m else ""
 
 
+def _heading_role(heading):
+    """Map a note heading to its role. Unknown headings are kept under their own name, never dropped."""
+    plain = re.sub(r"[（(][^）)]*[）)]", "", heading).strip().lower()
+    if READER_HEADING.search(heading):
+        return "reader"
+    return HEADING_ALIASES.get(plain) or HEADING_ALIASES.get(heading.strip().lower()) or "other"
+
+
 def parse_section_note(text, section_id="", heading_path="", source_span=""):
     """Parse a deep-reading markdown section note into structured provenance-bound records."""
     result = {
@@ -86,17 +98,23 @@ def parse_section_note(text, section_id="", heading_path="", source_span=""):
         "relations": [],
         "questions": [],
         "quotations": [],
+        "readerNotes": "",
+        "other": [],
     }
     lines = text.splitlines()
     current = None
     precis_lines = []
     narrative_lines = []
+    reader_lines = []
+    other = None
 
     for raw in lines:
         line = raw.strip()
         if not line:
             if current == "narrative":
                 narrative_lines.append("")
+            elif current in ("reader", "other"):
+                (reader_lines if current == "reader" else other["lines"]).append("")
             continue
         if line.startswith("# "):
             title = line[2:].strip()
@@ -105,8 +123,10 @@ def parse_section_note(text, section_id="", heading_path="", source_span=""):
             result["title"] = title
             continue
         if line.startswith("## "):
-            h = line[3:].strip().lower()
-            current = HEADING_ALIASES.get(h)
+            current = _heading_role(line[3:].strip())
+            if current == "other":
+                other = {"heading": line[3:].strip(), "lines": []}
+                result["other"].append(other)
             continue
         if current is None:
             if line.startswith("- Status:"):
@@ -122,6 +142,18 @@ def parse_section_note(text, section_id="", heading_path="", source_span=""):
             continue
         if current == "narrative":
             narrative_lines.append(raw)
+            continue
+        if current == "reader":
+            reader_lines.append(raw)
+            continue
+        if current == "other":
+            other["lines"].append(raw)
+            continue
+        if current == "quotations" and line.startswith(">"):
+            quote = line.lstrip("> ").strip()
+            if quote:
+                result["quotations"].append({"quote": quote, "significance": "", "locator": result["sourceSpan"] or section_id,
+                                             "section": section_id, "form": "blockquote"})
             continue
 
         if not line.startswith(("-", "*", "•")):
@@ -183,6 +215,10 @@ def parse_section_note(text, section_id="", heading_path="", source_span=""):
 
     result["precis"] = " ".join(precis_lines).strip()
     result["narrative"] = "\n".join(narrative_lines).strip()
+    result["readerNotes"] = "\n".join(reader_lines).strip()
+    for entry in result["other"]:
+        entry["text"] = "\n".join(entry.pop("lines")).strip()
+    result["other"] = [entry for entry in result["other"] if entry["text"]]
     return result
 
 
@@ -290,7 +326,7 @@ def compile_curated_atlas_work(atlas_id):
     wiki.update(
         origin="curated-atlas", title=work["name"], subtitle=wiki.get("subtitle", ""),
         question=work["question"], thesis=work["thesis"], year=str(work.get("year", "")),
-        domain="中国早期考古与历史记忆" if atlas_id == "memory" else "早期东亚音乐考古与政治权威",
+        domain=atlas.registered(atlas_id).get("domain") or wiki.get("domain", ""),
         legacyLab=work.get("lab"), atlasRelease=checked["release"],
         visualProfile={
             "label": "器物与文献的两条轨迹" if work["layout"] == "layers" else "同一器物的多种读法",
@@ -321,7 +357,7 @@ def compile_curated_atlas_work(atlas_id):
             "phrases": result.get("phrases"), "contrast": result.get("contrast"),
             "argdown": argdown.to_argdown(graph, graph["title"], work["name"]),
         })
-    if atlas_id == "music":
+    if "ratio:zither" in atlas.features(atlas_id):
         wiki["explorables"].append({
             "id": "zither-ratio", "kind": "ratio_explorer", "title": "比值变化能推出总人数变化吗？",
             "subtitle": "以下人数是假想条件，可比较不同场面的听奏比。",

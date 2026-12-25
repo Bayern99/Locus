@@ -1,0 +1,17 @@
+{
+  "note": "按作品登记的策展信息与专门功能。代码只读这里的声明，不按作品 id 分支。图读（diagram）对所有带原页的精读图读自动开放，无须登记。",
+  "works": {
+    "memory": {
+      "domain": "中国早期考古与历史记忆",
+      "features": [
+        "reasonTrial"
+      ]
+    },
+    "music": {
+      "domain": "早期东亚音乐考古与政治权威",
+      "features": [
+        "ratio:zither"
+      ]
+    }
+  }
+}

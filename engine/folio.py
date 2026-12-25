@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlencode
 
 from . import atlas, section_figures
-from .catalog import Archive, HOME, READ, archive_dirs, digest, read_json, safe_id
+from .catalog import Archive, HOME, READ, READER_HEADING, archive_dirs, digest, read_json, safe_id
 from .service import checked_file
 from .work_reader import allowed_notes, audit_notes, source_pages, structure
 
@@ -14,6 +14,9 @@ from .work_reader import allowed_notes, audit_notes, source_pages, structure
 REVISION = 1
 LINE_RANGE = re.compile(r"^(?:source\.md[ #:]*)?(?:L|lines?\s+)(\d+)\s*(?:[–—-]\s*L?(\d+))?$", re.I)
 MAX_PASSAGE = 1480
+HEADING_LINE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
+# Derived annotations: computed only from text and order that the fingerprint already covers.
+DERIVED_KEYS = ("headingOnly", "noteSection", "layer")
 
 
 def archive_for(work_id):
@@ -59,6 +62,23 @@ def _parts(text):
                 line += text[start] == "\n"
                 start += 1
         previous = stop
+
+
+def _note_parts(markdown):
+    """Yield note passages with the heading they sit under and whether they are a bare heading."""
+    section = ""
+    for part, lo, hi in _parts(markdown):
+        lines = [line for line in part.splitlines() if line.strip()]
+        heading = HEADING_LINE.match(lines[0]) if lines else None
+        if heading and len(heading[1]) >= 2:
+            section = heading[2].strip()
+        yield part, lo, hi, section, bool(heading) and len(lines) == 1
+
+
+def _fingerprint_view(result):
+    """Leave derived annotations out of the fingerprint so adding them never stales saved editions."""
+    refs = {k: {f: v for f, v in row.items() if f not in DERIVED_KEYS} for k, row in result["references"].items()}
+    return dict(result, references=refs)
 
 
 def _source_state(archive, raw_path, meta):
@@ -224,9 +244,17 @@ def _build(work_id, root, _stamp):
         path = doc.relative_to(archive.root).as_posix()
         markdown = doc.read_text(encoding="utf-8")
         row["noteIds"] = []
-        for part, lo, hi in _parts(markdown):
+        for part, lo, hi, note_section, heading_only in _note_parts(markdown):
+            extra = {}
+            if heading_only:
+                extra["headingOnly"] = True
+            if note_section:
+                extra["noteSection"] = note_section
+                if READER_HEADING.search(note_section):
+                    extra["layer"] = "reader"
             row["noteIds"].append(add("note", part, f"{row['locator']} · 精读 L{lo}–{hi}", [row["id"]],
-                                      row["workUrl"] + f"&line={lo}", path, heading=row["title"], lines=[lo, hi]))
+                                      row["workUrl"] + f"&line={lo}", path, heading=row["title"], lines=[lo, hi],
+                                      **extra))
     for path, file in notes.items():
         if path.startswith("chapters/"):
             kind = "chapter"
@@ -315,5 +343,5 @@ def _build(work_id, root, _stamp):
                   curatedRelease=curated.get("release") if curated else None)
     if curated_issue:
         result["curatedIssue"] = curated_issue
-    result["fingerprint"] = digest([REVISION, result])
+    result["fingerprint"] = digest([REVISION, _fingerprint_view(result)])
     return result

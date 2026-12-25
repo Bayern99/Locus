@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "source": {
+    "source_id": "fixture:technical-sweep",
+    "title": "A synthetic note on exponential sweeps",
+    "creators": [
+      "Fixture Author"
+    ],
+    "format": "markdown",
+    "locator_policy": "source.md line numbers"
+  },
+  "reading_plan": {
+    "scope": "whole work",
+    "mode": "sequential",
+    "user_questions": [],
+    "section_order": [
+      {
+        "section_id": "s01",
+        "heading_path": "Exponential sweeps > Method",
+        "source_span": "L3–L7",
+        "status": "read",
+        "note_path": "sections/s01.md"
+      },
+      {
+        "section_id": "s02",
+        "heading_path": "Exponential sweeps > Result",
+        "source_span": "L9–L11",
+        "status": "read",
+        "note_path": "sections/s02.md"
+      }
+    ]
+  },
+  "progress": {
+    "status": "completed"
+  },
+  "rolling_state": {}
+}

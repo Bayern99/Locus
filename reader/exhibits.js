@@ -961,7 +961,7 @@ function renderQuotePair(stage, data, ctx) {
   function renderSide(side, focusWord, fallbackLabel) {
     if (!side) return null;
     const resolved = side.ref ? ctx.resolver?.resolveRef?.(side.ref) : null;
-    const layer = normalizeLayer(side.epistemicKind || resolved?.ref?.kind || "source");
+    const layer = normalizeLayer(side.epistemicKind || resolved?.ref?.layer || resolved?.ref?.kind || "source");
     const locator = resolved?.ref?.locator || "";
     const quoteP = el("p", "ex-qp-excerpt");
     appendHighlightedWord(quoteP, side.excerpt || resolved?.ref?.text || "", focusWord);

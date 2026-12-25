@@ -21,14 +21,15 @@ def open_monograph(work_id):
     """Build a checked monograph from the live archive, or fall back to compiled monograph.json."""
     ident = safe_id(work_id)
     try:
-        return build_monograph(ident)
+        result = build_monograph(ident)
     except (KeyError, ValueError, OSError):
         from . import wiki
 
         path = wiki.WORKS_DIR / ident / "monograph.json"
-        if path.is_file():
-            return read_json(path)
-        raise
+        if not path.is_file():
+            raise
+        result = read_json(path)
+    return dict(result, features=atlas.features(ident))
 
 
 def companions(work_id):
@@ -88,7 +89,7 @@ def _curated_probes(row):
     request = {"id": work_id, "release": row["release"]}
     for path in sorted(diagrams.EXAMPLES.glob("*.json")):
         raw = read_json(path)
-        if raw.get("work", "memory") != work_id or not raw.get("review"):
+        if raw.get("work") != work_id or not raw.get("review"):
             continue
         checked = diagrams.inspect(request, raw)
         yield {
