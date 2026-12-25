@@ -15,8 +15,8 @@ def registered(work_id):
 
 
 def features(work_id):
-    """Diagrams need only a paginated edition; other features must be registered."""
-    return ["diagram", *registered(work_id).get("features", [])]
+    """Only registered, verified features are offered; nothing is switched on by default."""
+    return list(registered(work_id).get("features", []))
 
 
 def catalog():

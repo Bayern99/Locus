@@ -20,6 +20,13 @@
         "source_span": "器物与讲述",
         "status": "read",
         "note_path": "sections/ch01-s01.md"
+      },
+      {
+        "section_id": "ch01-s02",
+        "heading_path": "第一章 > 器用之别",
+        "source_span": "器用之别",
+        "status": "read",
+        "note_path": "sections/ch01-s02.md"
       }
     ]
   },

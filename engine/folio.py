@@ -16,7 +16,7 @@ LINE_RANGE = re.compile(r"^(?:source\.md[ #:]*)?(?:L|lines?\s+)(\d+)\s*(?:[–�
 MAX_PASSAGE = 1480
 HEADING_LINE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 # Derived annotations: computed only from text and order that the fingerprint already covers.
-DERIVED_KEYS = ("headingOnly", "noteSection", "layer")
+DERIVED_KEYS = ("headingOnly", "noteSection", "layer", "mixedLayers")
 
 
 def archive_for(work_id):
@@ -65,14 +65,35 @@ def _parts(text):
 
 
 def _note_parts(markdown):
-    """Yield note passages with the heading they sit under and whether they are a bare heading."""
-    section = ""
+    """Yield each note passage with its heading context and the layers of the lines it holds.
+
+    Headings form a stack by level, so a subheading inside the reader's own analysis stays the
+    reader's. A passage that runs across a heading into another layer reports both layers.
+    """
+    stack = []
+
+    def reader_now():
+        return any(READER_HEADING.search(text) for _, text in stack)
+
     for part, lo, hi in _parts(markdown):
         lines = [line for line in part.splitlines() if line.strip()]
-        heading = HEADING_LINE.match(lines[0]) if lines else None
-        if heading and len(heading[1]) >= 2:
-            section = heading[2].strip()
-        yield part, lo, hi, section, bool(heading) and len(lines) == 1
+        layers = []
+        headings = 0
+        for line in lines:
+            match = HEADING_LINE.match(line)
+            if match:
+                level = len(match[1])
+                while stack and stack[-1][0] >= level:
+                    stack.pop()
+                stack.append((level, match[2].strip()))
+                headings += 1
+                continue
+            layers.append("reader" if reader_now() else "note")
+        bare = bool(lines) and headings == len(lines)
+        if bare:
+            layers = ["reader" if reader_now() else "note"]
+        section = next((text for level, text in reversed(stack) if level >= 2), "")
+        yield part, lo, hi, section, bare, sorted(set(layers))
 
 
 def _fingerprint_view(result):
@@ -244,14 +265,17 @@ def _build(work_id, root, _stamp):
         path = doc.relative_to(archive.root).as_posix()
         markdown = doc.read_text(encoding="utf-8")
         row["noteIds"] = []
-        for part, lo, hi, note_section, heading_only in _note_parts(markdown):
+        for part, lo, hi, note_section, heading_only, layers in _note_parts(markdown):
             extra = {}
             if heading_only:
                 extra["headingOnly"] = True
             if note_section:
                 extra["noteSection"] = note_section
-                if READER_HEADING.search(note_section):
-                    extra["layer"] = "reader"
+            # Never raise the reader's analysis to a note: any reader line makes the passage the reader's.
+            if "reader" in layers:
+                extra["layer"] = "reader"
+                if len(layers) > 1:
+                    extra["mixedLayers"] = layers
             row["noteIds"].append(add("note", part, f"{row['locator']} · 精读 L{lo}–{hi}", [row["id"]],
                                       row["workUrl"] + f"&line={lo}", path, heading=row["title"], lines=[lo, hi],
                                       **extra))

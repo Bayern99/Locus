@@ -8,6 +8,7 @@ import { renderExperiment } from "./experiment.js";
 import { compileModel, STATUS_LABEL } from "./studio-logic.js";
 import {
   applyEpistemicLayer,
+  claimedLayer,
   createProvenanceDrawer,
   createReferenceResolver,
   renderBoundaryNote,
@@ -1934,7 +1935,7 @@ function renderV2WorkImmersive() {
       const text = typeof v === "string" ? v : v.text || "";
       const refs = typeof v === "object" ? v.refs || [] : [];
       const block = el("div", inSpread ? "ed-pass" : "ed-column ed-pass", prose(text), references(refs));
-      applyEpistemicLayer(block, (typeof v === "object" && (v.voice || v.epistemicKind)) || "editor");
+      applyEpistemicLayer(block, claimedLayer((typeof v === "object" && (v.voice || v.epistemicKind)) || "editor", refs, resolver));
       return block;
     };
 

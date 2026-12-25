@@ -506,6 +506,8 @@ def evidence_pack(book, step):
     nearby = {p + d for p in pages for d in (-1, 1)} - pages
     groups = {}
     for r, v in rows.items():
+        if v.get("headingOnly"):
+            continue
         if not (chosen.intersection(v["sectionIds"]) or v.get("page") in nearby):
             continue
         if v["kind"] in ("atlas", "contradictions"):
@@ -1094,6 +1096,9 @@ def check_edition(content, f):
     visual_conception.check_typography(content.get("typography"))
     matches = _check_v2_parts(content["parts"], f)
     visual_conception.check_landscape(content.get("landscape"), len(content["parts"]), f["references"], f["figures"])
+    visual_conception.check_layer_claims(
+        {"parts": content.get("parts", []), "landscape": content.get("landscape")}, f["references"]
+    )
     pacing = content.get("pacing")
     require(isinstance(pacing, dict) and isinstance(pacing.get("withheldReveals"), list), "pacing.withheldReveals 无效")
     for item in pacing["withheldReveals"]:

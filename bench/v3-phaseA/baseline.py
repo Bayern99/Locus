@@ -3,7 +3,10 @@
 Counts only what a regular expression can see. Scope overreach and same-source convergence
 need reading and are sampled by hand in 结果.md, not scored here.
 
-Usage: python3 bench/v3-phaseA/baseline.py [VOLUMES_DIR]
+Usage: python3 bench/v3-phaseA/baseline.py VOLUMES_DIR [--examples]
+
+VOLUMES_DIR is required and must exist. Only aggregate counts are written to results.json;
+sample sentences are printed with --examples and never written into the repository.
 """
 from pathlib import Path
 import json
@@ -11,7 +14,6 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_VOLUMES = Path("/Users/dmus/Transverse Sound Lab/early-china-research/清华简文献/清华简新史观深读全集")
 
 HEDGES = re.compile(r"可能|或许|也许|似乎|未必|不能单凭|不足以|尚无定论|难以判断|在一定程度上|大概|恐怕")
 CONSENSUS = re.compile(r"公认|普遍认为|一般认为|学界认为|众所周知|毋庸置疑")
@@ -45,21 +47,26 @@ def measure(text):
         "consensusPhrases": len(CONSENSUS.findall(text)),
         "authoritySentences": len(authority),
         "authorityWithoutLocator": len(bare_authority),
-        "examples": {"authorityWithoutLocator": bare_authority[:3], "hedged": hedged[:3]},
-    }
+    }, {"authorityWithoutLocator": bare_authority[:3], "hedged": hedged[:3]}
 
 
 def main():
-    volumes = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_VOLUMES
-    rows = {}
-    if volumes.is_dir():
-        for path in sorted(volumes.glob("*.md")):
-            rows["卷本/" + path.stem[:4]] = measure(path.read_text(encoding="utf-8"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1 or not Path(args[0]).is_dir():
+        sys.exit("用法：baseline.py VOLUMES_DIR [--examples]；VOLUMES_DIR 必须是存在的卷本目录")
+    volumes = Path(args[0])
+    rows, examples = {}, {}
+    for path in sorted(volumes.glob("*.md")):
+        key = "卷本/" + path.stem[:4]
+        rows[key], examples[key] = measure(path.read_text(encoding="utf-8"))
+    if not rows:
+        sys.exit(f"{volumes} 下没有 .md 卷本")
     for current in sorted((ROOT / "palace" / "works").glob("*/editions/current.json")):
         work = current.parents[1].name
         edition = json.loads(current.read_text())["id"]
         content = json.loads((current.parent / f"{edition}.json").read_text())["content"]
-        rows["v2/" + work] = measure(prose_of_edition(content))
+        key = "v2/" + work
+        rows[key], examples[key] = measure(prose_of_edition(content))
 
     def total(prefix):
         group = [v for k, v in rows.items() if k.startswith(prefix)]
@@ -73,10 +80,14 @@ def main():
                 sum(v["authorityWithoutLocator"] for v in group) / max(sum(v["authoritySentences"] for v in group), 1), 3),
         }
 
-    result = {"totals": {"卷本": total("卷本/"), "v2": total("v2/")}, "items": rows}
+    result = {"input": {"volumes": volumes.name, "volumeFiles": len([k for k in rows if k.startswith("卷本/")]),
+                        "v2Works": sorted(k[3:] for k in rows if k.startswith("v2/"))},
+              "totals": {"卷本": total("卷本/"), "v2": total("v2/")}, "items": rows}
     out = Path(__file__).with_name("results.json")
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result["totals"], ensure_ascii=False, indent=2))
+    if "--examples" in sys.argv:
+        print(json.dumps(examples, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -216,7 +216,7 @@ def _balanced_sample_lines(b, limit=42000):
         if b.refs[r]["kind"] in ("synthesis", "map", "atlas"):
             take(r)
     # Second: balanced spread of body notes and primary source passages across early/middle/late sections.
-    sec_notes = [r for r in keys if b.refs[r]["kind"] in ("note", "source")]
+    sec_notes = [r for r in keys if b.refs[r]["kind"] in ("note", "source") and not b.refs[r].get("headingOnly")]
     if sec_notes:
         step = max(1, len(sec_notes) // 24)
         for r in sec_notes[::step]:

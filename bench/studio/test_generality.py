@@ -7,7 +7,11 @@ from unittest import TestCase, main, mock
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from engine import composition, folio, wiki
+from engine import composition, folio, visual_conception, wiki
+import json
+import shutil
+import subprocess
+import tempfile
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "domains"
 
@@ -117,6 +121,60 @@ class FolioAcrossDomainsTest(TestCase):
         reader = [r for r in notes if book.refs[r].get("layer") == "reader"]
         self.assertTrue(reader)
         self.assertIn(" reader ", book.line(reader[0]).splitlines()[0])
+
+
+class ReaderLayerIsNeverRaisedTest(TestCase):
+    def build(self, slug):
+        with mock.patch.object(folio, "archive_dirs", return_value={slug: FIXTURES / slug}):
+            folio._build.cache_clear()
+            return folio.build(slug)
+
+    def test_subheadings_inside_reader_analysis_stay_reader_and_mixed_passages_are_marked(self):
+        refs = [r for r in self.build("fx-humanities")["references"].values()
+                if r["kind"] == "note" and "ch01-s02" in r["sectionIds"]]
+        guess = next(r for r in refs if "我推测其用途不同" in r["text"])
+        self.assertEqual(guess.get("layer"), "reader")
+        self.assertEqual(guess.get("mixedLayers"), ["note", "reader"])
+        sub = next(r for r in refs if r["text"].strip() == "### 创作构想")
+        self.assertTrue(sub.get("headingOnly"))
+        self.assertEqual(sub.get("layer"), "reader")
+        narrative = next(r for r in refs if "作者把礼器与日用器分开讨论" in r["text"])
+        self.assertNotIn("layer", narrative)
+
+    def test_backend_rejects_items_that_raise_their_own_layer(self):
+        references = {"s1": {"kind": "source"}, "n1": {"kind": "note"}, "r1": {"kind": "note", "layer": "reader"}}
+        visual_conception.check_layer_claims({"a": {"epistemicKind": "source", "refs": ["s1", "n1"]}}, references)
+        visual_conception.check_layer_claims({"a": {"voice": "editor", "refs": ["r1"]}}, references)
+        with self.assertRaisesRegex(ValueError, "没有原文"):
+            visual_conception.check_layer_claims({"a": {"epistemicKind": "source", "ref": "n1"}}, references)
+        with self.assertRaisesRegex(ValueError, "读者自己的分析"):
+            visual_conception.check_layer_claims({"p": [{"voice": "note", "refs": ["r1"]}]}, references)
+
+    def test_frontend_shows_the_cited_layer_not_the_claimed_one(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        source = (ROOT / "reader" / "epistemic.js").read_text(encoding="utf-8")
+        self.assertIn("const layer = ref.layer || normalizeLayer(ref.kind);", source)
+        self.assertNotIn("epistemicKind: p.ref.kind", source)
+        with tempfile.TemporaryDirectory() as folder:
+            module = Path(folder) / "epistemic.mjs"
+            module.write_text(source, encoding="utf-8")
+            script = """
+import { claimedLayer } from %s;
+const refs = { s1: { kind: "source" }, n1: { kind: "note" }, r1: { kind: "note", layer: "reader" } };
+const resolver = { resolveRef: (t) => (refs[t] ? { ref: refs[t] } : null) };
+console.log(JSON.stringify([
+  claimedLayer("source", ["n1"], resolver),
+  claimedLayer("source", ["r1"], resolver),
+  claimedLayer("note", ["r1"], resolver),
+  claimedLayer("source", ["s1", "n1"], resolver),
+  claimedLayer("editor", ["r1"], resolver),
+  claimedLayer("source", ["n1"], null),
+]));
+""" % json.dumps(module.as_uri())
+            out = subprocess.run([node, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout), ["note", "reader", "reader", "source", "editor", "source"])
 
 
 if __name__ == "__main__":
