@@ -22,7 +22,7 @@ import uuid
 from . import catalog, config, folio
 
 KERNEL_VERSION = "k0.1"
-RULES_VERSION = "r5"  # bump whenever verify rules change: saved verifications then report stale
+RULES_VERSION = "r6"  # bump whenever verify rules change: saved verifications then report stale
 NORMALIZATION = ("NFKC、去全部空白、去行末连字符、去跨页页眉页脚；两种抽取顺序分别比对，不混拼；"
                  "省略号两侧分段按序匹配（gaps）；忽略标点与括号、保留括注内容和数学符号后匹配（loose）")
 CACHE = catalog.HOME / ".cache" / "kernel"
@@ -34,7 +34,10 @@ QUOTE = re.compile(r"“([^“”]{2,400})”|「([^「」]{2,400})」|(?<![A-Za
 VOICES = {"原文": "source", "笔记": "note", "作者": "author", "编者": "editor",
           "读者": "reader", "假说": "hypothesis", "背景": "background"}
 HEDGES = re.compile(r"可能|或许|也许|似乎|未必|大概|恐怕|难以判断|在一定程度上|\b(?:may|might|perhaps|possibly|arguably)\b", re.I)
-EXTERNAL = re.compile(r"§|\.[A-Za-z]{1,5}\b|/")  # 〔analysis-plan.md §2〕, 〔notes/x.md〕
+# A project file or section, e.g. 〔analysis-plan.md §2〕〔notes/x.md〕〔§3〕. PDFs and anything with a colon are
+# sources and must be cited as work:ref, so they can never hide here.
+EXTERNAL = re.compile(r"^(?!.*[:：])(?:[\w./-]+\.(?:md|markdown|csv|tsv|json|txt|xlsx|docx|ris|bib|py|html)"
+                      r"(?:\s*§\s*[\w.-]+)?|§\s*[\w.-]+)$", re.I)
 OWN_WORDS = ("editor", "hypothesis", "reader")  # quoted wording these voices propose is not a quotation
 TERM_CHARS = 4  # quoted spans this short are terms or emphasis, not quotations
 LAYER_OF_KIND = {"source": "source", "note": "note", "chapter": "note", "synthesis": "note", "map": "note",
@@ -441,7 +444,9 @@ def read(slug, ref=None, page=None, printed=None, section=None, query=None, cont
 
 
 def _render(pdf, sha, page):
-    out = CACHE / "pages" / f"{sha[:16]}-{page}.png"
+    if not re.fullmatch(r"[0-9a-f]{16,64}", sha):
+        sha = _sha(sha)  # a weak or odd source_id never becomes part of a path
+    out = safe_path(CACHE / "pages" / f"{sha[:16]}-{int(page)}.png", [CACHE.resolve()])
     if not out.is_file():
         out.parent.mkdir(parents=True, exist_ok=True)
         stem = out.with_name(f".{out.stem}-{uuid.uuid4().hex}")
@@ -500,20 +505,28 @@ def _sentences(markdown):
         s = line.strip()
         if re.match(r"^(`{3,}|~{3,})", s):
             fenced = not fenced
+            para += 1
             continue
-        if fenced or s.startswith("#") or s.startswith("<!--") or re.fullmatch(r"[-*_|:\s]{3,}", s or "x"):
+        if fenced or s.startswith("#") or re.fullmatch(r"[-*_|:\s]{3,}", s or "x"):
+            para += 1  # a heading, fence or rule ends the paragraph, and the voice with it
+            continue
+        if s.startswith("<!--"):
             continue
         if not s:
             para += 1
             continue
+        if re.match(r"^(?:[-*+]|\d+[.)])\s+", s):
+            para += 1  # each list item is its own scope
         s = re.sub(r"^(?:[-*+]|\d+[.)])\s+|^>\s*", "", s)
         for sent in _split(s):
             yield n, para, sent
 
 
-def _voice_only(mark):
-    """A marker made only of voice labels opens the next sentence; it never closes the previous one."""
-    return all(t in VOICES for t in filter(None, re.split(r"[；;，,、\s]+", mark)))
+def _closes_previous(mark):
+    """Only a marker that cites something (and names no voice) may close the sentence before it.
+    A voice label always opens what follows; plain bracketed text stays where it is."""
+    toks = [t for t in re.split(r"[；;，,、\s]+", mark) if t]
+    return _mark_kind(mark) == "marker" and not any(t in VOICES for t in toks)
 
 
 def _split(s):
@@ -521,26 +534,33 @@ def _split(s):
     out, start, depth, straight, i = [], 0, 0, False, 0
     while i < len(s):
         c = s[i]
-        if c == '"' and (straight or i == 0 or not s[i - 1].isalnum()):
+        closing_end = False
+        if c == '"' and (straight or i == 0 or not re.match(r"[A-Za-z0-9\\]", s[i - 1])):
             straight = not straight
+            closing_end = not straight and depth == 0 and i > 0 and s[i - 1] in "。！？!?."
         elif c in "“「『〔":
             depth += 1
         elif c in "”」』〕":
             depth = max(0, depth - 1)
-        elif depth == 0 and not straight and (c in "。！？!?" or (c == "." and (i + 1 == len(s) or s[i + 1].isspace()
-                                                                                  or s[i + 1] == "〔"))):
-            while i + 1 < len(s) and s[i + 1] in "。！？!?”」』）)\"":
-                i += 1
-            while True:  # 〔…〕 right after the full stop belongs to this sentence, not the next
-                j = i + 1
-                while j < len(s) and s[j] == " ":
-                    j += 1
-                if j < len(s) and s[j] == "〔" and "〕" in s[j:] and not _voice_only(s[j + 1:s.index("〕", j)]):
-                    i = s.index("〕", j)
-                else:
-                    break
-            out.append(s[start:i + 1])
-            start = i + 1
+            closing_end = c != "〕" and depth == 0 and i > 0 and s[i - 1] in "。！？!?."
+        ends = (closing_end and (i + 1 == len(s) or s[i + 1] not in "。！？!?”」』）)\"")) or (
+            depth == 0 and not straight and (c in "。！？!?" or (c == "." and (i + 1 == len(s) or s[i + 1].isspace()
+                                                                              or s[i + 1] == "〔"))))
+        if not ends:
+            i += 1
+            continue
+        while i + 1 < len(s) and s[i + 1] in "。！？!?”」』）)\"":
+            i += 1
+        while True:  # 〔…〕 right after the full stop belongs to this sentence, not the next
+            j = i + 1
+            while j < len(s) and s[j] == " ":
+                j += 1
+            if j < len(s) and s[j] == "〔" and "〕" in s[j:] and _closes_previous(s[j + 1:s.index("〕", j)]):
+                i = s.index("〕", j)
+            else:
+                break
+        out.append(s[start:i + 1])
+        start = i + 1
         i += 1
     if s[start:].strip():
         out.append(s[start:])
@@ -548,9 +568,10 @@ def _split(s):
 
 
 def _mark_kind(mark):
+    """'text' only for plain Chinese brackets such as 〔清〕〔补字〕; anything with a colon (either width),
+    a Latin letter, a voice or a file is a marker and is checked."""
     toks = [t for t in re.split(r"[；;，,、\s]+", mark) if t]
-    if any(ADDR.fullmatch(t) or t in VOICES or re.fullmatch(r"[RF]\d+", t) or EXTERNAL.search(t) or ":" in t
-           for t in toks):
+    if any(t in VOICES or re.search(r"[:：A-Za-z]", t) or EXTERNAL.search(t) for t in toks):
         return "marker"
     return "text"
 
@@ -561,7 +582,7 @@ def verify(markdown, mask=(), memo=None):
     for line, para, sent in _sentences(markdown):
         body = MARK.sub("", sent).strip()
         if rows and not re.sub(r"[\s。，、；：！？!?.,;:”」』）)]", "", body) and MARK.search(sent) \
-                and rows[-1]["paragraph"] == para:
+                and rows[-1]["paragraph"] == para and all(_closes_previous(m) for m in MARK.findall(sent)):
             rows[-1]["raw"] += sent  # a marker placed after the full stop belongs to the sentence before it
             continue
         rows.append(dict(line=line, paragraph=para, raw=sent))
@@ -576,6 +597,9 @@ def verify(markdown, mask=(), memo=None):
                 continue  # 〔清〕王念孙, 〔补字〕: ordinary bracketed text, not a Locus marker
             for seg in filter(None, (x.strip() for x in re.split(r"[；;，,、]", mark))):
                 for token in ([seg] if ADDR.fullmatch(seg) or EXTERNAL.search(seg) else seg.split()):
+                    if "：" in token and ADDR.fullmatch(token.replace("：", ":")):
+                        issues.append(f"{token} 用了全角冒号，请写成 {token.replace('：', ':')}")
+                        continue
                     if ADDR.fullmatch(token):
                         addrs.append(token)
                     elif token in VOICES:

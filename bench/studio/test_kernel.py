@@ -307,6 +307,53 @@ class CarbonRound3Test(TestCase):
         self.assertIsNone(kernel.quote_in("比例 32", "比例 3:2"))
 
 
+class CarbonRound4Test(CarbonRound3Test):
+    """Carbon round-4 counterexamples (/tmp/carbon-review-4/repro.py), asserted the safe way round."""
+
+    def v(self, text):
+        return kernel.verify(text.replace("@", self.slug))
+
+    def test_c1_straight_quotes_after_cjk_and_inch_marks(self):
+        self.assertEqual(self.v('原文写"完全捏造的第一句。完全捏造的第二句。"〔@:p1〕\n')["summary"]["verbatim"]["failed"], 1)
+        flip = self.v('原文写"完全捏造的假引文（甲）"。〔编者〕此处存疑。\n')
+        self.assertEqual(flip["sentences"][0]["quotes"][0]["state"], "no-citation")
+
+    def test_c2_voice_markers_never_close_the_previous_sentence(self):
+        for text in ("原文载：“完全捏造的假史料引文。”〔编者〕此说无据。\n",
+                     "原文明确载“完全捏造的假史料引文”。\n〔编者〕\n此处存疑。\n",
+                     "原文明确载“完全捏造的假史料引文”。〔编者；analysis-plan.md §2〕按方案改写。\n"):
+            with self.subTest(text=text):
+                res = kernel.verify(text)
+                self.assertEqual(res["sentences"][0]["quotes"][0]["state"], "no-citation")
+                self.assertEqual(res["status"], "mechanical-errors")
+
+    def test_c3_full_width_colon_and_latin_brackets_are_markers(self):
+        res = kernel.verify("西周编钟皆具双音结构〔luchai：badref〕。\n")
+        self.assertTrue(res["summary"]["issues"])
+        self.assertTrue(kernel.verify("一句话〔editor〕。\n")["summary"]["issues"])
+        self.assertEqual(kernel.verify("〔清〕王念孙〔补字〕校。\n")["summary"]["issues"], 0)
+
+    def test_c4_external_is_only_project_files(self):
+        slash = kernel.verify("原文讨论〔宫/商〕对应关系，并写道“完全捏造的假史料引文”且长 999 厘米。\n")["sentences"][0]
+        self.assertEqual(slash["quotes"][0]["state"], "no-citation")
+        self.assertIn("hint", slash)
+        self.assertTrue(kernel.verify("论文写“完全捏造的假引文”〔paper.pdf：p99〕。\n")["summary"]["issues"])
+        self.assertTrue(kernel.verify("Claim〔R1/R2〕.\n")["summary"]["issues"])
+        self.assertEqual(kernel.verify("按〔analysis-plan.md §2〕改。\n")["sentences"][0]["external"], ["analysis-plan.md §2"])
+
+    def test_c5_voice_does_not_cross_headings_or_list_items(self):
+        head = kernel.verify("〔编者〕以上小结。\n## 二、原文考辨\n论文原文明确记载“完全捏造的假史料引文”。\n")
+        self.assertEqual(head["sentences"][1]["quotes"][0]["state"], "no-citation")
+        lst = kernel.verify("- 〔假说〕若弦长减半则频率翻倍。\n- 原文载简长 999 厘米且写“完全捏造的假史料引文”。\n")
+        self.assertIn("hint", lst["sentences"][1])
+
+    def test_c6_render_stays_in_cache(self):
+        cache = self.tmp / "d1" / "d2" / "cache"
+        with mock.patch.object(kernel, "CACHE", cache):
+            out = kernel._render(self.sources / "paper.pdf", "../../../../pwn", 1)
+        self.assertTrue(Path(out).resolve().is_relative_to(cache.resolve()))
+
+
 class ArchivePathSafetyTest(TestCase):
     def test_symlinked_archive_or_note_outside_the_archive_is_refused(self):
         tmp = Path(tempfile.mkdtemp())
