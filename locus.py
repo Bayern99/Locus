@@ -323,6 +323,29 @@ def main():
     rl = group.add_parser("relabel", help="按所引依据确定性纠正成稿的声部标签，不调用模型（默认只预览）")
     rl.add_argument("work")
     rl.add_argument("--apply", action="store_true", help="保存纠正后的新版本，旧版本保留")
+    # Zero-model kernel: fetch, verify, save. Output is JSON for any host agent.
+    group.add_parser("k-index", help="内核：列出精读档案与未精读的分页原件（source-only），不调用模型")
+    kr = group.add_parser("k-read", help="内核：按引用、页、节或检索词取材，不调用模型")
+    kr.add_argument("work")
+    kr.add_argument("--ref")
+    kr.add_argument("--page", type=int, help="PDF 页序")
+    kr.add_argument("--printed", type=int, help="印刷页码（仅原件，按推断的页码偏移换算）")
+    kr.add_argument("--section")
+    kr.add_argument("--query")
+    kr.add_argument("--context", type=int, default=0, help="前后各带几页")
+    kr.add_argument("--limit", type=int, default=20)
+    kr.add_argument("--image", action="store_true", help="渲染该页图，返回本地路径")
+    kr.add_argument("--raw", action="store_true", help="原件按内容流顺序抽取（双栏排版串栏时换用）")
+    kv = group.add_parser("k-verify", help="内核：核验带〔work:ref〕标记的 Markdown 草稿（定位、逐字；支持度不做机械判断）")
+    kv.add_argument("draft", help="草稿路径，或 - 读标准输入")
+    kv.add_argument("--mask", action="append", default=[], help="撤证：列出依赖这条依据的句子（可多次）")
+    kv.add_argument("--brief", action="store_true", help="只输出摘要和有问题的句子")
+    kv.add_argument("--packet", action="store_true", help="输出给无工具复核会话用的 Markdown 复核包（句子+所引原文）")
+    ks = group.add_parser("k-save", help="内核：原子归档草稿、证据快照与核验报告；--check 查已存稿是否失效")
+    ks.add_argument("target", help="草稿路径（保存）或已存目录（配 --check）")
+    ks.add_argument("--name", help="保存名（字母数字）")
+    ks.add_argument("--host", help="自报宿主模型名，仅作元数据")
+    ks.add_argument("--check", action="store_true")
     c = group.add_parser("compose", help="通读精读档案，自主策划、实渲自检并核对本作的视觉研读（默认 Pi Agent v2）")
     c.add_argument("work")
     c.add_argument("--question", default="", help="保存一条单独的续读")
@@ -405,6 +428,30 @@ def main():
         out(config.project_status(catalog.HOME))
     elif args.action == "link":
         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
+    elif args.action.startswith("k-"):
+        from engine import kernel
+        if args.action == "k-index":
+            out(kernel.index())
+        elif args.action == "k-read":
+            out(kernel.read(args.work, ref=args.ref, page=args.page, printed=args.printed, section=args.section,
+                            query=args.query, context=args.context, limit=args.limit, image=args.image,
+                            raw=args.raw))
+        elif args.action == "k-verify":
+            text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+            if args.packet:
+                print(kernel.packet(text))
+                return
+            res = kernel.verify(text, mask=args.mask)
+            if args.brief:
+                res["sentences"] = [r for r in res["sentences"] if r["issues"] or
+                                    any(not q["state"].startswith("verbatim") and q["state"] != "own-wording" for q in r["quotes"])]
+            out(res)
+        elif args.check:
+            out(kernel.check_saved(args.target))
+        else:
+            if not args.name:
+                raise SystemExit("k-save 需要 --name")
+            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host))
     elif args.action == "relabel":
         from engine import relabel
         if args.apply:
