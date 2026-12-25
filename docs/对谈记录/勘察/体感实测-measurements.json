@@ -1,0 +1,2799 @@
+{
+  "hall": {
+    "url": "http://127.0.0.1:8499/studio",
+    "docHeight": 3658,
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "docHeightInViewports": 4.06,
+    "visibleTypesInView": [
+      "theatreEntry",
+      "kicker"
+    ],
+    "comp": {
+      "titleHeader": {
+        "total": 0,
+        "inView": 0
+      },
+      "opening": {
+        "total": 0,
+        "inView": 0
+      },
+      "partHead": {
+        "total": 0,
+        "inView": 0
+      },
+      "paragraph": {
+        "total": 0,
+        "inView": 0
+      },
+      "quote": {
+        "total": 0,
+        "inView": 0
+      },
+      "exhibit": {
+        "total": 0,
+        "inView": 0
+      },
+      "landscape": {
+        "total": 0,
+        "inView": 0
+      },
+      "zoomBar": {
+        "total": 0,
+        "inView": 0
+      },
+      "rivalSwitch": {
+        "total": 0,
+        "inView": 0
+      },
+      "boundary": {
+        "total": 0,
+        "inView": 0
+      },
+      "reasonFold": {
+        "total": 0,
+        "inView": 0
+      },
+      "judgeBox": {
+        "total": 0,
+        "inView": 0
+      },
+      "actions": {
+        "total": 0,
+        "inView": 0
+      },
+      "writeBack": {
+        "total": 0,
+        "inView": 0
+      },
+      "inlineLinks": {
+        "total": 0,
+        "inView": 0
+      },
+      "probes": {
+        "total": 0,
+        "inView": 0
+      },
+      "aiFigure": {
+        "total": 0,
+        "inView": 0
+      },
+      "footer": {
+        "total": 0,
+        "inView": 0
+      },
+      "theatreCard": {
+        "total": 36,
+        "inView": 0
+      },
+      "theatreEntry": {
+        "total": 6,
+        "inView": 6
+      },
+      "theatreSection": {
+        "total": 2,
+        "inView": 0
+      },
+      "citeChip": {
+        "total": 0,
+        "inView": 0
+      },
+      "caption": {
+        "total": 0,
+        "inView": 0
+      },
+      "kicker": {
+        "total": 2,
+        "inView": 1
+      }
+    },
+    "buttons": {
+      "total": 31,
+      "inView": 8
+    },
+    "cites": {
+      "total": 0,
+      "inView": 0
+    },
+    "kickers": {
+      "total": 2,
+      "inView": 1
+    },
+    "badges": {
+      "total": 7,
+      "inView": 2
+    },
+    "layerTags": {
+      "total": 0,
+      "inView": 0
+    },
+    "boundaries": {
+      "total": 0,
+      "inView": 0
+    },
+    "details": {
+      "total": 3,
+      "inView": 3
+    },
+    "textChars": {
+      "all": 3619,
+      "prose": 0,
+      "quote": 0,
+      "deck": 0,
+      "chrome": 3619,
+      "proseShare": 0
+    },
+    "viewText": {
+      "prose": 0,
+      "chrome": 272,
+      "ratio": 0
+    },
+    "fixedOrSticky": [],
+    "parts": [],
+    "topLevel": [
+      {
+        "t": "div.th-shell",
+        "h": 3487
+      }
+    ],
+    "wholeText": {
+      "prose": 0,
+      "chrome": 3454,
+      "ratio": 0
+    },
+    "screens": {
+      "top": {
+        "url": "http://127.0.0.1:8499/studio",
+        "docHeight": 3658,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 0,
+        "docHeightInViewports": 4.06,
+        "visibleTypesInView": [
+          "theatreEntry",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 0,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 0,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 0,
+            "inView": 0
+          },
+          "quote": {
+            "total": 0,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 0,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 0,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 0,
+            "inView": 0
+          },
+          "rivalSwitch": {
+            "total": 0,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 0,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 0,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 0,
+            "inView": 0
+          },
+          "actions": {
+            "total": 0,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 0,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 36,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 6,
+            "inView": 6
+          },
+          "theatreSection": {
+            "total": 2,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 0,
+            "inView": 0
+          },
+          "caption": {
+            "total": 0,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 2,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 31,
+          "inView": 8
+        },
+        "cites": {
+          "total": 0,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 2,
+          "inView": 1
+        },
+        "badges": {
+          "total": 7,
+          "inView": 2
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 0,
+          "inView": 0
+        },
+        "details": {
+          "total": 3,
+          "inView": 3
+        },
+        "textChars": {
+          "all": 3619,
+          "prose": 0,
+          "quote": 0,
+          "deck": 0,
+          "chrome": 3619,
+          "proseShare": 0
+        },
+        "viewText": {
+          "prose": 0,
+          "chrome": 272,
+          "ratio": 0
+        },
+        "fixedOrSticky": []
+      },
+      "p25": {
+        "url": "http://127.0.0.1:8499/studio",
+        "docHeight": 3658,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 690,
+        "docHeightInViewports": 4.06,
+        "visibleTypesInView": [
+          "theatreCard",
+          "theatreEntry",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 0,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 0,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 0,
+            "inView": 0
+          },
+          "quote": {
+            "total": 0,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 0,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 0,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 0,
+            "inView": 0
+          },
+          "rivalSwitch": {
+            "total": 0,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 0,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 0,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 0,
+            "inView": 0
+          },
+          "actions": {
+            "total": 0,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 0,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 36,
+            "inView": 6
+          },
+          "theatreEntry": {
+            "total": 6,
+            "inView": 4
+          },
+          "theatreSection": {
+            "total": 2,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 0,
+            "inView": 0
+          },
+          "caption": {
+            "total": 0,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 2,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 31,
+          "inView": 10
+        },
+        "cites": {
+          "total": 0,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 2,
+          "inView": 1
+        },
+        "badges": {
+          "total": 7,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 0,
+          "inView": 0
+        },
+        "details": {
+          "total": 3,
+          "inView": 2
+        },
+        "textChars": {
+          "all": 3619,
+          "prose": 0,
+          "quote": 0,
+          "deck": 0,
+          "chrome": 3619,
+          "proseShare": 0
+        },
+        "viewText": {
+          "prose": 0,
+          "chrome": 1244,
+          "ratio": 0
+        },
+        "fixedOrSticky": []
+      },
+      "p50": {
+        "url": "http://127.0.0.1:8499/studio",
+        "docHeight": 3658,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 1379,
+        "docHeightInViewports": 4.06,
+        "visibleTypesInView": [
+          "theatreCard"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 0,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 0,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 0,
+            "inView": 0
+          },
+          "quote": {
+            "total": 0,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 0,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 0,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 0,
+            "inView": 0
+          },
+          "rivalSwitch": {
+            "total": 0,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 0,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 0,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 0,
+            "inView": 0
+          },
+          "actions": {
+            "total": 0,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 0,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 36,
+            "inView": 6
+          },
+          "theatreEntry": {
+            "total": 6,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 2,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 0,
+            "inView": 0
+          },
+          "caption": {
+            "total": 0,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 2,
+            "inView": 0
+          }
+        },
+        "buttons": {
+          "total": 31,
+          "inView": 6
+        },
+        "cites": {
+          "total": 0,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 2,
+          "inView": 0
+        },
+        "badges": {
+          "total": 7,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 0,
+          "inView": 0
+        },
+        "details": {
+          "total": 3,
+          "inView": 0
+        },
+        "textChars": {
+          "all": 3619,
+          "prose": 0,
+          "quote": 0,
+          "deck": 0,
+          "chrome": 3619,
+          "proseShare": 0
+        },
+        "viewText": {
+          "prose": 0,
+          "chrome": 1844,
+          "ratio": 0
+        },
+        "fixedOrSticky": []
+      },
+      "end": {
+        "url": "http://127.0.0.1:8499/studio",
+        "docHeight": 3658,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 2758,
+        "docHeightInViewports": 4.06,
+        "visibleTypesInView": [
+          "theatreCard",
+          "theatreSection"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 0,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 0,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 0,
+            "inView": 0
+          },
+          "quote": {
+            "total": 0,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 0,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 0,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 0,
+            "inView": 0
+          },
+          "rivalSwitch": {
+            "total": 0,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 0,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 0,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 0,
+            "inView": 0
+          },
+          "actions": {
+            "total": 0,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 0,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 36,
+            "inView": 17
+          },
+          "theatreEntry": {
+            "total": 6,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 2,
+            "inView": 1
+          },
+          "citeChip": {
+            "total": 0,
+            "inView": 0
+          },
+          "caption": {
+            "total": 0,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 2,
+            "inView": 0
+          }
+        },
+        "buttons": {
+          "total": 31,
+          "inView": 10
+        },
+        "cites": {
+          "total": 0,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 2,
+          "inView": 0
+        },
+        "badges": {
+          "total": 7,
+          "inView": 2
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 0,
+          "inView": 0
+        },
+        "details": {
+          "total": 3,
+          "inView": 0
+        },
+        "textChars": {
+          "all": 3619,
+          "prose": 0,
+          "quote": 0,
+          "deck": 0,
+          "chrome": 3619,
+          "proseShare": 0
+        },
+        "viewText": {
+          "prose": 0,
+          "chrome": 346,
+          "ratio": 0
+        },
+        "fixedOrSticky": []
+      }
+    }
+  },
+  "memory": {
+    "url": "http://127.0.0.1:8499/studio?id=memory",
+    "docHeight": 22257,
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "docHeightInViewports": 24.73,
+    "visibleTypesInView": [
+      "opening",
+      "partHead",
+      "zoomBar",
+      "rivalSwitch",
+      "kicker"
+    ],
+    "comp": {
+      "titleHeader": {
+        "total": 0,
+        "inView": 0
+      },
+      "opening": {
+        "total": 1,
+        "inView": 1
+      },
+      "partHead": {
+        "total": 7,
+        "inView": 1
+      },
+      "paragraph": {
+        "total": 28,
+        "inView": 0
+      },
+      "quote": {
+        "total": 7,
+        "inView": 0
+      },
+      "exhibit": {
+        "total": 4,
+        "inView": 0
+      },
+      "landscape": {
+        "total": 2,
+        "inView": 0
+      },
+      "zoomBar": {
+        "total": 1,
+        "inView": 1
+      },
+      "rivalSwitch": {
+        "total": 2,
+        "inView": 2
+      },
+      "boundary": {
+        "total": 12,
+        "inView": 0
+      },
+      "reasonFold": {
+        "total": 7,
+        "inView": 0
+      },
+      "judgeBox": {
+        "total": 7,
+        "inView": 0
+      },
+      "actions": {
+        "total": 7,
+        "inView": 0
+      },
+      "writeBack": {
+        "total": 0,
+        "inView": 0
+      },
+      "inlineLinks": {
+        "total": 7,
+        "inView": 0
+      },
+      "probes": {
+        "total": 0,
+        "inView": 0
+      },
+      "aiFigure": {
+        "total": 0,
+        "inView": 0
+      },
+      "footer": {
+        "total": 1,
+        "inView": 0
+      },
+      "theatreCard": {
+        "total": 0,
+        "inView": 0
+      },
+      "theatreEntry": {
+        "total": 0,
+        "inView": 0
+      },
+      "theatreSection": {
+        "total": 0,
+        "inView": 0
+      },
+      "citeChip": {
+        "total": 125,
+        "inView": 0
+      },
+      "caption": {
+        "total": 1,
+        "inView": 0
+      },
+      "kicker": {
+        "total": 18,
+        "inView": 3
+      }
+    },
+    "buttons": {
+      "total": 282,
+      "inView": 11
+    },
+    "cites": {
+      "total": 125,
+      "inView": 0
+    },
+    "kickers": {
+      "total": 18,
+      "inView": 3
+    },
+    "badges": {
+      "total": 4,
+      "inView": 3
+    },
+    "layerTags": {
+      "total": 0,
+      "inView": 0
+    },
+    "boundaries": {
+      "total": 24,
+      "inView": 0
+    },
+    "details": {
+      "total": 64,
+      "inView": 1
+    },
+    "textChars": {
+      "all": 11599,
+      "prose": 5340,
+      "quote": 579,
+      "deck": 141,
+      "chrome": 5539,
+      "proseShare": 0.46
+    },
+    "viewText": {
+      "prose": 315,
+      "chrome": 136,
+      "ratio": 2.32
+    },
+    "fixedOrSticky": [
+      "nav.lc-zoom-bar",
+      "div.ed-spread-media",
+      "div.ed-spread-media"
+    ],
+    "parts": [
+      {
+        "id": "work-part-1",
+        "layout": "marginal_detail",
+        "heightVh": 2.34,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-spread",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-2",
+        "layout": "quiet_prose",
+        "heightVh": 3.24,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-regroup",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-3",
+        "layout": "quiet_prose",
+        "heightVh": 3.16,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-comparison",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-4",
+        "layout": "quiet_prose",
+        "heightVh": 3.37,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-regroup",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-5",
+        "layout": "quiet_prose",
+        "heightVh": 3.03,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-comparison",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-6",
+        "layout": "split_compare",
+        "heightVh": 2.49,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-spread",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-7",
+        "layout": "quiet_prose",
+        "heightVh": 3.56,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-regroup",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      }
+    ],
+    "topLevel": [
+      {
+        "t": "nav.lc-zoom-bar",
+        "h": 40
+      },
+      {
+        "t": "header.ed-title",
+        "h": 201
+      },
+      {
+        "t": "article.ed-column.ed-opening-prose",
+        "h": 248
+      },
+      {
+        "t": "section.lc-rival-box",
+        "h": 97
+      },
+      {
+        "t": "section.ed-movement.ed-layout-marginal",
+        "h": 2105
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 2920
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 2846
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 3030
+      },
+      {
+        "t": "section.lc-curtain.is-inline",
+        "h": 617
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 2729
+      },
+      {
+        "t": "section.ed-movement.ed-layout-split",
+        "h": 2241
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 3201
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "article.ed-column.ep-layer-host",
+        "h": 272
+      },
+      {
+        "t": "footer.ed-foot",
+        "h": 70
+      }
+    ],
+    "wholeText": {
+      "prose": 6060,
+      "chrome": 5910,
+      "ratio": 1.03
+    },
+    "screens": {
+      "top": {
+        "url": "http://127.0.0.1:8499/studio?id=memory",
+        "docHeight": 22257,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 0,
+        "docHeightInViewports": 24.73,
+        "visibleTypesInView": [
+          "opening",
+          "partHead",
+          "zoomBar",
+          "rivalSwitch",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 1
+          },
+          "partHead": {
+            "total": 7,
+            "inView": 1
+          },
+          "paragraph": {
+            "total": 28,
+            "inView": 0
+          },
+          "quote": {
+            "total": 7,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 4,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 2
+          },
+          "boundary": {
+            "total": 12,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 7,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 7,
+            "inView": 0
+          },
+          "actions": {
+            "total": 7,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 7,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 125,
+            "inView": 0
+          },
+          "caption": {
+            "total": 1,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 18,
+            "inView": 3
+          }
+        },
+        "buttons": {
+          "total": 282,
+          "inView": 11
+        },
+        "cites": {
+          "total": 125,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 18,
+          "inView": 3
+        },
+        "badges": {
+          "total": 4,
+          "inView": 3
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 24,
+          "inView": 0
+        },
+        "details": {
+          "total": 64,
+          "inView": 1
+        },
+        "textChars": {
+          "all": 11599,
+          "prose": 5340,
+          "quote": 579,
+          "deck": 141,
+          "chrome": 5539,
+          "proseShare": 0.46
+        },
+        "viewText": {
+          "prose": 315,
+          "chrome": 136,
+          "ratio": 2.32
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media",
+          "div.ed-spread-media"
+        ]
+      },
+      "p25": {
+        "url": "http://127.0.0.1:8499/studio?id=memory",
+        "docHeight": 22293,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 5339,
+        "docHeightInViewports": 24.77,
+        "visibleTypesInView": [
+          "partHead",
+          "paragraph",
+          "zoomBar",
+          "boundary",
+          "reasonFold",
+          "judgeBox",
+          "actions",
+          "inlineLinks",
+          "citeChip",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 7,
+            "inView": 1
+          },
+          "paragraph": {
+            "total": 28,
+            "inView": 2
+          },
+          "quote": {
+            "total": 7,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 4,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 12,
+            "inView": 1
+          },
+          "reasonFold": {
+            "total": 7,
+            "inView": 1
+          },
+          "judgeBox": {
+            "total": 7,
+            "inView": 1
+          },
+          "actions": {
+            "total": 7,
+            "inView": 1
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 7,
+            "inView": 1
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 125,
+            "inView": 6
+          },
+          "caption": {
+            "total": 1,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 18,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 282,
+          "inView": 18
+        },
+        "cites": {
+          "total": 125,
+          "inView": 6
+        },
+        "kickers": {
+          "total": 18,
+          "inView": 1
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 24,
+          "inView": 2
+        },
+        "details": {
+          "total": 64,
+          "inView": 7
+        },
+        "textChars": {
+          "all": 11599,
+          "prose": 5340,
+          "quote": 579,
+          "deck": 141,
+          "chrome": 5539,
+          "proseShare": 0.46
+        },
+        "viewText": {
+          "prose": 153,
+          "chrome": 305,
+          "ratio": 0.5
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media",
+          "div.ed-spread-media"
+        ]
+      },
+      "p50": {
+        "url": "http://127.0.0.1:8499/studio?id=memory",
+        "docHeight": 22530,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 10916,
+        "docHeightInViewports": 25.03,
+        "visibleTypesInView": [
+          "paragraph",
+          "zoomBar",
+          "boundary",
+          "citeChip"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 7,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 28,
+            "inView": 3
+          },
+          "quote": {
+            "total": 7,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 4,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 12,
+            "inView": 1
+          },
+          "reasonFold": {
+            "total": 7,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 7,
+            "inView": 0
+          },
+          "actions": {
+            "total": 7,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 7,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 125,
+            "inView": 14
+          },
+          "caption": {
+            "total": 1,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 18,
+            "inView": 0
+          }
+        },
+        "buttons": {
+          "total": 282,
+          "inView": 17
+        },
+        "cites": {
+          "total": 125,
+          "inView": 14
+        },
+        "kickers": {
+          "total": 18,
+          "inView": 0
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 24,
+          "inView": 2
+        },
+        "details": {
+          "total": 64,
+          "inView": 0
+        },
+        "textChars": {
+          "all": 11599,
+          "prose": 5340,
+          "quote": 579,
+          "deck": 141,
+          "chrome": 5539,
+          "proseShare": 0.46
+        },
+        "viewText": {
+          "prose": 555,
+          "chrome": 251,
+          "ratio": 2.21
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media",
+          "div.ed-spread-media"
+        ]
+      },
+      "end": {
+        "url": "http://127.0.0.1:8499/studio?id=memory",
+        "docHeight": 22530,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 21357,
+        "docHeightInViewports": 25.03,
+        "visibleTypesInView": [
+          "zoomBar",
+          "boundary",
+          "citeChip",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 7,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 28,
+            "inView": 0
+          },
+          "quote": {
+            "total": 7,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 4,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 12,
+            "inView": 5
+          },
+          "reasonFold": {
+            "total": 7,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 7,
+            "inView": 0
+          },
+          "actions": {
+            "total": 7,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 7,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 125,
+            "inView": 14
+          },
+          "caption": {
+            "total": 1,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 18,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 282,
+          "inView": 20
+        },
+        "cites": {
+          "total": 125,
+          "inView": 14
+        },
+        "kickers": {
+          "total": 18,
+          "inView": 1
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 24,
+          "inView": 9
+        },
+        "details": {
+          "total": 64,
+          "inView": 3
+        },
+        "textChars": {
+          "all": 11599,
+          "prose": 5340,
+          "quote": 579,
+          "deck": 141,
+          "chrome": 5539,
+          "proseShare": 0.46
+        },
+        "viewText": {
+          "prose": 274,
+          "chrome": 702,
+          "ratio": 0.39
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media",
+          "div.ed-spread-media"
+        ]
+      }
+    }
+  },
+  "music": {
+    "url": "http://127.0.0.1:8499/studio?id=music",
+    "docHeight": 20859,
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "docHeightInViewports": 23.18,
+    "visibleTypesInView": [
+      "opening",
+      "landscape",
+      "zoomBar",
+      "rivalSwitch",
+      "kicker"
+    ],
+    "comp": {
+      "titleHeader": {
+        "total": 0,
+        "inView": 0
+      },
+      "opening": {
+        "total": 1,
+        "inView": 1
+      },
+      "partHead": {
+        "total": 6,
+        "inView": 0
+      },
+      "paragraph": {
+        "total": 24,
+        "inView": 0
+      },
+      "quote": {
+        "total": 6,
+        "inView": 0
+      },
+      "exhibit": {
+        "total": 6,
+        "inView": 0
+      },
+      "landscape": {
+        "total": 2,
+        "inView": 1
+      },
+      "zoomBar": {
+        "total": 1,
+        "inView": 1
+      },
+      "rivalSwitch": {
+        "total": 2,
+        "inView": 2
+      },
+      "boundary": {
+        "total": 11,
+        "inView": 0
+      },
+      "reasonFold": {
+        "total": 6,
+        "inView": 0
+      },
+      "judgeBox": {
+        "total": 6,
+        "inView": 0
+      },
+      "actions": {
+        "total": 6,
+        "inView": 0
+      },
+      "writeBack": {
+        "total": 0,
+        "inView": 0
+      },
+      "inlineLinks": {
+        "total": 6,
+        "inView": 0
+      },
+      "probes": {
+        "total": 0,
+        "inView": 0
+      },
+      "aiFigure": {
+        "total": 0,
+        "inView": 0
+      },
+      "footer": {
+        "total": 1,
+        "inView": 0
+      },
+      "theatreCard": {
+        "total": 0,
+        "inView": 0
+      },
+      "theatreEntry": {
+        "total": 0,
+        "inView": 0
+      },
+      "theatreSection": {
+        "total": 0,
+        "inView": 0
+      },
+      "citeChip": {
+        "total": 127,
+        "inView": 0
+      },
+      "caption": {
+        "total": 3,
+        "inView": 0
+      },
+      "kicker": {
+        "total": 16,
+        "inView": 3
+      }
+    },
+    "buttons": {
+      "total": 281,
+      "inView": 11
+    },
+    "cites": {
+      "total": 127,
+      "inView": 0
+    },
+    "kickers": {
+      "total": 16,
+      "inView": 3
+    },
+    "badges": {
+      "total": 4,
+      "inView": 4
+    },
+    "layerTags": {
+      "total": 0,
+      "inView": 0
+    },
+    "boundaries": {
+      "total": 22,
+      "inView": 0
+    },
+    "details": {
+      "total": 56,
+      "inView": 1
+    },
+    "textChars": {
+      "all": 10835,
+      "prose": 4845,
+      "quote": 566,
+      "deck": 253,
+      "chrome": 5171,
+      "proseShare": 0.447
+    },
+    "viewText": {
+      "prose": 338,
+      "chrome": 160,
+      "ratio": 2.11
+    },
+    "fixedOrSticky": [
+      "nav.lc-zoom-bar",
+      "div.ed-spread-media"
+    ],
+    "parts": [
+      {
+        "id": "work-part-1",
+        "layout": "split_compare",
+        "heightVh": 2.62,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-spread",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-2",
+        "layout": "quiet_prose",
+        "heightVh": 3.52,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-comparison",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-3",
+        "layout": "quiet_prose",
+        "heightVh": 3.41,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-regroup",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-4",
+        "layout": "wide_spread",
+        "heightVh": 3.69,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.ex-frame",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-5",
+        "layout": "stacked_pair",
+        "heightVh": 3.13,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.ex-frame",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      },
+      {
+        "id": "work-part-6",
+        "layout": "quiet_prose",
+        "heightVh": 3.17,
+        "children": [
+          "header.ed-column.ed-movement-head",
+          "div.ed-column.ed-pass",
+          "figure.mp-scene.mp-scene-regroup",
+          "blockquote.ed-quote.ed-column",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "div.ed-column.ed-pass",
+          "aside.ep-boundary",
+          "details.ed-fold.ed-column.ed-inline-links",
+          "details.ed-fold.ed-column.ed-inline-reason",
+          "details.ed-fold.ed-column.ed-inline-judge",
+          "div.ed-column.ed-actions"
+        ]
+      }
+    ],
+    "topLevel": [
+      {
+        "t": "nav.lc-zoom-bar",
+        "h": 40
+      },
+      {
+        "t": "header.ed-title",
+        "h": 201
+      },
+      {
+        "t": "article.ed-column.ed-opening-prose",
+        "h": 248
+      },
+      {
+        "t": "section.lc-rival-box",
+        "h": 97
+      },
+      {
+        "t": "section.lc-curtain.is-inline",
+        "h": 871
+      },
+      {
+        "t": "section.ed-movement.ed-layout-split",
+        "h": 2355
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 3170
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 3066
+      },
+      {
+        "t": "section.ed-movement.ed-layout-wide",
+        "h": 3320
+      },
+      {
+        "t": "section.ed-movement.ed-layout-stacked",
+        "h": 2818
+      },
+      {
+        "t": "section.ed-movement.ed-layout-quiet",
+        "h": 2849
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "aside.ep-boundary.ep-layer-host",
+        "h": 140
+      },
+      {
+        "t": "article.ed-column.ep-layer-host",
+        "h": 196
+      },
+      {
+        "t": "footer.ed-foot",
+        "h": 70
+      }
+    ],
+    "wholeText": {
+      "prose": 5664,
+      "chrome": 5468,
+      "ratio": 1.04
+    },
+    "screens": {
+      "top": {
+        "url": "http://127.0.0.1:8499/studio?id=music",
+        "docHeight": 20859,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 0,
+        "docHeightInViewports": 23.18,
+        "visibleTypesInView": [
+          "opening",
+          "landscape",
+          "zoomBar",
+          "rivalSwitch",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 1
+          },
+          "partHead": {
+            "total": 6,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 24,
+            "inView": 0
+          },
+          "quote": {
+            "total": 6,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 6,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 1
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 2
+          },
+          "boundary": {
+            "total": 11,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 6,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 6,
+            "inView": 0
+          },
+          "actions": {
+            "total": 6,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 6,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 127,
+            "inView": 0
+          },
+          "caption": {
+            "total": 3,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 16,
+            "inView": 3
+          }
+        },
+        "buttons": {
+          "total": 281,
+          "inView": 11
+        },
+        "cites": {
+          "total": 127,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 16,
+          "inView": 3
+        },
+        "badges": {
+          "total": 4,
+          "inView": 4
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 22,
+          "inView": 0
+        },
+        "details": {
+          "total": 56,
+          "inView": 1
+        },
+        "textChars": {
+          "all": 10835,
+          "prose": 4845,
+          "quote": 566,
+          "deck": 253,
+          "chrome": 5171,
+          "proseShare": 0.447
+        },
+        "viewText": {
+          "prose": 338,
+          "chrome": 160,
+          "ratio": 2.11
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media"
+        ]
+      },
+      "p25": {
+        "url": "http://127.0.0.1:8499/studio?id=music",
+        "docHeight": 21009,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 5008,
+        "docHeightInViewports": 23.34,
+        "visibleTypesInView": [
+          "quote",
+          "zoomBar",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 6,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 24,
+            "inView": 0
+          },
+          "quote": {
+            "total": 6,
+            "inView": 1
+          },
+          "exhibit": {
+            "total": 6,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 11,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 6,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 6,
+            "inView": 0
+          },
+          "actions": {
+            "total": 6,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 6,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 127,
+            "inView": 0
+          },
+          "caption": {
+            "total": 3,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 16,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 281,
+          "inView": 12
+        },
+        "cites": {
+          "total": 127,
+          "inView": 0
+        },
+        "kickers": {
+          "total": 16,
+          "inView": 1
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 22,
+          "inView": 0
+        },
+        "details": {
+          "total": 56,
+          "inView": 0
+        },
+        "textChars": {
+          "all": 10835,
+          "prose": 4845,
+          "quote": 566,
+          "deck": 253,
+          "chrome": 5171,
+          "proseShare": 0.447
+        },
+        "viewText": {
+          "prose": 63,
+          "chrome": 229,
+          "ratio": 0.28
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media"
+        ]
+      },
+      "p50": {
+        "url": "http://127.0.0.1:8499/studio?id=music",
+        "docHeight": 22675,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 9980,
+        "docHeightInViewports": 25.19,
+        "visibleTypesInView": [
+          "partHead",
+          "paragraph",
+          "zoomBar",
+          "boundary",
+          "reasonFold",
+          "judgeBox",
+          "actions",
+          "inlineLinks",
+          "citeChip",
+          "kicker"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 6,
+            "inView": 1
+          },
+          "paragraph": {
+            "total": 24,
+            "inView": 2
+          },
+          "quote": {
+            "total": 6,
+            "inView": 0
+          },
+          "exhibit": {
+            "total": 6,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 11,
+            "inView": 1
+          },
+          "reasonFold": {
+            "total": 6,
+            "inView": 1
+          },
+          "judgeBox": {
+            "total": 6,
+            "inView": 1
+          },
+          "actions": {
+            "total": 6,
+            "inView": 1
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 6,
+            "inView": 1
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 127,
+            "inView": 7
+          },
+          "caption": {
+            "total": 3,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 16,
+            "inView": 1
+          }
+        },
+        "buttons": {
+          "total": 281,
+          "inView": 19
+        },
+        "cites": {
+          "total": 127,
+          "inView": 7
+        },
+        "kickers": {
+          "total": 16,
+          "inView": 1
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 22,
+          "inView": 2
+        },
+        "details": {
+          "total": 56,
+          "inView": 7
+        },
+        "textChars": {
+          "all": 10835,
+          "prose": 4845,
+          "quote": 566,
+          "deck": 253,
+          "chrome": 5171,
+          "proseShare": 0.447
+        },
+        "viewText": {
+          "prose": 375,
+          "chrome": 289,
+          "ratio": 1.3
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media"
+        ]
+      },
+      "end": {
+        "url": "http://127.0.0.1:8499/studio?id=music",
+        "docHeight": 23225,
+        "viewport": [
+          1440,
+          900
+        ],
+        "scrollY": 20509,
+        "docHeightInViewports": 25.81,
+        "visibleTypesInView": [
+          "paragraph",
+          "quote",
+          "zoomBar",
+          "citeChip"
+        ],
+        "comp": {
+          "titleHeader": {
+            "total": 0,
+            "inView": 0
+          },
+          "opening": {
+            "total": 1,
+            "inView": 0
+          },
+          "partHead": {
+            "total": 6,
+            "inView": 0
+          },
+          "paragraph": {
+            "total": 24,
+            "inView": 3
+          },
+          "quote": {
+            "total": 6,
+            "inView": 1
+          },
+          "exhibit": {
+            "total": 6,
+            "inView": 0
+          },
+          "landscape": {
+            "total": 2,
+            "inView": 0
+          },
+          "zoomBar": {
+            "total": 1,
+            "inView": 1
+          },
+          "rivalSwitch": {
+            "total": 2,
+            "inView": 0
+          },
+          "boundary": {
+            "total": 11,
+            "inView": 0
+          },
+          "reasonFold": {
+            "total": 6,
+            "inView": 0
+          },
+          "judgeBox": {
+            "total": 6,
+            "inView": 0
+          },
+          "actions": {
+            "total": 6,
+            "inView": 0
+          },
+          "writeBack": {
+            "total": 0,
+            "inView": 0
+          },
+          "inlineLinks": {
+            "total": 6,
+            "inView": 0
+          },
+          "probes": {
+            "total": 0,
+            "inView": 0
+          },
+          "aiFigure": {
+            "total": 0,
+            "inView": 0
+          },
+          "footer": {
+            "total": 1,
+            "inView": 0
+          },
+          "theatreCard": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreEntry": {
+            "total": 0,
+            "inView": 0
+          },
+          "theatreSection": {
+            "total": 0,
+            "inView": 0
+          },
+          "citeChip": {
+            "total": 127,
+            "inView": 11
+          },
+          "caption": {
+            "total": 3,
+            "inView": 0
+          },
+          "kicker": {
+            "total": 16,
+            "inView": 0
+          }
+        },
+        "buttons": {
+          "total": 281,
+          "inView": 14
+        },
+        "cites": {
+          "total": 127,
+          "inView": 11
+        },
+        "kickers": {
+          "total": 16,
+          "inView": 0
+        },
+        "badges": {
+          "total": 4,
+          "inView": 0
+        },
+        "layerTags": {
+          "total": 0,
+          "inView": 0
+        },
+        "boundaries": {
+          "total": 22,
+          "inView": 0
+        },
+        "details": {
+          "total": 56,
+          "inView": 0
+        },
+        "textChars": {
+          "all": 10835,
+          "prose": 4845,
+          "quote": 566,
+          "deck": 253,
+          "chrome": 5171,
+          "proseShare": 0.447
+        },
+        "viewText": {
+          "prose": 565,
+          "chrome": 114,
+          "ratio": 4.96
+        },
+        "fixedOrSticky": [
+          "nav.lc-zoom-bar",
+          "div.ed-spread-media"
+        ]
+      }
+    }
+  },
+  "blockedNonGet": []
+}
