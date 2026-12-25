@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "source": {
+    "source_id": "fixture:humanities",
+    "title": "合成人文专著",
+    "creators": [
+      "夹具作者"
+    ],
+    "format": "markdown",
+    "locator_policy": "source.md 行号"
+  },
+  "reading_plan": {
+    "scope": "whole work",
+    "mode": "sequential",
+    "user_questions": [],
+    "section_order": [
+      {
+        "section_id": "ch01-s01",
+        "heading_path": "第一章 > 器物与讲述",
+        "source_span": "器物与讲述",
+        "status": "read",
+        "note_path": "sections/ch01-s01.md"
+      },
+      {
+        "section_id": "ch01-s02",
+        "heading_path": "第一章 > 器用之别",
+        "source_span": "器用之别",
+        "status": "read",
+        "note_path": "sections/ch01-s02.md"
+      }
+    ]
+  },
+  "progress": {
+    "status": "completed"
+  },
+  "rolling_state": {}
+}

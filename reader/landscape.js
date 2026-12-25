@@ -1,5 +1,5 @@
 // Curtain-rise Macro Landscape (5 topologies), Semantic Zoom Bar, Rival Switcher, Revision Diff.
-import { applyEpistemicLayer } from "./epistemic.js";
+import { applyEpistemicLayer, claimedLayer } from "./epistemic.js";
 import { mountSandboxExhibit } from "./exhibit-host.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -120,7 +120,7 @@ export function renderMacroLandscape(
     const b = btn("", () => selectNode(node.id), cls);
     b.dataset.weight = String(Math.min(5, Math.max(1, Number(node.weight || 3))));
     b.dataset.tone = node.tone || "primary";
-    applyEpistemicLayer(b, node.epistemicKind || "editor");
+    applyEpistemicLayer(b, claimedLayer(node.epistemicKind || "editor", node.refs || [], resolver));
     b.append(el("span", "", node.label), node.sublabel ? el("small", "lc-node-sub", node.sublabel) : null);
     if (positioned) {
       const sx = Math.max(10, Math.min(90, Number(node.x ?? 50)));
@@ -173,7 +173,7 @@ export function renderMacroLandscape(
         for (const ev of [...tr.events].sort((a, b) => (a.pos ?? 0) - (b.pos ?? 0))) {
           const b = btn("", () => selectNode(ev.id, false, ev), "lc-inline-node");
           b.dataset.tone = tr.tone || "primary";
-          applyEpistemicLayer(b, ev.epistemicKind || "editor");
+          applyEpistemicLayer(b, claimedLayer(ev.epistemicKind || "editor", ev.ref ? [ev.ref] : ev.refs || [], resolver));
           b.append(el("span", "", ev.label), ev.detail ? el("small", "lc-node-sub", ev.detail) : null);
           nodeMap.set(ev.id, b);
           row.append(b);
@@ -203,7 +203,7 @@ export function renderMacroLandscape(
         : null;
       if (detailNode) {
         detailNode.append(el("strong", "", layer.title || layer.label || ""), el("small", "lc-node-sub", layer.summary));
-        applyEpistemicLayer(detailNode, layer.epistemicKind || "editor");
+        applyEpistemicLayer(detailNode, claimedLayer(layer.epistemicKind || "editor", layer.refs || [], resolver));
         nodeMap.set(layer.id, detailNode);
       }
       const band = el(

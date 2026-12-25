@@ -72,11 +72,12 @@ class Book:
     def line(self, r):
         row = self.refs[r]
         ids = ",".join(row["sectionIds"]) if row["kind"] != "chapter" else ""
-        label = f"{r} {row['kind']} {ids} {row['locator']}"
+        kind = "reader" if row.get("layer") == "reader" else row["kind"]
+        label = f"{r} {kind} {ids} {row['locator']}"
         return f"{label}\n{row['text']}\n" + (row["quote"] + "\n" if row.get("quote") else "")
 
     def notes(self):
-        rows = [r for r, v in self.refs.items() if v["kind"] != "source"]
+        rows = [r for r, v in self.refs.items() if v["kind"] != "source" and not v.get("headingOnly")]
         if not any(self.refs[r]["kind"] == "note" for r in rows):
             rows.extend(r for r, v in self.refs.items() if v["kind"] == "source")
         return rows
@@ -505,6 +506,8 @@ def evidence_pack(book, step):
     nearby = {p + d for p in pages for d in (-1, 1)} - pages
     groups = {}
     for r, v in rows.items():
+        if v.get("headingOnly"):
+            continue
         if not (chosen.intersection(v["sectionIds"]) or v.get("page") in nearby):
             continue
         if v["kind"] in ("atlas", "contradictions"):
@@ -1093,6 +1096,9 @@ def check_edition(content, f):
     visual_conception.check_typography(content.get("typography"))
     matches = _check_v2_parts(content["parts"], f)
     visual_conception.check_landscape(content.get("landscape"), len(content["parts"]), f["references"], f["figures"])
+    visual_conception.check_layer_claims(
+        {"parts": content.get("parts", []), "landscape": content.get("landscape")}, f["references"]
+    )
     pacing = content.get("pacing")
     require(isinstance(pacing, dict) and isinstance(pacing.get("withheldReveals"), list), "pacing.withheldReveals 无效")
     for item in pacing["withheldReveals"]:
@@ -1131,6 +1137,9 @@ def check_edition(content, f):
                 require(isinstance(rival.get(key), str) and rival[key].strip(), f"rivalReading.{key} 不能为空")
             r_matches = _check_v2_parts(rival["parts"], f)
             visual_conception.check_landscape(rival.get("landscape"), len(rival["parts"]), f["references"], f["figures"])
+            visual_conception.check_layer_claims(
+                {"parts": rival.get("parts", []), "landscape": rival.get("landscape")}, f["references"], "rivalReadings"
+            )
             if "links" in rival and "experiment" in rival:
                 check_join(rival, r_matches)
     if content.get("revisionDiff") is not None:
@@ -1803,6 +1812,7 @@ def catalog():
     listing = wiki.load_corpus()
     for w in listing["works"]:
         w["composed"] = (destination(w["id"]) / "current.json").is_file()
+        w["reference"] = monograph.is_reference_work(w["id"])
     return listing
 
 

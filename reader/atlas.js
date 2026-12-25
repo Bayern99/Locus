@@ -7,6 +7,7 @@ import {drawCast} from "./cast.js";
 import {diagramView} from "./diagrams.js";
 import {reasonView} from "./reasons.js";
 import {trialView} from "./reason-trial.js";
+const has=(w,f)=>(w.features||[]).includes(f);
 
 const root = document.querySelector("#reading");
 const toolbar = document.querySelector("#toolbar");
@@ -71,7 +72,7 @@ function toolbarView(view) {
   const views=toolbar.querySelector("nav");
   const choices = {scene:plain?"案例对读":"图版对读", whole:"全篇论证"};
   if(work.lab) choices.lab="关系推演";
-  if(work.id==="memory" && !study) choices.diagram="生成图读";
+  if(has(work,"diagram") && !study) choices.diagram="生成图读";
   if(!study) choices.reason="检验解释";
   for (const [key,label] of Object.entries(choices)) {
     const b=button(label,()=>go({view:key,thread:thread.id}));
@@ -490,9 +491,9 @@ function render() {
   document.querySelectorAll("dialog[open]").forEach(d=>d.close());
   observer?.disconnect();
   const s=Object.fromEntries(new URLSearchParams(location.search));
-  const view=s.view==="reason-trial" && work.id==="memory" && !study ? "reason-trial" :
+  const view=s.view==="reason-trial" && has(work,"reasonTrial") && !study ? "reason-trial" :
     s.view==="reason" && !study ? "reason" :
-    s.view==="diagram" && work.id==="memory" && !study ? "diagram" :
+    s.view==="diagram" && has(work,"diagram") && !study ? "diagram" :
     s.view==="whole"||s.chapter||s.edge ? "whole" :
     s.view==="lab" && work.lab ? "lab" : "scene";
   thread=work.threads.find(t=>t.id===s.thread)||work.threads[0];

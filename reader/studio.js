@@ -472,7 +472,7 @@ function renderAct4(host) {
         )))
     ));
   }
-  if (state.mono.id === "music") {
+  if ((state.mono.features || []).includes("ratio:zither")) {
     const caseStudy = el("div", "card reference-ratio");
     ratio(caseStudy, state.ratio);
     parts.push(caseStudy);
@@ -669,7 +669,7 @@ async function selectWork(workId) {
 
 async function boot(preferredId = null) {
   state.corpus = await apiGet("/api/studio/corpus");
-  state.corpus.works = (state.corpus.works || []).filter(w => w.id === "memory" || w.id === "music");
+  state.corpus.works = (state.corpus.works || []).filter(w => w.reference);
   const works = state.corpus.works;
   const qsId = preferredId || new URLSearchParams(location.search).get("id");
   const chosen = works.find(w => w.id === qsId)?.id || works[0]?.id;

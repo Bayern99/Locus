@@ -6,7 +6,7 @@ import re
 from urllib.parse import urlencode
 
 from . import atlas, section_figures
-from .catalog import Archive, HOME, READ, archive_dirs, digest, read_json, safe_id
+from .catalog import Archive, HOME, READ, READER_HEADING, archive_dirs, digest, read_json, safe_id
 from .service import checked_file
 from .work_reader import allowed_notes, audit_notes, source_pages, structure
 
@@ -14,6 +14,10 @@ from .work_reader import allowed_notes, audit_notes, source_pages, structure
 REVISION = 1
 LINE_RANGE = re.compile(r"^(?:source\.md[ #:]*)?(?:L|lines?\s+)(\d+)\s*(?:[–—-]\s*L?(\d+))?$", re.I)
 MAX_PASSAGE = 1480
+HEADING_LINE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
+FENCE_LINE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+# Derived annotations: computed only from text and order that the fingerprint already covers.
+DERIVED_KEYS = ("headingOnly", "noteSection", "layer", "mixedLayers")
 
 
 def archive_for(work_id):
@@ -59,6 +63,54 @@ def _parts(text):
                 line += text[start] == "\n"
                 start += 1
         previous = stop
+
+
+def _note_parts(markdown):
+    """Yield each note passage with its heading context and the layers of the lines it holds.
+
+    Headings form a stack by level, so a subheading inside the reader's own analysis stays the
+    reader's. A passage that runs across a heading into another layer reports both layers.
+    """
+    stack = []
+
+    def reader_now():
+        return any(READER_HEADING.search(text) for _, text in stack)
+
+    fence = None
+    for part, lo, hi in _parts(markdown):
+        lines = [line for line in part.splitlines() if line.strip()]
+        layers = []
+        headings = 0
+        for line in lines:
+            marker = FENCE_LINE.match(line)
+            if marker:
+                run = marker[1]
+                if fence and run[0] == fence[0] and len(run) >= len(fence):
+                    fence = None
+                elif not fence:
+                    fence = run
+                layers.append("reader" if reader_now() else "note")
+                continue
+            match = None if fence else HEADING_LINE.match(line)
+            if match:
+                level = len(match[1])
+                while stack and stack[-1][0] >= level:
+                    stack.pop()
+                stack.append((level, match[2].strip()))
+                headings += 1
+                continue
+            layers.append("reader" if reader_now() else "note")
+        bare = bool(lines) and headings == len(lines)
+        if bare:
+            layers = ["reader" if reader_now() else "note"]
+        section = next((text for level, text in reversed(stack) if level >= 2), "")
+        yield part, lo, hi, section, bare, sorted(set(layers))
+
+
+def _fingerprint_view(result):
+    """Leave derived annotations out of the fingerprint so adding them never stales saved editions."""
+    refs = {k: {f: v for f, v in row.items() if f not in DERIVED_KEYS} for k, row in result["references"].items()}
+    return dict(result, references=refs)
 
 
 def _source_state(archive, raw_path, meta):
@@ -224,9 +276,20 @@ def _build(work_id, root, _stamp):
         path = doc.relative_to(archive.root).as_posix()
         markdown = doc.read_text(encoding="utf-8")
         row["noteIds"] = []
-        for part, lo, hi in _parts(markdown):
+        for part, lo, hi, note_section, heading_only, layers in _note_parts(markdown):
+            extra = {}
+            if heading_only:
+                extra["headingOnly"] = True
+            if note_section:
+                extra["noteSection"] = note_section
+            # Never raise the reader's analysis to a note: any reader line makes the passage the reader's.
+            if "reader" in layers:
+                extra["layer"] = "reader"
+                if len(layers) > 1:
+                    extra["mixedLayers"] = layers
             row["noteIds"].append(add("note", part, f"{row['locator']} · 精读 L{lo}–{hi}", [row["id"]],
-                                      row["workUrl"] + f"&line={lo}", path, heading=row["title"], lines=[lo, hi]))
+                                      row["workUrl"] + f"&line={lo}", path, heading=row["title"], lines=[lo, hi],
+                                      **extra))
     for path, file in notes.items():
         if path.startswith("chapters/"):
             kind = "chapter"
@@ -315,5 +378,5 @@ def _build(work_id, root, _stamp):
                   curatedRelease=curated.get("release") if curated else None)
     if curated_issue:
         result["curatedIssue"] = curated_issue
-    result["fingerprint"] = digest([REVISION, result])
+    result["fingerprint"] = digest([REVISION, _fingerprint_view(result)])
     return result

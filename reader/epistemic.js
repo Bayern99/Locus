@@ -43,6 +43,22 @@ export function normalizeLayer(kind) {
   return REF_KIND_TO_LAYER[kind] || "editor";
 }
 
+/**
+ * The layer a claim may display, given the references it cites. Generated content can name a
+ * layer, but it can never raise its own standing: "source" needs a cited source passage, and a
+ * claim resting only on the reader's own analysis shows as the reader's.
+ */
+export function claimedLayer(claimed, refs = [], resolver = null) {
+  const layer = normalizeLayer(claimed);
+  if (!resolver?.resolveRef) return layer;
+  const tokens = (Array.isArray(refs) ? refs : [refs]).filter((r) => typeof r === "string" && r);
+  const rows = tokens.map((r) => resolver.resolveRef(r)?.ref).filter(Boolean);
+  const kinds = rows.map((r) => r.layer || normalizeLayer(r.kind));
+  if (layer === "source" && !kinds.includes("source")) return kinds.find((k) => k !== "reader") || (kinds.length ? "reader" : "editor");
+  if (["source", "note", "author"].includes(layer) && kinds.length && kinds.every((k) => k === "reader")) return "reader";
+  return layer;
+}
+
 export function applyEpistemicLayer(node, kind, customLabel = "") {
   const layer = normalizeLayer(kind);
   const info = EPISTEMIC_LAYERS[layer];
@@ -174,7 +190,7 @@ export function renderBoundaryNote(note, resolver, onInspect) {
     el("div", "ep-boundary-head", typeof note === "object" && note.title ? note.title : "材料边界"),
     text ? el("p", "", text) : null,
   );
-  applyEpistemicLayer(aside, "source", "材料边界 · 原文限度");
+  applyEpistemicLayer(aside, "editor", "材料边界 · 编读说明");
   if (refs.length && onInspect) {
     const strip = el("div", "ed-refs");
     for (const r of [...new Set(refs)]) {
@@ -386,7 +402,8 @@ export function createProvenanceDrawer({
       return;
     }
     const { workId, book, refId, ref } = resolved;
-    const layer = normalizeLayer(meta.epistemicKind || ref.kind);
+    // The drawer shows what the cited passage really is; callers cannot relabel it.
+    const layer = ref.layer || normalizeLayer(ref.kind);
     const layerInfo = EPISTEMIC_LAYERS[layer];
     const badge = el("span", "ep-badge", layerInfo.label);
     badge.dataset.layer = layer;
@@ -428,7 +445,7 @@ export function createProvenanceDrawer({
               "",
               el("div", "ep-drawer-locator", p.ref.locator || p.refId),
               renderSafeText((p.ref.text || "").slice(0, 600) + ((p.ref.text || "").length > 600 ? "…" : ""), ""),
-              btn("打开这一段 →", () => inspect(p.token, "", { ...meta, epistemicKind: p.ref.kind }), "ed-cite"),
+              btn("打开这一段 →", () => inspect(p.token, "", meta), "ed-cite"),
             ),
           ),
         ),

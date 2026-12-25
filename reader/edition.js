@@ -8,6 +8,7 @@ import { renderExperiment } from "./experiment.js";
 import { compileModel, STATUS_LABEL } from "./studio-logic.js";
 import {
   applyEpistemicLayer,
+  claimedLayer,
   createProvenanceDrawer,
   createReferenceResolver,
   renderBoundaryNote,
@@ -1934,7 +1935,7 @@ function renderV2WorkImmersive() {
       const text = typeof v === "string" ? v : v.text || "";
       const refs = typeof v === "object" ? v.refs || [] : [];
       const block = el("div", inSpread ? "ed-pass" : "ed-column ed-pass", prose(text), references(refs));
-      applyEpistemicLayer(block, (typeof v === "object" && (v.voice || v.epistemicKind)) || "editor");
+      applyEpistemicLayer(block, claimedLayer((typeof v === "object" && (v.voice || v.epistemicKind)) || "editor", refs, resolver));
       return block;
     };
 
@@ -1943,15 +1944,16 @@ function renderV2WorkImmersive() {
       const q = p.quotation;
       const qRef = f.references[q.ref];
       const isSrc = qRef?.kind === "source";
+      const isReader = qRef?.layer === "reader";
       const qBlock = el(
         "blockquote",
         inSpread ? (isSrc ? "ed-quote" : "ed-note") : isSrc ? "ed-quote ed-column" : "ed-note ed-column",
-        el("div", "ed-kicker", isSrc ? "原文节选" : "精读摘录"),
+        el("div", "ed-kicker", isSrc ? "原文节选" : isReader ? "读者分析摘录" : "精读摘录"),
         el("p", "ed-excerpt", q.excerpt),
         q.translation ? prose("研读译文　" + q.translation) : null,
         qRef ? proofButton(q.ref, q.excerpt, true) : null,
       );
-      applyEpistemicLayer(qBlock, isSrc ? "source" : "note");
+      applyEpistemicLayer(qBlock, isSrc ? "source" : isReader ? "reader" : "note");
       return qBlock;
     };
 

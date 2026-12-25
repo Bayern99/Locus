@@ -323,8 +323,8 @@ function contextLinks(ctx) {
     const current = items.find(i => i.book === book);
     if (!ctx.isConnected || !current) return;
     ctx.prepend(link("用本节检验解释 ↗", "/atlas?" + new URLSearchParams({id:current.id,view:"reason",section:unit.id})));
-    if (current.id !== "memory") return;
-    const args = new URLSearchParams({id:"memory",view:"diagram",section:unit.id});
+    if (!(current.features || []).includes("diagram")) return;
+    const args = new URLSearchParams({id:current.id,view:"diagram",section:unit.id});
     ctx.prepend(link("从本节生成图读 ↗", "/atlas?" + args));
   });
   if (group?.doc && (doc !== group.doc || page)) ctx.append(toDoc(group.doc,chName(group) + "综合"));

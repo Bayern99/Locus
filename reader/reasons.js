@@ -57,7 +57,7 @@ export async function reasonView(root, env, state) {
       const row=(title,action)=>body.append(button(title+"　→",action,"reason-entry"));
       for(const e of catalog.examples) row(e.title,()=>open(e.id));
       row("从一节或自己的判断开始",()=>request());
-      if(work.id==="memory")row("同书试读 · 随机分配读法",()=>go({view:"reason-trial"}));
+      if((work.features||[]).includes("reasonTrial"))row("同书试读 · 随机分配读法",()=>go({view:"reason-trial"}));
       if(recent.length)body.append(el("h3","","本机生成记录"));
       recent.forEach(e=>row(shelf.draft("title/"+e.result)||e.title,()=>open(e.result)));
     }
@@ -127,7 +127,7 @@ function display(view,app,result,state) {
     sets:["最少依据",setsView],
     contrast:["分辨两种解释",contrastView],
   };
-  const numeric=key==="zither"&&work.id==="music";
+  const numeric=(work.features||[]).includes("ratio:"+key);
   const saved={};
   if(numeric) steps.ratio=["听奏比",(_,box)=>ratio(box,saved)];
   const first=ans.challenges.find(c=>m.nodes.get(c.target).from).target;

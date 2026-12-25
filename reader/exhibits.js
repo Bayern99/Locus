@@ -1,5 +1,5 @@
 // Interactive renderers for all 8 declarative Locus v2 exhibits + custom_sandbox host.
-import { applyEpistemicLayer, EPISTEMIC_LAYERS, normalizeLayer } from "./epistemic.js";
+import { applyEpistemicLayer, claimedLayer, EPISTEMIC_LAYERS, normalizeLayer } from "./epistemic.js";
 import { mountSandboxExhibit } from "./exhibit-host.js";
 import { renderScene } from "./scene.js";
 
@@ -122,9 +122,9 @@ function makeThumb(figToken, resolver, onFigure) {
   return wrap;
 }
 
-function inspectBar({ title, detail, extra, ref, figure, epistemicKind, onInspectRef, onOpenFigure, onAskFromHere }) {
+function inspectBar({ title, detail, extra, ref, figure, epistemicKind, resolver, onInspectRef, onOpenFigure, onAskFromHere }) {
   const box = el("aside", "ex-inspect-bar");
-  const layer = normalizeLayer(epistemicKind);
+  const layer = claimedLayer(epistemicKind, ref ? [ref] : [], resolver);
   box.dataset.epistemic = layer;
   const layerMeta = EPISTEMIC_LAYERS[layer];
   const actions = el("div", "ex-inspect-actions");
@@ -204,7 +204,7 @@ function renderAlignedTimelines(stage, data, ctx) {
       b.style.top = hasTwoRows ? (r === 0 ? "30%" : "74%") : "50%";
       b.dataset.track = track.id;
       b.dataset.event = ev.id;
-      applyEpistemicLayer(b, ev.epistemicKind || "editor");
+      applyEpistemicLayer(b, claimedLayer(ev.epistemicKind || "editor", ev.ref ? [ev.ref] : [], ctx.resolver));
       b.addEventListener("mouseenter", () => highlightCursor(pos, key));
       lane.append(b);
       nodeButtons.set(key, { btn: b, pos, track, ev });
@@ -399,7 +399,8 @@ function renderNegativeSpacePlate(stage, data, ctx) {
             renderPlate();
           }, isRev ? "ex-neg-gap is-revealed" : "ex-neg-gap");
           b.setAttribute("aria-pressed", String(activeGap?.id === chunk.id));
-          applyEpistemicLayer(b, isRev ? chunk.epistemicKind || "editor" : "source");
+          // Before reveal the placeholder stands for the cited passage; after reveal, for the reveal's claim.
+          applyEpistemicLayer(b, claimedLayer(isRev ? chunk.epistemicKind || "editor" : "source", chunk.ref ? [chunk.ref] : [], ctx.resolver));
           p.append(b);
         }
       }
@@ -463,7 +464,7 @@ function renderAssemblageSwap(stage, data, ctx) {
         : null,
     ),
   );
-  applyEpistemicLayer(anchorCard, "source");
+  applyEpistemicLayer(anchorCard, claimedLayer(anchor.epistemicKind || "source", anchor.ref ? [anchor.ref] : [], ctx.resolver));
 
   const neighborsBox = el("div", "ex-assemblage-neighbors");
   grid.append(anchorCard, neighborsBox);
@@ -489,7 +490,7 @@ function renderAssemblageSwap(stage, data, ctx) {
             ctx.onAskFromHere ? btn("插问", () => ctx.onAskFromHere({ ref: n.ref, figure: n.figure, excerpt: n.label }), "ex-btn-inline") : null,
           ),
         );
-        applyEpistemicLayer(card, n.epistemicKind || "editor");
+        applyEpistemicLayer(card, claimedLayer(n.epistemicKind || "editor", n.ref ? [n.ref] : [], ctx.resolver));
         return card;
       }),
     );
@@ -725,7 +726,7 @@ function renderStratigraphyLayers(stage, data, ctx) {
     for (const layer of layers) {
       const isOpen = expandAll || opened.has(layer.id);
       const card = el("article", "ex-stratum");
-      applyEpistemicLayer(card, layer.epistemicKind || "editor");
+      applyEpistemicLayer(card, claimedLayer(layer.epistemicKind || "editor", layer.refs || (layer.ref ? [layer.ref] : []), ctx.resolver));
 
       const depth = el("div", "ex-stratum-depth", layer.depthLabel || "");
       const body = el("div", "ex-stratum-body");
@@ -898,7 +899,7 @@ function renderConceptDrift(stage, data, ctx) {
     [...track.querySelectorAll(".ex-drift-stop-btn")].forEach((b, i) =>
       b.setAttribute("aria-pressed", String(i === activeIdx)),
     );
-    const layer = normalizeLayer(stop.epistemicKind);
+    const layer = claimedLayer(stop.epistemicKind, stop.refs || (stop.ref ? [stop.ref] : []), ctx.resolver);
     const box = el("article", "ex-drift-detail");
     applyEpistemicLayer(box, layer);
     box.append(
@@ -961,7 +962,9 @@ function renderQuotePair(stage, data, ctx) {
   function renderSide(side, focusWord, fallbackLabel) {
     if (!side) return null;
     const resolved = side.ref ? ctx.resolver?.resolveRef?.(side.ref) : null;
-    const layer = normalizeLayer(side.epistemicKind || resolved?.ref?.kind || "source");
+    const layer = side.ref
+      ? claimedLayer(side.epistemicKind || resolved?.ref?.layer || resolved?.ref?.kind, [side.ref], ctx.resolver)
+      : normalizeLayer(side.epistemicKind || "editor");
     const locator = resolved?.ref?.locator || "";
     const quoteP = el("p", "ex-qp-excerpt");
     appendHighlightedWord(quoteP, side.excerpt || resolved?.ref?.text || "", focusWord);

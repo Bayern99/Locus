@@ -456,6 +456,37 @@ def _verify_nested_provenance(node, refs_set, figs_set, *, parts_count=None, pat
             _verify_nested_provenance(val, refs_set, figs_set, parts_count=parts_count, path=cur)
 
 
+def _layer_claims(node, path=""):
+    if isinstance(node, dict):
+        claimed = node.get("epistemicKind") or node.get("voice")
+        if isinstance(claimed, str):
+            refs = [node["ref"]] if isinstance(node.get("ref"), str) and node["ref"] else []
+            refs += [r for r in node.get("refs", []) if isinstance(r, str)]
+            yield path, claimed, refs
+        for key, value in node.items():
+            yield from _layer_claims(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            yield from _layer_claims(value, f"{path}[{i}]")
+
+
+def check_layer_claims(node, references, field="content"):
+    """Generated items may not raise their own standing above what they cite.
+
+    "source" needs at least one cited source passage. "note" or "author" cannot rest only on
+    passages from the reader's own analysis. Items without resolvable refs are left to the
+    schema checks that already require refs where needed.
+    """
+    for path, claimed, refs in _layer_claims(node, field):
+        rows = [references[r] for r in refs if r in references]
+        if not rows:
+            continue
+        if claimed == "source":
+            require(any(r.get("kind") == "source" for r in rows), f"{path} 标为原文，但所引依据中没有原文")
+        if claimed in ("note", "author"):
+            require(not all(r.get("layer") == "reader" for r in rows), f"{path} 标为{claimed}，但依据只有读者自己的分析")
+
+
 def _require_ref_unless_hypothesis(ref_val, epistemic_kind, refs_set, field):
     require(isinstance(ref_val, str), f"{field} 需为字符串")
     if ref_val:

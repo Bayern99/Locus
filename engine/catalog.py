@@ -15,6 +15,14 @@ PAGE = re.compile(r"^<!--\s*pdf-page:\s*(\d+)(?:\s+via=[^>]*)?\s*-->[ \t]*(?:\n|
 SPAN = re.compile(r"PDF\s+(?:pp?\.?\s*)?(\d+)(?:\s*[-–—]\s*(\d+))?", re.I)
 READ = {"read", "targeted-read"}
 
+# Note sections that record the reader's own analysis rather than the work. Matched by role, not by
+# one archive's wording, so English and Chinese notes from any project are covered.
+READER_HEADING = re.compile(
+    r"我们的分析|本研究的启发|对本研究|读者(?:判断|分析|笔记)|our (?:own )?analysis|implications? for (?:this|our|the) "
+    r"(?:research|project|study|work)|reader'?s? (?:notes?|analysis|response)|my (?:notes?|analysis|response)",
+    re.I,
+)
+
 
 def safe_id(value):
     if not isinstance(value, str) or not SAFE_ID.fullmatch(value):
