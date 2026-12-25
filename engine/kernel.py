@@ -22,7 +22,7 @@ import uuid
 from . import catalog, config, folio
 
 KERNEL_VERSION = "k0.1"
-RULES_VERSION = "r2"  # bump whenever verify rules change: saved verifications then report stale
+RULES_VERSION = "r3"  # bump whenever verify rules change: saved verifications then report stale
 NORMALIZATION = "NFKC、去全部空白、去行末连字符、去跨页页眉页脚；省略号两侧分段按序匹配（gaps）；忽略标点符号与短括注的括号后匹配（loose）"
 CACHE = catalog.HOME / ".cache" / "kernel"
 SAVES = catalog.HOME / "palace" / "personal" / "saves"
@@ -33,6 +33,8 @@ QUOTE = re.compile(r"“([^“”]{2,400})”|「([^「」]{2,400})」")
 VOICES = {"原文": "source", "笔记": "note", "作者": "author", "编者": "editor",
           "读者": "reader", "假说": "hypothesis", "背景": "background"}
 HEDGES = re.compile(r"可能|或许|也许|似乎|未必|大概|恐怕|难以判断|在一定程度上|\b(?:may|might|perhaps|possibly|arguably)\b", re.I)
+EXTERNAL = re.compile(r"§|\.[A-Za-z]{1,5}\b|/")  # 〔analysis-plan.md §2〕, 〔notes/x.md〕
+TERM_CHARS = 4  # quoted spans this short are terms or emphasis, not quotations
 LAYER_OF_KIND = {"source": "source", "note": "note", "chapter": "note", "synthesis": "note", "map": "note",
                  "contradictions": "note", "atlas": "editor"}
 
@@ -459,9 +461,15 @@ def verify(markdown, mask=(), memo=None):
     for row in rows:
         if row["paragraph"] != last_para:
             voice, last_para = None, row["paragraph"]
-        addrs, issues = [], []
+        addrs, issues, external = [], [], []
         for mark in MARK.findall(row["raw"]):
-            for token in filter(None, re.split(r"[；;，,、\s]+", mark)):
+            tokens = []
+            for seg in filter(None, (x.strip() for x in re.split(r"[；;]", mark))):
+                if EXTERNAL.search(seg) and not re.search(r":p\d|^[RF]\d+$", seg):
+                    external.append(seg)  # a project file or section: recorded, not checked by the kernel
+                else:
+                    tokens += re.split(r"[，,、\s]+", seg)
+            for token in filter(None, tokens):
                 if ADDR.fullmatch(token):
                     addrs.append(token)
                 elif token in VOICES:
@@ -476,21 +484,26 @@ def verify(markdown, mask=(), memo=None):
         issues += [f"{a}：{r['reason']}" for a, r in cited.items() if not r["ok"]]
         quotes = []
         for q in (a or b for a, b in QUOTE.findall(body)):
-            hits, how = [], None
+            if len(_norm(q)) <= TERM_CHARS:
+                continue  # a short term or emphasis, not a quotation
+            hits, hows = [], []
             for a in located:
                 how = quote_in(q, cited[a]["near"])
                 if how:
                     hits.append(a)
+                    hows.append(how)
+            best = "exact" if "exact" in hows else (hows[0] if hows else None)
             layers = sorted({cited[a]["layer"] for a in hits})
-            state = ("verbatim" if how == "exact" else "verbatim-" + how) if hits else ("no-citation" if not addrs else
+            state = ("verbatim" if best == "exact" else "verbatim-" + best) if hits else ("no-citation" if not addrs else
                     "textless" if located and all(cited[a]["textless"] for a in located) else "not-found")
             quotes.append(dict(text=q, state=state, foundIn=hits, layers=layers))
             if hits and "source" not in layers and voice not in ("note", "reader"):
                 issues.append(f"引号内文字只见于 {'/'.join(layers)} 层，不能当作原作者原话")
-        item = dict(line=row["line"], text=body, voice=voice, cites=addrs, located=located, quotes=quotes,
+        item = dict(line=row["line"], text=body, voice=voice, cites=addrs, external=external, located=located,
+                    quotes=quotes,
                     layers={a: cited[a]["layer"] for a in located}, issues=issues,
                     support="unreviewed" if addrs else None)
-        if not addrs and re.search(r"\d", body) and voice not in ("hypothesis",):
+        if not addrs and not external and re.search(r"\d", body) and voice not in ("hypothesis",):
             item["hint"] = "含数字但无出处标记"
         elif located:
             # Cheap check on the "9.9 cm" kind of slip: numbers absent from every cited passage.
@@ -508,7 +521,8 @@ def verify(markdown, mask=(), memo=None):
         located=dict(ok=sum(len(r["located"]) for r in report), failed=located_fail),
         verbatim=dict(checked=len(all_quotes), ok=sum(q["state"].startswith("verbatim") for q in all_quotes),
                       relaxed=sum(q["state"] in ("verbatim-gaps", "verbatim-loose") for q in all_quotes),
-                      failed=sum(q["state"] in ("not-found", "no-citation") for q in all_quotes),
+                      failed=sum(q["state"] == "not-found" for q in all_quotes),
+                      uncited=sum(q["state"] == "no-citation" for q in all_quotes),
                       unverifiable=sum(q["state"] == "textless" for q in all_quotes)),
         support=dict(unreviewed=len(cited_rows)),
         issues=sum(len(r["issues"]) for r in report),

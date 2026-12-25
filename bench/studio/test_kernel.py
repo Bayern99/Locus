@@ -90,6 +90,15 @@ class SourceOnlyKernelTest(TestCase):
         self.assertIn("含数字但无出处标记", hints)
         self.assertTrue(any("R3" in i for r in res["sentences"] for i in r["issues"]))
 
+    def test_project_files_terms_and_uncited_quotes_are_not_errors(self):
+        res = kernel.verify(self.draft(
+            "Keep the split〔analysis-plan.md §1；Points-v2.csv〕. A “hard” split is tempting〔@:p1〕.\n\n"
+            "Add the line “the holdout is a mirror of the fit set” to §1.\n"))
+        self.assertEqual(res["status"], "mechanical-ok-support-unreviewed")
+        self.assertEqual(res["sentences"][0]["external"], ["analysis-plan.md §1", "Points-v2.csv"])
+        self.assertEqual(res["summary"]["verbatim"]["uncited"], 1)
+        self.assertEqual(res["summary"]["verbatim"]["checked"], 1, "a 4-character term is not a quotation")
+
     def test_clean_draft_is_never_reported_as_fully_passed(self):
         res = kernel.verify(self.draft("The slip is 9.9 cm long〔@:p2〕。\n"))
         self.assertEqual(res["status"], "mechanical-ok-support-unreviewed")
