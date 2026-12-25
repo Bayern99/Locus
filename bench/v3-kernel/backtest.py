@@ -56,7 +56,7 @@ def run(volume, slugs):
     for line, sent in sentences(Path(volume).read_text(encoding="utf-8")):
         row = dict(line=line, text=sent, quotes=[], numbers=[], printed=[])
         for q in (next(filter(None, g)) for g in kernel.QUOTE.findall(sent)):
-            if len(kernel._norm(q)) < 4:
+            if len(kernel._norm(q)) <= kernel.TERM_CHARS:
                 continue  # one- to three-character terms (音名) are names, not quotations
             found = [(f"{p['slug']}:p{p['page']}", next(filter(None, (kernel.quote_in(q, t) for t in p["texts"])), None))
                      for p in pages + joined]

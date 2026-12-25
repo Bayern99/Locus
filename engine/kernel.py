@@ -22,7 +22,7 @@ import uuid
 from . import catalog, config, folio
 
 KERNEL_VERSION = "k0.1"
-RULES_VERSION = "r4"  # bump whenever verify rules change: saved verifications then report stale
+RULES_VERSION = "r5"  # bump whenever verify rules change: saved verifications then report stale
 NORMALIZATION = ("NFKC、去全部空白、去行末连字符、去跨页页眉页脚；两种抽取顺序分别比对，不混拼；"
                  "省略号两侧分段按序匹配（gaps）；忽略标点与括号、保留括注内容和数学符号后匹配（loose）")
 CACHE = catalog.HOME / ".cache" / "kernel"
@@ -30,7 +30,7 @@ SAVES = catalog.HOME / "palace" / "personal" / "saves"
 
 ADDR = re.compile(r"([A-Za-z0-9][A-Za-z0-9._-]{0,119}):([A-Za-z0-9][A-Za-z0-9._-]{0,63})\Z")
 MARK = re.compile(r"〔([^〔〕\n]{1,400})〕")
-QUOTE = re.compile(r"“([^“”]{2,400})”|「([^「」]{2,400})」|(?<![\w\\])\"([^\"\n]{2,400})\"")
+QUOTE = re.compile(r"“([^“”]{2,400})”|「([^「」]{2,400})」|(?<![A-Za-z0-9\\])\"([^\"\n]{2,400})\"")
 VOICES = {"原文": "source", "笔记": "note", "作者": "author", "编者": "editor",
           "读者": "reader", "假说": "hypothesis", "背景": "background"}
 HEDGES = re.compile(r"可能|或许|也许|似乎|未必|大概|恐怕|难以判断|在一定程度上|\b(?:may|might|perhaps|possibly|arguably)\b", re.I)
@@ -46,7 +46,7 @@ LAYER_OF_KIND = {"source": "source", "note": "note", "chapter": "note", "synthes
 def roots():
     """Approved roots: reading roots plus every source root (originals live outside archives)."""
     found = list(config.reading_roots(catalog.HOME)) + list(config.source_roots(None, catalog.HOME))
-    for archive_dir in catalog.archive_dirs().values():
+    for archive_dir in accepted_archives().values():
         found += config.source_roots(archive_dir, catalog.HOME)
     out = []
     for r in found:
@@ -84,6 +84,17 @@ def check_archive(path):
         if (f.exists() or f.is_symlink()) and not f.resolve().is_relative_to(real):
             raise ValueError(f"档案内文件指向档案以外：{f}")
     return real
+
+
+def accepted_archives():
+    """Archives that pass check_archive. A refused archive must not widen the approved roots either."""
+    out = {}
+    for name, path in catalog.archive_dirs().items():
+        try:
+            out[name] = check_archive(path)
+        except ValueError:
+            continue
+    return out
 
 
 def _write_json(path, data):
@@ -132,7 +143,7 @@ def _hashes(files):
 
 def _source_files(allowed):
     files = []
-    for root in config.source_roots(None, catalog.HOME) + [r for d in catalog.archive_dirs().values()
+    for root in config.source_roots(None, catalog.HOME) + [r for d in accepted_archives().values()
                                                           for r in config.source_roots(d, catalog.HOME)]:
         if not Path(root).is_dir():
             continue
@@ -188,9 +199,14 @@ def _pdftotext_version():
     return (run.stderr or run.stdout).splitlines()[0].strip()
 
 
+CITATION_WORDS = re.compile(r"第|页|年|期|卷|[Pp]p?\.|[Vv]ol|[Nn]o\.|ISSN|DOI|编号")
+
+
 def _margin_numbers(text):
+    """Bare numbers in the first and last lines. Lines that read like a citation (第 60 页, 2023 年第 4 期,
+    pp. 1–5) are skipped, so a footnote cannot pose as a page number."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    return {int(m) for line in lines[:3] + lines[-3:] if len(line) <= 40
+    return {int(m) for line in lines[:3] + lines[-3:] if len(line) <= 40 and not CITATION_WORDS.search(line)
             for m in re.findall(r"(?<![\d.])(\d{1,4})(?![\d.])", line)}
 
 
@@ -250,15 +266,16 @@ def _page_row(doc, p, raw=False):
 
 
 def printed_to_pdf(doc, printed):
+    """Map by the document-wide offset only. Never jump silently to another page; report what disagrees."""
     if not doc["printed"]:
         raise ValueError("未能推断印刷页码，请改用 PDF 页序 --page")
+    page = printed - doc["printed"]["offset"]
     seen = [i for i, nums in enumerate(doc["printed"]["margins"], 1) if printed in nums]
-    by_offset = printed - doc["printed"]["offset"]
-    if by_offset in seen or not seen:
-        return by_offset, by_offset in seen
-    if len(seen) == 1:
-        return seen[0], True  # the page shows this number itself; trust it over the global offset
-    raise ValueError(f"印刷页 {printed} 出现在多页页边（PDF p. {seen}），请改用 --page")
+    note = None
+    if page not in seen:
+        note = (f"PDF p. {page} 的页边没有印 {printed}" + (f"；这个数出现在 PDF p. {seen} 的页边" if seen else "")
+                + "。可能缺页、插页或页码断续，请看原页核对")
+    return page, note
 
 
 # ---------- read ----------
@@ -272,11 +289,13 @@ def _norm(text):
 ELLIPSIS = re.compile(r"…+|\.{3,}|⋯+")
 GLOSS = re.compile(r"[（(]([^（）()]{1,8})[）)]")
 # Drop punctuation and symbols, but never signs and marks that change a number or a relation.
-PUNCT = re.compile(r"[^\w+\-−.,<>≤≥=±%×/]+|_")
+PUNCT = re.compile(r"[^\w+\-−.,<>≤≥=≠±%×/^♭♯∶]+|_")
+DASHES = re.compile(r"[‐‑‒–—―]")
 
 
 def _loose(text):
     # Keep a short gloss's content but drop its brackets, then drop all punctuation and symbols.
+    text = re.sub(r"(?<=\d)[:：](?=\d)", "∶", DASHES.sub("-", text))  # 3:2 is a ratio, 18–26 is 18-26
     return PUNCT.sub("", GLOSS.sub(r"\1", text))
 
 
@@ -337,9 +356,11 @@ def _archive(slug):
     dirs = catalog.archive_dirs()
     if slug in dirs and slug in aliases:
         slug = aliases[slug]
-    name = next((k for k, v in aliases.items() if v == slug and k in dirs), slug)
-    if name in dirs:
-        check_archive(dirs[name])
+    archive = folio.archive_for(slug)  # the archive folio will really read, whatever alias led here
+    check_archive(archive.root)
+    original = archive.original()
+    if original:
+        safe_path(original)
     return slug, folio.build(slug)
 
 
@@ -361,8 +382,9 @@ def read(slug, ref=None, page=None, printed=None, section=None, query=None, cont
         printed_info = {k: v for k, v in doc["printed"].items() if k != "margins"} if doc["printed"] else None
         head = dict(work=slug, kind="source-only", title=doc["title"], path=doc["path"], pageCount=n,
                     printed=printed_info, extraction=doc["tool"], layer="source")
+        warning = None
         if printed is not None:
-            page, _ = printed_to_pdf(doc, printed)
+            page, warning = printed_to_pdf(doc, printed)
         if ref:
             page = int(re.fullmatch(r"p(\d+)", ref)[1]) if re.fullmatch(r"p(\d+)", ref) else None
             if page is None:
@@ -378,6 +400,8 @@ def read(slug, ref=None, page=None, printed=None, section=None, query=None, cont
             raise ValueError(f"{slug} 只有 {n} 页，没有 PDF p. {page}")
         rows = [_page_row(doc, p, raw) for p in range(max(1, page - context), min(n, page + context) + 1)]
         out = dict(head, pages=rows)
+        if warning:
+            out["warning"] = warning
         if image:
             out["image"] = str(_render(Path(doc["path"]), doc["sha256"], page))
         return out
@@ -449,7 +473,8 @@ def resolve(addr, _cache=None):
             row = _page_row(doc, p)
             lo = max(0, p - 2)  # a quote may run across a page break: drop running heads between pages
             near = ["\n".join(_body(x, doc["running"]) for x in pages[lo: p + 1]) for pages in (doc["pages"], doc["raw"])]
-            return dict(ok=True, layer="source", text=row["text"], near=near, textless=row["textless"],
+            context = "\n".join(f"[PDF p. {i + 1}]\n{doc['pages'][i]}" for i in range(lo, min(p + 1, len(doc["pages"]))))
+            return dict(ok=True, layer="source", text=row["text"], near=near, context=context, textless=row["textless"],
                         locator=f"PDF p. {p}" + (f"（印刷页 {row['printedPage']}{'' if row['printedSeen'] else '，推断'}）"
                                                  if "printedPage" in row else ""),
                         evidence=dict(fileSha256=doc["sha256"], extraction=doc["tool"]))
@@ -486,23 +511,31 @@ def _sentences(markdown):
             yield n, para, sent
 
 
+def _voice_only(mark):
+    """A marker made only of voice labels opens the next sentence; it never closes the previous one."""
+    return all(t in VOICES for t in filter(None, re.split(r"[；;，,、\s]+", mark)))
+
+
 def _split(s):
     """Cut at sentence ends outside quotes and markers, keeping closing quotes with their sentence."""
-    out, start, depth, i = [], 0, 0, 0
+    out, start, depth, straight, i = [], 0, 0, False, 0
     while i < len(s):
         c = s[i]
-        if c in "“「『〔":
+        if c == '"' and (straight or i == 0 or not s[i - 1].isalnum()):
+            straight = not straight
+        elif c in "“「『〔":
             depth += 1
         elif c in "”」』〕":
             depth = max(0, depth - 1)
-        elif depth == 0 and (c in "。！？!?" or (c == "." and (i + 1 == len(s) or s[i + 1].isspace()))):
-            while i + 1 < len(s) and s[i + 1] in "。！？!?”」』）)":
+        elif depth == 0 and not straight and (c in "。！？!?" or (c == "." and (i + 1 == len(s) or s[i + 1].isspace()
+                                                                                  or s[i + 1] == "〔"))):
+            while i + 1 < len(s) and s[i + 1] in "。！？!?”」』）)\"":
                 i += 1
             while True:  # 〔…〕 right after the full stop belongs to this sentence, not the next
                 j = i + 1
                 while j < len(s) and s[j] == " ":
                     j += 1
-                if j < len(s) and s[j] == "〔" and "〕" in s[j:]:
+                if j < len(s) and s[j] == "〔" and "〕" in s[j:] and not _voice_only(s[j + 1:s.index("〕", j)]):
                     i = s.index("〕", j)
                 else:
                     break
@@ -512,6 +545,14 @@ def _split(s):
     if s[start:].strip():
         out.append(s[start:])
     return out
+
+
+def _mark_kind(mark):
+    toks = [t for t in re.split(r"[；;，,、\s]+", mark) if t]
+    if any(ADDR.fullmatch(t) or t in VOICES or re.fullmatch(r"[RF]\d+", t) or EXTERNAL.search(t) or ":" in t
+           for t in toks):
+        return "marker"
+    return "text"
 
 
 def verify(markdown, mask=(), memo=None):
@@ -530,22 +571,22 @@ def verify(markdown, mask=(), memo=None):
             voice, last_para = None, row["paragraph"]
         addrs, issues, external = [], [], []
         for mark in MARK.findall(row["raw"]):
-            tokens = []
-            for seg in filter(None, (x.strip() for x in re.split(r"[；;]", mark))):
-                if not ADDR.fullmatch(seg) and EXTERNAL.search(seg) and not re.fullmatch(r"[RF]\d+", seg):
-                    external.append(seg)  # a project file or section: recorded, not checked by the kernel
-                else:
-                    tokens += re.split(r"[，,、\s]+", seg)
-            for token in filter(None, tokens):
-                if ADDR.fullmatch(token):
-                    addrs.append(token)
-                elif token in VOICES:
-                    voice = VOICES[token]
-                elif re.fullmatch(r"[RF]\d+", token):
-                    issues.append(f"{token} 是证据包内别名，不能持久，请写成 work:ref")
-                else:
-                    issues.append(f"无法识别的标记 {token}")
-        body = MARK.sub("", row["raw"]).strip()
+            kind = _mark_kind(mark)
+            if kind == "text":
+                continue  # 〔清〕王念孙, 〔补字〕: ordinary bracketed text, not a Locus marker
+            for seg in filter(None, (x.strip() for x in re.split(r"[；;，,、]", mark))):
+                for token in ([seg] if ADDR.fullmatch(seg) or EXTERNAL.search(seg) else seg.split()):
+                    if ADDR.fullmatch(token):
+                        addrs.append(token)
+                    elif token in VOICES:
+                        voice = VOICES[token]
+                    elif re.fullmatch(r"[RF]\d+", token):
+                        issues.append(f"{token} 是证据包内别名，不能持久，请写成 work:ref")
+                    elif EXTERNAL.search(token):
+                        external.append(token)  # a project file or section: recorded, not checked by the kernel
+                    else:
+                        issues.append(f"无法识别的标记 {token}")
+        body = MARK.sub(lambda m: m[0] if _mark_kind(m[1]) == "text" else "", row["raw"]).strip()
         cited = {a: resolve(a, memo) for a in dict.fromkeys(addrs)}
         located = [a for a, r in cited.items() if r["ok"]]
         issues += [f"{a}：{r['reason']}" for a, r in cited.items() if not r["ok"]]
@@ -561,7 +602,8 @@ def verify(markdown, mask=(), memo=None):
                     hows.append(how)
             best = "exact" if "exact" in hows else (hows[0] if hows else None)
             layers = sorted({cited[a]["layer"] for a in hits})
-            state = ("verbatim" if best == "exact" else "verbatim-" + best) if hits else ("no-citation" if not addrs else
+            state = ("verbatim" if best == "exact" else "verbatim-" + best) if hits else (
+                    "external" if not addrs and external else "no-citation" if not addrs else
                     "textless" if located and all(cited[a]["textless"] for a in located) else "not-found")
             if state == "no-citation" and voice in OWN_WORDS:
                 state = "own-wording"
@@ -592,6 +634,7 @@ def verify(markdown, mask=(), memo=None):
                       relaxed=sum(q["state"] in ("verbatim-gaps", "verbatim-loose") for q in all_quotes),
                       failed=sum(q["state"] in ("not-found", "no-citation") for q in all_quotes),
                       ownWording=sum(q["state"] == "own-wording" for q in all_quotes),
+                      external=sum(q["state"] == "external" for q in all_quotes),
                       unverifiable=sum(q["state"] == "textless" for q in all_quotes)),
         support=dict(unreviewed=len(cited_rows)),
         issues=sum(len(r["issues"]) for r in report),
@@ -640,6 +683,9 @@ def packet(markdown):
     for addr in sorted({a for r in rows for a in r["located"]}):
         got = resolve(addr, memo)
         out += [f"### {addr} · {got['layer']} · {got['locator']}", "", "```text", got["text"], "```", ""]
+        context = got.get("context") or got["near"][0]
+        if _norm(context) != _norm(got["text"]):  # quotes are checked against neighbours too: show them
+            out += ["相邻材料（引文核对也用到这部分；只用来判断跨页或跨段的引文）：", "", "```text", context, "```", ""]
     return "\n".join(out)
 
 
@@ -651,7 +697,7 @@ def _evidence(report, memo):
         r = resolve(addr, memo)
         if r["ok"]:
             out[addr] = dict(layer=r["layer"], locator=r["locator"], textSha256=_sha(r["text"]), text=r["text"],
-                             **r["evidence"])
+                             nearSha256=_sha(catalog.canonical(r["near"])), **r["evidence"])
     return out
 
 
@@ -695,5 +741,7 @@ def check_saved(path):
             stale.append(dict(ref=addr, reason=now["reason"]))
         elif _sha(now["text"]) != row["textSha256"]:
             stale.append(dict(ref=addr, reason="所引材料已变"))
+        elif row.get("nearSha256") != _sha(catalog.canonical(now["near"])):
+            stale.append(dict(ref=addr, reason="所引页的相邻材料已变（引文核对用到了它）"))
     return dict(saved=str(folder), rulesChanged=meta["rules"] != RULES_VERSION, stale=stale,
                 current=not stale and meta["rules"] == RULES_VERSION)

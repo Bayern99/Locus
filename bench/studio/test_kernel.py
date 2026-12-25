@@ -1,4 +1,5 @@
 """Zero-model kernel contracts: source-only intake, three-level verify, mask, atomic save, staleness, path safety."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -193,6 +194,117 @@ class SourceOnlyKernelTest(TestCase):
         self.assertEqual(len(kernel.index()["sources"]), 1, "a symlink out of the root is not indexed")
         with self.assertRaises(ValueError):
             kernel.check_saved(outside)
+
+
+@skipUnless(HAS_POPPLER, "needs poppler (pdftotext, pdftoppm)")
+class CarbonRound3Test(TestCase):
+    """Carbon round-3 counterexamples (/tmp/carbon-review-3/repro.py), asserted the safe way round."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.readings, self.sources, self.outside = (self.tmp / n for n in ("readings", "sources", "outside"))
+        for d in (self.readings, self.sources, self.outside):
+            d.mkdir()
+        tiny_pdf(self.sources / "paper.pdf", PAGES)
+        real_load = config._load_json
+        local = (ROOT / "locus.local.json").resolve()
+
+        def isolated(path):
+            if Path(path).resolve() == local:
+                return {"projects": [], "readings": [str(self.readings)], "sources": [str(self.sources)]}
+            return real_load(path)
+
+        patches = [mock.patch.object(kernel, "CACHE", self.tmp / "cache"),
+                   mock.patch.object(kernel, "SAVES", self.tmp / "saves"),
+                   mock.patch.object(config, "_load_json", side_effect=isolated),
+                   mock.patch.dict(os.environ, {k: "" for k in ("LOCUS_PROJECT", "LOCUS_READINGS", "LOCUS_SOURCES",
+                                                               "PALACE_READINGS", "PALACE_SOURCES")})]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        folio._build.cache_clear()
+        self.addCleanup(folio._build.cache_clear)
+        self.slug = next(r["slug"] for r in kernel.index()["sources"] if r["title"] == "paper")
+
+    def test_n1_refused_archive_does_not_widen_roots(self):
+        proj, secret = self.outside / "proj", self.outside / "secret"
+        (proj / "deep-reading").mkdir(parents=True)
+        secret.mkdir()
+        shutil.copytree(FIXTURES / "fx-technical", proj / "deep-reading" / "fx-ext")
+        (proj / ".locus.json").write_text(json.dumps({"sources": [str(secret)]}), encoding="utf-8")
+        tiny_pdf(secret / "leaked.pdf", [["Classified 42", "1"]])
+        os.symlink(proj / "deep-reading" / "fx-ext", self.readings / "fx-link")
+        idx = kernel.index()
+        self.assertTrue(idx.get("refused"))
+        self.assertFalse([r for r in idx["sources"] if r["title"] == "leaked"])
+        self.assertNotIn(str(secret.resolve()), idx["roots"])
+
+    def test_n2_straight_quotes_in_cjk_and_across_sentences(self):
+        cjk = kernel.verify(f'原文写"完全捏造的假引文"〔{self.slug}:p1〕。\n')
+        self.assertEqual(cjk["summary"]["verbatim"]["failed"], 1)
+        multi = kernel.verify(f'Author: "Invented one. Invented two."〔{self.slug}:p1〕\n')
+        self.assertEqual(len(multi["sentences"]), 1)
+        self.assertEqual(multi["summary"]["verbatim"]["failed"], 1)
+        pair = kernel.verify(f'甲："Sweeps and rooms." 乙随后反驳道："The sweep rises exponentially."〔{self.slug}:p1〕\n')
+        quoted = [q["text"] for r in pair["sentences"] for q in r["quotes"]]
+        self.assertNotIn(" 乙随后反驳道：", quoted)
+
+    def test_n3_voice_label_opens_the_next_sentence(self):
+        res = kernel.verify("原文明确载“完全捏造的假史料引文”。〔编者〕此处存疑。\n")
+        self.assertEqual(res["sentences"][0]["quotes"][0]["state"], "no-citation")
+        self.assertEqual(res["sentences"][1]["voice"], "editor")
+        en = kernel.verify(f"The sweep rises exponentially.〔{self.slug}:p1〕Second claim.\n")
+        self.assertEqual([r["cites"] for r in en["sentences"]], [[f"{self.slug}:p1"], []])
+
+    def test_n4_saved_checks_and_packets_cover_neighbouring_material(self):
+        tiny_pdf(self.sources / "cross.pdf", [["Sweeps and rooms", "Distortion products separate in time", "101"],
+                                               ["from the linear response in every room.", "102"], ["Closing.", "103"]])
+        c = next(r["slug"] for r in kernel.index()["sources"] if r["title"] == "cross")
+        pkt = kernel.packet(f"“Distortion products separate in time from the linear response”〔{c}:p2〕.\n")
+        self.assertIn("Distortion products", pkt.split("## 所引材料")[1])
+        arch = self.readings / "fx-tech"
+        shutil.copytree(FIXTURES / "fx-technical", arch)
+        cp = json.loads((arch / "checkpoint.json").read_text(encoding="utf-8"))
+        cp["source"]["fingerprint_strength"] = "weak"
+        (arch / "checkpoint.json").write_text(json.dumps(cp), encoding="utf-8")
+        (arch / "source.md").write_text("<!-- pdf-page: 1 -->\nParagraph one.\n\nParagraph two holds 9.9 cm datum.\n"
+                                         "<!-- pdf-page: 2 -->\nPage two.\n", encoding="utf-8")
+        folio._build.cache_clear()
+        k1 = next(k for k, r in folio.build("fx-tech")["references"].items() if r["kind"] == "source")
+        draft = f"It records “holds 9.9 cm datum”〔fx-tech:{k1}〕.\n"
+        saved = kernel.save(draft.encode(), "nearcase")["saved"]
+        (arch / "source.md").write_text("<!-- pdf-page: 1 -->\nParagraph one.\n\nParagraph two rewritten.\n"
+                                         "<!-- pdf-page: 2 -->\nPage two.\n", encoding="utf-8")
+        folio._build.cache_clear()
+        self.assertFalse(kernel.check_saved(saved)["current"])
+
+    def test_n5_printed_pages_never_jump_silently(self):
+        tiny_pdf(self.sources / "gapped.pdf", [["Alpha", "101"], ["Beta", "102"], ["Gamma", "103"], ["Delta", "104"],
+                                                ["Sixth page body", "106"], ["Seventh page body", "107"]])
+        g = next(r["slug"] for r in kernel.index()["sources"] if r["title"] == "gapped")
+        got = kernel.read(g, printed=106)
+        self.assertIn("warning", got)
+        self.assertFalse(got["pages"][0]["printedSeen"])
+        tiny_pdf(self.sources / "foot.pdf", [["Body one", "第 60 — 63 页。", "71"], ["Body two", "72"],
+                                              ["Body three", "73"], ["Body four", "74"]])
+        f = next(r["slug"] for r in kernel.index()["sources"] if r["title"] == "foot")
+        self.assertEqual(kernel.source_doc(f)["printed"]["offset"], 70)
+        with self.assertRaises(ValueError):
+            kernel.read(f, printed=63)
+
+    def test_n6_academic_syntax_and_symbols(self):
+        dyn = kernel.verify(f"〔清〕王念孙校，The sweep rises〔{self.slug}:p1〕。\n")
+        self.assertEqual(dyn["summary"]["issues"], 0)
+        self.assertIn("〔清〕", dyn["sentences"][0]["text"])
+        comma = kernel.verify("Claim〔legit.book:bad1, legit.book:bad2〕.\n")["sentences"][0]
+        self.assertEqual(comma["cites"], ["legit.book:bad1", "legit.book:bad2"])
+        ext = kernel.verify("方案写“留出块与拟合块按几何镜像划分”〔analysis-plan.md §2〕。\n")
+        self.assertEqual(ext["sentences"][0]["quotes"][0]["state"], "external")
+        self.assertIsNone(kernel.quote_in("弦数 1826 不等", "弦数 18–26 不等"))
+        self.assertEqual(kernel.quote_in("弦数 18-26 不等", "弦数 18–26 不等"), "loose")
+        self.assertIsNone(kernel.quote_in("测音均在 ♭F4", "测音均在 ♯F4"))
+        self.assertIsNone(kernel.quote_in("比例 32", "比例 3:2"))
 
 
 class ArchivePathSafetyTest(TestCase):
