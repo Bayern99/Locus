@@ -32,3 +32,5 @@ description: 从 deep-reading 精读档案编创整部作品的视觉研读，�
 新书用 `add` 后重新 `propose`；选过的页自动带入。已用原件核改的 `observation` 会随未变的页段进入后续生成。要推翻该读法，用 `--reopen` 标出相应编号并重新核证。已改或撤下的材料会触发依赖核对。撤回某条依据用 `--withdraw`。检验假说或做撤回演练可用 `accept --branch` 保存一个有独立链接的对照快照。对照前后结论及其视图，检查旧结论是否只作为历史出现。跨会话在 `proposals` 里续接。
 
 旧式专题的手工表格与多层上游挂接参见 [原专题维护](../../../README.md)。正式人测使用独立固定版本，不得修改 `study/lock.json` 锁定的 36 份文件或改名浏览器 `localStorage` 兼容键；先读 [研究规程](../../../study/PROTOCOL.md) 并用 `python3 study/manage.py verify` 验证版本锁。人的原答、外部盲评和延迟表现只能来自真实参与者。
+
+任何生成稿交给用户之前，先按 unslop 规则改写，再过 `python3 locus.py k-unslop`，细则见 [locus-kernel](../locus-kernel/SKILL.md)。

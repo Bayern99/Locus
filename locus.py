@@ -346,7 +346,8 @@ def main():
     ks.add_argument("--name", help="保存名（字母数字）")
     ks.add_argument("--host", help="自报宿主模型名，仅作元数据")
     ks.add_argument("--check", action="store_true")
-    ks.add_argument("--waiver", help="未过 unslop 门槛仍要保存时，写明理由（随稿存档）")
+    ks.add_argument("--waiver", help="未过 unslop 门槛仍要保存时，写明理由（至少 4 个字，随稿存档）")
+    ks.add_argument("--before", help="unslop 改写之前的稿子，随稿存档，便于核对改写")
     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
     c = group.add_parser("compose", help="通读精读档案，自主策划、实渲自检并核对本作的视觉研读（默认 Pi Agent v2）")
@@ -461,7 +462,8 @@ def main():
         else:
             if not args.name:
                 raise SystemExit("k-save 需要 --name")
-            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host, waiver=args.waiver))
+            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host, waiver=args.waiver,
+                            before=Path(args.before).read_bytes() if args.before else None))
     elif args.action == "relabel":
         from engine import relabel
         if args.apply:

@@ -4,83 +4,155 @@ Rule ids follow the unslop skill (https://github.com/cursor/plugins/blob/main/ps
 so a report line such as "U7" means that skill's rule 7. Only rules a pattern can check are here; the
 rest (one idea per sentence, concrete words, active voice...) need the rewrite pass the skill describes.
 
+What is skipped: book titles in 《》, Locus citation markers, inline code, fenced code, and a quotation
+longer than four characters in a sentence that cites a source (that is the source's wording). Everything
+else is the writer's own words and is checked, including 『』, short quotes, block quotes and plain 〔〕.
+
 Errors block k-save unless a waiver with a reason is given. Warnings are listed for the writer to judge.
 No model calls.
 """
 import re
 
-GATE_VERSION = "u1"
+GATE_VERSION = "u2"
 
-# (rule id, severity, pattern, message). Patterns run on prose with Locus markers removed.
+ADDR = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}:[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+VOICES = ("原文", "笔记", "作者", "编者", "读者", "假说", "背景")
+BRACKET = re.compile(r"〔([^〔〕\n]{1,400})〕")
+TITLE = re.compile(r"《[^《》\n]{1,80}》")
+CODE = re.compile(r"`[^`\n]+`")
+QUOTE = re.compile(r"“([^“”\n]*)”|「([^「」\n]*)」|(?<![A-Za-z0-9])\"([^\"\n]*)\"")
+
+# (rule id, severity, pattern, message). English word lists match lower case only, so names such as
+# Foster, Testament or May are not caught; a capitalised tell at the start of a sentence is missed.
 RULES = [
-    ("U7", "error", re.compile(r"\b(?:additionally|crucial|delve[sd]?|delving|enhance[sd]?|foster(?:s|ed|ing)?|landscape|"
-                               r"pivotal|showcase[sd]?|testament|underscore[sd]?|vibrant)\b", re.I), "AI 套话词"),
-    ("U7", "error", re.compile(r"至关重要|深入探讨|深度剖析|赋能|彰显|见证了|不可或缺|举足轻重|日益凸显|蓬勃发展|"
-                               r"璀璨|瑰宝|画卷|交响|熠熠生辉|独具匠心"), "AI 套话词"),
-    ("U8", "error", re.compile(r"\b(?:serves as|stands as|boasts)\b", re.I), "用“是/有”代替"),
-    ("U8", "error", re.compile(r"扮演着?[^。，；]{0,12}(?:角色|作用)"), "用“是/有”代替"),
-    ("U9", "warning", re.compile(r"\bnot (?:just|only)\b[^.]{0,80}\bbut\b", re.I), "“不只是 X，而是 Y”句式"),
+    ("U7", "error", re.compile(r"\b(?:additionally|crucial|delve[sd]?|delving|enhance[sd]?|foster(?:s|ed|ing)?|"
+                               r"pivotal|showcase[sd]?|testament|underscore[sd]?|vibrant)\b"), "AI 套话词"),
+    ("U7", "error", re.compile(r"至关重要|深入探讨|深度剖析|赋能|彰显|不可或缺|举足轻重|日益凸显|蓬勃发展|璀璨|瑰宝|"
+                               r"熠熠生辉|独具匠心|深刻揭示|生动诠释|叹为观止|淋漓尽致|注入了?新的活力|指明了?方向|"
+                               r"想象空间|闪烁着[^。，；]{0,8}光芒|构筑了?[^。，；]{0,10}桥梁|向纵深发展"), "AI 套话词"),
+    ("U8", "error", re.compile(r"\b(?:serves as|stands as|boasts)\b"), "用“是/有”代替"),
+    ("U8", "error", re.compile(r"扮演着?[^。，；]{0,12}(?:角色|作用)|作为重要载体"), "用“是/有”代替"),
+    ("U9", "warning", re.compile(r"\bnot (?:just|only)\b[^.]{0,80}\bbut\b"), "“不只是 X，而是 Y”句式"),
     ("U9", "warning", re.compile(r"不仅仅?是?[^。；]{0,40}(?:更是|而且是|还是)|不只是[^。；]{0,40}(?:更是|而是)"),
      "“不仅…更是”句式，直接说要点"),
-    ("U9", "warning", re.compile(r"不是[^。；！？]{1,40}[，,]\s*而是"), "“不是 X，而是 Y”句式，直接说要点"),
-    # A dash used as a dash: Chinese ——, or a spaced — – - --. A bare dash joining two terms (宫—角, 18–26,
-    # pp. 3–5) is a range or relation, not a dash, and is allowed.
-    ("U13", "error", re.compile(r"——|\s[—–]\s?|[—–]\s|\s-{1,2}\s|[—–](?=[，。；：,.;:])|(?<=[，。；：,.;:])[—–]"),
-     "破折号当插入语，改用句号或逗号"),
-    ("U16", "warning", re.compile(r"^\s*[-*]?\s*\*\*[^*\n]{1,20}[：:]\*\*", re.M), "粗体标签加冒号，检查是否在复述本行"),
+    ("U9", "warning", re.compile(r"(?:不是|并非)[^。；！？]{1,40}[，,]\s*而是|与其说[^。；！？]{1,40}不如说"),
+     "“不是 X，而是 Y”句式，直接说要点"),
+    ("U16", "warning", re.compile(r"^\s*(?:[-*+]\s+)?\*\*[^*\n]{1,20}(?:[：:]\*\*|\*\*[：:])", re.M),
+     "粗体标签加冒号，检查是否在复述本行"),
     ("U18", "error", re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]"), "装饰性表情符号"),
     ("U20", "error", re.compile(r"希望(?:这|以上|本文)?对你有(?:所)?帮助|如有(?:任何)?(?:问题|需要)[，,]?(?:请)?随时|欢迎随时|"
-                                r"I hope this helps|Let me know if|Feel free to", re.I), "聊天机器人套话"),
-    ("U22", "error", re.compile(r"^(?:好问题|很好的问题|你说得(?:非常|很)?对|Great question|Excellent point)", re.I | re.M),
+                                r"I hope this helps|Let me know if|Feel free to"), "聊天机器人套话"),
+    ("U22", "error", re.compile(r"^(?:好问题|很好的问题|你说得(?:非常|很)?对|Great question|Excellent point)", re.M),
      "夸奖或附和开头"),
-    ("U23", "error", re.compile(r"值得注意的是|需要指出的是|需要注意的是|不难发现|毋庸置疑|不言而喻|"
-                                r"\bin order to\b|it is (?:important|worth) (?:to note|noting) that", re.I), "填充语，删掉"),
-    ("U25", "warning", re.compile(r"(?:^|。)\s*(?:总之|综上所述|总而言之|一言以蔽之|In conclusion|Overall)[，,]", re.I | re.M),
+    ("U23", "error", re.compile(r"值得注意的是|值得一提的是|需要指出的是|需要注意的是|不难发现|不难看出|显而易见|毋庸置疑|"
+                                r"不言而喻|不可否认的是|毫无疑问|\bin order to\b|it is (?:important|worth) (?:to note|noting) that"),
+     "填充语，删掉"),
+    ("U25", "warning", re.compile(r"(?:^|。)\s*(?:总之|综上所述|总而言之|总的来说|一言以蔽之|In conclusion|Overall)[，,]", re.M),
      "泛泛的结尾，换成具体的计划或事实"),
-    ("U26", "error", re.compile(r"\b(?:substrate|nexus|scaffolding|north star|flywheel)\b|抓手|飞轮|北极星指标|底层逻辑|"
-                                r"顶层设计|组合拳", re.I), "抽象比喻名词，换成具体的词"),
-    ("U31", "error", re.compile(r"\b(?:utiliz(?:e|es|ed|ing)|leverag(?:e|es|ed|ing))\b", re.I), "用 use"),
+    ("U26", "error", re.compile(r"\b(?:north star|flywheel)\b|抓手|飞轮|北极星指标|底层逻辑|顶层设计|组合拳"), "抽象比喻名词，换成具体的词"),
+    ("U31", "error", re.compile(r"\b(?:utiliz(?:e|es|ed|ing)|leverag(?:e|es|ed|ing))\b"), "用 use"),
 ]
-VAGUE = re.compile(r"学界(?:普遍)?认为|专家(?:们)?认为|(?:普遍|一般)认为|众所周知|有(?:学者|人)认为|研究表明|公认|"
-                   r"\bexperts? (?:believe|say)\b|\bstudies show\b", re.I)
-HEDGE = re.compile(r"可能|或许|也许|似乎|大概|恐怕|未必|在一定程度上|某种程度上|\b(?:may|might|perhaps|possibly|arguably)\b", re.I)
-MARK = re.compile(r"〔[^〔〕\n]{1,400}〕")
-QUOTED = re.compile(r"`[^`\n]+`|“[^“”\n]*”|「[^「」\n]*」|『[^『』\n]*』|(?<![A-Za-z0-9])\"[^\"\n]*\"")
+VAGUE = re.compile(r"学界(?:普遍)?认为|专家(?:们)?认为|(?:普遍|一般|历来)认为|众所周知|有(?:学者|人)认为|不少学者指出|"
+                   r"(?<!的)研究表明|大量证据表明|公认|\bexperts? (?:believe|say)\b|\bstudies show\b")
+VAGUE_OK = re.compile(r"(?:并非|不是|未见|与)\s*$")  # 并非公认, 与一般认为相反: a negation names no authority
+HEDGE = re.compile(r"(?<!不)可能(?!性)|或许|也许|似乎|大概|恐怕|未必|在一定程度上|某种程度上|\b(?:may|might|perhaps|possibly|arguably)\b")
+HEDGE_NOUN = re.compile(r"[两几多种][种个]可能")
 
 
-def _prose(markdown):
-    fenced = False
+def _dashes(text):
+    """U13: a dash used as a dash. ——, ── and a dash next to punctuation always count. A single dash
+    touching a digit is a range or minus (3 – 5, 555 — 前 552, 8 - 8); an unspaced dash between two
+    characters is a relation (宫—角); a spaced hyphen between Latin letters is a minus sign (f2 - f1)."""
+    for m in re.finditer(r"——|──", text):
+        yield m[0]
+    for m in re.finditer(r"(?<![—─])[—–](?![—─])|(?<=\s)-{1,2}(?=\s)", text):
+        i, j = m.start() - 1, m.end()
+        spaced = (i >= 0 and text[i].isspace()) or (j < len(text) and text[j].isspace())
+        while i >= 0 and text[i].isspace():
+            i -= 1
+        while j < len(text) and text[j].isspace():
+            j += 1
+        left, right = (text[i] if i >= 0 else ""), (text[j] if j < len(text) else "")
+        if not left or not right or not (left.isalnum() and right.isalnum()):
+            yield m[0]
+        elif left.isdigit() or right.isdigit():
+            continue
+        elif m[0].startswith("-"):
+            if not (left.isascii() and right.isascii()):
+                yield m[0]
+        elif spaced:
+            yield m[0]
+
+
+def _is_marker(inner):
+    toks = [t for t in re.split(r"[；;，,、\s]+", inner) if t]
+    return any(t in VOICES or re.search(r"[:：A-Za-z§]", t) for t in toks)
+
+
+def _paragraphs(markdown):
+    """Yield (first line number, text) per paragraph, joining wrapped lines; skip fenced code."""
+    fenced, start, buf = False, None, []
     for n, line in enumerate(markdown.splitlines(), 1):
         if re.match(r"^\s*(`{3,}|~{3,})", line):
             fenced = not fenced
             continue
-        if fenced or line.lstrip().startswith("<!--") or line.lstrip().startswith(">"):
+        if fenced or line.lstrip().startswith("<!--"):
             continue
-        yield n, line
+        s = line.strip()
+        new_block = not s or s.startswith("#") or re.match(r"^(?:[-*+]|\d+[.)])\s+|^>", s)
+        if new_block and buf:
+            yield start, "\n".join(buf)
+            buf, start = [], None
+        if s:
+            if start is None:
+                start = n
+            buf.append(line)
+    if buf:
+        yield start, "\n".join(buf)
+
+
+def _sentences(paragraph):
+    return [s for s in re.split(r"(?<=[。！？!?])|(?<=\.)\s", paragraph) if s.strip()]
+
+
+def _own_words(sentence):
+    """The writer's own words in one sentence: titles, code, citation markers and cited long quotes removed."""
+    cited = any(ADDR.search(m) for m in BRACKET.findall(sentence) if _is_marker(m))
+    text = TITLE.sub("《》", CODE.sub("", sentence))
+    text = BRACKET.sub(lambda m: "" if _is_marker(m[1]) else m[1], text)
+    if cited:
+        text = QUOTE.sub(lambda m: "“”" if len(next(filter(None, m.groups()), "")) > 4 else m[0], text)
+    text = re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+|^\s*>\s?", "", text, flags=re.M)
+    return text, cited
 
 
 def check(markdown):
     """Return the gate report. `ok` is True when there are no errors."""
     errors, warnings = [], []
-    for n, line in _prose(markdown):
-        cited = bool(re.search(r"〔[^〔〕]*:[^〔〕]*〕", line))
-        # Check only the writer's own words: drop markers, list bullets, inline code and quoted text
-        # (a quotation is the source's wording, and a mention of a banned word is not a use of it).
-        text = MARK.sub("", line)
-        text = re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+", "", text)
-        text = QUOTED.sub("“”", text)
-        for rule, level, pattern, message in RULES:
-            for m in pattern.finditer(text):
-                (errors if level == "error" else warnings).append(
-                    dict(rule=rule, line=n, match=m[0], message=message))
-        for m in VAGUE.finditer(text):
-            # Rule 5: name the source. A sentence that carries a citation has named it.
-            (warnings if cited else errors).append(
-                dict(rule="U5", line=n, match=m[0], message="模糊归属，写明是谁" + ("（本行有出处，核对是否对应）" if cited else "")))
-        for sent in re.split(r"(?<=[。！？!?])|(?<=\.)\s", text):
-            hedges = HEDGE.findall(sent)
+    for line, para in _paragraphs(markdown):
+        if re.fullmatch(r"\s*\|?[\s|:\-]*\|?\s*", para) or para.lstrip().startswith("|"):
+            continue  # markdown table rows and rules
+        for sent in _sentences(para):
+            text, cited = _own_words(sent)
+            for rule, level, pattern, message in RULES:
+                for m in pattern.finditer(text):
+                    (errors if level == "error" else warnings).append(dict(rule=rule, line=line, match=m[0], message=message))
+            for d in _dashes(text):
+                errors.append(dict(rule="U13", line=line, match=d, message="破折号当插入语，改用句号或逗号"))
+            for m in VAGUE.finditer(text):
+                if VAGUE_OK.search(text[:m.start()]):
+                    continue
+                # Rule 5: name the source. Only a citation in the same sentence counts as naming it.
+                (warnings if cited else errors).append(
+                    dict(rule="U5", line=line, match=m[0], message="模糊归属，写明是谁" + ("（本句有出处，核对是否对应）" if cited else "")))
+            hedges = HEDGE.findall(HEDGE_NOUN.sub("", text))
             if len(hedges) >= 2:
-                errors.append(dict(rule="U24", line=n, match="、".join(hedges), message="一句里限定语超过一个"))
+                errors.append(dict(rule="U24", line=line, match="、".join(hedges), message="一句里限定语超过一个"))
     return dict(gate=GATE_VERSION, ok=not errors, errors=errors, warnings=warnings,
                 notice="机械门槛只查得出一部分。呈现前仍要按 unslop 规则通读改写一遍（一句一意、具体的词、主动语态等）。",
                 source="https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md")
+
+
+def waiver_ok(waiver):
+    """A waiver must say something: at least four letters or characters once spaces and punctuation go."""
+    return bool(waiver) and len(re.sub(r"[\W_\u200b-\u200f\u2060\ufeff]+", "", waiver)) >= 4
