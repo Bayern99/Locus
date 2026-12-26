@@ -1,6 +1,6 @@
 # Locus
 
-Locus 是一个不内置模型的研读内核。它从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写由你自己的 agent 完成。
+Locus 是一个不内置模型的研读内核。它从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写由你自己的 agent 完成。只用 Python 标准库；`k-read --image` 渲染页图时用本机的 Poppler（`pdftoppm`）。
 
 ## 写一篇句句可查回原页的文章
 
@@ -18,25 +18,22 @@ python3 locus.py k-save 核证稿.md --name 案例名
 
 命令细节见 [.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。派多个子代理把一个题目做成外行可读的成品，按 [.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md) 走。
 
-## 冻结的网页功能
+## 材料放在哪里
 
-双击「打开 Locus.command」或运行 `python3 locus.py launch --open`，可以打开图读（`/atlas`）、推理研读（`/inquiry`）、作品阅读（`/works`）、专题学习（`/`）和正式测试（`/study/`）。这些功能还能用，但不再扩展，也不再在这里写逐页用法。
+仓库里只有内核、Skill 和测试。原书、原文页、精读档案和成稿都留在各自的研究项目里，由 Locus 挂载读取：
 
-v2 Studio（`/studio`、`compose`、`concept`、`probe`、`resonance`）已退役，代码和生成的成稿留在 Git 标签 `v2-final`。旧版存在浏览器里的个人记录，打开 `/export` 可以一次导出成 JSON。
+| 内容 | 位置 |
+| --- | --- |
+| 内核、Skill、测试 | 本仓库，纳入 Git |
+| 挂载配置 | `locus.local.json`（本机，不进 Git） |
+| 存档的成稿与证据快照 | `palace/personal/saves/`（本机，不进 Git） |
+| 页图和检索缓存 | `.cache/`（本机，可重建） |
+| 原书 PDF/EPUB、`deep-reading/` 精读档案 | 外部研究项目，经 `link`、`.locus.json`、`--project` / `--readings` / `--sources` 或 `LOCUS_PROJECT` / `LOCUS_READINGS` / `LOCUS_SOURCES` 挂载 |
 
-专题的命令行维护（`topics`、`check`、`lookup`、`init`、`add`、`match`、`impact`、`review`、`build`）仍可用，参数见 `python3 locus.py <命令> --help`。
+引擎不会自动扫描父目录。`python3 locus.py projects` 查看当前挂载了什么。
 
-## 运行环境
+## 测试
 
-命令 `python3 locus.py serve --port 8427` 在前台运行，可用 Ctrl-C 结束。`launch` 默认从 8427 开始寻找兼容的实例或空闲端口。首次使用时在后台启动，异常日志留在 `.cache/server.log`。旧服务若仍在运行，以下次启动显示的地址为准。浏览器记录按端口和浏览器个人资料保存。PDF 页图按原件指纹缓存于 `.cache/pages/`，可由 warm 重建。浏览器进度与正式作答包含个人输入，请用各自页面的下载按钮保留副本，并按测量规程交给主持人。
-
-## 仓库边界与本机数据
-
-Locus 私有远端为 `https://github.com/Bayern99/Locus.git`。仓库按如下边界区分共享引擎与本机私有/重型文件：
-
-| 类别 | 包含内容 | 去向 |
-| --- | --- | --- |
-| 引擎、界面与文档 | `engine/`、`locus.py`、`palace.py`、`打开 Locus.command`、`locus.example.json`、`reader/`、`web/`、`docs/`、`AGENTS.md`、`.agents/skills/` | 纳入 Git 跟踪 |
-| 内置示例与结构化成果 | `palace/readings/{luchai,explorable-interactive-media}/`、`atlas/`、`inquiries/`、`topics/` | 纳入 Git 跟踪 |
-| 本机配置、个人记录与可重建缓存 | `locus.local.json`、`palace/personal/`（含 `k-save` 存档）、`.cache/`、v2 遗留的 `palace/works/`、`palace/concepts/`、`palace/corpus.json`、`topics/**/baselines/*.zip`、`topics/**/sources/` | 只在本机，不进 Git |
-| 原始书刊与完整精读档案 | 版权 PDF/EPUB（如 `research/`）与全书 `deep-reading/` 档案 | 留在各自外部研究项目内，通过 `.locus.json` 与 `locus.local.json` 挂载 |
+```sh
+python3 -m unittest discover -s tests -p "test_*.py"
+```

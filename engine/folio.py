@@ -1,14 +1,12 @@
-"""The edition, reading notes, and verified figures behind a Studio work."""
+"""The edition, reading notes, and source pages of one work, with a fingerprint over all of them."""
 
 from collections import defaultdict
 from functools import lru_cache
 import re
 from urllib.parse import urlencode
 
-from . import atlas, section_figures
-from .catalog import Archive, HOME, READ, READER_HEADING, archive_dirs, digest, read_json, safe_id
-from .service import checked_file
-from .work_reader import allowed_notes, audit_notes, source_pages, structure
+from .catalog import Archive, HOME, READ, READER_HEADING, allowed_notes, archive_dirs, digest, hash_file, read_json, safe_id
+from .work_reader import source_pages, structure
 
 
 REVISION = 1
@@ -22,13 +20,9 @@ DERIVED_KEYS = ("headingOnly", "noteSection", "layer", "mixedLayers")
 
 def archive_for(work_id):
     work_id = safe_id(work_id)
-    archives = archive_dirs()
-    atlas_path = HOME / "atlas" / (work_id + ".json")
-    alias = read_json(atlas_path)["book"] if atlas_path.is_file() else work_id
-    archive_id = alias if alias in archives else work_id
-    path = archives.get(archive_id)
+    path = archive_dirs().get(work_id)
     if not path:
-        raise ValueError(f"找不到精读档案 {archive_id}")
+        raise ValueError(f"找不到精读档案 {work_id}")
     return Archive(path)
 
 
@@ -119,15 +113,13 @@ def _source_state(archive, raw_path, meta):
     if meta.get("fingerprint_target") == "source.md" and meta.get("fingerprint_strength") == "strong":
         if not raw_path.is_file() or not re.fullmatch(r"sha256:[a-f0-9]{64}", expected):
             raise ValueError("缺少可核对的 source.md 原文转写")
-        stat = raw_path.stat()
-        if not checked_file(raw_path, stat.st_size, stat.st_mtime_ns, expected[7:]):
+        if hash_file(raw_path) != expected[7:]:
             raise ValueError("原文转写与档案指纹不符，请核对版本")
     if not original:
         return "text-only" if raw_path.is_file() else "notes-only"
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", expected) or meta.get("fingerprint_strength") == "weak":
         return "unverified"
-    stat = original.stat()
-    if not checked_file(original, stat.st_size, stat.st_mtime_ns, expected[7:]):
+    if hash_file(original) != expected[7:]:
         raise ValueError(f"{archive.root.name} 的原件与档案指纹不符，请复核版次")
     return "verified-original"
 
@@ -165,15 +157,6 @@ def _source_ranges(raw, sections):
     return bounds
 
 
-def _curated(work_id, source_id):
-    if not (HOME / "atlas" / (work_id + ".json")).is_file():
-        return None
-    work = atlas.load(work_id)
-    if work["work"]["sourceId"] != source_id:
-        raise ValueError(f"{work_id} 的图读与精读版次不符")
-    return work
-
-
 def _captioned_pages(pages):
     """Offer a source page when the extraction identifies a caption but no crop exists."""
     lead = re.compile(
@@ -197,8 +180,6 @@ def _asset_stamp(archive):
     original = archive.original()
     if original:
         files.append(original)
-    files += sorted((HOME / "atlas").glob("*/*.json"))
-    files += sorted((HOME / "atlas").glob("*.json"))
     result = []
     for path in sorted(set(files)):
         try:
@@ -224,12 +205,6 @@ def _build(work_id, root, _stamp):
     has_image = source_state == "verified-original" and meta.get("format", "").lower() == "pdf"
     archive_id = archive.root.name
     notes = allowed_notes(archive)
-    curated_issue = None
-    try:
-        curated = _curated(work_id, meta["source_id"])
-    except (OSError, ValueError) as err:
-        curated, curated_issue = None, str(err)
-    curated_work = curated["work"] if curated else {}
     sections = []
     chapters = []
     pages_by_section = defaultdict(list)
@@ -322,37 +297,8 @@ def _build(work_id, root, _stamp):
                 work_url(archive_id, "source.md", line=lo), "source.md", lines=[lo, hi],
                 sourceStatus=source_state, read=bool(section_ids) and all(section_status[sid] in READ for sid in section_ids))
 
-    if curated:
-        for ref in atlas.references(curated_work):
-            page = ref["p"]
-            add("atlas", ref["why"], f"核读图读 · PDF p. {page}", pages_by_section[page],
-                work_url(archive_id, "source.md", page=page), "atlas:" + ref["key"],
-                page=page, quote=ref["q"], chapter=ref["ch"])
-        for node in curated_work.get("threads", []):
-            for row in node["nodes"]:
-                section_ids = sorted({sid for ref in row["refs"] for sid in pages_by_section[ref["p"]]})
-                page = row["refs"][0]["p"]
-                text = "\n".join([row.get("name") or row["cue"], "所见：" + row["seen"],
-                                  "读法：" + row["read"], "限度：" + row["limit"]])
-                add("atlas", text, f"核读图读 · {node['title']}", section_ids,
-                    "/atlas?" + urlencode({"id": work_id, "thread": node["id"]}),
-                    f"atlas:{node['id']}:{row['id']}", page=page)
-        for edge in curated_work.get("edges", []):
-            a, b = edge["from"], edge["to"]
-            section_ids = list(dict.fromkeys(pages_by_section[a["p"]] + pages_by_section[b["p"]]))
-            text = "\n".join([edge["title"], a["why"], b["why"], edge["result"], edge["ask"]])
-            add("atlas", text, f"核读图读 · PDF p. {a['p']} ↔ {b['p']}", section_ids,
-                "/atlas?" + urlencode({"id": work_id, "edge": edge["id"]}), "atlas:" + edge["id"])
     if has_image:
-        figure_rows = section_figures.figures(
-            {"id": work_id, "book": archive_id, "sourceId": meta["source_id"]}, pages
-        )
-        if curated:
-            figure_rows += [r["fig"] for k in ("cases", "threads") for r in curated_work.get(k, []) if "fig" in r]
-        else:
-            covered_pages = {fig["p"] for fig in figure_rows}
-            figure_rows += [fig for fig in _captioned_pages(pages) if fig["p"] not in covered_pages]
-        for fig in figure_rows:
+        for fig in _captioned_pages(pages):
             page = fig["p"]
             fig_id = "f" + digest([meta["source_id"], page, fig.get("box"), fig["caption"]])[:12]
             entry = dict(locator=f"PDF p. {page}", text=fig["caption"], sectionIds=pages_by_section[page],
@@ -362,12 +308,7 @@ def _build(work_id, root, _stamp):
                 entry["box"] = fig["box"]
             figures[fig_id] = entry
 
-    checks = audit_notes(archive)
-    for check in checks:
-        add("contradictions", check["note"], check["label"], [check["unit"]],
-            work_url(archive_id, check["doc"]), "audit:" + check["doc"])
-
-    identity = dict(id=work_id, archive=archive_id, title=curated_work.get("name") or meta["title"],
+    identity = dict(id=work_id, archive=archive_id, title=meta["title"],
                     creator="、".join(meta.get("creators", [])), edition=meta.get("edition", ""),
                     sourceId=meta["source_id"], sourceStatus=source_state,
                     format=meta.get("format", "markdown"), locatorPolicy=meta.get("locator_policy", ""),
@@ -375,8 +316,6 @@ def _build(work_id, root, _stamp):
                     scope=checkpoint["reading_plan"].get("scope", ""),
                     coverage=archive.descriptor()["coverage"])
     result = dict(identity, sections=sections, chapters=chapters, references=references, figures=figures,
-                  curatedRelease=curated.get("release") if curated else None)
-    if curated_issue:
-        result["curatedIssue"] = curated_issue
+                  curatedRelease=None)  # kept so fingerprints of saved cases stay valid
     result["fingerprint"] = digest([REVISION, _fingerprint_view(result)])
     return result
