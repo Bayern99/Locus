@@ -74,6 +74,24 @@ class UnslopCheckTest(TestCase):
             with self.subTest(text=text):
                 self.assertEqual(rules(text), [])
 
+    def test_neon_round3_cases(self):
+        for text in ("1990年—2000年间。", "公元前 555—公元前 552 年。", "1990—至今。", "见 A–1 号简。",
+                     "| 项目 | — |", "| 项目 | – |",
+                     "李尚信指出：“这一发现至关重要，影响深远。”（李尚信 2021，第 5 页）后人沿用。"):
+            with self.subTest(text=text):
+                self.assertEqual(rules(text), [])
+        for text, rule in {"共 3 -- 4 种。": "U13", "这是转折 — 也是起点。": "U13",
+                           "原文载“甲。”〔谭惟 第3页〕学界认为这是乐谱。": "U5"}.items():
+            with self.subTest(text=text):
+                self.assertIn(rule, rules(text))
+        long = "（这一发现至关重要，" + "甲" * 40 + "，第 5 页）"
+        self.assertIn("U7", rules(long), "a long parenthesis is not a citation")
+
+    def test_reading_copy_citations_stay_with_their_sentence(self):
+        text = "简长9.9厘米。〔贾连翔 第6页〕下一句没有出处。"
+        sents = unslop._sentences(text)
+        self.assertEqual(sents[0], "简长9.9厘米。〔贾连翔 第6页〕")
+
     def test_warnings(self):
         self.assertIn("U9", rules("这不是数学，而是归类。", "warnings"))
         self.assertIn("U16", rules("**结论：**结论是这样。", "warnings"))

@@ -13,7 +13,7 @@ No model calls.
 """
 import re
 
-GATE_VERSION = "u3"
+GATE_VERSION = "u4"
 
 ADDR = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}:[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 VOICES = ("原文", "笔记", "作者", "编者", "读者", "假说", "背景")
@@ -60,7 +60,8 @@ VAGUE_OK = re.compile(r"(?:并非|不是|未见|与)\s*$")  # 并非公认, 与�
 HEDGE = re.compile(r"(?<!不)可能(?!性)|或许|也许|似乎|大概|恐怕|未必|在一定程度上|某种程度上|\b(?:may|might|perhaps|possibly|arguably)\b")
 HEDGE_NOUN = re.compile(r"(?:[两几多]|另一|一)[种个]可能")
 # A citation a reader can follow in the reading copy: 〔谭惟 第3页〕 or （李尚信 2021，第 5 页）.
-HUMAN_CITE = re.compile(r"〔[^〔〕]*第\s*\d+\s*页[^〔〕]*〕|[（(][^（）()]*第\s*\d+\s*页[^（）()]*[）)]")
+HUMAN_CITE = re.compile(r"〔[^〔〕\n]{0,30}第\s*\d+(?:\s*[–—-]\s*\d+)?\s*页[^〔〕\n]{0,10}〕|"
+                        r"[（(][^（）()\n]{0,30}第\s*\d+(?:\s*[–—-]\s*\d+)?\s*页[^（）()\n]{0,10}[）)]")
 
 
 def _word(text, i, step):
@@ -89,15 +90,19 @@ def _dashes(text):
             yield m[0]
             continue
         near_right = re.sub(r"\s", "", text[j:j + 4])
+        near_left = re.sub(r"\s", "", text[max(0, i - 3):i + 1])
         lw, rw = _word(text, i, -1), _word(text, j, 1)
-        if m[0].startswith("-"):
+        if m[0] == "--":
+            yield m[0]  # -- is never a minus sign
+        elif m[0] == "-":
             symbolic = lambda w: any(c.isdigit() for c in w) or (len(w) <= 2 and w.isascii())
             if not (symbolic(lw) and symbolic(rw)):
                 yield m[0]
-        elif left.isdigit() and any(c.isdigit() for c in near_right):
-            continue  # 3 – 5, 555 — 前 552
-        elif spaced or left.isdigit() != right.isdigit():
-            yield m[0]
+        elif not spaced:
+            continue  # 宫—角, 1990年—2000年, 1990—至今, A–1: a range or relation
+        elif not ((left.isdigit() and any(c.isdigit() for c in near_right))
+                  or (right.isdigit() and any(c.isdigit() for c in near_left))):
+            yield m[0]  # a spaced dash is a range only with numbers on both sides (3 – 5, 555 — 前 552)
 
 
 def _is_marker(inner):
@@ -121,7 +126,7 @@ def _paragraphs(markdown):
             yield start, "\n".join(buf)
             buf, start = [], None
         if s and s.startswith("|"):
-            cells = [c for c in s.strip("|").split("|") if not re.fullmatch(r"[\s:\-]*", c)]
+            cells = [c for c in s.strip("|").split("|") if not re.fullmatch(r"[\s:\-—–]*", c)]
             if cells:
                 yield n, "。".join(c.strip() for c in cells)
             continue
@@ -137,11 +142,15 @@ def _sentences(paragraph):
     """Split the way k-verify does, so a full quotation with its stop inside the quote stays one sentence."""
     from . import kernel  # lazy: kernel imports this module
     codes = CODE.findall(paragraph)
-    flat = CODE.sub("\x00", paragraph.replace("\n", " "))
+    cites = HUMAN_CITE.findall(paragraph)
+    # Reading-copy citations become markers k-verify's splitter already attaches to the sentence before.
+    flat = HUMAN_CITE.sub("〔cite:\x01〕", CODE.sub("\x00", paragraph.replace("\n", " ")))
     out = []
     for sent in kernel._split(flat):
         while "\x00" in sent and codes:
             sent = sent.replace("\x00", codes.pop(0), 1)
+        while "〔cite:\x01〕" in sent and cites:
+            sent = sent.replace("〔cite:\x01〕", cites.pop(0), 1)
         out.append(sent)
     return [x for x in out if x.strip()]
 
