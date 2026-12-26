@@ -12,7 +12,7 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from engine import catalog, composition, config, monograph, notebook, reader, releases, wiki
+from engine import catalog, config, reader, releases
 
 
 def _write_checkpoint(archive_dir, *, title="Sample", path_or_url="source.md", fmt="markdown"):
@@ -172,46 +172,7 @@ class LocusConfigTest(TestCase):
                 with mock.patch.dict("os.environ", {"LOCUS_TOPICS": str(topics_dir)}):
                     self.assertEqual(releases.topic_root(), topics_dir.resolve())
 
-    def test_detached_exemplar_load_and_wiki_fallback(self):
-        with TemporaryDirectory() as empty_dir, mock.patch.dict(
-            "os.environ", {"LOCUS_READINGS": empty_dir, "PALACE_READINGS": ""}, clear=False
-        ):
-            dirs = catalog.archive_dirs()
-            self.assertNotIn("social-memory-state-formation", dirs)
-            self.assertNotIn("music-political-authority-early-china-japan", dirs)
-            self.assertIn("luchai", dirs)
-
-            for work_id in ("memory", "music"):
-                with self.subTest(work=work_id):
-                    view = composition.load(work_id)
-                    self.assertEqual(view["book"]["sourceStatus"], "detached-exemplar")
-                    self.assertIs(view["stale"], False)
-                    self.assertIsNotNone(view["edition"])
-                    self.assertEqual(view["book"]["fingerprint"], view["edition"]["content"]["fingerprint"])
-                    self.assertTrue(view["book"]["sections"])
-                    self.assertTrue(view["book"]["chapters"])
-                    self.assertTrue(view["book"]["references"])
-                    self.assertTrue(view["lenses"])
-                    self.assertTrue(view["companions"])
-                    nb = notebook.build(view["book"], view["edition"])
-                    self.assertTrue(nb["entries"])
-                    mono = monograph.open_monograph(work_id)
-                    self.assertEqual(mono["id"], work_id)
-
-            # Synthesize minimal work dict when wiki.json is absent on disk (fresh clone state).
-            works_copy = Path(empty_dir) / "works"
-            shutil.copytree(
-                catalog.HOME / "palace" / "works" / "memory",
-                works_copy / "memory",
-                ignore=shutil.ignore_patterns("wiki.json"),
-            )
-            with mock.patch.object(wiki, "WORKS_DIR", works_copy):
-                synthesized = wiki.load_work("memory")
-                self.assertEqual(synthesized["id"], "memory")
-                self.assertEqual(synthesized["sourceStatus"], "detached-exemplar")
-                self.assertTrue(synthesized["arguments"])
-
-    def test_reader_branding_health_and_detached_http_endpoints(self):
+    def test_reader_branding_health_export_page_and_retired_studio(self):
         topic = {
             "id": "taosi",
             "title": "陶寺",
@@ -239,16 +200,10 @@ class LocusConfigTest(TestCase):
                 with urllib.request.urlopen(base + "/health", timeout=2) as resp:
                     health = json.load(resp)
                     self.assertEqual(health["product"], "Locus")
-                with urllib.request.urlopen(base + "/api/studio/edition?id=memory", timeout=2) as resp:
-                    edition_payload = json.load(resp)
-                    self.assertEqual(edition_payload["book"]["sourceStatus"], "detached-exemplar")
-                    self.assertFalse(edition_payload["stale"])
-                with urllib.request.urlopen(base + "/api/studio/monograph?id=memory", timeout=2) as resp:
-                    mono_payload = json.load(resp)
-                    self.assertEqual(mono_payload["id"], "memory")
-                with urllib.request.urlopen(base + "/api/studio/notebook?id=memory", timeout=2) as resp:
-                    nb_payload = json.load(resp)
-                    self.assertEqual(nb_payload["work"], "memory")
+                with urllib.request.urlopen(base + "/export", timeout=2) as resp:
+                    self.assertIn("palace-studio-notes-", resp.read().decode("utf-8"))
+                with self.assertRaises(urllib.error.HTTPError):
+                    urllib.request.urlopen(base + "/api/studio/edition?id=memory", timeout=2)
             finally:
                 server.shutdown()
                 server.server_close()

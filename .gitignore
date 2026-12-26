@@ -17,3 +17,9 @@ bench/**/*.zip
 blobs/
 palace/works/loudspeakers-and-rooms/
 palace/works/swept-sine-ir-distortion/
+
+# v2 Studio outputs (retired; kept locally, preserved at tag v2-final)
+palace/works/
+palace/concepts/
+palace/corpus.json
+palace/resonance.json
