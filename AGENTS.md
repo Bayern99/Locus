@@ -1,32 +1,26 @@
 # Locus
 
-Locus 让每部作品从自身的 `deep-reading` 精读档案生出独特、连贯且可持续深化的视觉研读，让读者能从一个细节重新展开全篇、对照多种完整解释，并把研究追问与视觉创作接在一起推进。
+Locus 是一个不内置模型的研读内核：从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写都由宿主 agent 派子代理完成。入口是 `python3 locus.py`。
 
-主入口是 `python3 locus.py`（macOS 双击 `打开 Locus.command`，默认端口 `8427`）。`palace.py` 与 `.agents/skills/reading-palace` 保留为兼容入口和别名，新文档与命令一律写 `locus.py` 与 `$locus`。
+- 用内核写作、核验和存档：[.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。
+- 派多个子代理把一个题目做成外行可读、句句可查回原页的成品：[.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md)。
 
-## 必须守住的约束
+## 测试管不到、必须自己守住的
 
-- **严格区分出处与证据层级**：清楚分开 `source`（原文文本层）、`note`（精读笔记与转述）、作者主张、模型推论、读者个人判断和假想情境（`hypothesis` / `experiment`）。绝不把二级读法或精读转述引作作者原话，不把缺少记录当作不存在，也不把示意图当作史料依据。
-- **绝不编造人测成绩**：`study/` 与 `bench/` 中的真人作答、双人盲评与延迟重建只能来自真实参与者，禁止用模型代填或把单次工具运行写成人测结论。
-- **不主动发起高开销全篇生成**：除非用户明确要求，不要运行会触发长文模型调用的命令（如不带 `--check` 或 `--packets` 的 `compose`、不带 `--prepare` 的 `propose`、以及 `develop --generate`）。
-- **勿改动 `study/lock.json` 锁定文件**：`web/*`、`engine/service.py`、`engine/baseline.html`、`study/*` 及锁定发布的陶寺基线包受 SHA-256 校验保护。不要修改这些文件；若要开启新一轮正式测试，先按 [study/PROTOCOL.md](study/PROTOCOL.md) 与 [study/manage.py](study/manage.py) 的 `--archive` 规程完成旧版归档。
-- **不自动扫描父目录，保持 Git 边界干净**：引擎绝不自动读取 `../deep-reading`；外部项目必须经 `locus.py link`（写入本机 `locus.local.json`）、`.locus.json`、`--project` / `--readings` 或 `LOCUS_*` 显式挂载。`locus.local.json`、`palace/personal/`、`.cache/`、`palace/works/{memory,music}/wiki.json`、大体积 `.zip`、原始 PDF/EPUB 与外部 `deep-reading/` 档案均不纳入 Git 提交。
-- **保留前端与测试兼容键**：不要改名浏览器 `localStorage` 键（`reading-palace/1/...`、`edition:...`、`palace-reference:...`、`palace-studio-notes-...`、`palace/reason-trial/...`、`inquiry/...`）及 `service.py` 的 `APP_ID`，否则会丢失既有个人记录或破坏验证。
+- 出处分层：原文、精读笔记、作者主张、编者推论、读者判断、假想情境、背景要分开标。不把精读转述引作作者原话，没有原文就不标原文，缺少记录不等于不存在。
+- 仓库里只放内核、Skill 和测试。原书、原文页、精读档案、带原文的数据和生成的成稿都留在挂载的研究项目里，不进这个仓库。
+- 测试用的材料只用自己编的短文（`tests/fixtures/`），不用真实书刊的原文。
+- 不主动调用模型。`codex` 只在用户点名时用。
+- 任何生成稿交给用户前，先按 unslop 规则改写，再过 `k-unslop`，改完重跑 `k-verify`。
 
-## 常用核查命令
+## 改代码时要知道的
+
+- `catalog.HOME` 在运行时读取，测试会替换它，不要在导入时缓存。
+
+## 交付前要过的检查
 
 ```sh
-python3 locus.py projects
-python3 locus.py scan
-python3 locus.py compile
-python3 locus.py compose luchai --check
-python3 locus.py atlas-check
-python3 study/manage.py verify
-python3 -m unittest discover -s bench/studio -p "test_*.py"
-python3 -m unittest discover -s bench/round3 -p "test_*.py"
+python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
-## 深入文档
-
-- 系统架构、配置优先级、数据契约（`checkpoint.json`、`folio` 指纹、`detached-exemplar`、锁定文件清单与存储键）见 [.context/CONTEXT.md](.context/CONTEXT.md)。
-- 研读、核证、导出 Argdown 与专题修订流程见 [.agents/skills/locus/SKILL.md](.agents/skills/locus/SKILL.md)、[README.md](README.md)、[docs/主动研读.md](docs/主动研读.md) 与 [docs/统合与修订.md](docs/统合与修订.md)。
+这些检查守住：仓库只跟踪内核、Skill 和测试；本机配置、个人记录、缓存、原件和精读档案不进 Git；引擎不自动扫描父目录；`k-save` 拒存未过 unslop 的稿子、只收 `k-export` 导出的阅读版；多阶段运行的文件和门槛由 `k-run check` 检查。

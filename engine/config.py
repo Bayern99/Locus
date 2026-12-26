@@ -1,4 +1,4 @@
-"""Multi-project discovery and runtime configuration for Locus."""
+"""Where Locus finds reading archives and original files: command line, environment, .locus.json, locus.local.json."""
 import json
 import os
 from pathlib import Path
@@ -6,7 +6,11 @@ import tempfile
 import threading
 
 _LOCK = threading.Lock()
-_OVERRIDES = {"projects": (), "readings": (), "sources": ()}
+_OVERRIDES = {
+    "projects": (),
+    "readings": (),
+    "sources": (),
+}
 
 
 def env(locus_key, palace_key="", default=""):
@@ -37,29 +41,34 @@ def _split_paths(items):
     return tuple(out)
 
 
-def configure(projects=(), readings=(), sources=()):
-    """Set runtime project, reading-root, and source-root overrides."""
+def configure(projects=None, readings=None, sources=None):
+    """Set runtime project and root overrides from the command line."""
     with _LOCK:
-        _OVERRIDES["projects"] = _split_paths(projects)
-        _OVERRIDES["readings"] = _split_paths(readings)
-        _OVERRIDES["sources"] = _split_paths(sources)
+        if projects is not None:
+            _OVERRIDES["projects"] = _split_paths(projects)
+        if readings is not None:
+            _OVERRIDES["readings"] = _split_paths(readings)
+        if sources is not None:
+            _OVERRIDES["sources"] = _split_paths(sources)
 
 
 def reset():
     """Clear runtime overrides."""
     with _LOCK:
-        _OVERRIDES["projects"] = ()
-        _OVERRIDES["readings"] = ()
-        _OVERRIDES["sources"] = ()
+        for key in _OVERRIDES:
+            _OVERRIDES[key] = ()
 
 
 def _get_overrides():
     with _LOCK:
-        return {k: list(v) for k, v in _OVERRIDES.items()}
+        return {k: list(v) if isinstance(v, tuple) else v for k, v in _OVERRIDES.items()}
 
 
 def _load_json(path):
-    if not path.is_file():
+    try:
+        if not path.is_file():
+            return None
+    except OSError:
         return None
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -131,7 +140,7 @@ def _home_dir(home=None):
 def reading_roots(home=None):
     """Return deduplicated reading-archive parent directories in priority order."""
     home_dir = _home_dir(home)
-    roots = [home_dir / "palace" / "readings"]
+    roots = []
     overrides = _get_overrides()
 
     if overrides["projects"] or overrides["readings"]:

@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "source": {
+    "source_id": "fixture:drawing-set",
+    "title": "某厅堂施工图（合成夹具）",
+    "creators": [
+      "夹具"
+    ],
+    "format": "markdown",
+    "locator_policy": "图号与 source.md 行号"
+  },
+  "reading_plan": {
+    "scope": "whole work",
+    "mode": "sequential",
+    "user_questions": [],
+    "section_order": [
+      {
+        "section_id": "d01",
+        "heading_path": "图纸清单 > A-101 平面图",
+        "source_span": "A-101 平面图",
+        "status": "read",
+        "note_path": "sections/d01.md"
+      }
+    ]
+  },
+  "progress": {
+    "status": "completed"
+  },
+  "rolling_state": {}
+}
