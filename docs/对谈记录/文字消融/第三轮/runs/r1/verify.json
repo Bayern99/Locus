@@ -1,0 +1,294 @@
+{
+  "kernel": "k0.1",
+  "rules": "r6",
+  "normalization": "NFKC、去全部空白、去行末连字符、去跨页页眉页脚；两种抽取顺序分别比对，不混拼；省略号两侧分段按序匹配（gaps）；忽略标点与括号、保留括注内容和数学符号后匹配（loose）",
+  "status": "mechanical-ok-support-unreviewed",
+  "notice": "定位与逐字只是机械核对；材料是否支持主张（第三层）尚未复核，不代表全部通过。",
+  "summary": {
+    "sentences": 13,
+    "cited": 13,
+    "located": {
+      "ok": 17,
+      "failed": 0
+    },
+    "verbatim": {
+      "checked": 0,
+      "ok": 0,
+      "relaxed": 0,
+      "failed": 0,
+      "ownWording": 0,
+      "external": 0,
+      "unverifiable": 0
+    },
+    "support": {
+      "unreviewed": 13
+    },
+    "issues": 0,
+    "hints": {
+      "numbersWithoutCitation": 0,
+      "numbersNotInCited": 0,
+      "hedgesPer1kChars": 0.0
+    }
+  },
+  "sentences": [
+    {
+      "line": 3,
+      "text": "房间脉冲响应（RIR）记录了声音在房间里从直达声到反射声的衰减过程。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 2
+    },
+    {
+      "line": 3,
+      "text": "Prawda 2025 用短时相干度衡量连续录下的两条 RIR 有多相似，再用敏感度 Γ 概括差异，0 代表一致，1 代表完全不相干。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p1",
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p1",
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p1": "source",
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 2
+    },
+    {
+      "line": 5,
+      "text": "第一组实验在 Arni 实验室做，室内 55 块面板可切换反射或吸声状态。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "作者保持等效吸声面积 A 不变，只改吸声面板的位置分布；每种组合测了 100 条响应，首条作参考，其余 99 条与它比较。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source",
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "混响时间 1.2 s、52 块面板关闭的一例中，改吸声分布让宽带相干度迅速跌到 0.3 左右，纯大气波动时只缓慢下降。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "该例 Γ 为 0.096，纯大气波动时仅 0.0002。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "各配置合看，Γ 随混响时间先升后降，作者将这对应到中间档有 20 到 30 块面板换状态、两端很少，而大气波动的 Γ 低几个数量级。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 7,
+      "text": "第二组实验取自 SoundCam 数据库的 Treated Room 场景，比较空房与一人换位置时的响应，按 1 kHz 带宽分析 1 到 19 kHz。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    },
+    {
+      "line": 7,
+      "text": "直达声被挡时，19 kHz 频段相干度开头跌到接近零再回升，低相干时刻对应反射到达时间，可用于判断人的位置。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p4"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p4"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p4": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    },
+    {
+      "line": 9,
+      "text": "计算上，Γ 只取信噪比不低于 30 dB 的片段。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 5
+    },
+    {
+      "line": 9,
+      "text": "吸声结果以总吸声量不变为前提，先升后降对应这套方案中面板分布改动的幅度。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source",
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 5
+    },
+    {
+      "line": 9,
+      "text": "人体结果限于该房间的单人移动；被挡麦克风在 10、11、15 kHz 的 Γ 接近 1，会高估全房间变化，作者建议改用多只同时录音麦克风的中位数估计整体效应。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3",
+        "s137457f98d:p4"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3",
+        "s137457f98d:p4"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source",
+        "s137457f98d:p4": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 5
+    },
+    {
+      "line": 9,
+      "text": "作者也指出，改动涉及吸声、散射或遮挡时，大气扰动与声学改动难以逐一拆开，本文做的是整体经验评估。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 5
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "tool": "k-export",
+  "kernel": "k0.1",
+  "draftSha256": "73c5cbf82b584a7b0c946ede50416adff5c44705868ff2566ebf9732f7d482e6",
+  "readingSha256": "670da05b59071280b26423e50f7982466f6fdf81facb306079d879d18cc59ecc",
+  "notes": [
+    {
+      "n": 1,
+      "text": "《prawda-2025》，第1页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "房间脉冲响应（RIR）是一次发声在房间里的衰减记录，混响时间反映不全它的变化。",
+          "marker": "〔s137457f98d:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "作者把两次 RIR 分小段比对相似度（短时相干度），算出 0 到 1 的敏感度 Γ，0 相同，1 完全不相关。",
+          "marker": "〔s137457f98d:p2〕"
+        },
+        {
+          "line": 3,
+          "sentence": "实验一在 Arni 实验室，总吸声量不变，只重排 55 块吸声或反射板。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "实验二用 SoundCam 数据测一个人换位置、挡住直达声的影响。",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "改变吸声分布时，相干度很快降到约 0.3 后稳住，大气变化引起的下降起初缓慢得多。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "一例中两者的 Γ 为 0.096 和 0.0002，大气引起的 Γ 整体低几个数量级。",
+          "marker": "〔s137457f98d:p3〕"
+        },
+        {
+          "line": 5,
+          "sentence": "按混响时间排列时 Γ 先升后降，在 55 块板有 20 到 30 块换状态的中段最高。",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "text": "《prawda-2025》，第4页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "被挡话筒的相干度起初跌到近零再回升，低相干时刻对应反射到达时间，可用来定位人的位置。",
+          "marker": "〔s137457f98d:p4〕"
+        },
+        {
+          "line": 5,
+          "sentence": "遮挡对高频影响更强，在 10、11 和 15 kHz 频段被挡话筒的 Γ 接近 1。",
+          "marker": "〔s137457f98d:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "结论有边界，吸声实验固定了总吸声量，不能直接套到总吸声量增减的房间。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "大气本底的 Γ 随气流强弱起伏。",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "text": "《prawda-2025》，第2、3、4页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "Γ 只算信噪比不低于 30 dB 的部分，且随频带宽度而变，人体实验用 1 kHz 带宽。",
+          "marker": "〔s137457f98d:p2；s137457f98d:p3；s137457f98d:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "text": "《prawda-2025》，第4页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "Γ 不直接对应房间几何，定位不如相干度准。",
+          "marker": "〔s137457f98d:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "text": "《prawda-2025》，第1、3、4页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "录音重测时，除混响时间外，还应记下气流、站位与高频表现。",
+          "marker": "〔s137457f98d:p1；s137457f98d:p3；s137457f98d:p4〕"
+        }
+      ]
+    }
+  ],
+  "occurrences": 14,
+  "leftover": [],
+  "notice": "尾注里的篇名作者取自档案或原件文件名。每条尾注的 occurrences 记着它在核证稿里原本挂在哪几句，合并重复注不丢位置。",
+  "draft": "/private/tmp/ws.V72oiHc6/out/70-核证版.md",
+  "reading": "/private/tmp/ws.V72oiHc6/out/71-阅读版.md"
+}

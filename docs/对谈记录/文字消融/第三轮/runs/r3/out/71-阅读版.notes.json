@@ -1,0 +1,128 @@
+{
+  "tool": "k-export",
+  "kernel": "k0.1",
+  "draftSha256": "a5db9b0c898c3f6d765357a6554ac7746ce81cc7b052e4f7aba6457da8eed228",
+  "readingSha256": "8fb9b37bdd24ec16f8b9b76b1b326da61b59c8a203009868b8797da8bc295555",
+  "notes": [
+    {
+      "n": 1,
+      "text": "《prawda-2025》，第1页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "Prawda 这篇 2025 年的论文研究房间脉冲响应（RIR，声源到麦克风录下的房间响应）对室内变化的敏感度",
+          "marker": "〔s137457f98d:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "作者用短时相干性比较连续两条 RIR 在时间和频率上的相似度，再算出 0 到 1 的灵敏度 Γ，0 表示一致，1 表示完全不相关，只算信噪比不低于 30 dB 的部分",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "text": "《prawda-2025》，第2、3页。",
+      "occurrences": [
+        {
+          "line": 3,
+          "sentence": "实验用两组录音，可变声学实验室 Arni 保持吸声面板总数不变，切换 55 块面板的吸声状态来改变分布；SoundCam 数据库的 Treated Room 场景则比较空房与有人换位时的 RIR",
+          "marker": "〔s137457f98d:p2；s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "text": "《prawda-2025》，第1页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "结果能区分大气波动、吸声分布改变和人的存在",
+          "marker": "〔s137457f98d:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "text": "《prawda-2025》，第2、3页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "大气波动只让相干性缓慢下降；吸声分布改变时，相干性迅速降到约 0.3 后稳定，一例 Γ 达 0.096，大气波动仅 0.0002",
+          "marker": "〔s137457f98d:p2；s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "Γ 随混响时间先升后降，因中间工况有 20 至 30 块面板换状态，多于两端",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "text": "《prawda-2025》，第4页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "人遮挡直达声时，被挡麦克风的相干性起初接近零再回升，低相干时段对应反射到达时间，其 Γ 在 10、11、15 kHz 接近 1，远高于未遮挡麦克风",
+          "marker": "〔s137457f98d:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "text": "《prawda-2025》，第2、3页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "结论要求信噪比不低于 30 dB，并以大气波动为对照，把房间改动同温漂和气流的影响区分开",
+          "marker": "〔s137457f98d:p2；s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "吸声实验总吸声量不变，Γ 先升后降对应这套面板组合的吸声分布变化幅度，不能当成混响越长越敏感",
+          "marker": "〔s137457f98d:p3〕"
+        },
+        {
+          "line": 7,
+          "sentence": "人体结果限于 Treated Room 场景和 1 至 19 kHz、带宽 1 kHz 的频段",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "text": "《prawda-2025》，第4页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "单只被挡麦克风会高估全屋变化，作者建议取同时录音的所有麦克风相干性的中位数估计整体效应，供回声消除和主动声学系统参考",
+          "marker": "〔s137457f98d:p4〕"
+        }
+      ]
+    }
+  ],
+  "occurrences": 11,
+  "leftover": [],
+  "notice": "尾注里的篇名作者取自档案或原件文件名。每条尾注的 occurrences 记着它在核证稿里原本挂在哪几句，合并重复注不丢位置。",
+  "draft": "/private/tmp/ws.FJMl3Okw/out/70-核证版.md",
+  "reading": "/private/tmp/ws.FJMl3Okw/out/71-阅读版.md"
+}
