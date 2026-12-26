@@ -1,4 +1,4 @@
-"""Archive intake and source fidelity checks for Studio."""
+"""Archive source fidelity checks (folio stable IDs and fingerprints)."""
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -6,7 +6,7 @@ from unittest import TestCase, main, mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from engine import atlas, catalog, folio, wiki
+from engine import folio
 from engine.releases import write_json
 
 
@@ -19,15 +19,6 @@ class FolioTest(TestCase):
                 self.assertEqual(len(work["sections"]), total)
                 self.assertTrue(all(section.get("noteIds") for section in work["sections"]))
                 self.assertTrue(any(r["kind"] == "synthesis" for r in work["references"].values()))
-                reading = wiki.compile_curated_atlas_work(work_id)
-                self.assertEqual(len(reading["sections"]), total)
-                self.assertTrue(all(section["narrative"] for section in reading["sections"]))
-                self.assertEqual(reading["coverage"], {"read": total})
-                self.assertEqual(reading["atlas"]["edges"], atlas.load(work_id)["work"]["edges"])
-                for argument in reading["arguments"]:
-                    for ref in argument["refs"].values():
-                        self.assertIn("doc=source.md", ref["workUrl"])
-                        self.assertTrue(ref["q"].strip())
 
     def test_note_only_v1_distinguishes_notes_from_source(self):
         work = folio.build("explorable-interactive-media")
@@ -35,38 +26,6 @@ class FolioTest(TestCase):
         self.assertEqual(work["sourceStatus"], "notes-only")
         self.assertNotIn("source", kinds)
         self.assertIn("note", kinds)
-        reading = wiki.compile_archive(folio.archive_for(work["id"]).root)
-        self.assertEqual(reading["arguments"], [])
-        self.assertEqual(reading["explorables"], [])
-
-    def test_ingest_leaves_index_unread_and_protects_original(self):
-        markdown = "# Counts\n\nThe monitor registered 8 visits.\n\n```md\n## code sample\n```\n\n## Reassessment\n\nIt counted repeat visits."
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            fake_home = root / "project"
-            palace_root = fake_home / "palace"
-            readings = palace_root / "readings"
-            with (
-                mock.patch.dict("os.environ", {"PALACE_READINGS": str(root / "external")}),
-                mock.patch.object(catalog, "HOME", fake_home),
-                mock.patch.object(wiki, "PALACE_ROOT", palace_root),
-                mock.patch.object(wiki, "WORKS_DIR", palace_root / "works"),
-                mock.patch.object(wiki, "READINGS_DIR", readings),
-                mock.patch.object(wiki, "CORPUS_PATH", palace_root / "corpus.json"),
-            ):
-                record = wiki.ingest_markdown("walks", "Counts", "", markdown)
-                self.assertEqual(record["coverage"], {"unread": 2})
-                self.assertEqual(record["claims"], [])
-                self.assertEqual(record["arguments"], [])
-                self.assertEqual(record["evidence"], [])
-                work = folio.build("walks")
-                self.assertEqual([s["title"] for s in work["sections"]], ["Counts", "Reassessment"])
-                self.assertTrue(all(not ref["read"] for ref in work["references"].values()))
-                self.assertTrue(any(ref["sectionIds"] == ["s02"] and ref["text"] == "It counted repeat visits."
-                                    for ref in work["references"].values()))
-                with self.assertRaisesRegex(ValueError, "已使用"):
-                    wiki.ingest_markdown("walks", "Counts", "", "overwritten")
-                self.assertEqual((readings / "walks" / "source.md").read_text(), markdown)
 
     def test_reference_ids_survive_unrelated_note_insertion(self):
         with TemporaryDirectory() as folder:

@@ -1,98 +1,31 @@
-# Locus · 视觉研读
+# Locus
 
-**双击「打开 Locus.command」进入视觉研读剧场（`/studio`）。** 在剧场大厅可直接「交给它一部作品」或「带着一个 Concept 出发」，也可在「馆藏与概念」切换作品与跨书研读。已经编创的读法默认以「沉浸阅读」打开，随时可切到「编辑工坊」查看淘汰档案、实渲自检与版本对照，离线也能查材料、改动推法和记录自己的想法。
+Locus 是一个不内置模型的研读内核。它从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写由你自己的 agent 完成。
 
-## 从一个细节重读整部作品
-
-这个工具要为每部作品找到一种读者能亲自运用的思考方式。读者可以顺着一条完整的主线理解作品，也可以从一件器物、一句诗或一项不同意见出发，看看原先的主线遗漏了什么。模型承担选材、比较、回书研究和视觉创作。研读是否有价值，要看人能否辨认重要的关系，用自己的话重新展开全篇，并提出有依据的新见解。
-
-首页「另一种全篇读法」可直接读。四份现有成稿各有一篇[依据既有材料编排的异读](atlas/lenses/)，附正文、出处、图上可切换的比较、分歧与续问。点「我的看法」可以把自己的话和当时的图示条件一起保存。主读法中遇到相同材料或原页，也可以直接转到异读的相应段落。
-
-| 作品 | 换一个角度读全篇 |
-|---|---|
-| 中国早期的社会记忆与国家形成 | 让同类红陶杯分别回到集会遗存与墓葬器组，再看王孙满怎样借鼎讲述过去。 |
-| 早期中国和日本的音乐与政治权威 | 保持开奏次序，改变假想排演中的选人权和定序权，再看墓图和奏筝俑各能辨认谁。 |
-| 鹿柴 | 让光的落处与人语的方位分别显现，比较原诗的留白和另加方位词的假想改写。 |
-| 交互式解释与抽象阶梯 | 比较沿一条轨迹移动和换到邻近设定。材料仅有精读笔记。 |
-
-「作品底稿」汇集本作精读中的问题、核对记、通读线索、关键推法、竞争解释和历次修订。可查找、按来源或类型浏览、回到原处，或查看一个问题在后来读法中的进展。「对照读法」先在本机对齐两个版本的取材、图文与步骤，有针对这两版保存的研究判断时一并展示。相同标题或引文只帮助定位。是否表达同一判断，还要比较说话者、条件、语气和论证作用。
-
-在原文、图版、底稿、合读、异读或个人记录里，可选择「从这里重读全篇」。临时暂停一条推法会立即改变本图和相关个人推论的理由状态。要读到这些条件下重新组织的正文和图，请在重读窗口明确发送。结果存为单独的个人全篇读法，原说、原图与旧条件仍可回看。
-
-打开成稿、查看底稿、对照版本、操作图示和保存看法都在本机完成。提交新问题或编创新版会调用模型，长书可能使用较多额度。新档案尚无成稿时，先从本作已有的综合、章节精读和图版读起。
-
-## 接入外部研究项目与新作品
-
-Locus 引擎本身位于 `/Users/dmus/Documents/Locus`，只随仓库保留轻量化内置作品（`luchai`、`explorable-interactive-media`）与已编译/核读示范产物；原始 PDF/EPUB 和大型 `deep-reading/` 档案留在各自的研究项目中按需挂载。
-
-- **接入既有研究项目（如 `wu-tingming-story-research`）**：项目根目录用 `.locus.json` 声明 `"readings"` 与 `"sources"` 的相对路径（未声明时默认查找 `<项目>/deep-reading` 与 `<项目>/research`）。执行一次登记，把项目写入本机 `locus.local.json`（格式见 [locus.example.json](locus.example.json)，本机文件已列入 `.gitignore`）：
-  ```sh
-  python3 locus.py link "/Users/dmus/Transverse Sound Lab/wu-tingming-story-research"
-  python3 locus.py projects
-  python3 locus.py scan
-  ```
-- **接入新研究项目或单篇材料**：若新项目尚无 `.locus.json`，可运行 `python3 locus.py link <项目目录> --init-manifest` 初始化清单并登记；也可以不写入 `locus.local.json`，而在单次命令中用 `--project <项目目录>`、`--readings <目录>`、`--sources <目录>` 或环境变量 `LOCUS_PROJECT`、`LOCUS_READINGS`、`LOCUS_SOURCES`（兼容旧名 `PALACE_READINGS`）临时指定。想直接导入单篇 Markdown 或纯文本，可运行：
-  ```sh
-  python3 locus.py ingest path/to/text.md --title '作品标题' --creator '作者'
-  ```
-- **未挂载外部档案时的运行方式**：内置 `luchai` 与 `explorable-interactive-media` 自带完整档案，可独立编译、核查与编创。当外部精读档案未挂载时，已发布的示范作品（`memory`、`music`）会自动以只读的脱离示例模式（`detached-exemplar`）打开，仍可浏览全篇读法、精选图读、异读与 Argdown，但不能在缺少原档案与原件的情况下重新核对生成或执行新页裁剪。
-
-## 给一部作品编创视觉研读
-
-内置作品的精读档案位于本目录的 `palace/readings/`；外部研究项目的精读档案通过 `locus.py link <项目目录>` 接入，或用 `--project`、`--readings` 与环境变量 `LOCUS_READINGS`（兼容旧名 `PALACE_READINGS`）指定。打开 `/studio` 剧场大厅即可「交给它一部作品」自主编创、或「带着一个 Concept 出发」编创跨书概念剧场，也可查看「因新书而值得重开」的跨书呼应线索。在本目录也可运行以下命令（`palace.py` 保留为兼容入口）：
+## 写一篇句句可查回原页的文章
 
 ```sh
-python3 locus.py models
-python3 locus.py compile
-python3 locus.py compose music
-python3 locus.py concept "礼仪声景" --works memory --works music
-python3 locus.py resonance
-python3 locus.py launch --open
+python3 locus.py link <研究项目目录>      # 一次性挂载，写入本机 locus.local.json
+python3 locus.py k-index                  # 列出精读档案和未精读的 PDF
+python3 locus.py k-read <work> --page 3   # 取材
+python3 locus.py k-verify 草稿.md --brief # 核对地址与逐字引文
+python3 locus.py k-diff 底本.md 新稿.md   # 改写后列出可能改了意思的地方
+python3 locus.py k-unslop 草稿.md         # 呈现前的文风门槛
+python3 locus.py k-export 核证稿.md --out 阅读版.md
+python3 locus.py k-save 核证稿.md --name 案例名
 ```
 
-`compile` 在本机建立索引并执行零模型局部跨书呼应初筛（`palace/resonance.json`），兼容 v1 和 v2 档案。单独导入 Markdown 文本的状态是待精读。旧图读的原句、图版和已核读推演继续保存在各自作品下。`/studio/reference` 可看原有五幕精选；`/atlas`、`/works`、`/inquiry`、专题和正式试读也可单独访问。
+命令细节见 [.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。派多个子代理把一个题目做成外行可读的成品，按 [.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md) 走。
 
-`compose` 默认使用本机 **Pi Agent 双层路由** 运行 v2 六阶段自主编创（加 `--legacy` 可回退 v1 经典流程；`codex` 仅在显式指定 `--backend codex` 或 `LOCUS_BACKEND=codex` 时使用）。它先通读精读档案并进入只读档案探索与反例证伪，自主决定单一主读法或双线竞争读法（`rival_pair`），随后为本作定制配色、字体版式、入场宏观地形（`constellation` / `dual_axis` / `strata` / `void_stage` / `custom_sandbox`）与各节可交互图台（8 类声明式图台或严格受限沙盒 iframe），调用无头 Chrome 做实渲截图自检（缺失 Chrome 时回退几何检查），最后由独立无工具会话完成终审。同版已有完整成稿时，普通 `compose` 可直接复用。
+## 冻结的网页功能
 
-### 作品理解如何积累
+双击「打开 Locus.command」或运行 `python3 locus.py launch --open`，可以打开图读（`/atlas`）、推理研读（`/inquiry`）、作品阅读（`/works`）、陶寺专题（`/`）和正式测试（`/study/`）。这些功能还能用，但不再扩展。下面几节是它们的用法。
 
-1. **只读策展与淘汰档案**：[自主编辑引擎](engine/editorial.py) 从 `fast` 层分批通读起步，再在只读挂载档案中对照 `source.md`、节笔记与图版核查多个切入角度，保留支持与反例、淘汰理由、检索轨迹（`editorialDossier`）及势均力敌的第二条竞争读法（`rivalReadings` / `rivalDivergence`）；[底稿索引](engine/notebook.py) 同步汇聚精读、图读与历次读法线索。
-2. **专属视觉构思与实渲自检**：[视觉构思](engine/visual_conception.py) 与 [视觉自检](engine/visual_audit.py) 根据作品内在张力挑选拓扑与图台样式，限制沙盒权限并禁用外链，实际渲染多状态截图检验遮挡与层级，未通过校验的候选不会发布。
-3. **跨书 Concept 穿梭与归返重读**：[概念剧场引擎](engine/concepts.py) 从全馆筛选真正相关的作品（`selectionDossier`），追踪概念在各书之间的锚定、拆分、收窄、碰撞与划界，并强制回到第一部作品原句核对初读与再读变化（`returnTrip`）；[跨书呼应](engine/resonance.py) 在新书入库后识别并深度核查值得重开既有读法的位置。
-4. **剧场双模式与六层出处边界**：`/studio` 默认进入「沉浸阅读」，以极细静默线条维持六层出处（原文、精读、作者、编读、读者、假想）并提供 1 键「透视六层出处」X-ray、近焦溯源抽屉与语义缩放条；随时可切换「编辑工坊」检视选题淘汰档案、实渲自检截图、新旧读法（含 v2 对 v1 及 `atlas/lenses/`）并置对照、推理演练与 Pi 模型控制台。带 `AI 示意插图 · 非史料依据` 标记的辅助图版与互动图示本身均不具有史料效力。
-
-### 继续探索与两速插问
-
-阅读中选句或点击「从这里插问」，可直接在两个速度间选择：
-- **快：就地追查这一处**（`POST /api/studio/probe` 或 `python3 locus.py probe <ident> --question '...'`）：立刻调取局部原文与笔记核实，必要时只读检索同书上下文，把追查卡片贴在段落旁（保存至 `palace/personal/` 与浏览器），不打断阅读。
-- **深：带着这个问题重编全篇**（`--whole`）：保留当前旧版，从新问题或暂缓条件出发重新编排整部作品或概念剧场，并在顶部呈现实质改动与仍成立基础（`revisionDiff`）。
-
-```sh
-python3 locus.py compose music --question '听众总数与观演分工各要哪些证据？'
-python3 locus.py compose memory --whole --question '从石家河的一只红陶杯回看问鼎，谁的过去进入了王朝史？'
-python3 locus.py probe luchai --part 1 --question '“空山”在这里主要指视觉无人还是听觉边界？'
-python3 locus.py concept "礼仪声景" --works memory --works music --check
-python3 locus.py resonance --work music --deep
-python3 locus.py compose music --check
-python3 locus.py argdown music --part 1
-python3 locus.py argdown music --arg zither
-```
-
-单独用 `--question` 做一至两步续读。加 `--whole` 编创个人全篇，`--edition` 指定起点，`--against` 指定同书另一读法。也可用 `--ref`、`--figure` 或 `--entry` 指定本档案的材料、图版或底稿条目。界面会带入选中的条件。另编公共全篇用 `--variant`，完成后会更新本作的默认读法。
-
-### 保存、重试与核查
-
-全篇读法在 `palace/works/<id>/editions/` 内按版本保存；跨书概念剧场保存在 `palace/concepts/<slug>/`（个人分支与就地追查记录 `probes.json` 保存在本机 `palace/personal/`，不纳入 Git）。读者原答、操作状态、阅读足迹（`edition:trail`）和续问入口保存在当前浏览器中，可从「我的思路」导出。`.cache/studio/` 与 `.cache/concepts/` 可能含未公开的提问、原文与实渲截图。
-
-公共底稿只读公开版本。打开个人读法时，底稿可包含这份读法及明确承接或比较的个人版本。请妥善保存链接。资料指纹改变时，旧读法标为待重核，不能直接沿用其中的段落。浏览器按地址和端口保存记录，所有既有 `localStorage` 兼容键（`edition:*`、`reading-palace/1/...` 等）与 `study/lock.json` 锁定的 36 份正式测试文件均保持不变。
-
-默认运行时为 `pi` 双层模型：`deep` 层默认 `magpie/kimi-code-cn/k3.1-pro`（`high`），`fast` 层默认 `magpie/opendesign/deepseek-v4.1-flash`（`high`，备选 `workbuddy/deepseek-v4.1-flash`）。可用 `--backend (pi|packets|codex)`、`--model`、`--fast-model`、`--thinking` 或环境变量 `LOCUS_BACKEND`、`LOCUS_MODEL`、`LOCUS_FAST_MODEL`、`LOCUS_EFFORT`、`LOCUS_FAST_EFFORT`、`LOCUS_CHROME` 修改（`PALACE_MODEL`/`PALACE_EFFORT` 在 `--backend codex` 时继续兼容）。可用 `LOCUS_WORKERS`（兼容 `PALACE_WORKERS`）将同阶段并发数调到 2 或 3。长作品调用较慢时可先看预览或在当前步骤结束后暂停，重试同一请求会复用已通过检查的步骤。
-
-`python3 locus.py compose <id> --packets`（或 `--backend packets` / `concept <name> --packets`）不发送网络请求，按同一流程列出缺少的 `task.json`；完成作答保存 `answer.json` 后重复原命令即可继续。再用 `--check` 核查引用、图台与论证。
+v2 Studio（`/studio`、`compose`、`concept`、`probe`、`resonance`）已退役，代码和生成的成稿留在 Git 标签 `v2-final`。旧版存在浏览器里的个人记录，打开 `/export` 可以一次导出成 JSON。
 
 ## 检验一个解释
 
-在视觉研读中点「检验解释」。试着拿掉一项材料，或承认材料可靠但暂停一种推法，看看全篇的哪些判断还保有别的理由。
+在图读中点「检验解释」。试着拿掉一项材料，或承认材料可靠但暂停一种推法，看看全篇的哪些判断还保有别的理由。
 
 | 从这里读 | 亲手试一次 |
 |---|---|
@@ -109,7 +42,7 @@ python3 locus.py argdown music --arg zither
 
 核读例子在 [atlas/reasons](atlas/reasons/)，随 `python3 locus.py atlas-check` 检验。生成记录和可能含读者提问的初稿写入本机 `.cache/reasons/`，个人作答和生成入口保存在当前浏览器。服务需运行在本机，生成需能使用已登录的 Codex。新旧读法的试点采用同一组 15 页，若想首次接触即参加[随机试读](http://127.0.0.1:8427/atlas?id=memory&view=reason-trial)，请先进入试读。
 
-[Argdown 原始设计和代码研究](docs/Argdown.md) · [实际结果、原稿和复测方法](bench/round6/结果.md) · [真人试读规程](bench/round6/人测.md)
+[实际结果、原稿和复测方法](bench/round6/结果.md) · [真人试读规程](bench/round6/人测.md)
 
 ## 深入一部作品
 
@@ -235,7 +168,7 @@ Locus 私有远端为 `https://github.com/Bayern99/Locus.git`。仓库按如下�
 
 | 类别 | 包含内容 | 去向 |
 | --- | --- | --- |
-| 引擎、界面与文档 | `engine/`、`locus.py`、`palace.py`、`打开 Locus.command`、`locus.example.json`、`reader/`、`web/`、`docs/`、`AGENTS.md`、`.context/CONTEXT.md`、`.agents/skills/locus/`（及 `reading-palace` 别名） | 纳入 Git 跟踪 |
-| 内置示例与结构化成果 | `palace/corpus.json`、`palace/readings/{luchai,explorable-interactive-media}/`、`palace/works/{luchai,explorable-interactive-media}/`、`palace/works/{memory,music}/{editions,monograph.json,argdown}`、`palace/concepts/`、`palace/resonance*.json`、`atlas/`、`inquiries/`、`topics/` 下的 JSON 与核证笔记、`study/` 协议与题本、`bench/` 脚本与评测报告 | 纳入 Git 跟踪 |
-| 本机配置、个人记录与可重建缓存 | `locus.local.json`、`palace/personal/`（含 `probes.json` 与个人概念分支）、`.cache/`（含 `pages/`、`studio/`、`concepts/`、`resonance/` 与实渲截图）、`palace/works/{memory,music}/wiki.json`（由 `compile` 重建）、`topics/**/baselines/*.zip`、`topics/**/sources/`、`topics/**/leaves/`、`topics/**/audit/sources/`、`bench/**/*.zip`、`study/runs/` | 已列入 `.gitignore`，仅留本机 |
+| 引擎、界面与文档 | `engine/`、`locus.py`、`palace.py`、`打开 Locus.command`、`locus.example.json`、`reader/`、`web/`、`docs/`、`AGENTS.md`、`.context/CONTEXT.md`、`.agents/skills/` | 纳入 Git 跟踪 |
+| 内置示例与结构化成果 | `palace/readings/{luchai,explorable-interactive-media}/`、`atlas/`、`inquiries/`、`topics/` | 纳入 Git 跟踪 |
+| 本机配置、个人记录与可重建缓存 | `locus.local.json`、`palace/personal/`（含 `k-save` 存档）、`.cache/`、v2 遗留的 `palace/works/`、`palace/concepts/`、`palace/corpus.json`、`topics/**/baselines/*.zip`、`topics/**/sources/` | 只在本机，不进 Git |
 | 原始书刊与完整精读档案 | 版权 PDF/EPUB（如 `research/`）与全书 `deep-reading/` 档案 | 留在各自外部研究项目内，通过 `.locus.json` 与 `locus.local.json` 挂载 |
