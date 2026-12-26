@@ -145,6 +145,14 @@ class SourceOnlyKernelTest(TestCase):
         self.assertIn("声部：editor", out)
         self.assertIn("The short slip is 9.9 cm long.", out)
 
+    def test_packet_keeps_fenced_inputs_line_numbers_and_titles(self):
+        out = kernel.packet(self.draft("Two cases〔@:p2〕.\n\n```text\n111111\n116161\n```\n\nSo six〔@:p3〕.\n"))
+        self.assertIn("111111\n116161", out, "worked inputs inside a fence reach the reviewer")
+        self.assertLess(out.index("Two cases."), out.index("111111"))
+        self.assertLess(out.index("111111"), out.index("So six."))
+        self.assertIn("第 1 行", out)
+        self.assertIn(f"### {self.slug}:p2 · 《paper》 · source", out)
+
     def test_clean_draft_is_never_reported_as_fully_passed(self):
         res = kernel.verify(self.draft("The slip is 9.9 cm long〔@:p2〕。\n"))
         self.assertEqual(res["status"], "mechanical-ok-support-unreviewed")

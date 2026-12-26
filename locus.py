@@ -348,6 +348,15 @@ def main():
     ks.add_argument("--check", action="store_true")
     ks.add_argument("--waiver", help="未过 unslop 门槛仍要保存时，写明理由（至少 4 个字，随稿存档）")
     ks.add_argument("--before", help="unslop 改写之前的稿子，随稿存档，便于核对改写")
+    kd = group.add_parser("k-diff", help="内核：对照底本列出改写可能改了意思的地方（风险清单，不判错）")
+    kd.add_argument("old", help="底本或改写前的稿子")
+    kd.add_argument("new", help="改写后的稿子")
+    kd.add_argument("--retired", action="append", default=[], help="已撤说法，新稿出现即列为高风险（可多次）")
+    kd.add_argument("--high", action="store_true", help="只列高风险项")
+    ke = group.add_parser("k-export", help="内核：核证稿导出阅读版，一遍顺序编尾注，另存尾注到原句的映射")
+    ke.add_argument("draft", help="带〔work:ref〕的核证稿")
+    ke.add_argument("--out", required=True, help="阅读版输出路径")
+    ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
     c = group.add_parser("compose", help="通读精读档案，自主策划、实渲自检并核对本作的视觉研读（默认 Pi Agent v2）")
@@ -440,6 +449,25 @@ def main():
             res = unslop.check(text)
             out(res)
             if not res["ok"]:
+                raise SystemExit(1)
+        elif args.action == "k-diff":
+            from engine import kdiff
+            res = kdiff.diff(Path(args.old).read_text(encoding="utf-8"), Path(args.new).read_text(encoding="utf-8"),
+                             retired=args.retired)
+            if args.high:
+                res["risks"] = [r for r in res["risks"] if r["level"] == "high"]
+            out(res)
+        elif args.action == "k-export":
+            from engine import kexport
+            reading, notes = kexport.export(Path(args.draft).read_text(encoding="utf-8"))
+            dest = Path(args.out)
+            dest.write_text(reading, encoding="utf-8")
+            mp = Path(args.map) if args.map else dest.with_suffix(".notes.json")
+            notes["draft"], notes["reading"] = str(Path(args.draft).resolve()), str(dest.resolve())
+            mp.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            out(dict(reading=str(dest), map=str(mp), notes=len(notes["notes"]), occurrences=notes["occurrences"],
+                     leftover=notes["leftover"]))
+            if notes["leftover"]:
                 raise SystemExit(1)
         elif args.action == "k-index":
             out(kernel.index())
