@@ -139,8 +139,10 @@ class SourceOnlyKernelTest(TestCase):
         self.assertEqual((page["page"], page["printedSeen"]), (3, True))
 
     def test_packet_lists_sentences_and_cited_text(self):
-        out = kernel.packet(self.draft("The slip is 9.9 cm long〔@:p2〕.\n"))
+        out = kernel.packet(self.draft("The slip is 9.9 cm long〔@:p2〕. So it fits a sleeve.\n\n〔编者〕64×4/3 = 85.3.\n"))
         self.assertIn("1. The slip is 9.9 cm long.", out)
+        self.assertIn("2. So it fits a sleeve.  —— 无出处", out, "unmarked conclusions are reviewed too")
+        self.assertIn("声部：editor", out)
         self.assertIn("The short slip is 9.9 cm long.", out)
 
     def test_clean_draft_is_never_reported_as_fully_passed(self):
