@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from urllib.parse import quote
 
 from . import config
 
@@ -155,51 +154,6 @@ class Archive:
                 "format": self.meta.get("format"), "coverage": dict(Counter(s["status"] for s in self.sections)),
                 "sourcePresent": self.original() is not None, "next": self.progress.get("next_section_id")}
 
-    def supporting_sections(self, pages, ids):
-        by_id = {s["section_id"]: s for s in self.sections}
-        unknown = set(ids) - by_id.keys()
-        if unknown:
-            raise ValueError(f"{self.root.name} 找不到节 {sorted(unknown)}")
-        if ids:
-            matched = [by_id[i] for i in ids]
-        else:
-            matched = [s for s in self.sections if any(lo <= p <= hi for lo, hi in ranges(s["source_span"]) for p in pages)]
-        good = [s for s in matched if s.get("status") in READ and s["section_id"] in self.notes]
-        if ids and len(good) != len(matched):
-            raise ValueError(f"{self.root.name} 有指定节未经阅读或缺少对应笔记")
-        if not good:
-            raise ValueError(f"{self.root.name} 所引位置没有可用的 read/targeted-read 节笔记")
-        for p in pages:
-            if p in self.unreadable or not any(lo <= p <= hi for s in good for lo, hi in ranges(s["source_span"])):
-                raise ValueError(f"{self.root.name} PDF {p} 超出已读且有节笔记的范围")
-        return good
-
-
-def load_archives(topic):
-    dirs = archive_dirs()
-    names = {s["archive"] for s in topic["sources"] if s.get("archive")}
-    missing = names - dirs.keys()
-    if missing:
-        raise ValueError(f"找不到精读档案 {sorted(missing)}；检查 LOCUS_READINGS 或运行 python3 locus.py projects")
-    return {k: Archive(dirs[k]) for k in names}
-
-
-def upstream_file(topic_dir, source):
-    if not source.get("file"):
-        return None
-    path = (topic_dir / source["file"]).resolve()
-    if not path.is_relative_to(topic_dir.resolve()) or not path.is_file():
-        raise ValueError(f"原件路径无效 {source['id']}")
-    return path
-
-
-def make_link(path, label, kind, study=False):
-    return {"url": path, "label": label, "kind": kind, "study": study}
-
-
-def note_link(archive, path):
-    rel = path.relative_to(archive.root).as_posix()
-    return "/note/" + quote(archive.root.name, safe="") + "/" + quote(rel)
 
 
 def allowed_notes(archive):
