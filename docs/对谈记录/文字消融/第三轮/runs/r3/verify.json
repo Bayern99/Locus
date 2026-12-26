@@ -1,0 +1,253 @@
+{
+  "kernel": "k0.1",
+  "rules": "r6",
+  "normalization": "NFKC、去全部空白、去行末连字符、去跨页页眉页脚；两种抽取顺序分别比对，不混拼；省略号两侧分段按序匹配（gaps）；忽略标点与括号、保留括注内容和数学符号后匹配（loose）",
+  "status": "mechanical-ok-support-unreviewed",
+  "notice": "定位与逐字只是机械核对；材料是否支持主张（第三层）尚未复核，不代表全部通过。",
+  "summary": {
+    "sentences": 11,
+    "cited": 11,
+    "located": {
+      "ok": 14,
+      "failed": 0
+    },
+    "verbatim": {
+      "checked": 0,
+      "ok": 0,
+      "relaxed": 0,
+      "failed": 0,
+      "ownWording": 0,
+      "external": 0,
+      "unverifiable": 0
+    },
+    "support": {
+      "unreviewed": 11
+    },
+    "issues": 0,
+    "hints": {
+      "numbersWithoutCitation": 0,
+      "numbersNotInCited": 0,
+      "hedgesPer1kChars": 0.0
+    }
+  },
+  "sentences": [
+    {
+      "line": 3,
+      "text": "Prawda 这篇 2025 年的论文研究房间脉冲响应（RIR，声源到麦克风录下的房间响应）对室内变化的敏感度。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p1"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p1"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p1": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 2
+    },
+    {
+      "line": 3,
+      "text": "作者用短时相干性比较连续两条 RIR 在时间和频率上的相似度，再算出 0 到 1 的灵敏度 Γ，0 表示一致，1 表示完全不相关，只算信噪比不低于 30 dB 的部分。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 2
+    },
+    {
+      "line": 3,
+      "text": "实验用两组录音，可变声学实验室 Arni 保持吸声面板总数不变，切换 55 块面板的吸声状态来改变分布；SoundCam 数据库的 Treated Room 场景则比较空房与有人换位时的 RIR。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source",
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 2
+    },
+    {
+      "line": 5,
+      "text": "结果能区分大气波动、吸声分布改变和人的存在。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p1"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p1"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p1": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "大气波动只让相干性缓慢下降；吸声分布改变时，相干性迅速降到约 0.3 后稳定，一例 Γ 达 0.096，大气波动仅 0.0002。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source",
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "Γ 随混响时间先升后降，因中间工况有 20 至 30 块面板换状态，多于两端。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 5,
+      "text": "人遮挡直达声时，被挡麦克风的相干性起初接近零再回升，低相干时段对应反射到达时间，其 Γ 在 10、11、15 kHz 接近 1，远高于未遮挡麦克风。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p4"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p4"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p4": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 3
+    },
+    {
+      "line": 7,
+      "text": "结论要求信噪比不低于 30 dB，并以大气波动为对照，把房间改动同温漂和气流的影响区分开。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p2",
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p2": "source",
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    },
+    {
+      "line": 7,
+      "text": "吸声实验总吸声量不变，Γ 先升后降对应这套面板组合的吸声分布变化幅度，不能当成混响越长越敏感。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    },
+    {
+      "line": 7,
+      "text": "人体结果限于 Treated Room 场景和 1 至 19 kHz、带宽 1 kHz 的频段。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p3"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p3"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p3": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    },
+    {
+      "line": 7,
+      "text": "单只被挡麦克风会高估全屋变化，作者建议取同时录音的所有麦克风相干性的中位数估计整体效应，供回声消除和主动声学系统参考。",
+      "voice": null,
+      "cites": [
+        "s137457f98d:p4"
+      ],
+      "external": [],
+      "located": [
+        "s137457f98d:p4"
+      ],
+      "quotes": [],
+      "layers": {
+        "s137457f98d:p4": "source"
+      },
+      "issues": [],
+      "support": "unreviewed",
+      "paragraph": 4
+    }
+  ]
+}

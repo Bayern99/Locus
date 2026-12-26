@@ -1,0 +1,12 @@
+test_1_clean_dir_passes (__main__.KRun.test_1_clean_dir_passes) ... ok
+test_2_verify_failure_is_reported (__main__.KRun.test_2_verify_failure_is_reported) ... ok
+test_3_narrative_needs_diff_and_semantic_check (__main__.KRun.test_3_narrative_needs_diff_and_semantic_check) ... ok
+test_4_unslop_applies_to_sample (__main__.KRun.test_4_unslop_applies_to_sample) ... ok
+test_5_stale_reading_copy (__main__.KRun.test_5_stale_reading_copy) ... ok
+test_6_fresh_export_passes (__main__.KRun.test_6_fresh_export_passes) ... ok
+test_7_missing_directory_is_an_error (__main__.KRun.test_7_missing_directory_is_an_error) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.621s
+
+OK

@@ -14,3 +14,6 @@ topics/**/sources/
 topics/**/leaves/
 topics/**/audit/sources/
 bench/**/*.zip
+blobs/
+palace/works/loudspeakers-and-rooms/
+palace/works/swept-sine-ir-distortion/

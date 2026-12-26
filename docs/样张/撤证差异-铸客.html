@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>撤证差异样张 · 铸客走过的路</title>
+<style>
+  :root { --ink:#22201c; --soft:#6b665d; --line:#e4ddd0; --paper:#f7f3ea; --mark:#8a5a2b; --cut:#a33; --new:#2f6b45; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.85 "Songti SC","Noto Serif SC",serif; }
+  main { max-width:1080px; margin:0 auto; padding:48px 32px 80px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:48px; }
+  header { grid-column:1/-1; border-bottom:1px solid var(--line); padding-bottom:18px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:.02em; }
+  .meta { font:13px/1.6 -apple-system,"PingFang SC",sans-serif; color:var(--soft); }
+  .prose p { margin:0 0 1.1em; }
+  .s { transition:background .2s; border-radius:3px; }
+  .s.changed { background:#fbecd9; }
+  del { color:var(--cut); text-decoration-thickness:1px; }
+  ins { color:var(--new); text-decoration:none; border-bottom:1px solid var(--new); }
+  .layer { font:12px -apple-system,"PingFang SC",sans-serif; color:var(--soft); margin-left:4px; vertical-align:super; display:none; }
+  body.xray .layer { display:inline; }
+  aside { font:14px/1.7 -apple-system,"PingFang SC",sans-serif; }
+  aside h2 { font-size:13px; letter-spacing:.08em; color:var(--soft); font-weight:600; margin:0 0 10px; }
+  .ev { border-top:1px solid var(--line); padding:12px 0; }
+  .ev .loc { color:var(--soft); font-size:12px; }
+  .ev .what { margin:2px 0 6px; }
+  .ev .kind { display:inline-block; font-size:11px; color:var(--mark); border:1px solid #e3cdb3; border-radius:10px; padding:0 7px; margin-right:6px; }
+  button { font:13px -apple-system,"PingFang SC",sans-serif; border:1px solid #cfc5b4; background:#fff; border-radius:14px; padding:2px 12px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .report { margin-top:18px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:8px; display:none; }
+  .report.on { display:block; }
+  .report b { font-weight:600; }
+  .report ul { margin:6px 0 0; padding-left:18px; }
+  .foot { grid-column:1/-1; border-top:1px solid var(--line); padding-top:14px; font:13px/1.7 -apple-system,"PingFang SC",sans-serif; color:var(--soft); }
+  .toolbar { margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>铸客走过的路</h1>
+    <div class="meta">撤证差异样张：手工制作，没有调用模型。正文取自《故事材料取舍》，依据摘自李旻精读笔记 ch06-s12，以及研究仓的商周综合第一卷。本次没有查看原书页图（verification 目录里有 PDF 第 320 页，没有第 321 页）。</div>
+    <div class="toolbar"><button id="xray" aria-pressed="false">显示出处层</button></div>
+  </header>
+
+  <section class="prose" id="prose">
+    <p>
+      <span class="s" id="s1">吴城有石范、陶范的材料。</span><span class="layer">汇编</span>
+      <span class="s" id="s2">荆州庙兴村出土的三件大尊，高至 63.5 厘米，没有使用痕迹，器形与蜀地三星堆的同类器相近。</span><span class="layer">史料</span>
+      <span class="s" id="s3">李旻结合附近遗址出土的铜渣与青铜残片，提出它们可能就在当地铸造，并以器形说明四川盆地与长江中游之间联系紧密。</span><span class="layer">学者解释</span>
+    </p>
+    <p>
+      <span class="s" id="s4">故事让吴城、江汉和沩水的铸客结伴做活，殷地师傅的一声号子，经徒弟传到下一处炉边。</span><span class="layer">本篇选择</span>
+      <span class="s" id="s5">每个人走哪几程、怎样学艺，都是本篇的选择。</span><span class="layer">本篇选择</span>
+    </p>
+    <div class="report" id="report"></div>
+  </section>
+
+  <aside>
+    <h2>依据（点“暂遮”看成稿要改哪一句）</h2>
+    <div class="ev"><span class="kind">汇编</span><span class="loc">商周综合第一卷 §2.2（研究仓汇编，非原始报告）</span>
+      <div class="what">吴城遗址铸铜作坊出土上百件石范和陶范。</div>
+      <button data-ev="E1" aria-pressed="false">暂遮</button></div>
+    <div class="ev"><span class="kind">史料</span><span class="loc">李旻 印刷第 308 页（PDF 第 321 页），据精读笔记</span>
+      <div class="what">庙兴村湖床坑中出土三件大尊，最高 63.5 厘米，没有使用痕迹，器形近于三星堆同类器。</div>
+      <button data-ev="E2" aria-pressed="false">暂遮</button></div>
+    <div class="ev"><span class="kind">史料</span><span class="loc">同上</span>
+      <div class="what">附近遗址出有铜渣与青铜残片。</div>
+      <button data-ev="E3" aria-pressed="false">暂遮</button></div>
+    <div class="ev"><span class="kind">笔记限度</span><span class="loc">精读笔记 ch06-s12 Evidence 条</span>
+      <div class="what">“附近生产遗存也不必然对应这三件器。”就算铜渣还在，“当地铸造”也只是可能。</div></div>
+  </aside>
+
+  <div class="foot">
+    本样张只回答一个问题：少了某一项依据，成稿到底要改哪一句，哪几句应当不动。它不要求读者站队，也不改项目文件。“暂遮”表示这一版不用这项依据，不表示依据不存在。<br>这里的改写全是手工预设的（#4 评审指出）。正式版要做的不是文字差分，而是“主张—依据”依赖表：每句话拆成若干主张，每个主张记下它靠哪几项依据。遮住一项依据，系统由此算出受影响的主张，再只改写这些主张所在的句子。全卷只放 1–3 处。
+  </div>
+</main>
+<script>
+const original = {};
+document.querySelectorAll('.s').forEach(s => original[s.id] = s.innerHTML);
+const rules = {
+  E1: { change: { s1: ['吴城有石范、陶范的材料。', '吴城一地是否有铸铜作坊，眼下这份材料里查不到。'],
+                  s4: ['故事让吴城、江汉和沩水的铸客结伴做活', '故事让江汉和沩水的铸客结伴做活，吴城那一位是本篇加进去的'] },
+        keep: ['庙兴村三尊的观察（s2）与李旻的解释（s3）不受影响', '“走哪几程是本篇的选择”（s5）不变'],
+        note: '吴城铸客失去研究上的依据，只能明说是本篇的设定。' },
+  E2: { change: { s2: ['荆州庙兴村出土的三件大尊，高至 63.5 厘米，没有使用痕迹，器形与蜀地三星堆的同类器相近。',
+                       '荆州庙兴村出土过大尊；件数、尺寸、使用痕迹与器形，这一版暂不引用。'],
+                  s3: ['，提出它们可能就在当地铸造，并以器形说明四川盆地与长江中游之间联系紧密。',
+                       '，提出它们可能就在当地铸造；至于与四川盆地的联系，这一版暂不展开。'] },
+        keep: ['“当地铸造的可能”仍以铜渣为依据（s3 前半句）', '铸客结伴的故事（s4）与“走哪几程是本篇的选择”（s5）不变'],
+        note: '这一项依据同时撑着四件事：件数、尺寸、无使用痕迹和器形。遮住它，这四件都要收回，不只是“器形近三星堆”一件。“与蜀地相连”这层意思随器形一起暂停；故事本来没有让蜀地铸客出场，所以 s4 一字不改。' },
+  E3: { change: { s3: ['李旻结合附近遗址出土的铜渣与青铜残片，提出它们可能就在当地铸造，并以器形说明四川盆地与长江中游之间联系紧密。',
+                       '李旻以器形说明四川盆地与长江中游之间联系紧密；这一版暂不引用附近的铜渣与残片，所以这些尊在哪里铸成先不下判断。'],
+                  s4: ['故事让吴城、江汉和沩水的铸客结伴做活', '故事让吴城、江汉和沩水的铸客结伴做活（江汉一处有没有炉子，是本篇的设定）'] },
+        keep: ['三尊的尺寸、无使用痕迹与器形（s2）不变', '“走哪几程是本篇的选择”（s5）不变'],
+        note: '遮住的是这一项依据，不是说它不存在：铜渣仍在原书里，只是这一版不用它。没有它，“当地铸造”这项推测就没有根据了。江汉炉边的场面还能写，但要标明是本篇的选择，没有学者解释托底。' },
+};
+const report = document.getElementById('report');
+function render(active) {
+  document.querySelectorAll('.s').forEach(s => { s.innerHTML = original[s.id]; s.classList.remove('changed'); });
+  if (!active) { report.classList.remove('on'); return; }
+  const r = rules[active];
+  for (const [id, [from, to]] of Object.entries(r.change)) {
+    const el = document.getElementById(id);
+    el.innerHTML = original[id].replace(from, `<del>${from}</del><ins>${to}</ins>`);
+    el.classList.add('changed');
+  }
+  report.innerHTML = `<b>改动 ${Object.keys(r.change).length} 句。</b> ${r.note}<ul>${r.keep.map(k => `<li>不动：${k}</li>`).join('')}</ul>`;
+  report.classList.add('on');
+}
+document.querySelectorAll('button[data-ev]').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('button[data-ev]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  if (on) b.setAttribute('aria-pressed', 'true');
+  render(on ? b.dataset.ev : null);
+}));
+document.getElementById('xray').addEventListener('click', e => {
+  const on = document.body.classList.toggle('xray');
+  e.target.setAttribute('aria-pressed', on);
+});
+</script>
+</body>
+</html>

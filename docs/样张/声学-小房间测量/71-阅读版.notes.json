@@ -1,0 +1,644 @@
+{
+  "tool": "k-export",
+  "kernel": "k0.1",
+  "draftSha256": "af5d676f03a8883462d9b39cccd11c22a821586b96123378964f0913a6aaf7ae",
+  "readingSha256": "c3a65ca45b67898219b9138265c484adf519c48162a7ed8b43b5744cd5fde393",
+  "notes": [
+    {
+      "n": 1,
+      "text": "《verburg-2024》，第1页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "房间脉冲响应描述声源到一个接收位置的声学传递，每个声源与接收位置组合都有相应响应。",
+          "marker": "〔se44efa67dd:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 5,
+          "sentence": "Prawda 的 Arni 示例中，两种配置都有 52 块面板关闭，混响时间都为 1.2 秒，只改变吸声面板的位置。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 7,
+          "sentence": "上例的宽带短时相干度随回声时间很快降到约 0.3。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "text": "《prawda-2025》，第2页。",
+      "occurrences": [
+        {
+          "line": 9,
+          "sentence": "Prawda 还用敏感度 Γ 汇总差异，0 表示两条响应相同，1 表示完全不相关，计算只取信噪比至少 30 dB 的响应段。",
+          "marker": "〔s137457f98d:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "text": "《prawda-2025》，第3页。",
+      "occurrences": [
+        {
+          "line": 9,
+          "sentence": "Arni 示例中，吸声分布改变的 Γ 为 0.096，该次同布置重复测量中只有大气变化时为 0.0002。",
+          "marker": "〔s137457f98d:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 11,
+          "sentence": "Kiyan 等测量的双耳级差 ILD 是同一位置左右耳声级的差。",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "text": "《prawda-2025》，第4页。",
+      "occurrences": [
+        {
+          "line": 23,
+          "sentence": "图 4 上图的 19 kHz 总体趋势中，中位数曲线位于被挡与未被挡麦克风的曲线之间。",
+          "marker": "〔s137457f98d:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "text": "《kiyan-2026》，第1页。",
+      "occurrences": [
+        {
+          "line": 27,
+          "sentence": "Kiyan 等的原网格为 21 × 18 = 378 点，间距 15 cm，自动小车把假人头或球形阵列送到各位置。",
+          "marker": "〔s8abe8eef8e:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 27,
+          "sentence": "插值方案从完整特征图抽稀后插回细网格，压缩感知方案也从密图随机取样。",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "text": "《kiyan-2026》，第4页。",
+      "occurrences": [
+        {
+          "line": 27,
+          "sentence": "",
+          "marker": "〔s8abe8eef8e:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "text": "《kiyan-2026》，第5页。",
+      "occurrences": [
+        {
+          "line": 29,
+          "sentence": "保留原网格 10% 至 15% 的点时，插值的全图绝对误差中位数通常低于 5%，但甜区附近的细结构依赖双耳时间和相位关系，其误差仍会被这个全图误差指标平均掉。",
+          "marker": "〔s8abe8eef8e:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 29,
+          "sentence": "前面说的低于 5% 的误差百分比，作用于归一化到 0 至 1 的特征，不是声压误差，也不是漏报率。",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "text": "《kiyan-2026》，第5页。",
+      "occurrences": [
+        {
+          "line": 31,
+          "sentence": "均匀网格平均间距约 45 cm 时，整体分布仍能保留，细结构则需要更密采样。",
+          "marker": "〔s8abe8eef8e:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "text": "《kiyan-2026》，第4页。",
+      "occurrences": [
+        {
+          "line": 31,
+          "sentence": "平滑程度影响重建效果，归一化只调整数值范围。",
+          "marker": "〔s8abe8eef8e:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "text": "《kiyan-2026》，第5页。",
+      "occurrences": [
+        {
+          "line": 31,
+          "sentence": "",
+          "marker": "〔s8abe8eef8e:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "text": "《kiyan-2026》，第1页。",
+      "occurrences": [
+        {
+          "line": 33,
+          "sentence": "Kiyan 等的抽稀和重建都基于同一房间布置下先测得的密集网格，文中未报告挪动吸声板、家具或门后的配对复测。",
+          "marker": "〔s8abe8eef8e:p1〕"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 33,
+          "sentence": "",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "text": "《damiano-2026》，第7页。",
+      "occurrences": [
+        {
+          "line": 39,
+          "sentence": "平滑 L 形轨道的中心线长约 4.4 m，沿线有 92 个约 5 cm 间隔的标记位置，两只 Genelec 8030 CP 固定在轨迹两侧。",
+          "marker": "〔seb15976ea3:p7〕"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "text": "《damiano-2026》，第8页。",
+      "occurrences": [
+        {
+          "line": 39,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p8〕"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "text": "《damiano-2026》，第9页。",
+      "occurrences": [
+        {
+          "line": 39,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p9〕"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "text": "《damiano-2026》，第17页。",
+      "occurrences": [
+        {
+          "line": 39,
+          "sentence": "移动记录采用 0.2、0.4、0.8 m/s 三种速度。",
+          "marker": "〔seb15976ea3:p17〕"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "text": "《damiano-2026》，第5页。",
+      "occurrences": [
+        {
+          "line": 41,
+          "sentence": "数据库共有 3.4 h 音频，移动录音另截为 25、15、10 s，也都不是完整现场工时。",
+          "marker": "〔seb15976ea3:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "text": "《damiano-2026》，第18页。",
+      "occurrences": [
+        {
+          "line": 41,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p18〕"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "text": "《damiano-2026》，第17页。",
+      "occurrences": [
+        {
+          "line": 43,
+          "sentence": "机械噪声能量主要集中在 250 Hz 以下，0.4 m/s 记录的噪声底最低，噪声底并不随速度单调变化。",
+          "marker": "〔seb15976ea3:p17〕"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "text": "《damiano-2026》，第4页。",
+      "occurrences": [
+        {
+          "line": 45,
+          "sentence": "MC3 由一条 12 通道线阵和一个含 3 只一阶 Ambisonics 麦克风的圆阵组成，这套多通道阵列不是假人头。",
+          "marker": "〔seb15976ea3:p4〕"
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "text": "《damiano-2026》，第12页。",
+      "occurrences": [
+        {
+          "line": 45,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p12〕"
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "text": "《damiano-2026》，第26页。",
+      "occurrences": [
+        {
+          "line": 45,
+          "sentence": "位置时间戳必须经过标定，才能把移动录音样本与位置对应起来。",
+          "marker": "〔seb15976ea3:p26〕"
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "text": "《damiano-2026》，第30页。",
+      "occurrences": [
+        {
+          "line": 47,
+          "sentence": "实验一在直线段位置 1 至 31 上测试停点插值，停点间距从 5 cm 一直拉大到 150 cm。",
+          "marker": "〔seb15976ea3:p30〕"
+        },
+        {
+          "line": 47,
+          "sentence": "停点模型也没有包含实录中的机械噪声等物理效应。",
+          "marker": "〔seb15976ea3:p30〕"
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "text": "《damiano-2026》，第31页。",
+      "occurrences": [
+        {
+          "line": 47,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p31〕"
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "text": "《damiano-2026》，第31页。",
+      "occurrences": [
+        {
+          "line": 49,
+          "sentence": "此后 KF-α 不再使用其他停点响应。",
+          "marker": "〔seb15976ea3:p31〕"
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "text": "《damiano-2026》，第32页。",
+      "occurrences": [
+        {
+          "line": 49,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p32〕"
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "text": "《damiano-2026》，第31页。",
+      "occurrences": [
+        {
+          "line": 51,
+          "sentence": "按留出停点早期响应的归一化失配量由低到高排列，总体顺序为 LI、KF-A(l)、KF-α，图 10 并非逐点同序。",
+          "marker": "〔seb15976ea3:p31〕"
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "text": "《damiano-2026》，第32页。",
+      "occurrences": [
+        {
+          "line": 51,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p32〕"
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "text": "《damiano-2026》，第33页。",
+      "occurrences": [
+        {
+          "line": 51,
+          "sentence": "按移动信号相关性，白噪声一行的 KF-α、KF-A(l)、LI 分别为 0.9306、0.80724、0.58673。",
+          "marker": "〔seb15976ea3:p33〕"
+        },
+        {
+          "line": 51,
+          "sentence": "它们的相关性排序均为 KF-α、KF-A(l)、LI，鼓声分别为 0.86285、0.76470、0.38405。",
+          "marker": "〔seb15976ea3:p33〕"
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "text": "《damiano-2026》，第32页。",
+      "occurrences": [
+        {
+          "line": 53,
+          "sentence": "作者把它概括为两类指标之间最一致，但两项指标并非都由它取得最佳结果。",
+          "marker": "〔seb15976ea3:p32〕"
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "text": "《damiano-2026》，第33页。",
+      "occurrences": [
+        {
+          "line": 53,
+          "sentence": "",
+          "marker": "〔seb15976ea3:p33〕"
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "text": "《damiano-2026》，第34页。",
+      "occurrences": [
+        {
+          "line": 55,
+          "sentence": "数据库作者明确说明目前只测了一个房间和一种几何布置。",
+          "marker": "〔seb15976ea3:p34〕"
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 61,
+          "sentence": "规则网格配自然邻域插值，随机位置配压缩感知，两组均保留 90 点，并共用同一原始密图。",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "text": "《kiyan-2026》，第3页。",
+      "occurrences": [
+        {
+          "line": 61,
+          "sentence": "",
+          "marker": "〔s8abe8eef8e:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "text": "《kiyan-2026》，第2页。",
+      "occurrences": [
+        {
+          "line": 63,
+          "sentence": "压缩感知用离散余弦变换域的稀疏表示和随机位置采样，插值用自然邻域方法。",
+          "marker": "〔s8abe8eef8e:p2〕"
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "text": "《kiyan-2026》，第5页。",
+      "occurrences": [
+        {
+          "line": 63,
+          "sentence": "点更少时，结果明显退化并出现细结构伪影。",
+          "marker": "〔s8abe8eef8e:p5〕"
+        },
+        {
+          "line": 63,
+          "sentence": "作者把问题归于当前特征图在波数域不够稀疏，并建议甜区附近密测、外围区域才可减少采样。",
+          "marker": "〔s8abe8eef8e:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "text": "《kiyan-2026》，第6页。",
+      "occurrences": [
+        {
+          "line": 63,
+          "sentence": "",
+          "marker": "〔s8abe8eef8e:p6〕"
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "text": "《verburg-2024》，第3页。",
+      "occurrences": [
+        {
+          "line": 65,
+          "sentence": "Verburg 等把声场表示为平面波叠加，分别优化波参数估计误差 optx 与目标区域声压重建误差 optBx。",
+          "marker": "〔se44efa67dd:p3〕"
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "text": "《verburg-2024》，第5页。",
+      "occurrences": [
+        {
+          "line": 65,
+          "sentence": "",
+          "marker": "〔se44efa67dd:p5〕"
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "text": "《verburg-2024》，第10页。",
+      "occurrences": [
+        {
+          "line": 65,
+          "sentence": "optBx 优化的是指定重建区内的声压误差，不是双耳听感，也不是房间前后变化的检出率。",
+          "marker": "〔se44efa67dd:p10〕"
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "text": "《verburg-2024》，第9页。",
+      "occurrences": [
+        {
+          "line": 67,
+          "sentence": "在变动传感器预算的比较中，860 Hz、压力归一化均方根误差达到 40% 时，optBx 用 80 点，POD 用 120 点，随机布点用 200 点。",
+          "marker": "〔se44efa67dd:p9〕"
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "text": "《verburg-2024》，第11页。",
+      "occurrences": [
+        {
+          "line": 67,
+          "sentence": "",
+          "marker": "〔se44efa67dd:p11〕"
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "text": "《verburg-2024》，第11页。",
+      "occurrences": [
+        {
+          "line": 69,
+          "sentence": "实测部分使用高混响实验室的原始响应，再用时间窗缩短混响以模拟阻尼房间。",
+          "marker": "〔se44efa67dd:p11〕"
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "text": "《verburg-2024》，第12页。",
+      "occurrences": [
+        {
+          "line": 69,
+          "sentence": "",
+          "marker": "〔se44efa67dd:p12〕"
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "text": "《verburg-2024》，第10页。",
+      "occurrences": [
+        {
+          "line": 69,
+          "sentence": "600 Hz 以上 optBx 总体改善 10% 至 20%，但各曲线仍有交叉，不是逐频点固定名次。",
+          "marker": "〔se44efa67dd:p10〕"
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "text": "《verburg-2024》，第12页。",
+      "occurrences": [
+        {
+          "line": 69,
+          "sentence": "",
+          "marker": "〔se44efa67dd:p12〕"
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "text": "Majumdar 2016，原文摘录。",
+      "occurrences": [
+        {
+          "line": 77,
+          "sentence": "optBx 的百分比不能当作跨现场的固定收益，只属于特定基线、目标与后端算法",
+          "marker": "（Majumdar 2016，原文摘录）"
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "text": "Muckley 等 2021，原文全文；Shimron 等 2022，预印本原文摘录。",
+      "occurrences": [
+        {
+          "line": 79,
+          "sentence": "现场要保留逐座真值和最差局部核查，并把后期抽稀与真实少点采集分开",
+          "marker": "（Muckley 等 2021，原文全文；Shimron 等 2022，预印本原文摘录）"
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "text": "Gowdridge 等 2022，原文全文。",
+      "occurrences": [
+        {
+          "line": 81,
+          "sentence": "静测与动测会经历的环境范围都要进入基线",
+          "marker": "（Gowdridge 等 2022，原文全文）"
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "text": "Messier 等 2018，原文摘录。",
+      "occurrences": [
+        {
+          "line": 83,
+          "sentence": "现场横轴应是实际总工时，离轨座位要成块核对",
+          "marker": "（Messier 等 2018，原文摘录）"
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "text": "Krause, Singh & Guestrin 2008，原文摘录。",
+      "occurrences": [
+        {
+          "line": 85,
+          "sentence": "无论使用哪类先验或旧房间优化点，换房间或改布置后都要重新验证，并按搬架、停点、扫录分别记时",
+          "marker": "（Krause, Singh & Guestrin 2008，原文摘录）"
+        }
+      ]
+    }
+  ],
+  "occurrences": 59,
+  "leftover": [],
+  "notice": "尾注里的篇名作者取自档案或原件文件名。每条尾注的 occurrences 记着它在核证稿里原本挂在哪几句，合并重复注不丢位置。",
+  "draft": "/private/tmp/locus-run/acoustic-1/70-核证版.md",
+  "reading": "/private/tmp/locus-run/acoustic-1/71-阅读版.md"
+}

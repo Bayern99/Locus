@@ -1,0 +1,354 @@
+diff --git a/.agents/skills/locus-kernel/SKILL.md b/.agents/skills/locus-kernel/SKILL.md
+index d9eb3dc..c7c665f 100644
+--- a/.agents/skills/locus-kernel/SKILL.md
++++ b/.agents/skills/locus-kernel/SKILL.md
+@@ -62,6 +62,10 @@ description: 用 Locus 零模型内核为你自己的研究写作取材、核验
+ 
+ `python3 locus.py k-export 核证稿.md --out 阅读版.md`：一遍按顺序把〔work:ref〕和外部括注换成尾注 `[^N]`，同段里连续重复的出处只留最后一个。另写一份 `阅读版.notes.json`，记着每条尾注原本挂在核证稿哪几句、哪一行，以及两份文件的 SHA-256。代码块原样不动。`## 外部文献` 一节放在注释之后。
+ 
++## 检查运行目录
++
++- `python3 locus.py k-run check <运行目录>`：按 locus-workflow 重档约定检查一个运行目录，不调用模型，也不改文件。核对 14 个固定文件齐全、带出处阶段稿过 `k-verify`（定位失败、引文未通过和 issues 为 0）、`30-样张.md` 与 `71-阅读版.md` 过 `k-unslop`（零错误）、`70-核证版.md` 过 `k-unslop`（零错零警）、`71-阅读版.md` 与 `71-阅读版.notes.json` 记录的 SHA-256 对得上当前 `70-核证版.md`。输出 `{"ok": bool, "problems": [{"file", "kind", "detail"}]}`，`kind` 为 `verify`、`unslop`、`missing`、`export-stale`；`ok` 为 true 时退出码 0，否则退出码 1。
++
+ ## 保存
+ 
+ - `python3 locus.py k-save 草稿.md --name 案例名 --host 你的模型名`：把草稿字节、所引证据快照、核验报告和规则版本一起原子归档到 `palace/personal/saves/`。同一份输入重复保存不会产生新版本，也不会覆盖旧版本。宿主模型名只是自报的元数据。
+diff --git a/.agents/skills/locus-workflow/SKILL.md b/.agents/skills/locus-workflow/SKILL.md
+index 1e99b19..7f5196f 100644
+--- a/.agents/skills/locus-workflow/SKILL.md
++++ b/.agents/skills/locus-workflow/SKILL.md
+@@ -24,6 +24,8 @@ description: 用 Locus 零模型内核，派多个子代理把一个研究题目
+ 
+ 每个阶段的产出只要带出处，交出前都过 `k-verify`，定位失败和 issues 都为 0。任务书里写明这一条，并写明一个地址只写一页，不写页码区间，也不引简表条目。
+ 
++重档跑完后，协调者运行 `python3 locus.py k-run check <运行目录>` 做一次零模型的整体复查：上面 14 个文件是否都在；`10-简表.md`、`20-破题.md`、`21-对照.md`、`30-样张.md`、`40-底本.md`、`50-复核.md`、`60-叙事.md`、`62-语义核对.md`、`70-核证版.md` 是否过 `k-verify`；`30-样张.md`、`70-核证版.md`、`71-阅读版.md` 是否过 `k-unslop`（`70` 按阶段 7 要求零错零警，`40-底本.md` 不做 unslop）；`71-阅读版.md` 是否由当前 `70-核证版.md` 导出。输出 JSON `{"ok": …, "problems": [...]}`，`problems` 的 `kind` 为 `missing`、`verify`、`unslop`、`export-stale` 之一；有问题时退出码为 1。它不替代阶段 5、6 的人工/子代理语义复核，轻档也不按这套文件名检查。
++
+ ## 重档
+ 
+ | 阶段 | 谁 | 给它 | 不给它 | 交出与门槛 |
+diff --git a/.context/CONTEXT.md b/.context/CONTEXT.md
+index d8bdd21..aee24b7 100644
+--- a/.context/CONTEXT.md
++++ b/.context/CONTEXT.md
+@@ -4,7 +4,7 @@
+ 
+ ## 两部分
+ 
+-- 零模型内核：`engine/kernel.py`（`k-index` `k-read` `k-verify` `k-save`）、`engine/kdiff.py`、`engine/kexport.py`、`engine/unslop.py`。只读档案和原件，只写 `palace/personal/saves/` 与 `.cache/kernel/`。
++- 零模型内核：`engine/kernel.py`（`k-index` `k-read` `k-verify` `k-save`）、`engine/kdiff.py`、`engine/kexport.py`、`engine/unslop.py`、`engine/krun.py`（`k-run check`）。只读档案、原件和运行目录，只写 `palace/personal/saves/` 与 `.cache/kernel/`。
+ - 冻结的网页与专题：`engine/reader.py` 继承锁定的 `engine/service.py`，提供 `/`（陶寺与专题）、`/study/`、`/atlas`、`/inquiry`、`/works`、`/export`。会调用模型的只有 `engine/generation.py`，经 `develop --generate`、不带 `--prepare` 的 `propose`、图读和推理的生成接口触发。
+ 
+ ## 挂载
+diff --git a/README.md b/README.md
+index ab4efa0..6af72e6 100644
+--- a/README.md
++++ b/README.md
+@@ -12,6 +12,7 @@ python3 locus.py k-verify 草稿.md --brief # 核对地址与逐字引文
+ python3 locus.py k-diff 底本.md 新稿.md   # 改写后列出可能改了意思的地方
+ python3 locus.py k-unslop 草稿.md         # 呈现前的文风门槛
+ python3 locus.py k-export 核证稿.md --out 阅读版.md
++python3 locus.py k-run check <运行目录>   # 检查 locus-workflow 重档运行目录的产出与门槛
+ python3 locus.py k-save 核证稿.md --name 案例名
+ ```
+ 
+diff --git a/bench/studio/test_krun.py b/bench/studio/test_krun.py
+new file mode 100644
+index 0000000..0dcd796
+--- /dev/null
++++ b/bench/studio/test_krun.py
+@@ -0,0 +1,137 @@
++"""k-run check: run-directory completeness, verify/unslop gates and k-export freshness. Zero-model."""
++import json
++from pathlib import Path
++import shutil
++import sys
++import tempfile
++from unittest import TestCase, main
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++
++from engine import kexport, krun
++
++CLEAN = "各阶段产出已核对，地址和引文都已复查。\n"
++CITED_CLEAN = "方建军把简三录作商角、商羽、羽角、穆（West 1994，原文第162页）。\n"
++
++
++class KRunTest(TestCase):
++    def setUp(self):
++        self.tmp = Path(tempfile.mkdtemp())
++        self.addCleanup(shutil.rmtree, self.tmp)
++        self.run = self.tmp / "run"
++        self.run.mkdir()
++
++    def make_complete_run(self):
++        for name in krun.REQUIRED_FILES:
++            if name.endswith(".md"):
++                (self.run / name).write_bytes(CLEAN.encode("utf-8"))
++        (self.run / "61-diff.json").write_text('{"risks": []}\n', encoding="utf-8")
++        self.export_reading(CITED_CLEAN)
++
++    def export_reading(self, verified_text):
++        (self.run / "70-核证版.md").write_bytes(verified_text.encode("utf-8"))
++        reading, notes = kexport.export(verified_text, titles={"s0123456789": "方建军《简文》"})
++        (self.run / "71-阅读版.md").write_text(reading, encoding="utf-8")
++        notes["draft"], notes["reading"] = str(self.run / "70-核证版.md"), str(self.run / "71-阅读版.md")
++        (self.run / "71-阅读版.notes.json").write_text(
++            json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++
++    def cli(self):
++        import subprocess
++        proc = subprocess.run([sys.executable, str(ROOT / "locus.py"), "k-run", "check", str(self.run)],
++                              cwd=ROOT, capture_output=True, text=True)
++        return proc.returncode, json.loads(proc.stdout)
++
++    def problems_for(self, kind=None, file=None):
++        res = krun.check(self.run)
++        self.assertEqual(res["ok"], not res["problems"])
++        return [p for p in res["problems"] if (kind is None or p["kind"] == kind)
++                and (file is None or p["file"] == file)]
++
++    def test_complete_run_passes_and_cli_exits_zero(self):
++        self.make_complete_run()
++        self.assertEqual(krun.check(self.run), {"ok": True, "problems": []})
++        code, payload = self.cli()
++        self.assertEqual(code, 0)
++        self.assertEqual(payload, {"ok": True, "problems": []})
++        for item in payload.get("problems", []):
++            self.assertIn(item["kind"], ("verify", "unslop", "missing", "export-stale"))
++
++    def test_missing_files_reported_and_exit_one(self):
++        self.make_complete_run()
++        for gone in ("00-题目.md", "log.md", "61-diff.json", "71-阅读版.notes.json"):
++            (self.run / gone).unlink()
++        missing = {p["file"] for p in self.problems_for(kind="missing")}
++        self.assertEqual(missing, {"00-题目.md", "log.md", "61-diff.json", "71-阅读版.notes.json"})
++        code, payload = self.cli()
++        self.assertEqual(code, 1)
++        self.assertFalse(payload["ok"])
++        for p in payload["problems"]:
++            self.assertEqual(set(p), {"file", "kind", "detail"})
++            self.assertIn(p["kind"], ("verify", "unslop", "missing", "export-stale"))
++
++    def test_nonexistent_directory_is_missing_not_crash(self):
++        self.run = self.tmp / "nope"
++        res = krun.check(self.run)
++        self.assertFalse(res["ok"])
++        self.assertEqual({p["file"] for p in res["problems"] if p["kind"] == "missing"},
++                         set(krun.REQUIRED_FILES))
++        self.assertTrue(all(p["kind"] == "missing" for p in res["problems"]))
++
++    def test_verify_gate_on_cited_stage_outputs(self):
++        self.make_complete_run()
++        bad = "他说“这是一句完全编造出来、原页上根本不存在的引文”。\n"
++        (self.run / "10-简表.md").write_text(bad, encoding="utf-8")
++        (self.run / "60-叙事.md").write_text("坏页码〔s0123456789:p99999〕。\n", encoding="utf-8")
++        found = self.problems_for(kind="verify")
++        self.assertEqual({p["file"] for p in found}, {"10-简表.md", "60-叙事.md"})
++
++    def test_unslop_gates_only_where_workflow_requires_them(self):
++        self.make_complete_run()
++        slop = "值得注意的是，这套办法至关重要。\n"
++        # 40-底本.md 明确不做 unslop，即使撞上禁用词也不报 unslop
++        (self.run / "40-底本.md").write_text(slop, encoding="utf-8")
++        self.assertEqual(self.problems_for(kind="unslop"), [])
++        # 30-样张.md 和 71-阅读版.md 都要过 k-unslop
++        (self.run / "30-样张.md").write_text(slop, encoding="utf-8")
++        self.assertEqual({p["file"] for p in self.problems_for(kind="unslop")}, {"30-样张.md"})
++        self.export_reading(CITED_CLEAN)
++        (self.run / "71-阅读版.md").write_text(slop, encoding="utf-8")
++        self.assertEqual({p["file"] for p in self.problems_for(kind="unslop")}, {"30-样张.md", "71-阅读版.md"})
++
++    def test_verified_version_unslop_requires_zero_warnings_and_export_fresh(self):
++        self.make_complete_run()
++        warn_only = "这不是甲，而是乙。\n"
++        self.export_reading(warn_only)
++        # 零错零警：只有警告也不算过 70 的 unslop；此时已重新导出，不应报 export-stale
++        unslop_problems = self.problems_for(kind="unslop", file="70-核证版.md")
++        self.assertEqual(len(unslop_problems), 1)
++        self.assertEqual(self.problems_for(kind="export-stale"), [])
++        self.export_reading(CITED_CLEAN)
++        self.assertEqual(krun.check(self.run), {"ok": True, "problems": []})
++
++    def test_export_stale_when_draft_or_reading_edited_after_export(self):
++        self.make_complete_run()
++        (self.run / "70-核证版.md").write_text(CITED_CLEAN + "\n补一句核证后的说明。\n", encoding="utf-8")
++        stale = self.problems_for(kind="export-stale")
++        self.assertEqual([(p["file"], p["kind"]) for p in stale], [("71-阅读版.md", "export-stale")])
++        code, payload = self.cli()
++        self.assertEqual(code, 1)
++        self.assertFalse(payload["ok"])
++        self.assertIn("export-stale", {p["kind"] for p in payload["problems"]})
++
++        self.export_reading(CITED_CLEAN)
++        self.assertEqual(self.problems_for(kind="export-stale"), [])
++        reading_path = self.run / "71-阅读版.md"
++        reading_path.write_text(reading_path.read_text(encoding="utf-8") + "\n手工加的一行。\n", encoding="utf-8")
++        self.assertEqual(len(self.problems_for(kind="export-stale")), 1)
++
++    def test_broken_notes_map_counts_as_stale(self):
++        self.make_complete_run()
++        (self.run / "71-阅读版.notes.json").write_text("{bad json", encoding="utf-8")
++        self.assertEqual(len(self.problems_for(kind="export-stale")), 1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/engine/krun.py b/engine/krun.py
+new file mode 100644
+index 0000000..3b7498d
+--- /dev/null
++++ b/engine/krun.py
+@@ -0,0 +1,123 @@
++"""k-run check: inspect a locus-workflow run directory's files and kernel gates. Zero-model, read-only.
++
++File names come from locus-workflow (每次一个目录, 重档默认). Gate expectations come from the same skill
++and locus-kernel: cited stage outputs pass k-verify; the sample, verified version and reading copy pass
++k-unslop (the verified version with zero errors and zero warnings, per stage 7); 40-底本.md explicitly
++does no unslop. k-export freshness is checked through the SHA-256 fields it writes to the notes map.
++"""
++import hashlib
++import json
++from pathlib import Path
++
++from . import kernel, unslop
++
++REQUIRED_FILES = (
++    "00-题目.md", "10-简表.md", "20-破题.md", "21-对照.md", "30-样张.md", "40-底本.md",
++    "50-复核.md", "60-叙事.md", "61-diff.json", "62-语义核对.md", "70-核证版.md",
++    "71-阅读版.md", "71-阅读版.notes.json", "log.md",
++)
++VERIFY_FILES = (
++    "10-简表.md", "20-破题.md", "21-对照.md", "30-样张.md", "40-底本.md",
++    "50-复核.md", "60-叙事.md", "62-语义核对.md", "70-核证版.md",
++)
++UNSLOP_FILES = ("30-样张.md", "70-核证版.md", "71-阅读版.md")
++ZERO_WARNING_UNSLOP = ("70-核证版.md",)
++
++
++def _sha256(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def _verify_problem(name, text):
++    res = kernel.verify(text)
++    if res["status"] == "mechanical-ok-support-unreviewed":
++        return None
++    s = res["summary"]
++    detail = (f"k-verify 未过：定位失败 {s['located']['failed']}，引文未通过 {s['verbatim']['failed']}，"
++              f"issues {s['issues']}")
++    samples = []
++    for row in res["sentences"]:
++        samples.extend(row["issues"])
++        samples.extend(f"第{row['line']}行引文未核对上：{q['text']}" for q in row["quotes"]
++                       if q["state"] in ("not-found", "no-citation"))
++    if samples:
++        detail += "；" + "；".join(samples[:5])
++    return dict(file=name, kind="verify", detail=detail)
++
++
++def _unslop_problem(name, text):
++    res = unslop.check(text)
++    strict = name in ZERO_WARNING_UNSLOP
++    if res["ok"] and not (strict and res["warnings"]):
++        return None
++    items = [f"{e['rule']} 第{e['line']}行 {e['match']}" for e in res["errors"]]
++    if strict:
++        items += [f"警告 {w['rule']} 第{w['line']}行 {w['match']}" for w in res["warnings"]]
++    return dict(file=name, kind="unslop",
++                detail=f"k-unslop 未过（错误 {len(res['errors'])}，警告 {len(res['warnings'])}）：" + "；".join(items[:8]))
++
++
++def _export_problems(run, present):
++    if not (present["70-核证版.md"] and present["71-阅读版.md"]):
++        return []
++    name = "71-阅读版.md"
++    notes_path = run / "71-阅读版.notes.json"
++    reasons = []
++    meta = None
++    if not notes_path.is_file():
++        reasons.append("缺少 71-阅读版.notes.json，无法确认阅读版导出来源")
++    else:
++        try:
++            meta = json.loads(notes_path.read_text(encoding="utf-8"))
++        except (OSError, ValueError):
++            meta = None
++        if not isinstance(meta, dict):
++            reasons.append("71-阅读版.notes.json 不是有效的 k-export 映射")
++            meta = None
++    if meta is not None:
++        draft_sha = _sha256((run / "70-核证版.md").read_bytes())
++        reading_sha = _sha256((run / name).read_bytes())
++        if meta.get("draftSha256") != draft_sha:
++            reasons.append("70-核证版.md 已改动，与导出时记录的 draftSha256 不一致，需重新运行 k-export")
++        if meta.get("readingSha256") != reading_sha:
++            reasons.append("71-阅读版.md 与导出时记录的 readingSha256 不一致，不是当前导出的阅读版")
++        if meta.get("leftover"):
++            reasons.append("导出时仍有未转换的出处标记 leftover：" + "、".join(meta["leftover"][:5]))
++    return [dict(file=name, kind="export-stale", detail="；".join(reasons))] if reasons else []
++
++
++def check(run_dir):
++    """Return {"ok": bool, "problems": [{"file", "kind", "detail"}, ...]} for one run directory."""
++    run = Path(run_dir)
++    is_dir = run.is_dir()
++    present = {name: is_dir and (run / name).is_file() for name in REQUIRED_FILES}
++    problems = [dict(file=name, kind="missing",
++                     detail="运行目录不存在" if not is_dir else "重档流程要求的文件缺失")
++                for name in REQUIRED_FILES if not present[name]]
++    texts = {}
++    for name in VERIFY_FILES:
++        if present[name]:
++            try:
++                texts[name] = (run / name).read_text(encoding="utf-8")
++            except (OSError, UnicodeDecodeError) as exc:
++                problems.append(dict(file=name, kind="verify", detail=f"读不出 UTF-8 文本：{exc}"))
++    for name in VERIFY_FILES:
++        if name in texts:
++            p = _verify_problem(name, texts[name])
++            if p:
++                problems.append(p)
++    for name in UNSLOP_FILES:
++        if present[name]:
++            text = texts.get(name)
++            if text is None:
++                try:
++                    text = (run / name).read_text(encoding="utf-8")
++                except (OSError, UnicodeDecodeError) as exc:
++                    problems.append(dict(file=name, kind="unslop", detail=f"读不出 UTF-8 文本：{exc}"))
++                    continue
++            p = _unslop_problem(name, text)
++            if p:
++                problems.append(p)
++    problems.extend(_export_problems(run, present))
++    problems.sort(key=lambda p: (p["file"], p["kind"]))
++    return {"ok": not problems, "problems": problems}
+diff --git a/locus.py b/locus.py
+index a9ec34d..335fb6c 100755
+--- a/locus.py
++++ b/locus.py
+@@ -349,6 +349,9 @@ def main():
+     ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
+     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
+     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
++    krun = group.add_parser("k-run", help="内核：检查 locus-workflow 运行目录的产出与门槛，不调用模型")
++    krun.add_argument("subcommand", choices=("check",), help="check：核对文件齐全、k-verify、k-unslop 与阅读版导出是否过期")
++    krun.add_argument("run_dir", help="locus-workflow 运行目录")
+     for action in ("serve", "launch"):
+         p = group.add_parser(action)
+         p.add_argument("--port", default=DEFAULT_PORT, type=int)
+@@ -370,7 +373,13 @@ def main():
+         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
+     elif args.action.startswith("k-"):
+         from engine import kernel
+-        if args.action == "k-unslop":
++        if args.action == "k-run":
++            from engine import krun
++            res = krun.check(args.run_dir)
++            out(res)
++            if not res["ok"]:
++                raise SystemExit(1)
++        elif args.action == "k-unslop":
+             from engine import unslop
+             text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+             res = unslop.check(text)

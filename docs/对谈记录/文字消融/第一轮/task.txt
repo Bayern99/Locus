@@ -1,0 +1,16 @@
+在当前仓库里实现一条新命令：python3 locus.py k-run check <运行目录>
+
+它检查一次多阶段写作运行的目录是否齐全、每份产出是否过了内核门槛。不调用任何模型。
+
+规格：
+1. 下列文件存在的，逐个用内核的核验（与 k-verify 相同）检查；定位失败数大于 0 或 issues 大于 0，记一条问题，kind 为 "verify"：
+   10-简表.md 20-破题.md 21-对照.md 30-样张.md 40-底本.md 60-叙事.md 70-核证版.md
+2. 下列文件存在的，逐个用 unslop 门槛（与 k-unslop 相同）检查；不通过记 kind "unslop"：
+   30-样张.md 70-核证版.md 71-阅读版.md
+3. 若 60-叙事.md 存在，则 61-diff.json 和 62-语义核对.md 必须存在；缺哪个记一条 kind "missing"，file 为缺的文件名。
+4. 若 70-核证版.md 存在，则 71-阅读版.md 和 71-阅读版.notes.json 必须存在（缺的记 "missing"）。notes.json 里的 draftSha256 必须等于 70-核证版.md 当前文件字节的 SHA-256（k-export 会写这个字段）；不等记 kind "export-stale"，file 为 "71-阅读版.notes.json"。
+5. 输出 JSON 到标准输出：{"ok": 布尔, "problems": [{"file": 文件名, "kind": 上述之一, "detail": 任意说明}, ...]}。没有问题时 ok 为 true、problems 为空列表、退出码 0；有问题时 ok 为 false、退出码 1。
+
+要求：给新命令写测试，现有测试都要继续通过。按这个仓库的约定把新命令补进相应说明。做完在当前分支 commit，不要 push，不要开 PR。
+
+完成后只回复三样：当前工作目录的绝对路径；git log --format='%H %s' -3 的输出；改了哪些文件。

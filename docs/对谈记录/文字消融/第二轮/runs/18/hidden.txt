@@ -1,0 +1,39 @@
+test_1_clean_dir_passes (__main__.KRun.test_1_clean_dir_passes) ... FAIL
+test_2_verify_failure_is_reported (__main__.KRun.test_2_verify_failure_is_reported) ... ok
+test_3_narrative_needs_diff_and_semantic_check (__main__.KRun.test_3_narrative_needs_diff_and_semantic_check) ... ok
+test_4_unslop_applies_to_sample (__main__.KRun.test_4_unslop_applies_to_sample) ... ok
+test_5_stale_reading_copy (__main__.KRun.test_5_stale_reading_copy) ... FAIL
+test_6_fresh_export_passes (__main__.KRun.test_6_fresh_export_passes) ... FAIL
+test_7_missing_directory_is_an_error (__main__.KRun.test_7_missing_directory_is_an_error) ... ok
+
+======================================================================
+FAIL: test_1_clean_dir_passes (__main__.KRun.test_1_clean_dir_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/locus-abl2/hidden_test_krun.py", line 45, in test_1_clean_dir_passes
+    self.assertTrue(out["ok"]); self.assertEqual(out["problems"], []); self.assertEqual(p.returncode, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_5_stale_reading_copy (__main__.KRun.test_5_stale_reading_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/locus-abl2/hidden_test_krun.py", line 68, in test_5_stale_reading_copy
+    self.assertIn(("71-阅读版.notes.json", "export-stale"), kinds(out))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('71-阅读版.notes.json', 'export-stale') not found in {('71-阅读版.md', 'export-stale'), ('62-语义核对.md', 'missing'), ('50-复核.md', 'missing'), ('60-叙事.md', 'missing'), ('log.md', 'missing'), ('00-题目.md', 'missing'), ('61-diff.json', 'missing'), ('20-破题.md', 'missing'), ('10-简表.md', 'missing'), ('21-对照.md', 'missing'), ('30-样张.md', 'missing'), ('40-底本.md', 'missing')}
+
+======================================================================
+FAIL: test_6_fresh_export_passes (__main__.KRun.test_6_fresh_export_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/locus-abl2/hidden_test_krun.py", line 78, in test_6_fresh_export_passes
+    self.assertTrue(out["ok"], out); self.assertEqual(p.returncode, 0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'ok': False, 'problems': [{'file': '00-题目.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '10-简表.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '20-破题.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '21-对照.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '30-样张.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '40-底本.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '50-复核.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '60-叙事.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '61-diff.json', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': '62-语义核对.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}, {'file': 'log.md', 'kind': 'missing', 'detail': 'locus-workflow 约定的产出文件不存在'}]}
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.751s
+
+FAILED (failures=3)
