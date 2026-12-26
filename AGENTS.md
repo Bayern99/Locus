@@ -17,6 +17,15 @@ Locus 是一个不内置模型的研读内核：从精读档案和没做过精�
 
 - `catalog.HOME` 在运行时读取，测试会替换它，不要在导入时缓存。
 
+## 发版
+
+版本号用日期：`vYY.MMDD.R`，年两位、月日四位、当天第几次发布（从 1 起）。当天内部改多少次都不算，只有正式发布才占一个序号。版本号只说明哪天发的，改了什么写进 `CHANGELOG.md`。
+
+1. 在 `main` 上，测试全过。
+2. 定版本号：今天的日期；今天已有 `vYY.MMDD.N` 标签就用 N+1，没有就用 1（`git tag -l "v$(date +%y.%m%d).*"`）。
+3. 改 `locus.py` 里的 `VERSION`，在 `CHANGELOG.md` 最上面加一条 `## vYY.MMDD.R`，分“新增 / 修改 / 修复 / 删除 / 迁移”写给用户看的变化，没有的类别不写。测试会核对两处一致、日期合法。
+4. 提交合入 `main`，打标签 `git tag vYY.MMDD.R`，推送标签，用这一条更新日志建 GitHub Release：`gh release create vYY.MMDD.R --title vYY.MMDD.R --notes-file <这一条的内容>`。
+
 ## 交付前要过的检查
 
 ```sh

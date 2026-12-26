@@ -32,6 +32,10 @@ python3 locus.py k-save 核证稿.md --name 案例名
 
 引擎不会自动扫描父目录。`python3 locus.py projects` 查看当前挂载了什么。
 
+## 版本
+
+版本号按发布日期编：`vYY.MMDD.R`。`python3 locus.py --version` 查看当前版本，改了什么见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 测试
 
 ```sh
