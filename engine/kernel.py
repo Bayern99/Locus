@@ -19,7 +19,7 @@ import time
 import unicodedata
 import uuid
 
-from . import catalog, config, folio
+from . import catalog, config, folio, unslop
 
 KERNEL_VERSION = "k0.1"
 RULES_VERSION = "r6"  # bump whenever verify rules change: saved verifications then report stale
@@ -729,13 +729,20 @@ def _evidence(report, memo):
     return out
 
 
-def save(draft_bytes, name, host=None):
-    """Atomically archive draft + evidence snapshot + verify report. Never overwrites; same input is a no-op."""
+def save(draft_bytes, name, host=None, waiver=None):
+    """Atomically archive draft + evidence snapshot + verify report. Never overwrites; same input is a no-op.
+
+    Hard gate: a draft that fails the mechanical unslop check is refused unless `waiver` gives a reason,
+    which is then archived with the draft."""
     catalog.safe_id(name)
+    style = unslop.check(draft_bytes.decode("utf-8"))
+    if not style["ok"] and not (waiver and waiver.strip()):
+        lines = "；".join(f"第{e['line']}行 {e['rule']} {e['match']}" for e in style["errors"][:12])
+        raise ValueError(f"未过 unslop 门槛（{len(style['errors'])} 处）：{lines}。先改写，或用 --waiver 写明理由")
     memo = {}
     report = verify(draft_bytes.decode("utf-8"), memo=memo)
     evidence = _evidence(report, memo)
-    key = _sha(catalog.canonical([_sha(draft_bytes), RULES_VERSION, evidence]))[:16]
+    key = _sha(catalog.canonical([_sha(draft_bytes), RULES_VERSION, unslop.GATE_VERSION, evidence]))[:16]
     final = SAVES / name / key
     if final.is_dir():
         return dict(saved=str(final), created=False, status=report["status"])
@@ -744,6 +751,7 @@ def save(draft_bytes, name, host=None):
     (tmp / "draft.md").write_bytes(draft_bytes)
     _write_json(tmp / "evidence.json", evidence)
     _write_json(tmp / "report.json", report)
+    _write_json(tmp / "unslop.json", dict(style, waiver=waiver or None))
     _write_json(tmp / "meta.json", dict(kernel=KERNEL_VERSION, rules=RULES_VERSION, draftSha256=_sha(draft_bytes),
                                         savedAt=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                                         host=host or "未申报", hostNote="宿主模型名为自报元数据，不能当作可复现证明"))

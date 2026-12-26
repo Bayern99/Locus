@@ -9,6 +9,7 @@ Locus 让每部作品从自身的 `deep-reading` 精读档案生出独特、连�
 ## 必须守住的约束
 
 - **严格区分出处与证据层级**：清楚分开六层出处（`source` 原文文本层与原图、`note` 精读笔记与转述、`author` 作者主张、`editor` 编读推论、`reader` 读者判断与就地追查 `probe`、`hypothesis` 假想情境）；零模型内核另有 `background` 声部，只写本学科内部的预期，用来标出反常，永远不是证据层。绝不把二级读法或精读转述引作作者原话，纯笔记作品禁标 `source`，不把缺少记录当作不存在，也不把交互图台或带 `AI 示意插图 · 非史料依据` 标记的图版当作史料依据。
+- **呈现前必过 unslop 门槛**：任何生成稿交给用户之前，先按 [unslop 规则](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)改写，再过 `python3 locus.py k-unslop`，改完重跑 `k-verify`；`k-save` 会拒存未通过的稿，除非用 `--waiver` 写明理由。细则见 [.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。
 - **绝不编造人测成绩**：`study/` 与 `bench/` 中的真人作答、双人盲评与延迟重建只能来自真实参与者，禁止用模型代填或把单次工具运行写成人测结论。
 - **不主动发起高开销模型生成**：除非用户明确要求，不要运行会触发模型调用的命令（如不带 `--check` 或 `--packets` 的 `compose` / `concept`、`probe`、`resonance --deep`、不带 `--prepare` 的 `propose`、以及 `develop --generate`）；严禁未显式指定 `--backend codex` / `LOCUS_BACKEND=codex` 时调用 `codex`。
 - **勿改动 `study/lock.json` 锁定文件**：`web/*`、`engine/service.py`、`engine/baseline.html`、`study/*` 及锁定发布的陶寺基线包（共 36 份文件）受 SHA-256 校验保护。不要修改这些文件；若要开启新一轮正式测试，先按 [study/PROTOCOL.md](study/PROTOCOL.md) 与 [study/manage.py](study/manage.py) 的 `--archive` 规程完成旧版归档。
