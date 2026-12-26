@@ -172,7 +172,7 @@ class SourceOnlyKernelTest(TestCase):
         self.assertEqual(first["saved"], again["saved"])
         self.assertNotEqual(first["saved"], other["saved"])
         folder = Path(first["saved"])
-        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["draft.md", "evidence.json", "meta.json", "report.json"])
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["draft.md", "evidence.json", "meta.json", "report.json", "unslop.json"])
         self.assertEqual((folder / "draft.md").read_bytes(), a)
         self.assertFalse([p for p in folder.parent.iterdir() if p.name.startswith(".tmp")])
         self.assertTrue(kernel.check_saved(folder)["current"])

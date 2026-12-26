@@ -346,6 +346,10 @@ def main():
     ks.add_argument("--name", help="保存名（字母数字）")
     ks.add_argument("--host", help="自报宿主模型名，仅作元数据")
     ks.add_argument("--check", action="store_true")
+    ks.add_argument("--waiver", help="未过 unslop 门槛仍要保存时，写明理由（至少 4 个字，随稿存档）")
+    ks.add_argument("--before", help="unslop 改写之前的稿子，随稿存档，便于核对改写")
+    ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
+    ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
     c = group.add_parser("compose", help="通读精读档案，自主策划、实渲自检并核对本作的视觉研读（默认 Pi Agent v2）")
     c.add_argument("work")
     c.add_argument("--question", default="", help="保存一条单独的续读")
@@ -430,7 +434,14 @@ def main():
         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
     elif args.action.startswith("k-"):
         from engine import kernel
-        if args.action == "k-index":
+        if args.action == "k-unslop":
+            from engine import unslop
+            text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+            res = unslop.check(text)
+            out(res)
+            if not res["ok"]:
+                raise SystemExit(1)
+        elif args.action == "k-index":
             out(kernel.index())
         elif args.action == "k-read":
             out(kernel.read(args.work, ref=args.ref, page=args.page, printed=args.printed, section=args.section,
@@ -451,7 +462,8 @@ def main():
         else:
             if not args.name:
                 raise SystemExit("k-save 需要 --name")
-            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host))
+            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host, waiver=args.waiver,
+                            before=Path(args.before).read_bytes() if args.before else None))
     elif args.action == "relabel":
         from engine import relabel
         if args.apply:
