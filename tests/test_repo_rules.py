@@ -7,7 +7,7 @@ from unittest import TestCase, main
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-ALLOWED = re.compile(r"^(engine/[^/]+\.py|tests/.+|\.agents/skills/locus/(?:SKILL|references/(?:reading|kernel|workflow))\.md|locus\.py|README\.md|AGENTS\.md|CHANGELOG\.md"
+ALLOWED = re.compile(r"^(engine/[^/]+\.py|tests/.+|\.agents/skills/locus/(?:SKILL|references/(?:reading|kernel|workflow))\.md|locus\.py|README(?:\.en)?\.md|AGENTS\.md|CHANGELOG\.md"
                      r"|\.gitignore|locus\.example\.json)$")
 PRIVATE = re.compile(r"(^|/)(locus\.local\.json|palace/personal/|\.cache/|deep-reading/)|\.(pdf|epub|zip)$", re.I)
 

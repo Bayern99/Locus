@@ -7,7 +7,7 @@ import sys
 from engine import catalog, config
 from engine.catalog import Archive, archive_dirs
 
-VERSION = "26.1226.1"
+VERSION = "26.1226.2"
 CLI_DESCRIPTION = (
     "查找原文，核对引文，导出图文阅读版，保存成稿和证据。"
 )
