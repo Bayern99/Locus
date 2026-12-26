@@ -698,11 +698,15 @@ def packet(markdown):
     Give it to a fresh session without tools; the kernel itself never judges support."""
     memo = {}
     report = verify(markdown, memo=memo)
-    rows = [r for r in report["sentences"] if r["located"]]
-    out = ["# 复核包", "", f"内核 {KERNEL_VERSION}，规则 {RULES_VERSION}。只凭下列所引材料判断每句是否得到支持："
-           "支持 / 部分支持（写明哪部分超出）/ 不支持 / 页码不对。不要用记忆补充。", "", "## 句子", ""]
+    rows = report["sentences"]
+    out = ["# 复核包", "", f"内核 {KERNEL_VERSION}，规则 {RULES_VERSION}。下面是全文逐句，按原顺序。"
+           "带出处的句子，只凭所引材料判断：支持 / 部分支持（写明哪部分超出）/ 不支持 / 页码不对。"
+           "没有出处的句子（编者演算、推测、背景、结论），检查它是否由前文和所引材料推得出、算式是否算对。"
+           "不要用记忆补充。", "", "## 全文逐句", ""]
     for i, r in enumerate(rows, 1):
-        out.append(f"{i}. {r['text']}  —— 所引：{'；'.join(r['located'])}")
+        tag = "所引：" + "；".join(r["located"]) if r["located"] else (
+            "声部：" + r["voice"] if r.get("voice") else "无出处")
+        out.append(f"{i}. {r['text']}  —— {tag}")
     out += ["", "## 所引材料", ""]
     for addr in sorted({a for r in rows for a in r["located"]}):
         got = resolve(addr, memo)
