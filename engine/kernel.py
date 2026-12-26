@@ -693,24 +693,71 @@ def _mask(report, masked):
                 notice="撤证只做引用反查。剩下的依据是否足以独立支撑、无标记句是否依赖被撤依据，需人判断。")
 
 
+def work_titles():
+    """slug -> human title for packets and reading copies. Source-only titles come from the file name
+    (`题名_作者.pdf` becomes 作者《题名》), so treat the author as a hint, not as metadata."""
+    idx = index()
+    out = {}
+    for a in idx["archives"]:
+        out[a["slug"]] = (f"{a['creator']}《{a['title']}》" if a.get("creator") else f"《{a['title']}》")
+    for row in idx["sources"]:
+        title, sep, author = row["title"].rpartition("_")
+        title = (title if sep else author).replace("《", "〈").replace("》", "〉")
+        out[row["slug"]] = f"{author}《{title}》" if sep and author else f"《{title}》"
+    return out
+
+
+def _fences(markdown):
+    """(first line, text) of every fenced block, kept verbatim: worked inputs often live there."""
+    out, start, buf = [], None, []
+    for n, line in enumerate(markdown.splitlines(), 1):
+        if re.match(r"^\s*(`{3,}|~{3,})", line):
+            if start is None:
+                start, buf = n, []
+            else:
+                out.append((start, "\n".join(buf)))
+                start = None
+            continue
+        if start is not None:
+            buf.append(line)
+    if start is not None:
+        out.append((start, "\n".join(buf)))
+    return out
+
+
 def packet(markdown):
-    """Deterministic review packet for level 3: every cited sentence, then the cited material verbatim.
-    Give it to a fresh session without tools; the kernel itself never judges support."""
+    """Deterministic review packet for level 3: every sentence and every fenced block in order, then the
+    cited material verbatim. Give it to a fresh session without tools; the kernel never judges support."""
     memo = {}
     report = verify(markdown, memo=memo)
     rows = report["sentences"]
+    try:
+        titles = work_titles()
+    except (OSError, ValueError):
+        titles = {}
+    blocks = _fences(markdown)
     out = ["# 复核包", "", f"内核 {KERNEL_VERSION}，规则 {RULES_VERSION}。下面是全文逐句，按原顺序。"
            "带出处的句子，只凭所引材料判断：支持 / 部分支持（写明哪部分超出）/ 不支持 / 页码不对。"
            "没有出处的句子（编者演算、推测、背景、结论），检查它是否由前文和所引材料推得出、算式是否算对。"
            "不要用记忆补充。", "", "## 全文逐句", ""]
+    def block(start, text):
+        return ["", f"（第 {start} 行起的代码块，原样照录；其中的数字与算式输入同样要核）", "", "````text", text,
+                "````", ""]
+
     for i, r in enumerate(rows, 1):
+        while blocks and blocks[0][0] < r["line"]:
+            out += block(*blocks.pop(0))
         tag = "所引：" + "；".join(r["located"]) if r["located"] else (
             "声部：" + r["voice"] if r.get("voice") else "无出处")
-        out.append(f"{i}. {r['text']}  —— {tag}")
-    out += ["", "## 所引材料", ""]
+        out.append(f"{i}. {r['text']}  —— {tag} · 第 {r['line']} 行")
+    for b in blocks:
+        out += block(*b)
+    out += ["", "## 所引材料", "", "篇名作者取自档案或原件文件名，只作提示；句中提到的人名要和这里对上。", ""]
     for addr in sorted({a for r in rows for a in r["located"]}):
         got = resolve(addr, memo)
-        out += [f"### {addr} · {got['layer']} · {got['locator']}", "", "```text", got["text"], "```", ""]
+        title = titles.get(addr.split(":", 1)[0], "")
+        head = f"### {addr} · {title} · " if title else f"### {addr} · "
+        out += [head + f"{got['layer']} · {got['locator']}", "", "```text", got["text"], "```", ""]
         context = got.get("context") or got["near"][0]
         if _norm(context) != _norm(got["text"]):  # quotes are checked against neighbours too: show them
             out += ["相邻材料（引文核对也用到这部分；只用来判断跨页或跨段的引文）：", "", "```text", context, "```", ""]
