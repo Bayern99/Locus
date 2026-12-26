@@ -1,0 +1,554 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index b2ad8ad..96ac717 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,6 +4,7 @@ Locus 是一个不内置模型的研读内核：从精读档案和没做过精
+ 
+ - 用内核写作、核验和存档：[.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。
+ - 派多个子代理把一个题目做成外行可读、句句可查回原页的成品：[.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md)。
++  跑完后用 `python3 locus.py k-run check <运行目录>` 零模型检查运行目录：核对核证版（带 `〔work:ref〕` 的核证稿）与阅读版及其 `.notes.json` 尾注映射是否齐全，核证版是否过 `k-verify`（`mechanical-ok-support-unreviewed`）和 `k-unslop`，以及阅读版是否仍由当前核证版导出（按映射里的 `draftSha256` / `readingSha256` 核对，缺映射哈希时重跑 `k-export` 比对）。输出 `{"ok": 布尔, "problems": [{"file", "kind", "detail"}]}`，`kind` 为 `verify`、`unslop`、`missing`、`export-stale`；无问题退出码 0，有问题退出码 1。
+ - 其余命令（专题修订、推理研读、图读、陶寺测试）：[.agents/skills/locus/SKILL.md](.agents/skills/locus/SKILL.md)。
+ - 配置优先级和数据契约：[.context/CONTEXT.md](.context/CONTEXT.md)。
+ 
+diff --git a/bench/studio/test_krun.py b/bench/studio/test_krun.py
+new file mode 100644
+index 0000000..30d06a9
+--- /dev/null
++++ b/bench/studio/test_krun.py
+@@ -0,0 +1,194 @@
++"""k-run check: run-directory completeness, k-verify and k-unslop gates, and k-export freshness."""
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++from unittest import TestCase, main, mock
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++
++from engine import kernel, kexport, krun, unslop  # noqa: E402
++
++CLEAN = "简长 9.9 厘米，弦数在 18 到 26 之间。\n\n这组数字只是摆在那里，不替任何人下结论。\n"
++
++
++def write_run(run, draft_name="verified.md", reading_name="reading.md", draft_text=CLEAN):
++    run.mkdir(parents=True, exist_ok=True)
++    draft = run / draft_name
++    draft.write_text(draft_text, encoding="utf-8")
++    reading, notes = kexport.export(draft_text, titles={})
++    notes["draft"] = str(draft.resolve())
++    notes["reading"] = str((run / reading_name).resolve())
++    out = run / reading_name
++    out.write_text(reading, encoding="utf-8")
++    mp = out.with_suffix(".notes.json")
++    mp.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    return draft, out, mp
++
++
++class KRunCheckTest(TestCase):
++    def setUp(self):
++        self.tmp = Path(tempfile.mkdtemp())
++        self.addCleanup(shutil.rmtree, self.tmp)
++        self.run = self.tmp / "run"
++
++    def cli(self, *extra):
++        proc = subprocess.run(
++            [sys.executable, str(ROOT / "locus.py"), *extra, "k-run", "check", str(self.run)],
++            capture_output=True, text=True,
++        )
++        return proc, json.loads(proc.stdout)
++
++    def kinds(self, result):
++        return [p["kind"] for p in result["problems"]]
++
++    def test_complete_run_is_ok_in_process_and_cli(self):
++        write_run(self.run)
++        res = krun.check(self.run)
++        self.assertEqual(res, {"ok": True, "problems": []})
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 0, proc.stderr)
++        self.assertEqual(data, {"ok": True, "problems": []})
++
++    def test_draft_md_anchored_by_export_map(self):
++        write_run(self.run, draft_name="draft.md")
++        self.assertEqual(krun.check(self.run), {"ok": True, "problems": []})
++
++    def test_export_source_anchors_final_draft_over_earlier_verified_draft(self):
++        write_run(self.run, draft_name="final.md")
++        (self.run / "verified.md").write_text("这一发现至关重要。\n", encoding="utf-8")
++        self.assertEqual(krun.check(self.run), {"ok": True, "problems": []})
++
++    def test_missing_recorded_draft_not_masked_by_another_draft_file(self):
++        (self.run).mkdir(parents=True, exist_ok=True)
++        (self.run / "draft.md").write_text(CLEAN, encoding="utf-8")
++        write_run(self.run, draft_name="verified.md")
++        (self.run / "verified.md").unlink()
++        problems = krun.check(self.run)["problems"]
++        self.assertIn("missing", [p["kind"] for p in problems if p["file"] == "verified.md"])
++
++    def test_empty_and_nonexistent_run_directory_report_missing(self):
++        self.run.mkdir()
++        res = krun.check(self.run)
++        self.assertFalse(res["ok"])
++        missing_files = {p["file"] for p in res["problems"] if p["kind"] == "missing"}
++        self.assertIn("reading.md", missing_files)
++        self.assertTrue(missing_files & {"verified.md", "draft.md", "final.md"})
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertFalse(data["ok"])
++        self.assertTrue(all(p["kind"] in ("verify", "unslop", "missing", "export-stale") for p in data["problems"]))
++
++        missing_dir = self.tmp / "not-there"
++        self.run = missing_dir
++        res = krun.check(missing_dir)
++        self.assertFalse(res["ok"])
++        self.assertEqual(res["problems"][0]["kind"], "missing")
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertFalse(data["ok"])
++
++    def test_deleting_each_deliverable_reports_missing_with_its_name(self):
++        draft, out, mp = write_run(self.run)
++
++        out.unlink()
++        problems = krun.check(self.run)["problems"]
++        self.assertIn("missing", [p["kind"] for p in problems if p["file"] == "reading.md"])
++        self.assertFalse([p for p in problems if p["kind"] == "export-stale"])
++
++        write_run(self.run)
++        mp.unlink()
++        problems = krun.check(self.run)["problems"]
++        self.assertIn("missing", [p["kind"] for p in problems if p["file"] == "reading.notes.json"])
++
++        draft.unlink()
++        problems = krun.check(self.run)["problems"]
++        self.assertIn("missing", [p["kind"] for p in problems if p["file"] == "verified.md"])
++
++    def test_verify_gate_failure(self):
++        draft, _, _ = write_run(self.run)
++        # Unresolvable citation: location layer fails, draft still has no unslop tell.
++        draft.write_text("简长 12.4 厘米〔nonexistent-book:p99〕。\n", encoding="utf-8")
++        res = krun.check(self.run)
++        self.assertFalse(res["ok"])
++        self.assertIn("verify", self.kinds(res))
++        for p in res["problems"]:
++            if p["kind"] == "verify":
++                self.assertEqual(p["file"], "verified.md")
++                self.assertTrue(p["detail"])
++
++    def test_verify_failure_without_export_staleness_when_reexported(self):
++        draft, out, mp = write_run(self.run)
++        bad = "简长 12.4 厘米〔nonexistent-book:p99〕。\n"
++        draft.write_text(bad, encoding="utf-8")
++        reading, notes = kexport.export(bad, titles={})
++        notes["draft"], notes["reading"] = str(draft.resolve()), str(out.resolve())
++        out.write_text(reading, encoding="utf-8")
++        mp.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        self.assertEqual(self.kinds(krun.check(self.run)), ["verify"])
++
++    def test_unslop_gate_failure(self):
++        draft, out, mp = write_run(self.run)
++        bad = CLEAN + "\n这一发现至关重要。\n"
++        draft.write_text(bad, encoding="utf-8")
++        reading, notes = kexport.export(bad, titles={})
++        notes["draft"], notes["reading"] = str(draft.resolve()), str(out.resolve())
++        out.write_text(reading, encoding="utf-8")
++        mp.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        res = krun.check(self.run)
++        self.assertEqual(self.kinds(res), ["unslop"])
++        self.assertEqual(res["problems"][0]["file"], "verified.md")
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertEqual(data["problems"][0]["kind"], "unslop")
++
++    def test_export_stale_when_verified_changes_after_export(self):
++        draft, _, _ = write_run(self.run)
++        draft.write_text(CLEAN + "\n后来又补了一句普通的说明。\n", encoding="utf-8")
++        res = krun.check(self.run)
++        self.assertEqual(self.kinds(res), ["export-stale"])
++        self.assertEqual(res["problems"][0]["file"], "reading.md")
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertEqual(data["problems"][0]["kind"], "export-stale")
++
++    def test_export_stale_when_reading_hand_edited_or_from_other_draft(self):
++        draft, out, mp = write_run(self.run)
++        out.write_text(out.read_text(encoding="utf-8") + "\n顺手改一句。\n", encoding="utf-8")
++        self.assertIn("export-stale", self.kinds(krun.check(self.run)))
++
++        write_run(self.run)
++        other = self.run / "other.md"
++        other.write_text("另一份底稿。\n", encoding="utf-8")
++        other_reading, other_notes = kexport.export(other.read_text(encoding="utf-8"), titles={})
++        other_notes["draft"] = str(other.resolve())
++        other_notes["reading"] = str(out.resolve())
++        mp.write_text(json.dumps(other_notes, ensure_ascii=False), encoding="utf-8")
++        out.write_text(other_reading, encoding="utf-8")
++        self.assertEqual(self.kinds(krun.check(self.run)), ["export-stale"])
++
++    def test_map_without_hashes_falls_back_to_reexport(self):
++        draft, out, mp = write_run(self.run)
++        notes = json.loads(mp.read_text(encoding="utf-8"))
++        notes.pop("draftSha256")
++        notes.pop("readingSha256")
++        mp.write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        self.assertTrue(krun.check(self.run)["ok"])
++        draft.write_text(CLEAN + "\n补写一句。\n", encoding="utf-8")
++        self.assertIn("export-stale", self.kinds(krun.check(self.run)))
++
++    def test_gates_run_the_kernel_checks_on_the_current_draft(self):
++        draft, _, _ = write_run(self.run)
++        with mock.patch.object(kernel, "verify", wraps=kernel.verify) as verify, \
++                mock.patch.object(unslop, "check", wraps=unslop.check) as unslop_check:
++            self.assertTrue(krun.check(self.run)["ok"])
++        self.assertTrue(verify.called and unslop_check.called)
++        self.assertEqual(verify.call_args[0][0], draft.read_text(encoding="utf-8"))
++        self.assertEqual(unslop_check.call_args[0][0], draft.read_text(encoding="utf-8"))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/engine/krun.py b/engine/krun.py
+new file mode 100644
+index 0000000..eea6d83
+--- /dev/null
++++ b/engine/krun.py
+@@ -0,0 +1,306 @@
++"""k-run check: inspect a locus-workflow run directory without calling any model.
++
++Checks that the run's deliverables exist (核证稿, k-export 导出的阅读版与尾注映射), and that
++they pass the kernel gates that apply to them:
++- 核证版 passes `kernel.verify` (k-verify) and `unslop.check` (k-unslop);
++- 阅读版 is the export of the current 核证版, not an older draft or a hand-edited copy.
++
++Output shape: {"ok": bool, "problems": [{"file", "kind", "detail"}, ...]} with kinds
++`verify`, `unslop`, `missing`, `export-stale`.
++"""
++import hashlib
++import json
++from pathlib import Path
++import re
++
++from . import kexport, kernel, unslop
++
++# Explicit final / verified draft names, in priority order; draft.md comes last because
++# a run may keep an early draft.md next to the revised verified copy.
++EXPLICIT_DRAFT_NAMES = (
++    "verified.md", "final.md", "checked.md", "核证版.md", "核证稿.md",
++    "final-draft.md", "draft-verified.md", "verified-draft.md",
++)
++OTHER_DRAFT_NAMES = ("revised.md", "reviewed.md", "draft.md")
++READING_NAMES = (
++    "reading.md", "reader.md", "export.md", "exported.md",
++    "reading-copy.md", "readable.md", "阅读版.md",
++)
++MANIFEST_NAMES = ("run.json", "manifest.json")
++MANIFEST_DRAFT_KEYS = ("verified", "verified_draft", "verifiedDraft", "final", "final_draft",
++                       "finalDraft", "draft")
++NOTES_HEADING = re.compile(r"^##\s*注释\s*$", re.M)
++NON_DRAFT_NAMES = {
++    "before.md", "before-unslop.md", "pre-unslop.md", "draft-before-unslop.md",
++    "outline.md", "brief.md", "plan.md", "task.md", "review.md", "review-notes.md",
++    "packet.md", "readme.md",
++}
++
++
++def _sha(text):
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def _read_json(path):
++    try:
++        data = json.loads(Path(path).read_text(encoding="utf-8"))
++        return data if isinstance(data, dict) else None
++    except (OSError, ValueError):
++        return None
++
++
++def _rel_name(run, path, fallback):
++    try:
++        return path.resolve().relative_to(run.resolve()).as_posix()
++    except (OSError, ValueError):
++        return path.name or fallback
++
++
++def _resolve_inside(run, raw):
++    """Resolve a path hint from a JSON record, never leaving the run directory."""
++    if not raw or not isinstance(raw, str):
++        return None
++    root = run.resolve()
++    p = Path(raw)
++    candidates = [run / p, run / p.name] if not p.is_absolute() else [run / p.name]
++    for cand in candidates:
++        try:
++            resolved = cand.resolve()
++            if resolved.is_file() and resolved.is_relative_to(root):
++                return resolved
++        except OSError:
++            continue
++    return None
++
++
++def _expected_hint(run, raw):
++    """Relative filename for a recorded path even when the target has been deleted."""
++    if not raw or not isinstance(raw, str):
++        return None
++    root = run.resolve()
++    try:
++        p = Path(raw)
++        if p.is_absolute():
++            return p.relative_to(root).as_posix()
++        return p.as_posix()
++    except (ValueError, OSError):
++        return Path(raw).name
++
++
++def _hint_inside(run, raw):
++    """True when a path hint names a location inside the run directory."""
++    if not raw or not isinstance(raw, str):
++        return False
++    root = run.resolve()
++    p = Path(raw)
++    cand = (p if p.is_absolute() else run / p).resolve()
++    return cand.is_relative_to(root) and cand != root
++
++
++def _markdown_files(run):
++    try:
++        return sorted((p for p in run.iterdir() if p.is_file() and p.suffix == ".md"
++                       and not p.name.startswith(".")), key=lambda p: p.name)
++    except OSError:
++        return []
++
++
++def _find_map(run):
++    """Locate the k-export endnote map (*.notes.json, or another JSON with draftSha256)."""
++    try:
++        json_files = sorted((p for p in run.iterdir() if p.is_file() and p.suffix == ".json"),
++                           key=lambda p: (not p.name.endswith(".notes.json"), p.name))
++    except OSError:
++        return None, None
++    for path in json_files:
++        data = _read_json(path)
++        if data is None:
++            continue
++        if path.name.endswith(".notes.json") or (
++            data.get("draftSha256") and ("reading" in data or "notes" in data or data.get("tool") == "k-export")
++        ):
++            return path, data
++    return None, None
++
++
++def _find_reading(run, map_path, map_data):
++    """Return (reading_path or None, expected reading name)."""
++    raw = map_data.get("reading") if map_data else None
++    if not raw and map_path is not None and map_path.name.endswith(".notes.json"):
++        raw = map_path.name[:-len(".notes.json")] + ".md"
++    expected = (_expected_hint(run, raw) if raw else None) or "reading.md"
++    if raw:
++        found = _resolve_inside(run, raw)
++        if found is not None:
++            return found, _rel_name(run, found, expected)
++        if _hint_inside(run, raw):
++            return None, expected
++    for name in READING_NAMES:
++        cand = run / name
++        if cand.is_file():
++            return cand, name
++    # A reading copy exported by k-export always carries the "## 注释" section.
++    for path in _markdown_files(run):
++        try:
++            if NOTES_HEADING.search(path.read_text(encoding="utf-8")):
++                return path, _rel_name(run, path, path.name)
++        except OSError:
++            continue
++    return None, expected
++
++
++def _manifest_draft_hint(run):
++    for name in MANIFEST_NAMES:
++        data = _read_json(run / name)
++        if not data:
++            continue
++        for key in MANIFEST_DRAFT_KEYS:
++            val = data.get(key)
++            if isinstance(val, str) and val.endswith(".md"):
++                return val
++    return None
++
++
++def _find_draft(run, map_data):
++    """Return (draft_path or None, expected draft name)."""
++    manifest_hint = _manifest_draft_hint(run)
++    if manifest_hint:
++        found = _resolve_inside(run, manifest_hint)
++        if found is not None:
++            return found, _rel_name(run, found, manifest_hint)
++        if _hint_inside(run, manifest_hint):
++            return None, _expected_hint(run, manifest_hint)
++    map_draft = map_data.get("draft") if map_data else None
++    standard_names = EXPLICIT_DRAFT_NAMES + OTHER_DRAFT_NAMES
++    has_explicit_verified = any((run / n).is_file() for n in EXPLICIT_DRAFT_NAMES)
++    if map_draft:
++        found = _resolve_inside(run, map_draft)
++        if found is not None and (found.name in standard_names or not has_explicit_verified):
++            return found, _rel_name(run, found, _expected_hint(run, map_draft))
++        if found is None and _hint_inside(run, map_draft):
++            return None, _expected_hint(run, map_draft)
++    for name in EXPLICIT_DRAFT_NAMES + OTHER_DRAFT_NAMES:
++        cand = run / name
++        if cand.is_file():
++            return cand, name
++    # Last resort: a markdown file with 〔work:ref〕 markers that is neither the reading copy
++    # nor a known brief / outline / review / pre-unslop file.
++    candidates = []
++    for path in _markdown_files(run):
++        if path.name.lower() in NON_DRAFT_NAMES or path.name.lower().startswith(("before", "pre-unslop")):
++            continue
++        try:
++            text = path.read_text(encoding="utf-8")
++        except OSError:
++            continue
++        if NOTES_HEADING.search(text):
++            continue
++        toks = (t for m in kernel.MARK.finditer(text) for t in re.split(r"[；;，,、\s]+", m[1]) if t)
++        if any(kernel.ADDR.fullmatch(t) for t in toks):
++            candidates.append(path)
++    if candidates:
++        # Prefer the file whose content still matches the export map, then the first by name.
++        want_sha = map_data.get("draftSha256") if map_data else None
++        if want_sha:
++            for cand in candidates:
++                try:
++                    if _sha(cand.read_text(encoding="utf-8")) == want_sha:
++                        return cand, cand.name
++                except OSError:
++                    pass
++        return candidates[0], candidates[0].name
++    return None, (map_draft and _expected_hint(run, map_draft)) or "verified.md"
++
++
++def check(run_dir):
++    """Check one locus-workflow run directory. Never calls a model."""
++    run = Path(run_dir)
++    problems = []
++
++    def add(file, kind, detail):
++        item = {"file": str(file), "kind": kind, "detail": detail}
++        if item not in problems:
++            problems.append(item)
++
++    if not run.is_dir():
++        return {"ok": False, "problems": [{"file": str(run_dir), "kind": "missing",
++                                          "detail": "运行目录不存在或不是目录"}]}
++
++    map_path, map_data = _find_map(run)
++    reading_path, expected_reading = _find_reading(run, map_path, map_data)
++    draft_path, draft_name = _find_draft(run, map_data)
++
++    if reading_path is None:
++        add(expected_reading, "missing", "缺少阅读版（应由 k-export 从核证版导出）")
++    if draft_path is None:
++        add(draft_name, "missing", "缺少核证版（带〔work:ref〕标记的核证稿）")
++
++    draft_text = None
++    if draft_path is not None:
++        try:
++            draft_text = draft_path.read_text(encoding="utf-8")
++        except OSError as exc:
++            add(_rel_name(run, draft_path, draft_name), "verify", f"核证版无法读取：{exc}")
++
++        if draft_text is not None:
++            # Gate 1: k-verify on the current 核证版.
++            try:
++                rep = kernel.verify(draft_text)
++            except Exception as exc:  # a checker reports gate failures as data, never a traceback
++                rep = None
++                add(_rel_name(run, draft_path, draft_name), "verify", f"k-verify 无法完成核验：{exc}")
++            if rep is not None and rep.get("status") != "mechanical-ok-support-unreviewed":
++                summary = rep.get("summary", {})
++                located_failed = summary.get("located", {}).get("failed", 0)
++                verbatim_failed = summary.get("verbatim", {}).get("failed", 0)
++                issues = summary.get("issues", 0)
++                hints = [f"{s.get('line')}行：{'、'.join(s['issues'])}" for s in rep.get("sentences", []) if s.get("issues")]
++                detail = (f"k-verify 未通过（定位失败 {located_failed} 处，引文核对失败 {verbatim_failed} 处，"
++                          f"标记问题 {issues} 个）")
++                if hints:
++                    detail += "：" + "；".join(hints[:5])
++                add(_rel_name(run, draft_path, draft_name), "verify", detail)
++
++            # Gate 2: k-unslop on the current 核证版 (presentation hard gate).
++            try:
++                style = unslop.check(draft_text)
++            except Exception as exc:
++                style = None
++                add(_rel_name(run, draft_path, draft_name), "unslop", f"k-unslop 无法完成检查：{exc}")
++            if style is not None and not style.get("ok"):
++                errors = style.get("errors", [])
++                shown = "；".join(f"{e['rule']}（第{e['line']}行「{e['match']}」）" for e in errors[:8])
++                add(_rel_name(run, draft_path, draft_name), "unslop",
++                    f"k-unslop 未通过（{len(errors)} 处）：{shown}")
++
++    # Reading copy and its endnote map: completeness and freshness against the current 核证版.
++    if reading_path is not None:
++        reading_name = _rel_name(run, reading_path, reading_path.name)
++        if map_path is None:
++            add(_rel_name(run, reading_path.with_suffix(".notes.json"), reading_path.with_suffix(".notes.json").name),
++                "missing", "缺少 k-export 尾注映射（.notes.json），或映射不是合法 JSON")
++
++        if draft_text is not None:
++            try:
++                reading_text = reading_path.read_text(encoding="utf-8")
++            except OSError as exc:
++                add(reading_name, "export-stale", f"阅读版无法读取：{exc}")
++            else:
++                stale = []
++                draft_sha = _sha(draft_text)
++                if map_data is not None and (map_data.get("draftSha256") or map_data.get("readingSha256")):
++                    if map_data.get("draftSha256") and map_data["draftSha256"] != draft_sha:
++                        stale.append("核证版在导出后已改动，draftSha256 与当前核证版不一致")
++                    if map_data.get("readingSha256") and map_data["readingSha256"] != _sha(reading_text):
++                        stale.append("阅读版内容与导出时的 readingSha256 不一致")
++                else:
++                    try:
++                        reexported, _ = kexport.export(draft_text)
++                        if reexported != reading_text:
++                            stale.append("阅读版与当前核证版重新导出的文本不一致")
++                    except Exception as exc:
++                        stale.append(f"无法重新导出比对：{exc}")
++                if stale:
++                    add(reading_name, "export-stale", "；".join(stale))
++
++    return {"ok": not problems, "problems": problems}
+diff --git a/locus.py b/locus.py
+index a9ec34d..aa0e54a 100755
+--- a/locus.py
++++ b/locus.py
+@@ -349,6 +349,10 @@ def main():
+     ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
+     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
+     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
++    krun = group.add_parser("k-run", help="内核：检查 locus-workflow 运行目录的产出与内核门槛，不调用模型")
++    krun_sub = krun.add_subparsers(dest="run_action", required=True)
++    krun_check = krun_sub.add_parser("check", help="检查运行目录里的产出是否齐全、是否过核验、unslop 与导出一致性门槛")
++    krun_check.add_argument("run_dir", help="运行目录路径")
+     for action in ("serve", "launch"):
+         p = group.add_parser(action)
+         p.add_argument("--port", default=DEFAULT_PORT, type=int)
+@@ -370,7 +374,13 @@ def main():
+         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
+     elif args.action.startswith("k-"):
+         from engine import kernel
+-        if args.action == "k-unslop":
++        if args.action == "k-run":
++            from engine import krun
++            res = krun.check(args.run_dir)
++            out(res)
++            if not res["ok"]:
++                raise SystemExit(1)
++        elif args.action == "k-unslop":
+             from engine import unslop
+             text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+             res = unslop.check(text)

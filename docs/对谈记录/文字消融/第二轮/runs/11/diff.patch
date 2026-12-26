@@ -1,0 +1,502 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index b2ad8ad..1f5f935 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -13,6 +13,7 @@ Locus 是一个不内置模型的研读内核：从精读档案和没做过精
+ - 人测成绩只能来自真人。`study/` 与 `bench/` 里的作答、盲评和延迟重建不能由模型代填，单次工具运行不能写成人测结论。
+ - 不主动调用模型。`develop --generate`、不带 `--prepare` 的 `propose`、图读和推理的生成接口都会调用模型，用户明确要求才运行。`codex` 只在用户点名时用。
+ - 任何生成稿交给用户前，先按 unslop 规则改写，再过 `k-unslop`，改完重跑 `k-verify`。
++- 多阶段写作运行的核证版（默认 `verified.md`，或文件名含 `verified` / `核证`；都没有时取 `k-export` 映射里记的 `draft`）须过 `k-verify` 与 `k-unslop`，再用 `k-export` 导出阅读版（默认 `reading.md`）及同名 `.notes.json` 尾注映射。交回运行目录前跑 `python3 locus.py k-run check <运行目录>`（零模型、只读）：缺核证版或阅读版报 `missing`；核证版及带 `〔…〕` 标记的草稿没过核验报 `verify`；呈现稿没过 `k-unslop` 报 `unslop`；阅读版不是当前核证版导出的（重算不一致或映射哈希不符）报 `export-stale`。无问题输出 `ok: true` 并退出 0；有问题（含运行目录不存在）输出 `ok: false` 并退出 1。
+ 
+ ## 交付前要过的检查
+ 
+diff --git a/bench/studio/test_krun.py b/bench/studio/test_krun.py
+new file mode 100644
+index 0000000..3edd743
+--- /dev/null
++++ b/bench/studio/test_krun.py
+@@ -0,0 +1,197 @@
++"""k-run check checks a finished multi-stage writing run directory without calling any model."""
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++from unittest import TestCase, main
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++
++from engine import kexport, krun
++
++# Real, tracked deep-reading refs in palace/readings/luchai (no external sources or models needed).
++VERIFIED = ("开头以空山立起山境，紧接着写听到人声。〔luchai:n15a5f00992c8〕\n\n"
++            "光从山林落向青苔，画面收在颜色与表面上。〔luchai:n6204b89b2475〕\n")
++
++
++class KRunCheckTest(TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.run_dir = Path(tmp.name) / "run"
++        self.run_dir.mkdir()
++        self.make_clean_run()
++
++    def make_clean_run(self, verified_text=VERIFIED, draft_name="verified.md"):
++        (self.run_dir / draft_name).write_text(verified_text, encoding="utf-8")
++        reading, notes = kexport.export(verified_text)
++        (self.run_dir / "reading.md").write_text(reading, encoding="utf-8")
++        notes["draft"] = str(self.run_dir / draft_name)
++        notes["reading"] = str(self.run_dir / "reading.md")
++        (self.run_dir / "reading.notes.json").write_text(
++            json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++        # Intermediate stage outputs that must not trip presentation gates.
++        (self.run_dir / "draft.md").write_text("初稿占位，这句还没改写，可能很啰嗦。\n", encoding="utf-8")
++        (self.run_dir / "outline.md").write_text('提纲提到“空山不见人”的意象，只列结构。\n', encoding="utf-8")
++        (self.run_dir / "review.md").write_text('复核记录示例坏标记：〔unknown-work:p999〕。\n', encoding="utf-8")
++
++    def check(self):
++        return krun.check_run(self.run_dir)
++
++    def cli(self, target=None):
++        proc = subprocess.run(
++            [sys.executable, str(ROOT / "locus.py"), "k-run", "check", str(target or self.run_dir)],
++            cwd=ROOT, capture_output=True, text=True, timeout=120,
++        )
++        return proc, json.loads(proc.stdout)
++
++    def assertSchema(self, res):
++        self.assertIsInstance(res["ok"], bool)
++        self.assertEqual(res["ok"], not res["problems"])
++        for p in res["problems"]:
++            self.assertEqual(set(p), {"file", "kind", "detail"})
++            self.assertIn(p["kind"], {"verify", "unslop", "missing", "export-stale"})
++
++    def test_clean_run_passes_both_api_and_cli(self):
++        res = self.check()
++        self.assertSchema(res)
++        self.assertEqual(res, {"ok": True, "problems": []})
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 0, proc.stderr)
++        self.assertEqual(data, {"ok": True, "problems": []})
++
++    def test_missing_run_directory_exits_nonzero(self):
++        missing = self.run_dir / "does-not-exist"
++        proc, data = self.cli(missing)
++        self.assertEqual(proc.returncode, 1)
++        self.assertFalse(data["ok"])
++        self.assertSchema(data)
++
++    def test_run_path_that_is_a_file_fails(self):
++        f = self.run_dir / "plain.txt"
++        f.write_text("x", encoding="utf-8")
++        proc, data = self.cli(f)
++        self.assertEqual(proc.returncode, 1)
++        self.assertFalse(data["ok"])
++
++    def test_missing_verified_draft_reports_missing_only(self):
++        (self.run_dir / "verified.md").unlink()
++        res = self.check()
++        self.assertSchema(res)
++        self.assertFalse(res["ok"])
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]],
++                         [("missing", "verified.md")])
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertEqual(data, res)
++
++    def test_missing_verified_draft_uses_map_recorded_filename(self):
++        (self.run_dir / "verified.md").unlink()
++        (self.run_dir / "核证版.md").write_text(VERIFIED, encoding="utf-8")
++        reading, notes = kexport.export(VERIFIED)
++        (self.run_dir / "reading.md").write_text(reading, encoding="utf-8")
++        notes["draft"] = str(self.run_dir / "核证版.md")
++        notes["reading"] = str(self.run_dir / "reading.md")
++        (self.run_dir / "reading.notes.json").write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        self.assertEqual(self.check(), {"ok": True, "problems": []})
++        (self.run_dir / "核证版.md").unlink()
++        res = self.check()
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]], [("missing", "核证版.md")])
++
++    def test_missing_reading_copy_reported(self):
++        (self.run_dir / "reading.md").unlink()
++        res = self.check()
++        self.assertSchema(res)
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]],
++                         [("missing", "reading.md")])
++
++    def test_verify_failure_on_verified_draft(self):
++        bad = VERIFIED + "\n这句引用了一个不存在的地址。〔luchai:deadbeef00〕\n"
++        (self.run_dir / "verified.md").write_text(bad, encoding="utf-8")
++        res = self.check()
++        self.assertSchema(res)
++        kinds = {p["kind"] for p in res["problems"]}
++        self.assertIn("verify", kinds)
++        vprobs = [p for p in res["problems"] if p["kind"] == "verify"]
++        self.assertEqual(vprobs[0]["file"], "verified.md")
++
++    def test_verify_failure_on_cited_draft_also_reported(self):
++        (self.run_dir / "draft.md").write_text("草稿这句带坏出处。〔luchai:doesnotexist9〕\n", encoding="utf-8")
++        res = self.check()
++        self.assertIn(("verify", "draft.md"), {(p["kind"], p["file"]) for p in res["problems"]})
++
++    def test_unslop_failure_on_verified_draft(self):
++        slop = VERIFIED + "\n这套方法赋能了读者，至关重要。\n"
++        reading, notes = kexport.export(slop)
++        (self.run_dir / "verified.md").write_text(slop, encoding="utf-8")
++        (self.run_dir / "reading.md").write_text(reading, encoding="utf-8")
++        notes["draftSha256"] = hashlib.sha256(slop.encode()).hexdigest()
++        notes["readingSha256"] = hashlib.sha256(reading.encode()).hexdigest()
++        (self.run_dir / "reading.notes.json").write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        res = self.check()
++        self.assertSchema(res)
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]], [("unslop", "verified.md")])
++        proc, _ = self.cli()
++        self.assertEqual(proc.returncode, 1)
++
++    def test_unslop_gate_applies_to_rewrite_but_not_pre_rewrite_draft(self):
++        (self.run_dir / "draft.md").write_text("这篇初稿充满赋能和至关重要这些 AI 套话。\n", encoding="utf-8")
++        self.assertEqual(self.check(), {"ok": True, "problems": []})
++        (self.run_dir / "rewrite.md").write_text("改写稿仍然赋能读者，不够干净。\n", encoding="utf-8")
++        res = self.check()
++        self.assertIn(("unslop", "rewrite.md"), {(p["kind"], p["file"]) for p in res["problems"]})
++
++    def test_export_stale_when_verified_changes_without_reexport(self):
++        changed = VERIFIED + "\n结尾补一句干净的说明，还没有同步导出。\n"
++        (self.run_dir / "verified.md").write_text(changed, encoding="utf-8")
++        res = self.check()
++        self.assertSchema(res)
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]],
++                         [("export-stale", "reading.md")])
++        proc, data = self.cli()
++        self.assertEqual(proc.returncode, 1)
++        self.assertEqual(data, res)
++
++    def test_export_stale_when_reading_edited_directly(self):
++        p = self.run_dir / "reading.md"
++        p.write_text(p.read_text(encoding="utf-8") + "\n手工多写的一行。\n", encoding="utf-8")
++        res = self.check()
++        self.assertIn(("export-stale", "reading.md"), {(x["kind"], x["file"]) for x in res["problems"]})
++
++    def test_export_stale_when_map_hashes_stale_despite_matching_text(self):
++        changed = VERIFIED + "\n补一句说明。\n"
++        reading, _ = kexport.export(changed)
++        # Simulate rewriting only reading.md with matching rendered output but not refreshing the map:
++        # draftSha256 in reading.notes.json still points at the old verified text.
++        (self.run_dir / "verified.md").write_text(changed, encoding="utf-8")
++        (self.run_dir / "reading.md").write_text(reading, encoding="utf-8")
++        res = self.check()
++        self.assertIn("export-stale", {p["kind"] for p in res["problems"]})
++
++    def test_reading_exported_from_an_older_draft_file_is_stale(self):
++        old_text = "开头以空山立起山境。〔luchai:n15a5f00992c8〕\n"
++        (self.run_dir / "old-draft.md").write_text(old_text, encoding="utf-8")
++        reading, notes = kexport.export(old_text)
++        (self.run_dir / "reading.md").write_text(reading, encoding="utf-8")
++        notes["draft"] = str(self.run_dir / "old-draft.md")
++        notes["reading"] = str(self.run_dir / "reading.md")
++        (self.run_dir / "reading.notes.json").write_text(json.dumps(notes, ensure_ascii=False), encoding="utf-8")
++        res = self.check()
++        self.assertSchema(res)
++        self.assertEqual([(p["kind"], p["file"]) for p in res["problems"]], [("export-stale", "reading.md")])
++
++    def test_empty_run_directory_reports_missing(self):
++        for p in list(self.run_dir.iterdir()):
++            p.unlink()
++        res = self.check()
++        self.assertSchema(res)
++        self.assertFalse(res["ok"])
++        self.assertTrue(all(p["kind"] == "missing" for p in res["problems"]))
++        self.assertEqual({p["file"] for p in res["problems"]}, {"verified.md", "reading.md"})
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/engine/krun.py b/engine/krun.py
+new file mode 100644
+index 0000000..9c97af4
+--- /dev/null
++++ b/engine/krun.py
+@@ -0,0 +1,254 @@
++"""k-run check: check a finished locus-workflow run directory against the kernel gates. Zero-model.
++
++File conventions (from locus.py and AGENTS.md):
++- 核证版 (verified draft): Markdown with 〔work:ref〕 citations, conventionally ``verified.md`` (else a
++  filename containing verified / 核证, else the ``draft`` named by the k-export ``.notes.json`` map).
++  After the unslop rewrite and ``k-unslop``, the draft is verified again with ``k-verify`` (AGENTS.md).
++- 阅读版 (reading copy): ``k-export`` output, conventionally ``reading.md``. ``k-export`` also writes a
++  map next to it named ``<stem>.notes.json`` (``dest.with_suffix(".notes.json")`` in locus.py), holding
++  ``draft``, ``reading``, ``draftSha256`` and ``readingSha256``.
++
++What is checked:
++- missing: run directory exists and is a directory; 核证版 and 阅读版 are present. A draft deleted after
++  export is still reported under the exact name recorded in the map (else ``verified.md``).
++- verify: ``kernel.verify`` passes (same counts as its mechanical-errors status) on the 核证版, and on
++  draft / fact-base / rewrite Markdown files that carry 〔…〕 markers. Reading copies and review/outline
++  notes are skipped: k-export turns citations into endnotes, and review notes may quote bad markers.
++- unslop: presentation text — the export source (核证版) and any rewrite / unslop draft — passes
++  ``unslop.check`` (errors block; warnings do not). Pre-unslop ``draft.md`` is not gated on unslop.
++- export-stale: ``kexport.export(current 核证版)`` equals the 阅读版 byte for byte, and a present paired
++  ``.notes.json`` map's ``draftSha256`` / ``readingSha256`` match both current files.
++
++Only existing files are gated; a missing file yields ``missing`` without cascading verify/export-stale
++errors for files that depend on it. Nonexistent run directories return ``ok: False`` (exit code 1).
++"""
++import hashlib
++import json
++from pathlib import Path
++import re
++
++from . import kernel, kexport, unslop
++
++MD_SUFFIXES = {".md", ".markdown"}
++MAP_SUFFIX = ".notes.json"
++NUM_PREFIX = re.compile(r"^(?:\d+|step[-_]?\d+|stage[-_]?\d+)[-_.\s]+", re.I)
++
++VERIFIED_DEFAULT = "verified.md"
++READING_DEFAULT = "reading.md"
++
++REWRITE_STEMS = {"rewrite", "rewritten", "unslop", "revised", "polished", "改写", "改写稿"}
++DRAFT_STEMS = ("draft", "factbase", "fact-base", "fact_base", "底本", "事实底本", "初稿")
++
++
++def _sha(text):
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def _stem(name):
++    stem = Path(name).stem.lower()
++    return NUM_PREFIX.sub("", stem)
++
++
++def _is_reading_name(name):
++    stem = _stem(name)
++    return (stem in {"reading", "reading-copy", "reader", "阅读版", "阅读稿", "阅读正文"}
++            or (stem.startswith("reading-") and stem != "reading-map")
++            or stem.startswith("阅读版"))
++
++
++def _is_verified_name(name):
++    stem = _stem(name)
++    return "verified" in stem or "核证" in stem
++
++
++def _is_rewrite_name(name):
++    stem = _stem(name)
++    return stem in REWRITE_STEMS or any(stem.startswith(s + "-") or stem.startswith(s + "_") for s in REWRITE_STEMS)
++
++
++def _is_draft_like_name(name):
++    stem = _stem(name)
++    return (any(stem == d or stem.startswith(d + "-") or stem.startswith(d + "_") for d in DRAFT_STEMS)
++            or "draft" in stem or "底本" in stem or "初稿" in stem)
++
++
++def _pick(candidates, preferred):
++    """Order candidates so exact conventional names win, then shortest names."""
++    return sorted(candidates, key=lambda p: (p.name not in preferred, len(p.name), p.name))
++
++
++def _verify_failed(text, memo):
++    res = kernel.verify(text, memo=memo)
++    summary = res["summary"]
++    located = summary["located"]["failed"]
++    verbatim = summary["verbatim"]["failed"]
++    issues = summary["issues"]
++    if located or verbatim or issues:
++        detail = (f"k-verify 未通过：定位失败 {located} 处，引文未逐字 {verbatim} 处，标记问题 {issues} 处"
++                  f"（status={res['status']}）")
++        first = next((i for r in res["sentences"] for i in r["issues"]), None)
++        if first:
++            detail += f"；例如：{first}"
++        return detail
++    return None
++
++
++def check_run(run_dir):
++    """Return ``{"ok": bool, "problems": [{"file", "kind", "detail"}, ...]}`` for a run directory."""
++    root = Path(run_dir).expanduser()
++    if not root.is_dir():
++        return dict(ok=False, problems=[dict(file=str(run_dir), kind="missing",
++                                            detail=f"运行目录不存在或不是目录：{run_dir}")])
++
++    md_files = sorted(p for p in root.iterdir() if p.is_file() and p.suffix.lower() in MD_SUFFIXES)
++    by_name = {p.name: p for p in md_files}
++    map_files = sorted(p for p in root.iterdir() if p.is_file() and p.name.endswith(MAP_SUFFIX))
++
++    # Read k-export maps without failing on malformed JSON; a broken paired map is an export-stale issue.
++    maps = []
++    for mp in map_files:
++        implied_name = mp.name[:-len(MAP_SUFFIX)] + ".md"
++        try:
++            data = json.loads(mp.read_text(encoding="utf-8"))
++        except (OSError, ValueError):
++            data = None
++        maps.append((mp, data, implied_name))
++
++    # ---- locate 阅读版 and its paired map ----
++    reading_path = None
++    conventional = root / READING_DEFAULT
++    if conventional.is_file():
++        reading_path = conventional
++    if reading_path is None:
++        for mp, data, implied in maps:
++            if implied in by_name:
++                reading_path = by_name[implied]
++                break
++            draft_reading = Path(data["reading"]).name if data and isinstance(data.get("reading"), str) else None
++            if draft_reading and draft_reading in by_name:
++                reading_path = by_name[draft_reading]
++                break
++    if reading_path is None:
++        named = [p for p in md_files if _is_reading_name(p.name)]
++        if named:
++            reading_path = _pick(named, (READING_DEFAULT,))[0]
++
++    paired_map_path = reading_path.with_suffix(MAP_SUFFIX) if reading_path is not None else None
++    # The map used to identify provenance: paired map first, else the map whose draft/reading sits here.
++    source_map = None
++    if paired_map_path is not None:
++        source_map = next((m for m in maps if m[0] == paired_map_path), None)
++    if source_map is None and maps:
++        source_map = maps[0]
++
++    # ---- locate 核证版 (export source) ----
++    verified_path = None
++    recorded_draft_name = None
++    ordered_maps = ([source_map] if source_map is not None else []) + [m for m in maps if m != source_map]
++    for _mp, data, _ in ordered_maps:
++        if data and isinstance(data.get("draft"), str) and data["draft"].strip():
++            name = Path(data["draft"]).name
++            if recorded_draft_name is None:
++                recorded_draft_name = name
++            if name in by_name:
++                verified_path = by_name[name]
++                break
++
++    # The current 核证版 is named in the run directory itself when present; the map's draft path only
++    # tells us what the reading copy was exported from (and may point at an older draft file).
++    named = [p for p in md_files if _is_verified_name(p.name)]
++    if named:
++        verified_path = _pick(named, (VERIFIED_DEFAULT, "核证版.md"))[0]
++
++    problems = []
++    missing_files = []
++    if verified_path is None:
++        expected = recorded_draft_name or VERIFIED_DEFAULT
++        missing_files.append(dict(file=expected, kind="missing",
++                                 detail=f"缺少核证版（预期文件名 {expected}）"))
++    if reading_path is None:
++        expected = source_map[2] if source_map is not None else READING_DEFAULT
++        missing_files.append(dict(file=expected, kind="missing",
++                                 detail=f"缺少阅读版（预期文件名 {expected}）"))
++    problems.extend(missing_files)
++
++    texts = {}
++
++    def text_of(p):
++        if p not in texts:
++            texts[p] = p.read_text(encoding="utf-8")
++        return texts[p]
++
++    memo = {}
++
++    # ---- verify ----
++    verify_targets = []
++    if verified_path is not None:
++        verify_targets.append(verified_path)
++    for p in md_files:
++        if p in verify_targets or p == reading_path:
++            continue
++        if not _is_draft_like_name(p.name) and not _is_rewrite_name(p.name):
++            continue
++        if "〔" in text_of(p):
++            verify_targets.append(p)
++
++    verify_problems = []
++    for p in verify_targets:
++        try:
++            detail = _verify_failed(text_of(p), memo)
++        except (OSError, ValueError) as exc:
++            detail = f"k-verify 执行出错：{exc}"
++        if detail:
++            verify_problems.append(dict(file=p.name, kind="verify", detail=detail))
++    problems.extend(verify_problems)
++
++    # ---- unslop ----
++    unslop_targets = []
++    for p in md_files:
++        if _is_rewrite_name(p.name) and p != reading_path:
++            unslop_targets.append(p)
++    if verified_path is not None and verified_path not in unslop_targets:
++        unslop_targets.append(verified_path)
++
++    unslop_problems = []
++    for p in dict.fromkeys(unslop_targets):
++        try:
++            style = unslop.check(text_of(p))
++        except (OSError, ValueError) as exc:
++            unslop_problems.append(dict(file=p.name, kind="unslop", detail=f"k-unslop 执行出错：{exc}"))
++            continue
++        if not style["ok"]:
++            errs = style["errors"]
++            sample = "；".join(f"第{e['line']}行 {e['rule']}（{e['match']}）" for e in errs[:5])
++            unslop_problems.append(dict(file=p.name, kind="unslop",
++                                       detail=f"k-unslop 未通过（{len(errs)} 处）：{sample}"))
++    problems.extend(unslop_problems)
++
++    # ---- export-stale ----
++    if verified_path is not None and reading_path is not None:
++        try:
++            verified_text = text_of(verified_path)
++            reading_text = text_of(reading_path)
++            expected_reading, _meta = kexport.export(verified_text)
++            stale = []
++            if expected_reading != reading_text:
++                stale.append(f"阅读版与当前核证版（{verified_path.name}）经 k-export 重新导出的结果不一致")
++            map_entry = next((m for m in maps if m[0] == paired_map_path), None)
++            if map_entry is not None:
++                mp, data, _ = map_entry
++                if data is None:
++                    stale.append(f"尾注映射 {mp.name} 不是有效的 JSON")
++                else:
++                    if "draftSha256" in data and data["draftSha256"] != _sha(verified_text):
++                        stale.append(f"尾注映射 draftSha256 与当前核证版不符（{mp.name}）")
++                    if "readingSha256" in data and data["readingSha256"] != _sha(reading_text):
++                        stale.append(f"尾注映射 readingSha256 与当前阅读版不符（{mp.name}）")
++            if stale:
++                problems.append(dict(file=reading_path.name, kind="export-stale",
++                                    detail="；".join(stale) + "；请用 k-export 从当前核证版重新导出"))
++        except (OSError, ValueError) as exc:
++            problems.append(dict(file=reading_path.name, kind="export-stale",
++                                 detail=f"导出检查未能完成：{exc}"))
++
++    return dict(ok=not problems, problems=problems)
+diff --git a/locus.py b/locus.py
+index a9ec34d..f1e879d 100755
+--- a/locus.py
++++ b/locus.py
+@@ -349,6 +349,9 @@ def main():
+     ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
+     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
+     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
++    kr_run = group.add_parser("k-run", help="内核：检查 locus-workflow 运行目录的产出与内核门槛，不调用模型")
++    kr_run.add_argument("run_action", choices=("check",), help="check：检查一次多阶段写作运行的产出目录")
++    kr_run.add_argument("run_dir", help="运行目录路径（不存在时报 missing 并退出 1）")
+     for action in ("serve", "launch"):
+         p = group.add_parser(action)
+         p.add_argument("--port", default=DEFAULT_PORT, type=int)
+@@ -412,6 +415,12 @@ def main():
+                 res["sentences"] = [r for r in res["sentences"] if r["issues"] or
+                                     any(not q["state"].startswith("verbatim") and q["state"] != "own-wording" for q in r["quotes"])]
+             out(res)
++        elif args.action == "k-run":
++            from engine import krun
++            res = krun.check_run(args.run_dir)
++            out(res)
++            if not res["ok"]:
++                raise SystemExit(1)
+         elif args.check:
+             out(kernel.check_saved(args.target))
+         else:

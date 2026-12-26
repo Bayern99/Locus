@@ -1,0 +1,327 @@
+diff --git a/.agents/skills/locus-workflow/SKILL.md b/.agents/skills/locus-workflow/SKILL.md
+index 1e99b19..ce76c09 100644
+--- a/.agents/skills/locus-workflow/SKILL.md
++++ b/.agents/skills/locus-workflow/SKILL.md
+@@ -24,6 +24,14 @@ description: 用 Locus 零模型内核，派多个子代理把一个研究题目
+ 
+ 每个阶段的产出只要带出处，交出前都过 `k-verify`，定位失败和 issues 都为 0。任务书里写明这一条，并写明一个地址只写一页，不写页码区间，也不引简表条目。
+ 
++## 跑完后检查运行目录
++
++`python3 locus.py k-run check <运行目录>` 不调用模型，按上面的文件约定和门槛检查一次运行，向标准输出打印 JSON：`{"ok": 布尔, "problems": [{"file", "kind", "detail"}]}`。`ok` 为 true 时退出码 0，否则退出码 1。`kind` 只有四种：`missing`（上面 14 个文件缺了哪个）、`verify`、`unslop`、`export-stale`。具体口径：
++
++- `verify`：查带地址的写作链文件 `10-简表.md`、`30-样张.md`、`40-底本.md`、`60-叙事.md`、`70-核证版.md`，要求 `k-verify` 定位失败、逐字失败和 issues 都为 0。`71-阅读版.md` 已换成尾注，不靠 `k-verify`，靠 `export-stale` 把关。
++- `unslop`：查交给用户或呈现用的 `30-样张.md`、`71-阅读版.md`（无错误）和 `70-核证版.md`（按阶段 7 要求零错零警）。`40-底本.md` 不做 unslop，`60-叙事.md` 在阶段 7 才润色，都不查这一项。
++- `export-stale`：用 `71-阅读版.notes.json` 里 `k-export` 记下的 `draftSha256` 和 `readingSha256` 核对当前的 `70-核证版.md` 和 `71-阅读版.md`，不一致说明核证稿改过没重导，或阅读版被手改过；尾注 JSON 坏了也算。
++
+ ## 重档
+ 
+ | 阶段 | 谁 | 给它 | 不给它 | 交出与门槛 |
+diff --git a/.context/CONTEXT.md b/.context/CONTEXT.md
+index d8bdd21..95e6c35 100644
+--- a/.context/CONTEXT.md
++++ b/.context/CONTEXT.md
+@@ -4,7 +4,7 @@
+ 
+ ## 两部分
+ 
+-- 零模型内核：`engine/kernel.py`（`k-index` `k-read` `k-verify` `k-save`）、`engine/kdiff.py`、`engine/kexport.py`、`engine/unslop.py`。只读档案和原件，只写 `palace/personal/saves/` 与 `.cache/kernel/`。
++- 零模型内核：`engine/kernel.py`（`k-index` `k-read` `k-verify` `k-save`）、`engine/kdiff.py`、`engine/kexport.py`、`engine/unslop.py`、`engine/krun.py`（`k-run check` 检查 locus-workflow 运行目录的 14 个文件、核验、unslop 和阅读版时效，不写运行目录）。只读档案和原件，只写 `palace/personal/saves/` 与 `.cache/kernel/`。
+ - 冻结的网页与专题：`engine/reader.py` 继承锁定的 `engine/service.py`，提供 `/`（陶寺与专题）、`/study/`、`/atlas`、`/inquiry`、`/works`、`/export`。会调用模型的只有 `engine/generation.py`，经 `develop --generate`、不带 `--prepare` 的 `propose`、图读和推理的生成接口触发。
+ 
+ ## 挂载
+diff --git a/README.md b/README.md
+index ab4efa0..f318060 100644
+--- a/README.md
++++ b/README.md
+@@ -13,6 +13,7 @@ python3 locus.py k-diff 底本.md 新稿.md   # 改写后列出可能改了意
+ python3 locus.py k-unslop 草稿.md         # 呈现前的文风门槛
+ python3 locus.py k-export 核证稿.md --out 阅读版.md
+ python3 locus.py k-save 核证稿.md --name 案例名
++python3 locus.py k-run check <运行目录>   # 检查 locus-workflow 运行目录的产出与门槛
+ ```
+ 
+ 命令细节见 [.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。派多个子代理把一个题目做成外行可读的成品，按 [.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md) 走。
+diff --git a/bench/studio/test_krun.py b/bench/studio/test_krun.py
+new file mode 100644
+index 0000000..9fe398d
+--- /dev/null
++++ b/bench/studio/test_krun.py
+@@ -0,0 +1,152 @@
++"""k-run check: locus-workflow run-directory gate checks and CLI contract. Zero model."""
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++from unittest import TestCase, main, mock
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++
++from engine import kexport, krun
++
++CLEAN = "本阶段记录材料要点与核对结果，说明下一步的处理办法。"
++
++
++class KRunCheckTest(TestCase):
++    def setUp(self):
++        self.tmp = Path(tempfile.mkdtemp())
++        self.addCleanup(shutil.rmtree, self.tmp)
++        self.run_dir = self.tmp / "run"
++        self.run_dir.mkdir()
++        # Isolate mounts so kernel.verify never touches local archives or sources.
++        patch = mock.patch("engine.config.reading_roots", return_value=[self.tmp / "readings"])
++        patch2 = mock.patch("engine.config.source_roots", return_value=[self.tmp / "sources"])
++        patch.start()
++        patch2.start()
++        self.addCleanup(patch.stop)
++        self.addCleanup(patch2.stop)
++        self.make_run()
++
++    def export_reading(self):
++        draft = (self.run_dir / "70-核证版.md").read_text(encoding="utf-8")
++        reading, notes = kexport.export(draft, titles={})
++        (self.run_dir / "71-阅读版.md").write_text(reading, encoding="utf-8")
++        notes["draft"], notes["reading"] = str(self.run_dir / "70-核证版.md"), str(self.run_dir / "71-阅读版.md")
++        (self.run_dir / "71-阅读版.notes.json").write_text(
++            json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++
++    def make_run(self):
++        for name in krun.FILES:
++            if name.endswith(".md"):
++                (self.run_dir / name).write_text(CLEAN + "\n", encoding="utf-8")
++        (self.run_dir / "61-diff.json").write_text('{"risks": []}\n', encoding="utf-8")
++        self.export_reading()
++
++    def problems_of(self, kind=None, file=None):
++        res = krun.check_run(self.run_dir)
++        return [p for p in res["problems"]
++                if (kind is None or p["kind"] == kind) and (file is None or p["file"] == file)]
++
++    def test_complete_clean_run_passes(self):
++        res = krun.check_run(self.run_dir)
++        self.assertEqual(res, {"ok": True, "problems": []})
++
++    def test_missing_files_and_only_missing(self):
++        (self.run_dir / "00-题目.md").unlink()
++        (self.run_dir / "61-diff.json").unlink()
++        (self.run_dir / "log.md").unlink()
++        res = krun.check_run(self.run_dir)
++        self.assertFalse(res["ok"])
++        self.assertEqual({(p["file"], p["kind"]) for p in res["problems"]},
++                         {("00-题目.md", "missing"), ("61-diff.json", "missing"), ("log.md", "missing")})
++        self.assertTrue(all(set(p) == {"file", "kind", "detail"} for p in res["problems"]))
++
++    def test_missing_draft_skips_stale_export_check(self):
++        (self.run_dir / "70-核证版.md").unlink()
++        kinds = {p["kind"] for p in krun.check_run(self.run_dir)["problems"]}
++        self.assertEqual(kinds, {"missing"})
++
++    def test_verify_failures_reported_for_citation_drafts(self):
++        # R1 alias is a marker issue; unresolvable slug is a located failure. Neither needs real archives.
++        (self.run_dir / "10-简表.md").write_text("简表条目见原页。〔R1〕\n", encoding="utf-8")
++        (self.run_dir / "40-底本.md").write_text("底本一句。〔s0000000000:p1〕\n", encoding="utf-8")
++        self.assertEqual(len(self.problems_of("verify", "10-简表.md")), 1)
++        self.assertEqual(len(self.problems_of("verify", "40-底本.md")), 1)
++
++    def test_verify_not_run_on_reading_copy_or_review_notes(self):
++        # 71 has endnotes instead of 〔work:ref〕 and quotes from the source; review notes quote draft wording.
++        (self.run_dir / "50-复核.md").write_text("异议：“原句里这句因果推得太远了”，需要作者再解释。\n", encoding="utf-8")
++        res = krun.check_run(self.run_dir)
++        self.assertTrue(res["ok"], res)
++
++    def test_unslop_gates_by_stage(self):
++        # 40 and 60 are pre-unslop stages.
++        (self.run_dir / "40-底本.md").write_text("这套办法至关重要，不是小事。\n", encoding="utf-8")
++        (self.run_dir / "60-叙事.md").write_text("这套办法赋能了整个流程。\n", encoding="utf-8")
++        self.assertEqual(self.problems_of("unslop"), [])
++
++        # 30-样张.md: shown to the user, must pass k-unslop errors.
++        (self.run_dir / "30-样张.md").write_text("这套办法赋能了整个流程。\n", encoding="utf-8")
++        self.assertEqual(len(self.problems_of("unslop", "30-样张.md")), 1)
++        # A warning alone does not fail k-unslop's exit code for 30.
++        (self.run_dir / "30-样张.md").write_text("这不是巧合，而是结构使然。\n", encoding="utf-8")
++        self.assertEqual(self.problems_of("unslop", "30-样张.md"), [])
++
++        # 70-核证版.md: stage 7 requires zero errors and zero warnings.
++        (self.run_dir / "70-核证版.md").write_text("这不是巧合，而是结构使然。\n", encoding="utf-8")
++        self.export_reading()
++        self.assertEqual(len(self.problems_of("unslop", "70-核证版.md")), 1)
++        (self.run_dir / "70-核证版.md").write_text("这套办法至关重要。\n", encoding="utf-8")
++        self.export_reading()
++        self.assertEqual(len(self.problems_of("unslop", "70-核证版.md")), 1)
++
++        # 71-阅读版.md must also pass k-unslop.
++        (self.run_dir / "71-阅读版.md").write_text("这套办法赋能了整个流程。\n", encoding="utf-8")
++        self.assertTrue(self.problems_of("unslop", "71-阅读版.md"))
++
++    def test_export_stale_when_draft_edited_after_export(self):
++        with (self.run_dir / "70-核证版.md").open("a", encoding="utf-8") as f:
++            f.write("\n又补了一句核证过的话。\n")
++        res = krun.check_run(self.run_dir)
++        self.assertFalse(res["ok"])
++        self.assertEqual([(p["file"], p["kind"]) for p in res["problems"]],
++                         [("71-阅读版.md", "export-stale")])
++        self.export_reading()
++        self.assertTrue(krun.check_run(self.run_dir)["ok"])
++
++    def test_export_stale_when_reading_edited_or_notes_broken(self):
++        with (self.run_dir / "71-阅读版.md").open("a", encoding="utf-8") as f:
++            f.write("\n手改了一句。\n")
++        self.assertEqual(len(self.problems_of("export-stale")), 1)
++
++        self.export_reading()
++        (self.run_dir / "71-阅读版.notes.json").write_text("{broken", encoding="utf-8")
++        self.assertTrue(self.problems_of("export-stale"))
++
++    def test_missing_directory_reports_all_files_missing(self):
++        res = krun.check_run(self.tmp / "does-not-exist")
++        self.assertFalse(res["ok"])
++        self.assertEqual(len(res["problems"]), len(krun.FILES))
++        self.assertTrue(all(p["kind"] == "missing" for p in res["problems"]))
++
++    def test_cli_json_and_exit_codes(self):
++        env_args = [sys.executable, str(ROOT / "locus.py"),
++                    "--project", str(self.tmp / "proj"), "--readings", str(self.tmp / "readings"),
++                    "--sources", str(self.tmp / "sources"), "k-run", "check", str(self.run_dir)]
++        proc = subprocess.run(env_args, cwd=ROOT, capture_output=True, text=True, check=False)
++        self.assertEqual(proc.returncode, 0, proc.stderr)
++        self.assertEqual(json.loads(proc.stdout), {"ok": True, "problems": []})
++
++        (self.run_dir / "log.md").unlink()
++        proc = subprocess.run(env_args, cwd=ROOT, capture_output=True, text=True, check=False)
++        self.assertEqual(proc.returncode, 1)
++        data = json.loads(proc.stdout)
++        self.assertFalse(data["ok"])
++        self.assertIn(("log.md", "missing"), {(p["file"], p["kind"]) for p in data["problems"]})
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/engine/krun.py b/engine/krun.py
+new file mode 100644
+index 0000000..e14400b
+--- /dev/null
++++ b/engine/krun.py
+@@ -0,0 +1,89 @@
++"""k-run check: check a locus-workflow run directory for completeness and kernel gates. Zero model.
++
++File names and gates follow .agents/skills/locus-workflow/SKILL.md:
++- all 14 fixed outputs must exist;
++- citation-bearing drafts (10, 30, 40, 60, 70) pass k-verify (located failures, verbatim failures and
++  marker issues all zero); 71-阅读版.md carries endnotes, so it is checked via export freshness instead;
++- 30-样张.md and 71-阅读版.md pass k-unslop (no errors); 70-核证版.md must have zero errors and zero
++  warnings (stage 7 gate). 40-底本.md explicitly does no unslop and 60-叙事.md is polished after it;
++- 71-阅读版.md and 71-阅读版.notes.json match the current 70-核证版.md via k-export's recorded SHA-256s.
++"""
++import hashlib
++import json
++from pathlib import Path
++
++from . import kernel, unslop
++
++FILES = (
++    "00-题目.md", "10-简表.md", "20-破题.md", "21-对照.md", "30-样张.md",
++    "40-底本.md", "50-复核.md", "60-叙事.md", "61-diff.json", "62-语义核对.md",
++    "70-核证版.md", "71-阅读版.md", "71-阅读版.notes.json", "log.md",
++)
++
++VERIFY_FILES = ("10-简表.md", "30-样张.md", "40-底本.md", "60-叙事.md", "70-核证版.md")
++UNSLOP_FILES = ("30-样张.md", "70-核证版.md", "71-阅读版.md")
++ZERO_WARNING_UNSLOP = ("70-核证版.md",)
++
++
++def _sha256(text):
++    return hashlib.sha256(text.encode("utf-8")).hexdigest()
++
++
++def check_run(run_dir):
++    """Return {"ok": bool, "problems": [{"file", "kind", "detail"}, ...]}. Never calls a model."""
++    root = Path(run_dir)
++    problems = []
++    paths = {}
++    for name in FILES:
++        path = root / name
++        if path.is_file():
++            paths[name] = path
++        else:
++            problems.append(dict(file=name, kind="missing", detail="缺少 locus-workflow 要求的产出文件"))
++    texts = {}
++    for name, path in paths.items():
++        if name.endswith(".md"):
++            try:
++                texts[name] = path.read_text(encoding="utf-8")
++            except UnicodeDecodeError:
++                problems.append(dict(file=name, kind="verify", detail="文件不是有效的 UTF-8 文本"))
++
++    memo = {}
++    for name in VERIFY_FILES:
++        if name not in texts:
++            continue
++        s = kernel.verify(texts[name], memo=memo)["summary"]
++        loc_fail, verb_fail, issues = s["located"]["failed"], s["verbatim"]["failed"], s["issues"]
++        if loc_fail or verb_fail or issues:
++            problems.append(dict(
++                file=name, kind="verify",
++                detail=f"k-verify 未通过：定位失败 {loc_fail} 处、逐字失败 {verb_fail} 处、标记 issues {issues} 处"))
++
++    for name in UNSLOP_FILES:
++        if name not in texts:
++            continue
++        res = unslop.check(texts[name])
++        errors, warnings = len(res["errors"]), len(res["warnings"])
++        if errors or (name in ZERO_WARNING_UNSLOP and warnings):
++            need = "（本阶段要求零错零警）" if name in ZERO_WARNING_UNSLOP else ""
++            problems.append(dict(
++                file=name, kind="unslop",
++                detail=f"k-unslop 未通过{need}：错误 {errors} 处、警告 {warnings} 处"))
++
++    trio = ("70-核证版.md", "71-阅读版.md", "71-阅读版.notes.json")
++    if all(name in paths for name in trio) and "70-核证版.md" in texts and "71-阅读版.md" in texts:
++        try:
++            notes = json.loads(paths["71-阅读版.notes.json"].read_text(encoding="utf-8"))
++        except (OSError, UnicodeDecodeError, ValueError):
++            notes = None
++        if not isinstance(notes, dict):
++            problems.append(dict(file="71-阅读版.notes.json", kind="export-stale",
++                                 detail="尾注映射不是有效的 JSON 对象，无法确认阅读版来自当前核证版"))
++        elif notes.get("draftSha256") != _sha256(texts["70-核证版.md"]):
++            problems.append(dict(file="71-阅读版.md", kind="export-stale",
++                                 detail="阅读版导出的核证稿 SHA-256 与当前 70-核证版.md 不一致，需重新运行 k-export"))
++        elif notes.get("readingSha256") != _sha256(texts["71-阅读版.md"]):
++            problems.append(dict(file="71-阅读版.md", kind="export-stale",
++                                 detail="阅读版 SHA-256 与 71-阅读版.notes.json 记录的不一致，需重新运行 k-export"))
++
++    return {"ok": not problems, "problems": problems}
+diff --git a/locus.py b/locus.py
+index a9ec34d..8e423b0 100755
+--- a/locus.py
++++ b/locus.py
+@@ -349,6 +349,10 @@ def main():
+     ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
+     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
+     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
++    krun = group.add_parser("k-run", help="内核：检查 locus-workflow 运行目录的产出与内核门槛，不调用模型")
++    krun_sub = krun.add_subparsers(dest="run_action", required=True)
++    krc = krun_sub.add_parser("check", help="检查运行目录产出是否齐全，以及核验、unslop、阅读版时效门槛")
++    krc.add_argument("run_dir", help="运行目录路径")
+     for action in ("serve", "launch"):
+         p = group.add_parser(action)
+         p.add_argument("--port", default=DEFAULT_PORT, type=int)
+@@ -370,7 +374,13 @@ def main():
+         out(config.register_project(args.project_dir, catalog.HOME, init_manifest=args.init_manifest))
+     elif args.action.startswith("k-"):
+         from engine import kernel
+-        if args.action == "k-unslop":
++        if args.action == "k-run":
++            from engine import krun
++            res = krun.check_run(args.run_dir)
++            out(res)
++            if not res["ok"]:
++                raise SystemExit(1)
++        elif args.action == "k-unslop":
+             from engine import unslop
+             text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+             res = unslop.check(text)

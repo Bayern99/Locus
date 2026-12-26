@@ -1,0 +1,226 @@
+{
+ "1": {
+  "task": 1,
+  "cond": "A",
+  "calls": 24,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md",
+   "README.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "2": {
+  "task": 2,
+  "cond": "B",
+  "calls": 37,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "3": {
+  "task": 2,
+  "cond": "A",
+  "calls": 36,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "4": {
+  "task": 1,
+  "cond": "C",
+  "calls": 64,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".context/CONTEXT.md",
+   "AGENTS.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "5": {
+  "task": 2,
+  "cond": "B",
+  "calls": 30,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "6": {
+  "task": 2,
+  "cond": "C",
+  "calls": 39,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "7": {
+  "task": 2,
+  "cond": "A",
+  "calls": 19,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "8": {
+  "task": 1,
+  "cond": "B",
+  "calls": 32,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   "AGENTS.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "9": {
+  "task": 2,
+  "cond": "C",
+  "calls": 52,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "10": {
+  "task": 2,
+  "cond": "A",
+  "calls": 27,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "11": {
+  "task": 1,
+  "cond": "C",
+  "calls": 61,
+  "opened": [
+   ".agents/skills/locus-workflow/SKILL.md",
+   "AGENTS.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "12": {
+  "task": 2,
+  "cond": "C",
+  "calls": 26,
+  "opened": [],
+  "leaks": [],
+  "sessions": 1
+ },
+ "13": {
+  "task": 2,
+  "cond": "B",
+  "calls": 33,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "14": {
+  "task": 1,
+  "cond": "B",
+  "calls": 46,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "15": {
+  "task": 1,
+  "cond": "B",
+  "calls": 53,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".context/CONTEXT.md",
+   "AGENTS.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "16": {
+  "task": 1,
+  "cond": "A",
+  "calls": 29,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".context/CONTEXT.md",
+   "README.md"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "17": {
+  "task": 1,
+  "cond": "C",
+  "calls": 47,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".context/CONTEXT.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ },
+ "18": {
+  "task": 1,
+  "cond": "A",
+  "calls": 28,
+  "opened": [
+   ".agents/skills/locus-kernel/SKILL.md",
+   ".agents/skills/locus-workflow/SKILL.md",
+   ".agents/skills/locus/SKILL.md",
+   ".context/CONTEXT.md",
+   "README.md",
+   "docs/"
+  ],
+  "leaks": [],
+  "sessions": 1
+ }
+}
