@@ -776,7 +776,22 @@ def _evidence(report, memo):
     return out
 
 
-def save(draft_bytes, name, host=None, waiver=None, before=None):
+def _reading_copy(draft_bytes, reading):
+    """A reading copy is saved only if k-export made it from these exact draft bytes."""
+    reading = Path(reading)
+    notes = reading.with_suffix(".notes.json")
+    if not reading.is_file():
+        raise ValueError(f"找不到阅读版 {reading}")
+    try:
+        recorded = json.loads(notes.read_text(encoding="utf-8")).get("draftSha256")
+    except (OSError, ValueError):
+        raise ValueError(f"阅读版缺尾注映射 {notes.name}：用 k-export 从这份核证稿导出阅读版") from None
+    if recorded != _sha(draft_bytes):
+        raise ValueError(f"阅读版不是由这份核证稿导出的（{notes.name} 里的 draftSha256 对不上）：重跑 k-export")
+    return reading.read_bytes(), notes.read_bytes()
+
+
+def save(draft_bytes, name, host=None, waiver=None, before=None, reading=None):
     """Atomically archive draft + evidence snapshot + verify report. Never overwrites; same input is a no-op.
 
     Hard gate: a draft that fails the mechanical unslop check is refused unless `waiver` gives a reason,
@@ -788,10 +803,12 @@ def save(draft_bytes, name, host=None, waiver=None, before=None):
     elif not unslop.waiver_ok(waiver):
         lines = "；".join(f"第{e['line']}行 {e['rule']} {e['match']}" for e in style["errors"][:12])
         raise ValueError(f"未过 unslop 门槛（{len(style['errors'])} 处）：{lines}。先改写，或用 --waiver 写明理由（至少 4 个字）")
+    copy = _reading_copy(draft_bytes, reading) if reading else None
     memo = {}
     report = verify(draft_bytes.decode("utf-8"), memo=memo)
     evidence = _evidence(report, memo)
-    key = _sha(catalog.canonical([_sha(draft_bytes), RULES_VERSION, unslop.GATE_VERSION, waiver, evidence]))[:16]
+    key = _sha(catalog.canonical([_sha(draft_bytes), RULES_VERSION, unslop.GATE_VERSION, waiver, evidence,
+                                  _sha(copy[0]) if copy else None]))[:16]
     final = SAVES / name / key
     gate = dict(unslopOk=style["ok"], waiver=waiver)
     if final.is_dir():
@@ -802,6 +819,9 @@ def save(draft_bytes, name, host=None, waiver=None, before=None):
     _write_json(tmp / "evidence.json", evidence)
     _write_json(tmp / "report.json", report)
     _write_json(tmp / "unslop.json", dict(style, waiver=waiver))
+    if copy:
+        (tmp / "reading.md").write_bytes(copy[0])
+        (tmp / "reading.notes.json").write_bytes(copy[1])
     if before is not None:  # the draft before the unslop rewrite, so the rewrite itself can be inspected
         (tmp / "before.md").write_bytes(before)
     _write_json(tmp / "meta.json", dict(kernel=KERNEL_VERSION, rules=RULES_VERSION, gate=unslop.GATE_VERSION,
