@@ -18,7 +18,7 @@ Locus 把原文和笔记分开，保留每句引文的出处。你可以先读�
 
 ## 自己试一次
 
-示例用仓库自带的虚构短文。准备好 Git 和 Python 3，用有仓库读取权限的账号下载 Locus。
+仓库里有一篇虚构的短文，可以直接试读。准备好 Git 和 Python 3.9 或更高版本，在终端运行下面的命令。
 
 ```sh
 git clone https://github.com/Bayern99/Locus.git
@@ -62,7 +62,7 @@ python3 locus.py k-index
 
 | 要做的事 | 需要什么 |
 | --- | --- |
-| 试读内置样例 | Python 3 |
+| 试读内置样例 | Python 3.9 或更高版本 |
 | 读 PDF 文字或看原页 | Poppler 提供的 `pdftotext` 和 `pdftoppm` |
 | 导出 HTML | Pandoc |
 | 在原句旁评论和复查修订 | 接入 Magpie Artifacts 的 Agent |
