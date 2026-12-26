@@ -1,4 +1,3 @@
-"""Zero-model kernel contracts: source-only intake, three-level verify, mask, atomic save, staleness, path safety."""
 import json
 import os
 from pathlib import Path
@@ -17,7 +16,6 @@ HAS_POPPLER = shutil.which("pdftotext") and shutil.which("pdftoppm")
 
 
 def tiny_pdf(path, pages):
-    """Write a valid text PDF, one string list per page (Helvetica, ASCII only)."""
     objs = ["<< /Type /Catalog /Pages 2 0 R >>", None, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
     kids = []
     for lines in pages:
@@ -56,7 +54,6 @@ class SourceOnlyKernelTest(TestCase):
         patches = [mock.patch.object(kernel, "CACHE", self.tmp / "cache"),
                    mock.patch.object(kernel, "SAVES", self.tmp / "saves"),
                    mock.patch.object(catalog, "archive_dirs", return_value={}),
-                   # Isolate from this machine's real mounts (locus.local.json, .locus.json, env).
                    mock.patch.object(config, "reading_roots", return_value=[self.tmp / "readings"]),
                    mock.patch.object(config, "source_roots", return_value=[self.src])]
         for p in patches:
@@ -106,11 +103,8 @@ class SourceOnlyKernelTest(TestCase):
 
     def test_carbon_counterexamples_r4(self):
         cases = [
-            # straight quotes are quotations too
             ('The paper says "a wholly invented sentence"〔@:p1〕.\n', "not-found"),
-            # a changed number, sign or relation is never loosened away
             ("“Harmonic order N arrives later”〔@:p2〕.\n", "not-found"),
-            # pieces may not be stitched in reverse order across pages
             ("“Distortion products separate……The sweep rises exponentially”〔@:p2〕.\n", "not-found"),
         ]
         for text, state in cases:
@@ -189,7 +183,7 @@ class SourceOnlyKernelTest(TestCase):
         saved = Path(kernel.save(self.draft("The slip is 9.9 cm long〔@:p2〕.\n").encode(), "case2")["saved"])
         with mock.patch.object(kernel, "RULES_VERSION", "r-next"):
             self.assertTrue(kernel.check_saved(saved)["rulesChanged"])
-        tiny_pdf(self.src / "paper.pdf", PAGES[:1])  # the original changes: its address no longer resolves
+        tiny_pdf(self.src / "paper.pdf", PAGES[:1])
         report = kernel.check_saved(saved)
         self.assertFalse(report["current"])
         self.assertEqual(len(report["stale"]), 1)
@@ -208,8 +202,6 @@ class SourceOnlyKernelTest(TestCase):
 
 @skipUnless(HAS_POPPLER, "needs poppler (pdftotext, pdftoppm)")
 class CarbonRound3Test(TestCase):
-    """Carbon round-3 counterexamples (/tmp/carbon-review-3/repro.py), asserted the safe way round."""
-
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
@@ -318,8 +310,6 @@ class CarbonRound3Test(TestCase):
 
 
 class CarbonRound4Test(CarbonRound3Test):
-    """Carbon round-4 counterexamples (/tmp/carbon-review-4/repro.py), asserted the safe way round."""
-
     def v(self, text):
         return kernel.verify(text.replace("@", self.slug))
 

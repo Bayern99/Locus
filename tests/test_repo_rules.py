@@ -1,4 +1,3 @@
-"""Repository rules that used to live only in AGENTS.md prose. Each one is a check now."""
 from pathlib import Path
 import re
 import subprocess
@@ -8,8 +7,6 @@ from unittest import TestCase, main
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-# The repository holds the kernel, its Skills and its tests. Reading data, quoted source text and
-# generated outputs live in the research projects that Locus mounts, never here.
 ALLOWED = re.compile(r"^(engine/[^/]+\.py|tests/.+|\.agents/skills/[^/]+/SKILL\.md|locus\.py|README\.md|AGENTS\.md|CHANGELOG\.md"
                      r"|\.gitignore|locus\.example\.json)$")
 PRIVATE = re.compile(r"(^|/)(locus\.local\.json|palace/personal/|\.cache/|deep-reading/)|\.(pdf|epub|zip)$", re.I)
@@ -34,7 +31,7 @@ class RepoRulesTest(TestCase):
         m = re.fullmatch(r"(\d{2})\.(\d{2})(\d{2})\.([1-9]\d*)", locus.VERSION)
         self.assertTrue(m, "版本号写成 YY.MMDD.R，R 从 1 起")
         from datetime import date
-        date(2000 + int(m[1]), int(m[2]), int(m[3]))  # raises if the date does not exist
+        date(2000 + int(m[1]), int(m[2]), int(m[3]))
         first = re.search(r"^## (v\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
         self.assertTrue(first, "CHANGELOG.md 要有 ## vYY.MMDD.R 条目")
         self.assertEqual(first[1], "v" + locus.VERSION, "CHANGELOG 最上面一条要和 locus.VERSION 一致")

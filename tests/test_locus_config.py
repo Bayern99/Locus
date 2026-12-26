@@ -1,4 +1,3 @@
-"""Tests for Locus multi-project config, env isolation, branding, and detached-exemplar fallback."""
 import json
 import os
 from pathlib import Path
@@ -46,7 +45,6 @@ class LocusConfigTest(TestCase):
             fake_home = root / "Locus"
             fake_home.mkdir()
 
-            # Unrelated OCR directory at HOME.parent / "deep-reading" must never be auto-scanned.
             unrelated = root / "deep-reading"
             _write_checkpoint(unrelated / "decoy-ocr", title="Decoy OCR")
 
@@ -107,7 +105,6 @@ class LocusConfigTest(TestCase):
                     (proj_b / "research" / "book-b.pdf").resolve(),
                 )
 
-                # Non-existent absolute path_or_url from another machine must resolve via source_roots.
                 _write_checkpoint(
                     proj_b / "deep-reading" / "book-c",
                     title="Book C",

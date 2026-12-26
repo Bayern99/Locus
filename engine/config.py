@@ -1,4 +1,3 @@
-"""Where Locus finds reading archives and original files: command line, environment, .locus.json, locus.local.json."""
 import json
 import os
 from pathlib import Path
@@ -14,7 +13,6 @@ _OVERRIDES = {
 
 
 def env(locus_key, palace_key="", default=""):
-    """Read LOCUS_* first, then legacy PALACE_*, then default."""
     value = os.environ.get(locus_key)
     if value:
         return value
@@ -42,7 +40,6 @@ def _split_paths(items):
 
 
 def configure(projects=None, readings=None, sources=None):
-    """Set runtime project and root overrides from the command line."""
     with _LOCK:
         if projects is not None:
             _OVERRIDES["projects"] = _split_paths(projects)
@@ -53,7 +50,6 @@ def configure(projects=None, readings=None, sources=None):
 
 
 def reset():
-    """Clear runtime overrides."""
     with _LOCK:
         for key in _OVERRIDES:
             _OVERRIDES[key] = ()
@@ -138,7 +134,6 @@ def _home_dir(home=None):
 
 
 def reading_roots(home=None):
-    """Return deduplicated reading-archive parent directories in priority order."""
     home_dir = _home_dir(home)
     roots = []
     overrides = _get_overrides()
@@ -181,7 +176,6 @@ def reading_roots(home=None):
 
 
 def source_roots(archive_root=None, home=None):
-    """Return deduplicated source-file directories for resolving Archive.original()."""
     home_dir = _home_dir(home)
     overrides = _get_overrides()
     roots = []
@@ -225,7 +219,6 @@ def source_roots(archive_root=None, home=None):
 
 
 def register_project(project_dir, home=None, init_manifest=False):
-    """Register an external research project in home/locus.local.json."""
     home_dir = _home_dir(home)
     proj = Path(project_dir).expanduser().resolve()
     if not proj.is_dir():
@@ -248,7 +241,6 @@ def register_project(project_dir, home=None, init_manifest=False):
     if proj not in resolved:
         projects.append(str(proj))
     else:
-        # Normalize entries to resolved deduplicated strings preserving order.
         deduped = []
         seen = set()
         for raw, r in zip(projects, resolved):
@@ -291,7 +283,6 @@ def _configured_projects(home_dir):
 
 
 def project_status(home=None):
-    """Return active configuration, project roots, reading/source roots, and archive count."""
     home_dir = _home_dir(home)
     local_path = home_dir / "locus.local.json"
     r_roots = reading_roots(home_dir)

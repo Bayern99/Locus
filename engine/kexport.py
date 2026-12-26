@@ -1,9 +1,3 @@
-"""k-export: turn a verify draft (〔work:ref〕 and external parentheticals) into a reading copy with endnotes.
-
-One pass, in reading order, so note numbers always run 1, 2, 3 ... A run of identical citations inside one
-paragraph becomes one note at its last position; every occurrence is still recorded in the map with its line
-and sentence, so a front end can go from any note back to the sentence and the cited page. Zero-model.
-"""
 import hashlib
 import re
 
@@ -13,7 +7,7 @@ from .kdiff import EXT_CITE, LOCAL_TOKEN
 TAIL = re.compile(r"^##\s*外部文献\s*$", re.M)
 
 
-def _local_note(body, titles):
+def _local_note(body, titles, memo):
     groups = {}
     for tok in LOCAL_TOKEN.split(body):
         m = kernel.ADDR.fullmatch(tok)
@@ -22,7 +16,15 @@ def _local_note(body, titles):
         work, ref = m[1], m[2]
         groups.setdefault(work, [])
         p = re.fullmatch(r"p(\d+)", ref)
-        label = f"第{p[1]}页" if p and re.fullmatch(r"s[0-9a-f]{10}", work) else ref
+        label = ref
+        if p and re.fullmatch(r"s[0-9a-f]{10}", work):
+            label = f"第{p[1]}页"
+        elif memo is not None and work in titles:
+            item = kernel.resolve(tok, memo)
+            if item["ok"]:
+                voice = {"note": "笔记", "reader": "读者判断"}.get(item["layer"], "")
+                locator = re.sub(r"L(\d+)–\1(?!\d)", r"L\1", item["locator"])
+                label = (voice + " " + locator).strip()
         if label not in groups[work]:
             groups[work].append(label)
     parts = []
@@ -35,12 +37,8 @@ def _local_note(body, titles):
 
 
 def _sentence_before(text, pos):
-    """The sentence a citation at `pos` closes: back to the previous full stop, markers removed."""
-    head = text[:pos].rstrip()
-    cut = max(head.rfind(c, 0, len(head) - 1) for c in "。！？")
-    sent = head[cut + 1:]
-    sent = kernel.MARK.sub("", EXT_CITE.sub("", sent))
-    return sent.strip()
+    sentences = kernel._split(text[:pos].rstrip())
+    return kernel.MARK.sub("", EXT_CITE.sub("", sentences[-1])).strip() if sentences else ""
 
 
 def _is_cite(m):
@@ -50,6 +48,7 @@ def _is_cite(m):
 
 
 def export(markdown, titles=None):
+    memo = {} if titles is None else None
     if titles is None:
         try:
             titles = kernel.work_titles()
@@ -82,7 +81,7 @@ def export(markdown, titles=None):
         keep = {}
         for run in runs:
             last = run[-1]
-            text = (_local_note(last.group(1), titles) if last.group(0).startswith("〔")
+            text = (_local_note(last.group(1), titles, memo) if last.group(0).startswith("〔")
                     else EXT_CITE.fullmatch(last.group(0))[1].strip() + "。")
             occ = [dict(line=line + para.count("\n", 0, m.start()), sentence=_sentence_before(para, m.start()),
                         marker=m.group(0)) for m in run]

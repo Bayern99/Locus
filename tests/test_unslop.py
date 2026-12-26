@@ -1,4 +1,3 @@
-"""The unslop gate: mechanical AI-writing tells block k-save unless a reason is given."""
 from pathlib import Path
 import shutil
 import sys
@@ -8,7 +7,7 @@ from unittest import TestCase, main, mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine import kernel, unslop  # noqa: E402
+from engine import kernel, unslop
 
 
 def rules(text, level="errors"):
@@ -31,7 +30,6 @@ class UnslopCheckTest(TestCase):
     def test_allowed_writing_passes(self):
         for text in ("宫—角是小六度。", "见第 3–5 页，弦数 18–26。", "学界认为这是乐谱〔s9b4d654660:p3〕。",
                      "这可能是瑟谱。", "```\n这一发现至关重要——\n```",
-                     # Neon round-1 false positives
                      "见第 3 – 5 页。", "公元前 555 — 前 552 年间。", "参见《易学——一种解释》。", "其数为 8 × 8 - 8 = 56。",
                      "贝多芬第九交响曲与山水画卷。", "Hal Foster cites the Old Testament.", "In May 2001, Robert May noted this.",
                      "张朋的研究表明，该分组并非公认。", "刘彬举出两种可能，李尚信认为实占记录也可能偏斜。",

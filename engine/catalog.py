@@ -1,4 +1,3 @@
-"""Read the real deep-reading checkpoint format and address evidence in its edition."""
 from collections import Counter
 from functools import lru_cache
 import hashlib
@@ -14,8 +13,6 @@ PAGE = re.compile(r"^<!--\s*pdf-page:\s*(\d+)(?:\s+via=[^>]*)?\s*-->[ \t]*(?:\n|
 SPAN = re.compile(r"PDF\s+(?:pp?\.?\s*)?(\d+)(?:\s*[-–—]\s*(\d+))?", re.I)
 READ = {"read", "targeted-read"}
 
-# Note sections that record the reader's own analysis rather than the work. Matched by role, not by
-# one archive's wording, so English and Chinese notes from any project are covered.
 READER_HEADING = re.compile(
     r"我们的分析|本研究的启发|对本研究|读者(?:判断|分析|笔记)|our (?:own )?analysis|implications? for (?:this|our|the) "
     r"(?:research|project|study|work)|reader'?s? (?:notes?|analysis|response)|my (?:notes?|analysis|response)",
@@ -89,6 +86,37 @@ def pages_for(path):
     return page_text(str(path), s.st_size, s.st_mtime_ns)
 
 
+def notebook_sections(path, sections):
+    ids = {safe_id(s["section_id"]) for s in sections}
+    if len(ids) != len(sections) or any(s.get("note_path") for s in sections):
+        raise ValueError("合卷的 section_id 须唯一，不能另设 note_path")
+    if not path.resolve().is_relative_to(path.parent.resolve()):
+        raise ValueError("notes.md 指向档案以外")
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True) if path.is_file() else []
+    starts = []
+    remaining = ids.copy()
+    fence = None
+    for i, line in enumerate(lines):
+        if fence:
+            if re.fullmatch(fence + r"+", line.strip()):
+                fence = None
+        elif m := re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+            fence = m[1]
+        elif re.match(r"^ {0,3}##\s", line):
+            anchor = re.search(r"\{#([^{}]+)\}\s*$", line)
+            if not anchor or anchor[1] not in remaining:
+                raise ValueError(f"notes.md 第 {i+1} 行的二级标题需要唯一且在计划内的 {{#节号}}")
+            remaining.remove(anchor[1])
+            starts.append((i, anchor[1]))
+    result = {}
+    starts.append((len(lines), None))
+    for (heading, sid), (end, _) in zip(starts, starts[1:]):
+        body = "".join(lines[heading + 1:end])
+        if any(line.strip() and not line.lstrip().startswith(("#", "<!--")) for line in body.splitlines()):
+            result[sid] = (body, heading + 1)
+    return result
+
+
 class Archive:
     def __init__(self, root):
         self.root = Path(root)
@@ -101,19 +129,28 @@ class Archive:
         self.sections = plan["section_order"]
         if (self.schema_version == "1" and self.meta.get("format") == "markdown"
                 and plan.get("purpose") == "Universal Memory Palace ingestion"):
-            # Old Markdown intake wrote extracted paragraphs as if they were reviewed notes.
             self.sections = [dict(row, status="unread") for row in self.sections]
         self.unreadable = set(state.get("extraction", {}).get("unreadable_pages", []))
         self.progress = state.get("progress", {})
         self.rolling_state = state.get("rolling_state", {})
         self.notes = {}
+        self.entries = {}
+        if "notebook" in plan:
+            if plan["notebook"] != "notes.md":
+                raise ValueError("合卷文件名须为 notes.md")
+            book = self.root / "notes.md"
+            self.entries = notebook_sections(book, self.sections)
+            self.notes = dict.fromkeys(self.entries, book)
+            self.sections = [dict(s, status="missing-note")
+                             if s["status"] in READ and s["section_id"] not in self.notes else s
+                             for s in self.sections]
+            return
         sec_dir = self.root / "sections"
         if sec_dir.is_dir():
             for path in sorted(sec_dir.glob("*.md")):
                 if path.name.startswith("."):
                     continue
                 stem = path.stem
-                # Section IDs vary across books. Prefer longest matching ID.
                 ids = [s["section_id"] for s in self.sections if stem == s["section_id"] or stem.startswith(s["section_id"] + "-")]
                 if ids:
                     key = max(ids, key=len)

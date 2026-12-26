@@ -1,5 +1,3 @@
-"""The edition, reading notes, and source pages of one work, with a fingerprint over all of them."""
-
 from collections import defaultdict
 from functools import lru_cache
 import re
@@ -14,7 +12,6 @@ LINE_RANGE = re.compile(r"^(?:source\.md[ #:]*)?(?:L|lines?\s+)(\d+)\s*(?:[–�
 MAX_PASSAGE = 1480
 HEADING_LINE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$")
 FENCE_LINE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
-# Derived annotations: computed only from text and order that the fingerprint already covers.
 DERIVED_KEYS = ("headingOnly", "noteSection", "layer", "mixedLayers")
 
 
@@ -31,7 +28,6 @@ def work_url(archive_id, doc, **query):
 
 
 def _parts(text):
-    """Keep paragraph boundaries, and split very long paragraphs at sentence or word boundaries."""
     previous = 0
     line = 1
     blocks = re.finditer(r"\S.*?(?=\n[ \t]*\n|\Z)", text, re.S)
@@ -60,11 +56,6 @@ def _parts(text):
 
 
 def _note_parts(markdown):
-    """Yield each note passage with its heading context and the layers of the lines it holds.
-
-    Headings form a stack by level, so a subheading inside the reader's own analysis stays the
-    reader's. A passage that runs across a heading into another layer reports both layers.
-    """
     stack = []
 
     def reader_now():
@@ -102,7 +93,6 @@ def _note_parts(markdown):
 
 
 def _fingerprint_view(result):
-    """Leave derived annotations out of the fingerprint so adding them never stales saved editions."""
     refs = {k: {f: v for f, v in row.items() if f not in DERIVED_KEYS} for k, row in result["references"].items()}
     return dict(result, references=refs)
 
@@ -125,7 +115,6 @@ def _source_state(archive, raw_path, meta):
 
 
 def _source_ranges(raw, sections):
-    """For non-paginated material, trust explicit spans or an unambiguous heading match."""
     lines = raw.splitlines()
     title_rows = []
     fence = None
@@ -158,7 +147,6 @@ def _source_ranges(raw, sections):
 
 
 def _captioned_pages(pages):
-    """Offer a source page when the extraction identifies a caption but no crop exists."""
     lead = re.compile(
         r"(?im)^ *(?:[>*#] *|\*\*)*(?:fig(?:ure)?\.?|table|图|表)\s*\d+(?:[.-]\d+)*\s*[:.：—｜– ]+\s*(?=\S)"
     )
@@ -171,7 +159,6 @@ def _captioned_pages(pages):
 
 
 def _asset_stamp(archive):
-    """Use one stat signature to avoid reopening an unchanged book on every Studio request."""
     root = archive.root
     files = [root / name for name in ("checkpoint.json", "source.md", "argument-map.md", "reading-map.md",
                                       "synthesis.md", "contradictions.md", "palace.json")]
@@ -208,6 +195,7 @@ def _build(work_id, root, _stamp):
     sections = []
     chapters = []
     pages_by_section = defaultdict(list)
+    targeted = {s["section_id"]: s.get("read_pages", []) for s in archive.sections if s["status"] == "targeted-read"}
     for group in structure(archive, notes):
         chapter = {"id": group["key"], "title": group["title"], "sectionIds": []}
         for unit in group["units"]:
@@ -215,6 +203,12 @@ def _build(work_id, root, _stamp):
             section = dict(id=unit["id"], title=unit["title"], heading=unit["heading"], locator=unit["span"],
                            chapter=chapter["id"], status=status, pages=unit["pages"],
                            workUrl=work_url(archive_id, unit["doc"]) if unit["doc"] else "")
+            if status == "targeted-read":
+                checked = targeted[unit["id"]]
+                if not isinstance(checked, list) or any(
+                        type(p) is not int or not any(lo <= p <= hi for lo, hi in unit["pages"]) for p in checked):
+                    raise ValueError(f"{unit['id']} 的 read_pages 应为节内实际读完的 PDF 页序")
+                section.update(boundary=unit["boundary"], readPages=checked)
             sections.append(section)
             for lo, hi in unit["pages"]:
                 for page in range(lo, hi + 1):
@@ -228,8 +222,6 @@ def _build(work_id, root, _stamp):
     reference_occurrences = defaultdict(int)
 
     def add(kind, text, locator, section_ids, url, identity, *, page=None, heading="", **extra):
-        # Identity includes source edition and document or page plus exact text. Inserting other
-        # paragraphs leaves earlier IDs alone. Content changes produce a new reference.
         stem = kind[0] + digest([meta["source_id"], kind, identity, text])[:12]
         reference_occurrences[stem] += 1
         occurrence = reference_occurrences[stem]
@@ -249,15 +241,19 @@ def _build(work_id, root, _stamp):
         if not doc or row["status"] not in READ:
             continue
         path = doc.relative_to(archive.root).as_posix()
-        markdown = doc.read_text(encoding="utf-8")
+        if row["id"] in archive.entries:
+            markdown, offset = archive.entries[row["id"]]
+            path += "#" + row["id"]
+        else:
+            markdown, offset = doc.read_text(encoding="utf-8"), 0
         row["noteIds"] = []
         for part, lo, hi, note_section, heading_only, layers in _note_parts(markdown):
+            lo, hi = lo + offset, hi + offset
             extra = {}
             if heading_only:
                 extra["headingOnly"] = True
             if note_section:
                 extra["noteSection"] = note_section
-            # Never raise the reader's analysis to a note: any reader line makes the passage the reader's.
             if "reader" in layers:
                 extra["layer"] = "reader"
                 if len(layers) > 1:
@@ -287,7 +283,9 @@ def _build(work_id, root, _stamp):
                 add("source", part, f"PDF p. {page}", section_ids,
                     work_url(archive_id, "source.md", page=page, line=lo), f"PDF:{page}",
                     page=page, lines=[lo, hi], sourceStatus=source_state,
-                    read=page not in archive.unreadable and any(section_status[sid] in READ for sid in section_ids))
+                    read=page not in archive.unreadable and bool(section_ids) and all(
+                        section_status[sid] == "read" or (section_status[sid] == "targeted-read"
+                        and page in targeted[sid]) for sid in section_ids))
     elif source_file.is_file():
         raw = source_file.read_text(encoding="utf-8")
         bounds = _source_ranges(raw, sections)
@@ -295,7 +293,7 @@ def _build(work_id, root, _stamp):
             section_ids = [sid for start, stop, sid in bounds if start <= hi and stop >= lo]
             add("source", part, f"原文 L{lo}–{hi}", section_ids,
                 work_url(archive_id, "source.md", line=lo), "source.md", lines=[lo, hi],
-                sourceStatus=source_state, read=bool(section_ids) and all(section_status[sid] in READ for sid in section_ids))
+                sourceStatus=source_state, read=bool(section_ids) and all(section_status[sid] == "read" for sid in section_ids))
 
     if has_image:
         for fig in _captioned_pages(pages):
@@ -316,6 +314,6 @@ def _build(work_id, root, _stamp):
                     scope=checkpoint["reading_plan"].get("scope", ""),
                     coverage=archive.descriptor()["coverage"])
     result = dict(identity, sections=sections, chapters=chapters, references=references, figures=figures,
-                  curatedRelease=None)  # kept so fingerprints of saved cases stay valid
+                  curatedRelease=None)
     result["fingerprint"] = digest([REVISION, _fingerprint_view(result)])
     return result

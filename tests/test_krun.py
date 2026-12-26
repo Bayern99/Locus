@@ -1,5 +1,5 @@
-"""k-run check is the workflow's mechanical rule; k-save keeps only reading copies k-export made."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from engine import catalog, config, kernel, kexport, krun  # noqa: E402
-from test_kernel import HAS_POPPLER, PAGES, tiny_pdf  # noqa: E402
+from engine import catalog, config, kernel, kdiff, kexport, khtml, krun
+from test_kernel import HAS_POPPLER, PAGES, tiny_pdf
 
 
 @skipUnless(HAS_POPPLER, "needs poppler")
@@ -44,9 +44,118 @@ class KRunTest(TestCase):
         return {(p["file"], p["kind"]) for p in res["problems"]}
 
     def export(self, d):
-        reading, notes = kexport.export((d / "70-核证版.md").read_text(encoding="utf-8"), titles={})
+        reading, notes = kexport.export((d / "70-核证版.md").read_text(encoding="utf-8"))
         (d / "71-阅读版.md").write_text(reading, encoding="utf-8")
         (d / "71-阅读版.notes.json").write_text(json.dumps(notes), encoding="utf-8")
+
+    def test_empty_and_whitespace_cannot_pass(self):
+        for files in ({}, {"10-简表.md": "  \n"}, {"10-简表.md": "# 摸底\n"}):
+            with self.subTest(files=files):
+                self.assertFalse(self.run_dir(files)[1]["ok"])
+
+    def test_a_reference_alone_is_not_an_edition(self):
+        only = self.good[self.good.index("〔"):]
+        d, _ = self.run_dir({krun.DRAFT: only})
+        self.export(d)
+        self.assertIn((krun.DRAFT, "empty"), self.kinds(krun.check(d)))
+        with self.assertRaises(ValueError):
+            kernel.save(only.encode(), "bare")
+
+    def test_real_address_with_fabricated_quote_is_blocked(self):
+        lie = self.good.replace("9.9 cm", "“The slip broke in half”")
+        self.assertFalse(self.run_dir({"40-底本.md": lie})[1]["ok"])
+        with self.assertRaises(ValueError):
+            kernel.save(lie.encode(), "wrong")
+
+    def test_cli_mechanical_errors_cannot_return_success_or_emit_html(self):
+        import locus
+        d, _ = self.run_dir({krun.DRAFT: '“没有出处的引句”。'})
+        draft, html = str(d / krun.DRAFT), d / "index.html"
+        with mock.patch.object(sys, "argv", ["locus", "k-verify", draft, "--brief"]), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as out, self.assertRaises(SystemExit) as exc:
+            locus.main()
+        self.assertEqual(exc.exception.code, 1)
+        self.assertEqual(json.loads(out.getvalue())["status"], "mechanical-errors")
+        args = ["locus", "k-export", draft, "--out", str(d / krun.READING), "--html", str(html)]
+        with mock.patch.object(sys, "argv", args), self.assertRaisesRegex(ValueError, "k-verify"):
+            locus.main()
+        self.assertFalse(html.exists())
+
+    @skipUnless(shutil.which("pandoc"), "edition gate needs Pandoc")
+    def test_edition_does_not_pass_as_full_workflow(self):
+        d, _ = self.run_dir({krun.DRAFT: self.good})
+        self.export(d)
+        self.assertTrue(krun.check(d)["ok"])
+        self.assertFalse(krun.check(d, require="edition")["ok"])
+        (d / "index.html").write_text(khtml.render((d / krun.READING).read_text(), d))
+        self.assertTrue(krun.check(d, require="edition")["ok"])
+        self.assertFalse(krun.check(d, require="workflow")["ok"])
+        materials = {"10-简表.md": "记录简长。" + self.good,
+                     "20-破题.md": "简长能否确定用途？",
+                     "21-对照.md": "另找同长而用途不同的简。",
+                     "30-样张.md": "从这一枚短简读起。",
+                     krun.BASE: self.good, krun.STORY: self.good,
+                     "50-复核.md": "第二页支持长度，不能单凭长度确定用途。" + self.good}
+        for name, text in materials.items():
+            (d / name).write_text(text)
+        (d / "log.md").write_text("\n".join(name + " 合成试验" for name in krun.GATES))
+        (d / krun.DIFF).write_text(json.dumps(kdiff.diff(self.good, self.good)))
+        (d / krun.REVIEW).write_text("40-底本.md:1 与 60-叙事.md:1 所列简长相同。")
+        self.assertTrue(krun.check(d, require="workflow")["ok"])
+        (d / "50-复核.md").write_text(self.good)
+        (d / krun.REVIEW).write_text("<!-- 40-底本.md:1 60-叙事.md:1 -->\n。")
+        copied = self.kinds(krun.check(d, require="workflow"))
+        self.assertIn(("50-复核.md", "review"), copied)
+        self.assertIn((krun.REVIEW, "review"), copied)
+        (d / "50-复核.md").write_text("已经全部核实。")
+        (d / krun.REVIEW).write_text("40-底本.md:1 与 60-叙事.md:999 相同。")
+        res = krun.check(d, require="workflow")
+        self.assertEqual(self.kinds(res), {("50-复核.md", "review"), (krun.REVIEW, "review")})
+
+    def test_reading_and_map_cannot_vouch_for_each_other(self):
+        for change in ("reading", "hash", "sentence", "empty", "non-object"):
+            with self.subTest(change=change):
+                d, _ = self.run_dir({krun.DRAFT: self.good})
+                self.export(d)
+                f = d / "71-阅读版.md"
+                m = json.loads((d / krun.NOTES).read_text())
+                if change in ("reading", "hash"):
+                    f.write_text("换掉正文。")
+                    if change == "hash":
+                        m["readingSha256"] = hashlib.sha256(f.read_bytes()).hexdigest()
+                elif change == "sentence":
+                    m["notes"][0]["occurrences"][0]["sentence"] = "另一句话"
+                elif change == "empty":
+                    m = {"draftSha256": m["draftSha256"]}
+                else:
+                    m = []
+                (d / krun.NOTES).write_text(json.dumps(m))
+                self.assertFalse(krun.check(d)["ok"])
+                with self.assertRaises(ValueError):
+                    kernel.save(self.good.encode(), "swap", reading=f)
+
+    def test_unchanged_text_with_replaced_html_fails(self):
+        d, _ = self.run_dir({krun.DRAFT: self.good})
+        self.export(d)
+        (d / "index.html").write_text("<p>旧版</p>")
+        self.assertFalse(krun.check(d)["ok"])
+
+    def test_fake_diff_and_review_are_not_evidence(self):
+        for diff, review in (("{}", "已核对"), ("not json", "同意"),
+                             (json.dumps(kdiff.diff(self.good, self.good)), " "),
+                             (json.dumps(kdiff.diff("旧稿。", "旧稿。")), "40-底本.md:1 与 60-叙事.md:1 相同。")):
+            with self.subTest(diff=diff[:8]):
+                _, result = self.run_dir({"40-底本.md": self.good, "60-叙事.md": self.good,
+                                          "61-diff.json": diff, "62-语义核对.md": review})
+                self.assertFalse(result["ok"])
+
+    def test_unrelated_number_cannot_borrow_the_previous_sentence_evidence(self):
+        d, _ = self.run_dir({krun.DRAFT: self.good + "\nThe slip weighs 500 kg.\n",
+                             "log.md": "核对完成。"})
+        result = krun.check(d, require="workflow")
+        self.assertEqual(result["reviewLines"], [3])
+        self.assertIn(("log.md", "numbers"), self.kinds(result))
+        self.assertEqual(result["support"], "unreviewed")
 
     def test_light_run_with_two_stages_passes(self):
         _, res = self.run_dir({"10-简表.md": self.good, "40-底本.md": self.good})

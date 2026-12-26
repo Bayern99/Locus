@@ -1,5 +1,3 @@
-"""Chapters, sections and source pages of one reading archive, read from its own checkpoint."""
-
 from collections import OrderedDict
 
 from .catalog import pages_for, ranges
@@ -25,7 +23,8 @@ def structure(archive, notes):
             groups[key] = dict(key=key, doc=filename, title=label, units=[])
         path = archive.notes.get(sid)
         doc = path.relative_to(archive.root).as_posix() if path else None
-        groups[key]["units"].append(dict(id=sid, heading=heading, title=title(path) if path else heading,
+        label = title(path) if path and sid not in archive.entries else heading
+        groups[key]["units"].append(dict(id=sid, heading=heading, title=label,
                                         span=unit.get("source_span", ""), pages=ranges(unit.get("source_span", "")),
                                         doc=doc, boundary=unit.get("boundary", ""), status=unit["status"]))
     return list(groups.values())

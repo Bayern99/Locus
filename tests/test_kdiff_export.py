@@ -1,4 +1,3 @@
-"""k-diff lists meaning risks between a fact base and a rewrite; k-export numbers endnotes in one pass."""
 from pathlib import Path
 import sys
 from unittest import TestCase, main, mock
@@ -66,6 +65,12 @@ class DiffTest(TestCase):
 
 
 class ExportTest(TestCase):
+    def test_merged_note_keeps_the_sentence_ending_inside_quotes(self):
+        md = "水涨了。〔s0123456789:p1〕他写道，“白线已经没入水里。”〔s0123456789:p1〕"
+        _, notes = kexport.export(md, titles=TITLES)
+        self.assertEqual([o["sentence"] for o in notes["notes"][0]["occurrences"]],
+                         ["水涨了。", "他写道，“白线已经没入水里。”"])
+
     def test_notes_run_in_order_and_keep_every_occurrence(self):
         md = ("甲〔s0123456789:p1〕。乙〔s0123456789:p1〕。丙（West 1994，原文第162页）。丁〔s9876543210:p2；s9876543210:p3〕。\n\n"
               "```text\n〔s0123456789:p9〕\n```\n\n## 外部文献\n\n- West 1994.\n")

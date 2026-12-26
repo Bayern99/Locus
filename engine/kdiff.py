@@ -1,9 +1,3 @@
-"""k-diff: where a rewrite may have changed meaning. Zero-model; it lists risks for a reviewer, never errors.
-
-Built for two hand-offs: fact base -> narrative, and draft -> unslop rewrite. Numbers, addresses and quotes
-can all survive a rewrite while its causes, sources and limits change, so the list points at sentences a
-reviewer must read against the old text. It cannot tell whether a change is wrong.
-"""
 from collections import Counter
 import re
 
@@ -14,7 +8,6 @@ EXT_CITE = re.compile(r"（([^（）]*?(?:[A-Z][A-Za-z'’\-]+[^（）]*?\b\d{4}
 LABEL = re.compile(r"【[^】]{1,8}】")
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*(?:/\d+)?")
 CAUSAL = ("因为", "因此", "所以", "由于", "导致", "于是", "可见", "因而", "以致", "如果不", "否则", "才是", "正因")
-# Words that say where a number or claim came from (high) and words that say how sure it is (check).
 SOURCE_WORDS = ("反推", "推算", "估算", "换算", "摘录", "摘要", "转引", "照这个办法", "自算", "重算", "复算")
 STATUS_WORDS = ("复原", "拟补", "推测", "假说", "猜想", "尚未", "待考", "未核", "未见", "缺失", "残损")
 LIMITS = ("不能", "不是", "没有", "无法", "并非", "不足以", "不宜", "未必", "不一定", "只能", "仅", "只说明", "可能",
@@ -25,7 +18,6 @@ HIGH = {"retired", "cite-pairing", "name-vs-cite", "number-new", "source-word-lo
 
 
 def _numbers(text):
-    """Numbers, with each side of a fraction or ratio also counted: 27/311 holds 27 and 311."""
     out = []
     for n in NUMBER.findall(text.replace(",", "")):
         out.append(n)
@@ -51,7 +43,6 @@ def _bare(sentence):
 
 
 def _paragraphs(markdown):
-    """Paragraphs of prose sentences (as the kernel splits them) plus fenced blocks as their own paragraphs."""
     paras = {}
     for line, para, sent in kernel._sentences(markdown):
         local, ext = _cites(sent)
@@ -81,7 +72,6 @@ def _score(a, b):
 
 
 def _scope(paragraph, i):
-    """Cites that cover sentence i in the old text: its own, or the next cited sentence in the paragraph."""
     sents = paragraph["sentences"]
     own = set(sents[i]["local"] + sents[i]["ext"])
     for s in sents[i + 1:]:
@@ -95,8 +85,6 @@ MAP_ROW = re.compile(r"^\s*[-*]\s*(.+?)\s*(?:→|->)\s*[^:：\n]*[:：]\s*([\d�
 
 
 def _split_map(markdown):
-    """A writer may end the rewrite with `## 段落对应`, one row per paragraph: `- 本段开头几个字 → 底本.md:12、40`.
-    Return the text without that section, and the rows as (prefix, [old lines])."""
     m = MAP_HEAD.search(markdown)
     if not m:
         return markdown, []
@@ -108,6 +96,7 @@ def _split_map(markdown):
 
 
 def diff(old_md, new_md, retired=()):
+    inputs = [kernel._sha(text) for text in (old_md, new_md)]
     new_md, mapping = _split_map(new_md)
     old, new = _paragraphs(old_md), _paragraphs(new_md)
     by_line = {}
@@ -193,7 +182,8 @@ def diff(old_md, new_md, retired=()):
         r["level"] = "high" if r["kind"] in HIGH else "check"
     risks.sort(key=lambda r: (ORDER.index(r["kind"]), r["line"]))
     kinds = Counter(r["kind"] for r in risks)
-    return dict(tool="k-diff", kernel=kernel.KERNEL_VERSION, summary=dict(newParagraphs=len(new), oldParagraphs=len(old),
+    return dict(tool="k-diff", kernel=kernel.KERNEL_VERSION, inputSha256=inputs,
+                summary=dict(newParagraphs=len(new), oldParagraphs=len(old),
                                                                           mappedParagraphs=sum(p["mapped"] for p in pairs),
                                                                           risks=dict(kinds), droppedOld=len(dropped)),
                 risks=risks, droppedOld=dropped, pairs=pairs,
