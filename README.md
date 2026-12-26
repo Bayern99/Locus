@@ -12,6 +12,7 @@ python3 locus.py k-verify 草稿.md --brief # 核对地址与逐字引文
 python3 locus.py k-diff 底本.md 新稿.md   # 改写后列出可能改了意思的地方
 python3 locus.py k-unslop 草稿.md         # 呈现前的文风门槛
 python3 locus.py k-export 核证稿.md --out 阅读版.md
+python3 locus.py k-run check 运行目录/      # 多阶段运行是否齐全、各阶段是否过了门槛
 python3 locus.py k-save 核证稿.md --name 案例名
 ```
 
@@ -104,7 +105,7 @@ v2 Studio（`/studio`、`compose`、`concept`、`probe`、`resonance`）已退�
 
 ## 在当前 agent 里使用
 
-工作区与全局技能已关联 `$locus`（兼容别名 `reading-palace`）。在当前工作区可以直接说“用 $locus 打开陶寺，带我从棺足练习”，或“用 $locus 把这份刚完成的 deep-reading 加入现有专题，检查哪些判断需要改”。已开启的会话若没有刷新技能列表，告知 agent 读取 [.agents/skills/locus/SKILL.md](.agents/skills/locus/SKILL.md) 即可；仓库约定与架构细节另见 [AGENTS.md](AGENTS.md) 与 [.context/CONTEXT.md](.context/CONTEXT.md)。
+工作区与全局技能已关联 `$locus`（兼容别名 `reading-palace`）。在当前工作区可以直接说“用 $locus 打开陶寺，带我从棺足练习”，或“用 $locus 把这份刚完成的 deep-reading 加入现有专题，检查哪些判断需要改”。已开启的会话若没有刷新技能列表，告知 agent 读取 [.agents/skills/locus/SKILL.md](.agents/skills/locus/SKILL.md) 即可；仓库约定见 [AGENTS.md](AGENTS.md)。
 
 以下命令从 Locus 根目录运行（`palace.py` 保留为兼容入口）。学习服务需要 Python 3.9+（推荐 3.11+），页图使用本机已有的 Poppler 命令 `pdftoppm`。普通学习和发布均可在本机完成。核证者访问外部文献时可能需要网络。
 
@@ -168,7 +169,7 @@ Locus 私有远端为 `https://github.com/Bayern99/Locus.git`。仓库按如下�
 
 | 类别 | 包含内容 | 去向 |
 | --- | --- | --- |
-| 引擎、界面与文档 | `engine/`、`locus.py`、`palace.py`、`打开 Locus.command`、`locus.example.json`、`reader/`、`web/`、`docs/`、`AGENTS.md`、`.context/CONTEXT.md`、`.agents/skills/` | 纳入 Git 跟踪 |
+| 引擎、界面与文档 | `engine/`、`locus.py`、`palace.py`、`打开 Locus.command`、`locus.example.json`、`reader/`、`web/`、`docs/`、`AGENTS.md`、`.agents/skills/` | 纳入 Git 跟踪 |
 | 内置示例与结构化成果 | `palace/readings/{luchai,explorable-interactive-media}/`、`atlas/`、`inquiries/`、`topics/` | 纳入 Git 跟踪 |
 | 本机配置、个人记录与可重建缓存 | `locus.local.json`、`palace/personal/`（含 `k-save` 存档）、`.cache/`、v2 遗留的 `palace/works/`、`palace/concepts/`、`palace/corpus.json`、`topics/**/baselines/*.zip`、`topics/**/sources/` | 只在本机，不进 Git |
 | 原始书刊与完整精读档案 | 版权 PDF/EPUB（如 `research/`）与全书 `deep-reading/` 档案 | 留在各自外部研究项目内，通过 `.locus.json` 与 `locus.local.json` 挂载 |

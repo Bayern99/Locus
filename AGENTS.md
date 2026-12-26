@@ -4,8 +4,7 @@ Locus 是一个不内置模型的研读内核：从精读档案和没做过精�
 
 - 用内核写作、核验和存档：[.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。
 - 派多个子代理把一个题目做成外行可读、句句可查回原页的成品：[.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md)。
-- 其余命令（专题修订、推理研读、图读、陶寺测试）：[.agents/skills/locus/SKILL.md](.agents/skills/locus/SKILL.md)。
-- 配置优先级和数据契约：[.context/CONTEXT.md](.context/CONTEXT.md)。
+- 其余命令（专题修订、推理研读、图读、陶寺测试）：`python3 locus.py --help`，用法见 README。
 
 ## 测试管不到、必须自己守住的
 
@@ -13,6 +12,11 @@ Locus 是一个不内置模型的研读内核：从精读档案和没做过精�
 - 人测成绩只能来自真人。`study/` 与 `bench/` 里的作答、盲评和延迟重建不能由模型代填，单次工具运行不能写成人测结论。
 - 不主动调用模型。`develop --generate`、不带 `--prepare` 的 `propose`、图读和推理的生成接口都会调用模型，用户明确要求才运行。`codex` 只在用户点名时用。
 - 任何生成稿交给用户前，先按 unslop 规则改写，再过 `k-unslop`，改完重跑 `k-verify`。
+
+## 改代码时要知道的
+
+- `catalog.HOME` 在运行时读取，测试会替换它，不要在导入时缓存。
+- `engine/transfer.py` 没有代码引用，但 `bench/round3/freeze.json` 封存了它的哈希，不要删。
 
 ## 交付前要过的检查
 

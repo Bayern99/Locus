@@ -60,11 +60,11 @@ description: 用 Locus 零模型内核为你自己的研究写作取材、核验
 
 ## 导出阅读版
 
-`python3 locus.py k-export 核证稿.md --out 阅读版.md`：一遍按顺序把〔work:ref〕和外部括注换成尾注 `[^N]`，同段里连续重复的出处只留最后一个。另写一份 `阅读版.notes.json`，记着每条尾注原本挂在核证稿哪几句、哪一行，以及两份文件的 SHA-256。代码块原样不动。`## 外部文献` 一节放在注释之后。
+`python3 locus.py k-export 核证稿.md --out 阅读版.md` 把出处换成按顺序编号的尾注，另写 `阅读版.notes.json`，记着每条尾注原来挂在哪几句。阅读版只能这样生成：`k-save` 存核证稿时会核对阅读版的 `notes.json` 是否来自同一份核证稿，对不上就拒存。
 
 ## 保存
 
-- `python3 locus.py k-save 草稿.md --name 案例名 --host 你的模型名`：把草稿字节、所引证据快照、核验报告和规则版本一起原子归档到 `palace/personal/saves/`。同一份输入重复保存不会产生新版本，也不会覆盖旧版本。宿主模型名只是自报的元数据。
+- `python3 locus.py k-save 草稿.md --name 案例名 --host 你的模型名 [--reading 阅读版.md]`：把草稿字节、所引证据快照、核验报告、规则版本和阅读版一起原子归档到 `palace/personal/saves/`。草稿名为 `70-核证版.md` 时自动带上同目录的 `71-阅读版.md`。同一份输入重复保存不会产生新版本，也不会覆盖旧版本。宿主模型名只是自报的元数据。
 - `python3 locus.py k-save <已存目录> --check`：检查原件或核验规则变了以后，哪些证据已经失效。
 
 ## 不做的事

@@ -337,6 +337,7 @@ def main():
     ks.add_argument("--host", help="自报宿主模型名，仅作元数据")
     ks.add_argument("--check", action="store_true")
     ks.add_argument("--waiver", help="未过 unslop 门槛仍要保存时，写明理由（至少 4 个字，随稿存档）")
+    ks.add_argument("--reading", help="一并存档的阅读版；必须是 k-export 从这份核证稿导出的。草稿名为 70-核证版.md 且同目录有 71-阅读版.md 时自动带上")
     ks.add_argument("--before", help="unslop 改写之前的稿子，随稿存档，便于核对改写")
     kd = group.add_parser("k-diff", help="内核：对照底本列出改写可能改了意思的地方（风险清单，不判错）")
     kd.add_argument("old", help="底本或改写前的稿子")
@@ -347,6 +348,9 @@ def main():
     ke.add_argument("draft", help="带〔work:ref〕的核证稿")
     ke.add_argument("--out", required=True, help="阅读版输出路径")
     ke.add_argument("--map", help="尾注映射 JSON 路径（默认与阅读版同名，后缀 .notes.json）")
+    kc = group.add_parser("k-run", help="内核：检查一次多阶段运行目录是否齐全、各阶段是否过了门槛（不调用模型）")
+    kc.add_argument("op", choices=("check",))
+    kc.add_argument("dir", help="运行目录")
     ku = group.add_parser("k-unslop", help="内核：呈现前的硬门槛，机械检查 AI 写作痕迹（unslop 规则），不调用模型")
     ku.add_argument("draft", help="草稿路径，或 - 读标准输入")
     for action in ("serve", "launch"):
@@ -374,6 +378,12 @@ def main():
             from engine import unslop
             text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
             res = unslop.check(text)
+            out(res)
+            if not res["ok"]:
+                raise SystemExit(1)
+        elif args.action == "k-run":
+            from engine import krun
+            res = krun.check(args.dir)
             out(res)
             if not res["ok"]:
                 raise SystemExit(1)
@@ -417,7 +427,11 @@ def main():
         else:
             if not args.name:
                 raise SystemExit("k-save 需要 --name")
-            out(kernel.save(Path(args.target).read_bytes(), args.name, host=args.host, waiver=args.waiver,
+            reading = args.reading
+            target = Path(args.target)
+            if not reading and target.name == "70-核证版.md" and (target.parent / "71-阅读版.md").is_file():
+                reading = target.parent / "71-阅读版.md"
+            out(kernel.save(target.read_bytes(), args.name, host=args.host, waiver=args.waiver, reading=reading,
                             before=Path(args.before).read_bytes() if args.before else None))
     elif args.action == "scan":
         out([Archive(path).descriptor() for path in archive_dirs().values()])
