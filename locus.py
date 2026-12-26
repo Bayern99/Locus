@@ -9,8 +9,7 @@ from engine.catalog import Archive, archive_dirs
 
 VERSION = "26.1226.1"
 CLI_DESCRIPTION = (
-    "Locus: a zero-model research kernel. Fetch from reading archives and paged originals, verify\n"
-    "citations against the page, export a reading copy, and archive drafts with their evidence."
+    "查找原文，核对引文，导出图文阅读版，保存成稿和证据。"
 )
 
 

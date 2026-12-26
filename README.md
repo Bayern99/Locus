@@ -1,61 +1,99 @@
 # Locus
 
-Locus 是一个不内置模型的研读内核。它从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写由你自己的 agent 完成。只用 Python 标准库；`k-read --image` 渲染页图时用本机的 Poppler（`pdftoppm`）。
+和你的 Agent 一起读书。沿着一个问题往下读，找出作者在哪一页给出了理由，后来又加了什么条件。Locus 记下读到哪里、还有哪些疑问，方便下次接着读。
 
-## 精读一本书
+## 笔记里这句话，作者说过吗？
 
-需要跨章节追踪一个问题时，用 [locus-deep-reading](.agents/skills/locus-deep-reading/SKILL.md)。新书每个版本留一份可连读的 `notes.md`，和原文转写 `source.md`、续读记录 `checkpoint.json` 放在一起。仍可用 `k-read <work> --section <id>` 单独取一节。旧分节档案可直接续用。只查一页时可以跳过精读。
+[精读笔记](tests/fixtures/domains/fx-humanities/sections/ch01-s01.md#L7) 这样写。
 
-## 写一篇句句可查回原页的文章
+> 作者认为礼器形制的选择不是自然演化的结果。
+
+再看[原文第 5 行](tests/fixtures/domains/fx-humanities/source.md#L5)。
+
+> 礼器形制的选择是一种政治与文化选择。
+
+作者谈到政治和文化的作用。笔记又替作者排除了一种解释。要确认作者是否排除了自然演化，还得找他讨论演化的段落。
+
+Locus 把原文和笔记分开，保留每句引文的出处。你可以先读完一篇文章，再回到有疑问的那一页。
+
+## 自己试一次
+
+示例用仓库自带的虚构短文。准备好 Git 和 Python 3，用有仓库读取权限的账号下载 Locus。
 
 ```sh
-python3 locus.py link <研究项目目录>      # 一次性挂载，写入本机 locus.local.json
-python3 locus.py k-index                  # 列出精读档案和未精读的 PDF
-python3 locus.py k-read <work> --page 3   # 取材
-python3 locus.py k-verify 草稿.md --brief # 核对地址与逐字引文
-python3 locus.py k-diff 底本.md 新稿.md   # 改写后列出可能改了意思的地方
-python3 locus.py k-unslop 草稿.md         # 呈现前的文风门槛
-python3 locus.py k-export 核证稿.md --out 阅读版.md --html index.html
-python3 locus.py k-run check 运行目录/ --require edition   # 重做并比对图文版
-python3 locus.py k-save 核证稿.md --name 案例名
+git clone https://github.com/Bayern99/Locus.git
+cd Locus
 ```
 
-`--html` 选项需要本机 Pandoc。文章连续排版。长文先把问题和推理讲完整，再用单独一行 `## 详读` 引出完整论证。读者点正文里的链接就能去看相应段落，读完可回到原处。短文直接连读。
+用 Codex 打开 Locus 目录，在新会话里输入下面这段话。其他 Agent 如果没有列出 `locus`，请它先读[项目里的入口文件](.agents/skills/locus/SKILL.md)，再问同一个问题。
 
-把图放在核证稿目录内，用相对路径写成独立一段，例如 `![水尺零点的位置](figures/水尺.png)`。HTML 内含图片，双击即可离线阅读、放大图片和就地查注。改稿或换图后重新导出。省略 `--html` 仍可只导出 Markdown 和尾注映射。
+> $locus 在 tests/fixtures/domains 的 fx-humanities 里查 "礼器"。笔记说礼器形制的选择排除了自然演化。找出作者的原句和行号，解释笔记多推了哪一步。
 
-命令细节见 [.agents/skills/locus-kernel/SKILL.md](.agents/skills/locus-kernel/SKILL.md)。派多个子代理把一个题目做成外行可读的成品，按 [.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md) 走。
+也可以直接在终端试读。
 
-## 材料放在哪里
+```sh
+python3 locus.py --readings tests/fixtures/domains k-read fx-humanities --query 礼器
+```
 
-仓库里只有内核、Skill 和测试。原书、原文页、精读档案和成稿都留在各自的研究项目里，由 Locus 挂载读取：
+结果里有三条笔记和两处原文。找到标为 `source` 的第 5 行，对照标为 `note` 的第一条笔记。两处都在讲礼器，只有笔记提到了自然演化。
 
-| 内容 | 位置 |
+## 读自己的书
+
+先装好 Poppler，再把 PDF 放在研究项目的 `research/` 里。用研究项目的目录替换下面的示例路径。Locus 会把路径记在本机。
+
+```sh
+python3 locus.py link "/path/to/my-project"
+python3 locus.py k-index
+```
+
+看到书名后，告诉 Agent 你想读懂什么。
+
+> $locus 第一章怎样解释礼器形制的变化？读到后面，如果作者改了说法，把前后两段放在一起，标明页码。今天读到第二章末，记下还没解决的问题。
+
+每个版本有一份连续的精读笔记，保存在研究项目的 `deep-reading/` 里。下次可以请 Agent 带着上次的问题读第三章。
+
+## 给别人读
+
+准备好 Pandoc 后，试着请 Agent 把这次讨论写成一篇文章。
+
+> $locus 把这次读到的分歧写给没读过这本书的人。先把分歧讲清楚，把关键的图放在相关段落旁边。导出一份可以离线打开的 HTML。
+
+读者打开 `index.html` 就能看图、查注、读详文，再回到刚才那句话。用 Magpie Artifacts 试读时，可以在原句旁评论。请 Agent 按评论修订，另存一版，方便对照。
+
+| 要做的事 | 需要什么 |
 | --- | --- |
-| 内核、Skill、测试 | 本仓库，纳入 Git |
-| 挂载配置 | `locus.local.json`（本机，不进 Git） |
-| 存档的成稿与证据快照 | `palace/personal/saves/`（本机，不进 Git） |
-| 页图和检索缓存 | `.cache/`（本机，可重建） |
-| 原书 PDF/EPUB、`deep-reading/` 精读档案 | 外部研究项目，经 `link`、`.locus.json`、`--project` / `--readings` / `--sources` 或 `LOCUS_PROJECT` / `LOCUS_READINGS` / `LOCUS_SOURCES` 挂载 |
+| 试读内置样例 | Python 3 |
+| 读 PDF 文字或看原页 | Poppler 提供的 `pdftotext` 和 `pdftoppm` |
+| 导出 HTML | Pandoc |
+| 在原句旁评论和复查修订 | 接入 Magpie Artifacts 的 Agent |
 
-引擎不会自动扫描父目录。`python3 locus.py projects` 查看当前挂载了什么。
+## 命令和存档
 
-## 版本
+Agent 负责读书、写作和审稿。Locus 在本机取原文、核对引文、保存成稿与证据。逐字核对能发现引错的字句。原文是否支持文章的结论，要由读者和审稿人判断。
 
-版本号按发布日期编：`vYY.MMDD.R`。`python3 locus.py --version` 查看当前版本，改了什么见 [CHANGELOG.md](CHANGELOG.md)。
+- [精读与续读](.agents/skills/locus/references/reading.md)
+- [取材、核验、导出和存档](.agents/skills/locus/references/kernel.md)
+- [分工写作与复核](.agents/skills/locus/references/workflow.md)
 
-## 交付和复验
+原书、精读档案和导出的阅读版留在研究项目里。Locus 目录中的 `locus.local.json` 记录挂载路径，`palace/personal/saves/` 保存归档的稿件和证据快照。换电脑或删除 Locus 前，请备份这两处。可以随时重建 `.cache/` 里的页图和索引。
 
-`k-run check` 默认只查已有阶段。图文版验收用 `--require edition`，核证稿、阅读版、尾注映射与 HTML 在同一目录，按 [locus-kernel](.agents/skills/locus-kernel/SKILL.md) 命名。重档交付用 `--require workflow`，另查各阶段材料、复核所引依据、语义核对行号以及两次实际差异。旧的 `61-diff.json` 若缺两稿指纹，须用当前底本、叙事稿重新运行 `k-diff`。回执里的 `reviewLines` 是需要复查数字的正文行号。重档要求逐项记录。审稿是否独立、解释是否成立，还要看原页和审稿记录。
+用 `python3 locus.py projects` 查看挂载位置。用 `python3 locus.py --version` 查版本。改动见 [更新记录](CHANGELOG.md)。
 
-已经在本机 Magpie 处理过的元素评论，可按相邻两版复验。下列命令只读取作品与评论，重新检查两个目录、版本内容、回复和解决状态，以及原位置是否新增预期文字。用评论时的窗口宽度，必要时传 `--width`。
+<details>
+<summary>复验成稿和运行测试</summary>
+
+`k-run check` 默认检查已有阶段。验收图文版时指定 `--require edition`。验收完整写作流程时指定 `--require workflow`。旧版差异记录缺少两稿指纹时，用当前底本和叙事稿重跑 `k-diff`。按 `reviewLines` 对照原页复查数字。
+
+```sh
+python3 locus.py k-run check 运行目录 --require edition
+python3 locus.py k-run check 运行目录 --require workflow
+python3 -m unittest discover -s tests -p "test_*.py"
+```
+
+想检查本机 Magpie 里已经处理的元素评论，先选定预期新增的文字，再对照相邻两版。下面的命令只读作品和评论。用 `--width` 指定评论时的窗口宽度。
 
 ```sh
 python3 tests/eval_magpie.py 作品ID 评论线程ID 旧版目录 新版目录 --expect '预先选定的新增文字'
 ```
 
-## 测试
-
-```sh
-python3 -m unittest discover -s tests -p "test_*.py"
-```
+</details>

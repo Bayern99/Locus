@@ -7,7 +7,7 @@ from unittest import TestCase, main
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-ALLOWED = re.compile(r"^(engine/[^/]+\.py|tests/.+|\.agents/skills/[^/]+/SKILL\.md|locus\.py|README\.md|AGENTS\.md|CHANGELOG\.md"
+ALLOWED = re.compile(r"^(engine/[^/]+\.py|tests/.+|\.agents/skills/locus/(?:SKILL|references/(?:reading|kernel|workflow))\.md|locus\.py|README\.md|AGENTS\.md|CHANGELOG\.md"
                      r"|\.gitignore|locus\.example\.json)$")
 PRIVATE = re.compile(r"(^|/)(locus\.local\.json|palace/personal/|\.cache/|deep-reading/)|\.(pdf|epub|zip)$", re.I)
 
@@ -25,6 +25,22 @@ class RepoRulesTest(TestCase):
     def test_only_kernel_skills_and_tests_are_tracked(self):
         extra = [p for p in tracked() if not ALLOWED.match(p)]
         self.assertEqual(extra, [], "data, quoted source text and outputs belong in mounted research projects")
+
+    def test_single_locus_entry_links_to_local_guides(self):
+        skills = ROOT / ".agents/skills"
+        entry = skills / "locus/SKILL.md"
+        self.assertEqual([ROOT / f for f in tracked() if f.startswith(".agents/skills/") and f.endswith("/SKILL.md")], [entry])
+        guides = [entry.parent / "references" / f"{name}.md" for name in ("reading", "kernel", "workflow")]
+        links = entry.read_text(encoding="utf-8")
+        for guide in guides:
+            self.assertIn(f"]({guide.relative_to(entry.parent).as_posix()})", links)
+        for page in [entry, *guides]:
+            body = page.read_text(encoding="utf-8")
+            self.assertNotIn("/Users/", body, str(page))
+            for link in re.findall(r"\]\(([^)]+\.md)\)", body):
+                if "://" not in link:
+                    target = (page.parent / link).resolve()
+                    self.assertTrue(target.is_relative_to(entry.parent.resolve()) and target.is_file(), link)
 
     def test_version_is_a_date_and_matches_the_changelog(self):
         import locus

@@ -1,13 +1,10 @@
----
-name: locus-kernel
-description: 用 Locus 零模型内核为你自己的研究写作取材、核验和存档。适用于从精读档案或未精读的分页 PDF 原件里找原文、按页核对引句和数字、撤掉一条依据看哪些句子失去支撑，以及把成稿连同证据快照归档。内核不调用模型，写作由你（宿主 agent）完成。
----
+# 取材、核验和存档
 
-在 `/Users/dmus/Documents/Locus` 运行。这些命令都不调用模型；除 `k-verify --packet` 输出 Markdown 复核包外，都输出 JSON。要派多个子代理把一个题目做成给外行读的成品，按 [locus-workflow](../locus-workflow/SKILL.md) 走。
+在 Locus 仓库根目录运行。除 `k-verify --packet` 输出 Markdown 复核包外，都输出 JSON。要派多个子代理把一个题目做成给外行读的成品，按 [写作与复核](workflow.md) 走。
 
 ## 取材
 
-需要沿全书读清一个问题或接续先前的精读时，先用 [locus-deep-reading](../locus-deep-reading/SKILL.md)。查一条记录可直接取原页。
+需要沿全书读清一个问题或接续先前的精读时，先用 [精读与续读](reading.md)。查一条记录可直接取原页。
 
 - `python3 locus.py k-index`：列出精读档案（`kind: archive`）和挂载目录下没做过精读的 PDF（`kind: source-only`，slug 形如 `s1a2b3c4d5e`，由文件内容的 SHA-256 决定）。找不到原件时，先用 `--sources <目录>` 或 `locus.py link` 挂载，不要自己去扫父目录。
 - `python3 locus.py k-read <work>`：先看全貌，包括页数、推断出的印刷页码偏移、无文字层的页，以及档案的节目录。然后按需取材：
@@ -52,7 +49,7 @@ description: 用 Locus 零模型内核为你自己的研究写作取材、核验
 ## 呈现前的硬门槛：unslop
 
 任何生成稿（文章、备忘、审稿报告、阅读版）在交给用户之前，必须走完这三步，缺一步不得呈现：
-1. 按 [unslop 规则](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)通读改写一遍，最好另开一个新会话，只给它规则和全文。本机副本在 `~/.agents/skills/unslop/SKILL.md`。那个 skill 设了"不许模型自动调用"，所以要显式读取这个文件，不能等它自己触发。中文同样适用：不用破折号当插入语，不用 `至关重要`、`赋能`、`值得注意的是` 这类词，不写 `不是 X，而是 Y`，一句里限定语只留一个，不写 `学界认为` 而不点名，句中不用冒号当连接词，能用字面说法就不用比喻。改写只改说法，不改事实、数字和出处。
+1. 按 [unslop 规则](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md)通读改写一遍，最好另开一个新会话，只给它规则和全文。如有本机副本可直接读取。中文同样适用：不用破折号当插入语，不用 `至关重要`、`赋能`、`值得注意的是` 这类词，不写 `不是 X，而是 Y`，一句里限定语只留一个，不写 `学界认为` 而不点名，句中不用冒号当连接词，能用字面说法就不用比喻。改写只改说法，不改事实、数字和出处。
 2. `python3 locus.py k-unslop 草稿.md`：机械门槛，有错误时退出码为 1。错误必须改掉；警告逐条看。阅读版（把地址换成人名页码的那一份）也要单独过一次。
 3. 改写可能挪动引文和出处，所以改完要重跑 `k-verify`。
 

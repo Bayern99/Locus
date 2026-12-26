@@ -1,10 +1,8 @@
 # Locus
 
-Locus 是一个不内置模型的研读内核：从精读档案和没做过精读的分页 PDF 里取材，按页核对引文，把成稿连同证据快照存档。写作、审稿和改写都由宿主 agent 派子代理完成。入口是 `python3 locus.py`。
+Locus 帮读者从书和论文中找出原文，核对引文，保存成稿和证据。宿主 Agent 负责研读和写作，需要独立复核时再分工。命令入口是 `python3 locus.py`。
 
-- 精读原书和续读档案，见 [locus-deep-reading](.agents/skills/locus-deep-reading/SKILL.md)。
-- 用内核写作、核验、导出图文阅读版和存档，见 [locus-kernel](.agents/skills/locus-kernel/SKILL.md)。
-- 派多个子代理把一个题目做成外行可读、句句可查回原页的成品：[.agents/skills/locus-workflow/SKILL.md](.agents/skills/locus-workflow/SKILL.md)。
+研读任务的入口是 [locus](.agents/skills/locus/SKILL.md)。
 
 ## 测试管不到、必须自己守住的
 
