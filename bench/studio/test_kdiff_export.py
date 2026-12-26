@@ -51,6 +51,15 @@ class DiffTest(TestCase):
         new = BASE.replace("张克宾指出", "谭惟指出")
         self.assertIn(("name-vs-cite", 7), self.kinds(new))
 
+    def test_paragraph_map_pairs_paragraphs_and_is_not_read_as_prose(self):
+        new = ("开头一段换了说法，数字是56个，其中四九32个（Bréard and Cook 2020，原文表11）。\n\n"
+               "## 段落对应\n\n- 开头一段换了说法 → 底本.md:3\n")
+        res = kdiff.diff(BASE, new)
+        self.assertEqual(res["summary"]["mappedParagraphs"], 1)
+        self.assertEqual(res["pairs"][0]["oldLines"], [3], "the writer's map decides the pairing")
+        self.assertFalse([r for r in res["risks"] if r["kind"] == "number-new"], "map line numbers are not numbers")
+        self.assertIn(("source-word-lost", 1), {(r["kind"], r["line"]) for r in res["risks"]})
+
     def test_fraction_parts_count_as_known_numbers(self):
         res = kdiff.diff("比例是27/311。\n", "分母是311，分子是27。\n")
         self.assertEqual([r for r in res["risks"] if r["kind"] == "number-new"], [])

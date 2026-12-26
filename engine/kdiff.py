@@ -90,8 +90,37 @@ def _scope(paragraph, i):
     return own
 
 
+MAP_HEAD = re.compile(r"^##\s*段落对应\s*$", re.M)
+MAP_ROW = re.compile(r"^\s*[-*]\s*(.+?)\s*(?:→|->)\s*[^:：\n]*[:：]\s*([\d、,，\s]+)\s*$", re.M)
+
+
+def _split_map(markdown):
+    """A writer may end the rewrite with `## 段落对应`, one row per paragraph: `- 本段开头几个字 → 底本.md:12、40`.
+    Return the text without that section, and the rows as (prefix, [old lines])."""
+    m = MAP_HEAD.search(markdown)
+    if not m:
+        return markdown, []
+    tail = markdown[m.end():]
+    nxt = re.search(r"^#{1,2}\s", tail, re.M)
+    section, rest = (tail[:nxt.start()], tail[nxt.start():]) if nxt else (tail, "")
+    rows = [(r[1].strip(), [int(x) for x in re.findall(r"\d+", r[2])]) for r in MAP_ROW.finditer(section)]
+    return markdown[:m.start()] + rest, rows
+
+
 def diff(old_md, new_md, retired=()):
+    new_md, mapping = _split_map(new_md)
     old, new = _paragraphs(old_md), _paragraphs(new_md)
+    by_line = {}
+    for i, o in enumerate(old):
+        for s in o["sentences"]:
+            by_line.setdefault(s["line"], i)
+
+    def mapped(p):
+        head = "".join(s["raw"] for s in p["sentences"])
+        for prefix, lines in mapping:
+            if prefix and head.startswith(prefix):
+                return [by_line[n] for n in lines if n in by_line]
+        return None
     old_numbers = Counter(n for p in old for s in p["sentences"] for n in s["numbers"])
     try:
         titles = kernel.work_titles()
@@ -108,10 +137,15 @@ def diff(old_md, new_md, retired=()):
     for p in new:
         scored = sorted(((_score(p, o), i) for i, o in enumerate(old)), reverse=True)
         best = scored[0][0] if scored else 0
-        match = [i for sc, i in scored[:4] if best >= 0.08 and sc >= max(0.08, 0.6 * best)]
+        match = mapped(p)
+        if match:
+            best = max(_score(p, old[i]) for i in match)
+        else:
+            match = [i for sc, i in scored[:4] if best >= 0.08 and sc >= max(0.08, 0.6 * best)]
         olds = [old[i] for i in match]
         used.update(match)
-        pairs.append(dict(line=p["line"], oldLines=[o["line"] for o in olds], score=round(best, 3)))
+        pairs.append(dict(line=p["line"], oldLines=[o["line"] for o in olds], score=round(best, 3),
+                          mapped=bool(mapped(p))))
         if not olds:
             for s in p["sentences"]:
                 if s["text"]:
@@ -160,6 +194,7 @@ def diff(old_md, new_md, retired=()):
     risks.sort(key=lambda r: (ORDER.index(r["kind"]), r["line"]))
     kinds = Counter(r["kind"] for r in risks)
     return dict(tool="k-diff", kernel=kernel.KERNEL_VERSION, summary=dict(newParagraphs=len(new), oldParagraphs=len(old),
+                                                                          mappedParagraphs=sum(p["mapped"] for p in pairs),
                                                                           risks=dict(kinds), droppedOld=len(dropped)),
                 risks=risks, droppedOld=dropped, pairs=pairs,
                 notice="这是风险清单，不是错误清单。每一条都要对照 oldLines 所指的底本段落读一遍；"
