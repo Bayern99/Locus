@@ -9,6 +9,9 @@ import sys
 from engine import catalog, config
 from engine.catalog import Archive, archive_dirs
 
+# 日期版本 vYY.MMDD.R：年、月日、当天第几次发布。发版步骤见 AGENTS.md。
+VERSION = "26.1226.1"
+
 
 def out(obj):
     print(json.dumps(obj, ensure_ascii=False, indent=2))
@@ -16,6 +19,7 @@ def out(obj):
 
 def main():
     cmd = argparse.ArgumentParser(description=__doc__)
+    cmd.add_argument("--version", action="version", version=f"Locus v{VERSION}")
     cmd.add_argument("--project", action="append", default=[], help="附加研究项目目录（可多次指定）")
     cmd.add_argument("--readings", action="append", default=[], help="附加精读档案父目录（可多次指定）")
     cmd.add_argument("--sources", action="append", default=[], help="附加原件目录（可多次指定）")
