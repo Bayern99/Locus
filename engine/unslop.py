@@ -13,7 +13,7 @@ No model calls.
 """
 import re
 
-GATE_VERSION = "u2"
+GATE_VERSION = "u3"
 
 ADDR = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}:[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 VOICES = ("原文", "笔记", "作者", "编者", "读者", "假说", "背景")
@@ -39,7 +39,8 @@ RULES = [
      "“不是 X，而是 Y”句式，直接说要点"),
     ("U16", "warning", re.compile(r"^\s*(?:[-*+]\s+)?\*\*[^*\n]{1,20}(?:[：:]\*\*|\*\*[：:])", re.M),
      "粗体标签加冒号，检查是否在复述本行"),
-    ("U18", "error", re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]"), "装饰性表情符号"),
+    # Emoji and pictographs; musical signs ♩–♯ (U+2669–266F) are notation, not decoration.
+    ("U18", "error", re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u2668\u2670-\u27BF\u2B50\u2705\u274C]"), "装饰性表情符号"),
     ("U20", "error", re.compile(r"希望(?:这|以上|本文)?对你有(?:所)?帮助|如有(?:任何)?(?:问题|需要)[，,]?(?:请)?随时|欢迎随时|"
                                 r"I hope this helps|Let me know if|Feel free to"), "聊天机器人套话"),
     ("U22", "error", re.compile(r"^(?:好问题|很好的问题|你说得(?:非常|很)?对|Great question|Excellent point)", re.M),
@@ -53,16 +54,27 @@ RULES = [
     ("U31", "error", re.compile(r"\b(?:utiliz(?:e|es|ed|ing)|leverag(?:e|es|ed|ing))\b"), "用 use"),
 ]
 VAGUE = re.compile(r"学界(?:普遍)?认为|专家(?:们)?认为|(?:普遍|一般|历来)认为|众所周知|有(?:学者|人)认为|不少学者指出|"
-                   r"(?<!的)研究表明|大量证据表明|公认|\bexperts? (?:believe|say)\b|\bstudies show\b")
+                   r"(?:^|(?<=[，。；：,;\s])|(?<=现有的)|(?<=已有的)|(?<=许多)|(?<=很多)|(?<=大量)|(?<=越来越多的)|(?<=相关)|"
+                   r"(?<=一些)|(?<=近年来的)|(?<=最新))研究表明|大量证据表明|公认|\bexperts? (?:believe|say)\b|\bstudies show\b")
 VAGUE_OK = re.compile(r"(?:并非|不是|未见|与)\s*$")  # 并非公认, 与一般认为相反: a negation names no authority
 HEDGE = re.compile(r"(?<!不)可能(?!性)|或许|也许|似乎|大概|恐怕|未必|在一定程度上|某种程度上|\b(?:may|might|perhaps|possibly|arguably)\b")
-HEDGE_NOUN = re.compile(r"[两几多种][种个]可能")
+HEDGE_NOUN = re.compile(r"(?:[两几多]|另一|一)[种个]可能")
+# A citation a reader can follow in the reading copy: 〔谭惟 第3页〕 or （李尚信 2021，第 5 页）.
+HUMAN_CITE = re.compile(r"〔[^〔〕]*第\s*\d+\s*页[^〔〕]*〕|[（(][^（）()]*第\s*\d+\s*页[^（）()]*[）)]")
+
+
+def _word(text, i, step):
+    out = ""
+    while 0 <= i < len(text) and text[i].isalnum():
+        out = out + text[i] if step > 0 else text[i] + out
+        i += step
+    return out
 
 
 def _dashes(text):
-    """U13: a dash used as a dash. ——, ── and a dash next to punctuation always count. A single dash
-    touching a digit is a range or minus (3 – 5, 555 — 前 552, 8 - 8); an unspaced dash between two
-    characters is a relation (宫—角); a spaced hyphen between Latin letters is a minus sign (f2 - f1)."""
+    """U13: a dash used as a dash. ——, ── and a dash next to punctuation always count. Allowed: a range
+    between numbers (3 – 5, 555 — 前 552), an unspaced relation between two characters (宫—角), and a
+    minus sign between short symbols or numbers (8 - 8, f2 - f1)."""
     for m in re.finditer(r"——|──", text):
         yield m[0]
     for m in re.finditer(r"(?<![—─])[—–](?![—─])|(?<=\s)-{1,2}(?=\s)", text):
@@ -75,12 +87,16 @@ def _dashes(text):
         left, right = (text[i] if i >= 0 else ""), (text[j] if j < len(text) else "")
         if not left or not right or not (left.isalnum() and right.isalnum()):
             yield m[0]
-        elif left.isdigit() or right.isdigit():
             continue
-        elif m[0].startswith("-"):
-            if not (left.isascii() and right.isascii()):
+        near_right = re.sub(r"\s", "", text[j:j + 4])
+        lw, rw = _word(text, i, -1), _word(text, j, 1)
+        if m[0].startswith("-"):
+            symbolic = lambda w: any(c.isdigit() for c in w) or (len(w) <= 2 and w.isascii())
+            if not (symbolic(lw) and symbolic(rw)):
                 yield m[0]
-        elif spaced:
+        elif left.isdigit() and any(c.isdigit() for c in near_right):
+            continue  # 3 – 5, 555 — 前 552
+        elif spaced or left.isdigit() != right.isdigit():
             yield m[0]
 
 
@@ -99,10 +115,16 @@ def _paragraphs(markdown):
         if fenced or line.lstrip().startswith("<!--"):
             continue
         s = line.strip()
-        new_block = not s or s.startswith("#") or re.match(r"^(?:[-*+]|\d+[.)])\s+|^>", s)
+        alone = s.startswith("#") or s.startswith("|")  # a heading or a table row stands alone
+        new_block = not s or alone or re.match(r"^(?:[-*+]|\d+[.)])\s+|^>", s) or (buf and buf[-1].lstrip()[:1] in "#|")
         if new_block and buf:
             yield start, "\n".join(buf)
             buf, start = [], None
+        if s and s.startswith("|"):
+            cells = [c for c in s.strip("|").split("|") if not re.fullmatch(r"[\s:\-]*", c)]
+            if cells:
+                yield n, "。".join(c.strip() for c in cells)
+            continue
         if s:
             if start is None:
                 start = n
@@ -112,13 +134,22 @@ def _paragraphs(markdown):
 
 
 def _sentences(paragraph):
-    return [s for s in re.split(r"(?<=[。！？!?])|(?<=\.)\s", paragraph) if s.strip()]
+    """Split the way k-verify does, so a full quotation with its stop inside the quote stays one sentence."""
+    from . import kernel  # lazy: kernel imports this module
+    codes = CODE.findall(paragraph)
+    flat = CODE.sub("\x00", paragraph.replace("\n", " "))
+    out = []
+    for sent in kernel._split(flat):
+        while "\x00" in sent and codes:
+            sent = sent.replace("\x00", codes.pop(0), 1)
+        out.append(sent)
+    return [x for x in out if x.strip()]
 
 
 def _own_words(sentence):
     """The writer's own words in one sentence: titles, code, citation markers and cited long quotes removed."""
-    cited = any(ADDR.search(m) for m in BRACKET.findall(sentence) if _is_marker(m))
-    text = TITLE.sub("《》", CODE.sub("", sentence))
+    cited = any(ADDR.search(m) for m in BRACKET.findall(sentence) if _is_marker(m)) or bool(HUMAN_CITE.search(sentence))
+    text = CODE.sub("", HUMAN_CITE.sub("", sentence))
     text = BRACKET.sub(lambda m: "" if _is_marker(m[1]) else m[1], text)
     if cited:
         text = QUOTE.sub(lambda m: "“”" if len(next(filter(None, m.groups()), "")) > 4 else m[0], text)
@@ -130,14 +161,15 @@ def check(markdown):
     """Return the gate report. `ok` is True when there are no errors."""
     errors, warnings = [], []
     for line, para in _paragraphs(markdown):
-        if re.fullmatch(r"\s*\|?[\s|:\-]*\|?\s*", para) or para.lstrip().startswith("|"):
-            continue  # markdown table rows and rules
+        if re.fullmatch(r"[\s|:\-*_]*", para):
+            continue  # markdown rules
         for sent in _sentences(para):
             text, cited = _own_words(sent)
+            untitled = TITLE.sub("《》", text)  # a book title keeps its own dashes and words
             for rule, level, pattern, message in RULES:
-                for m in pattern.finditer(text):
+                for m in pattern.finditer(untitled if rule == "U7" else text):
                     (errors if level == "error" else warnings).append(dict(rule=rule, line=line, match=m[0], message=message))
-            for d in _dashes(text):
+            for d in _dashes(untitled):
                 errors.append(dict(rule="U13", line=line, match=d, message="破折号当插入语，改用句号或逗号"))
             for m in VAGUE.finditer(text):
                 if VAGUE_OK.search(text[:m.start()]):
@@ -145,7 +177,8 @@ def check(markdown):
                 # Rule 5: name the source. Only a citation in the same sentence counts as naming it.
                 (warnings if cited else errors).append(
                     dict(rule="U5", line=line, match=m[0], message="模糊归属，写明是谁" + ("（本句有出处，核对是否对应）" if cited else "")))
-            hedges = HEDGE.findall(HEDGE_NOUN.sub("", text))
+            # "可能指 A，也可能指 B" lists alternatives under one hedge; the second 可能 is not a new hedge.
+            hedges = HEDGE.findall(re.sub(r"(?<=[，,；;])\s*(?:也|或者?|还)可能", "", HEDGE_NOUN.sub("", text)))
             if len(hedges) >= 2:
                 errors.append(dict(rule="U24", line=line, match="、".join(hedges), message="一句里限定语超过一个"))
     return dict(gate=GATE_VERSION, ok=not errors, errors=errors, warnings=warnings,

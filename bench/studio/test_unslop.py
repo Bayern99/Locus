@@ -53,6 +53,27 @@ class UnslopCheckTest(TestCase):
         self.assertIn("U9", rules("这并非简单的算术记录，而是宇宙观；与其说是乐谱，不如说是宣言。", "warnings"))
         self.assertIn("U16", rules("- **结论**：结论是这样。", "warnings"))
 
+    def test_neon_round2_cases(self):
+        blocked = {
+            "| 备忘\n这一发现至关重要。": "U7", "| 结论 | 这一发现至关重要 |": "U7",
+            "It works -- mostly.": "U13", "It works - mostly.": "U13", "共有 3 — 这是前所未见的。": "U13",
+            "《这一发现至关重要，希望这对你有帮助》。": "U20", "现有的研究表明，这是古代乐谱。": "U5",
+            "越来越多的研究表明，这是古代乐谱。": "U5", "这是转折──也是起点。": "U13",
+            "学界普遍认为这是古代乐谱〔注:无〕。": "U5", "这一过程向纵深发展。": "U7",
+            "从宏大的宇宙到细微的墨点，无不闪烁着思想光芒。": "U7",
+        }
+        for text, rule in blocked.items():
+            with self.subTest(text=text):
+                self.assertIn(rule, rules(text))
+        for text in ("原文说：“这一发现至关重要，影响深远。”〔sd7f5ff0f05:p6〕",
+                     "原文说“前句。这一发现至关重要”〔sd7f5ff0f05:p6〕。",
+                     "李尚信指出：“这一发现至关重要，影响深远”（李尚信 2021，第 5 页）。",
+                     "# 音律可能来源\n这一推算未必成立。", "测音均在 ♭B 与 ♯F。", "计算 f2 - f1。",
+                     "李学勤也谨慎地保留了另一种可能，即若调整排列，上卦或许同样遵循《初经》。",
+                     "“向”读作“飨”，可能指食尸夺勇，也可能指全尸献祭。"):
+            with self.subTest(text=text):
+                self.assertEqual(rules(text), [])
+
     def test_warnings(self):
         self.assertIn("U9", rules("这不是数学，而是归类。", "warnings"))
         self.assertIn("U16", rules("**结论：**结论是这样。", "warnings"))
