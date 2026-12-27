@@ -170,7 +170,8 @@ class Archive:
             return None
         def _ok(cand):
             try:
-                return cand.is_file()
+                return cand.is_file() and not (self.meta.get("format", "").lower() == "pdf"
+                                               and cand.resolve() == (self.root / "source.md").resolve())
             except OSError:
                 return False
 

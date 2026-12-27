@@ -6,7 +6,7 @@ from unittest import TestCase, main, mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from engine import folio
+from engine import catalog, config, folio, kernel
 
 
 def write_json(path, data):
@@ -54,7 +54,7 @@ class NotebookTest(TestCase):
             "reading_plan": {"notebook": "notes.md", "section_order": [
                 dict(section_id=sid, source_span="PDF p. 1", status=status)
                 for sid, status in zip("abcd", ("read", "targeted-read", "in-progress", "read"))]}})
-        patch = mock.patch.object(folio, "archive_dirs", return_value={"book": root})
+        patch = mock.patch.object(config, "reading_roots", return_value=[root.parent.resolve()])
         patch.start()
         self.addCleanup(patch.stop)
 
@@ -83,6 +83,33 @@ class NotebookTest(TestCase):
         self.book.symlink_to(self.book.parents[1] / "outside")
         with self.assertRaises(ValueError):
             folio.build("book")
+
+    def test_resume_keeps_the_recorded_question_and_position(self):
+        state = self.book.with_name("checkpoint.json")
+        plan = json.loads(state.read_text())
+        plan.update(progress={"next_section_id": "b"}, rolling_state={"open_question": "哪一页尚未查过？"})
+        write_json(state, plan)
+        overview = kernel.read("book")
+        self.assertEqual(overview["next"], "b")
+        self.assertEqual(overview["rollingState"], plan["rolling_state"])
+        counts = [len(kernel.read("book", section=s["id"])["refs"]) for s in overview["sections"]]
+        self.assertEqual([s["notes"] for s in overview["sections"]], counts)
+        self.assertEqual(overview["counts"]["note"], sum(counts))
+
+    def test_pdf_transcript_does_not_stand_in_for_an_original(self):
+        state = self.book.with_name("checkpoint.json")
+        source = self.book.with_name("source.md")
+        plan = json.loads(state.read_text())
+        plan["source"].update(format="pdf", path_or_url="source.md", fingerprint_target="source.md",
+                              fingerprint_strength="strong", source_id="sha256:" + catalog.hash_file(source))
+        write_json(state, plan)
+        self.assertEqual(kernel.read("book", page=1)["sourceStatus"], "text-only")
+        self.assertFalse(catalog.Archive(self.book.parent).descriptor()["sourcePresent"])
+        with self.assertRaisesRegex(ValueError, "原件"):
+            kernel.read("book", page=1, image=True)
+        source.write_text("另一个版本。")
+        with self.assertRaisesRegex(ValueError, "指纹"):
+            kernel.read("book")
 
     def test_targeted_section_does_not_mark_the_next_page_read(self):
         state = self.book.with_name("checkpoint.json")

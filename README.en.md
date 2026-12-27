@@ -60,7 +60,15 @@ python3 locus.py k-index
 
 If you store files elsewhere, set `sources` for original documents and `readings` for reading archives in `locus.local.json`. See the [example configuration](locus.example.json).
 
-Each new reading archive contains a single notebook in `notes.md`, a checked transcription in `source.md`, and a progress record in `checkpoint.json`. The agent uses these files to resume reading and follow up on open questions. See [Close reading](.agents/skills/locus/references/reading.md).
+Each new reading archive contains a single notebook in `notes.md`, a checked transcription in `source.md`, and a progress record in `checkpoint.json`. Replace `BOOK_ID` with the archive identifier from `k-index` to see the next section (`next`) and open questions (`rollingState`) recorded at the last checkpoint. See [Close reading](.agents/skills/locus/references/reading.md).
+
+```sh
+python3 locus.py k-read BOOK_ID
+python3 locus.py k-read BOOK_ID --query "keyword"
+python3 locus.py k-read BOOK_ID --ref REF
+```
+
+Replace `REF` with the full `ref` value from a search result to return to that passage. This also works for PDF pages.
 
 ## Extract and check PDF text
 
@@ -100,7 +108,7 @@ python3 locus.py k-run check RUN --require edition
 python3 locus.py k-save RUN/70-核证版.md --name paper
 ```
 
-For Markdown and the endnote map alone, omit `--html RUN/index.html` and skip the edition check. The offline HTML file includes images and endnotes. Readers can enlarge a figure, check a source, and return to the sentence they were reading.
+Without Pandoc, omit `--html RUN/index.html` and run `python3 locus.py k-run check RUN` to check the drafts and endnote map. The `--require edition` option requires the HTML file too. The offline HTML file includes images and endnotes. Readers can enlarge a figure, check a source, and return to the sentence they were reading.
 
 `k-save` stores the draft and a snapshot of its evidence in `palace/personal/saves/` inside the Locus directory. Before moving or deleting the repository, back up that directory and `locus.local.json`, which records your project paths. Original documents, reading archives, and exports stay in your research project. Locus can rebuild the indexes and page images in `.cache/`.
 

@@ -7,7 +7,7 @@ import sys
 from engine import catalog, config
 from engine.catalog import Archive, archive_dirs
 
-VERSION = "26.1226.2"
+VERSION = "26.1227.1"
 CLI_DESCRIPTION = (
     "查找原文，核对引文，导出图文阅读版，保存成稿和证据。"
 )
@@ -32,7 +32,7 @@ def main():
     group.add_parser("k-index", help="内核：列出精读档案与未精读的分页原件（source-only），不调用模型")
     kr = group.add_parser("k-read", help="内核：按引用、页、节或检索词取材，不调用模型")
     kr.add_argument("work")
-    kr.add_argument("--ref")
+    kr.add_argument("--ref", help="搜索结果中的完整 work:ref 或当前作品内的引用编号")
     kr.add_argument("--page", type=int, help="PDF 页序")
     kr.add_argument("--printed", type=int, help="印刷页码（仅原件，按推断的页码偏移换算）")
     kr.add_argument("--section")

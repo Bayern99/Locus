@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict, deque
 import re
 
 from . import kernel
@@ -99,8 +99,9 @@ def diff(old_md, new_md, retired=()):
     inputs = [kernel._sha(text) for text in (old_md, new_md)]
     new_md, mapping = _split_map(new_md)
     old, new = _paragraphs(old_md), _paragraphs(new_md)
-    by_line = {}
+    by_line, identical = {}, defaultdict(deque)
     for i, o in enumerate(old):
+        identical[tuple(s["raw"] for s in o["sentences"])].append(i)
         for s in o["sentences"]:
             by_line.setdefault(s["line"], i)
 
@@ -119,22 +120,25 @@ def diff(old_md, new_md, retired=()):
     known = {a for a in authors.values() if 2 <= len(a) <= 4}
     risks, pairs, used = [], [], set()
 
-    def add(kind, sent, detail, olds=()):
-        risks.append(dict(kind=kind, line=sent["line"], text=sent["text"], detail=detail,
+    def add(kind, sent, detail, olds=(), *, unchanged=False):
+        level = "high" if kind in HIGH and not unchanged else "check"
+        risks.append(dict(kind=kind, level=level, line=sent["line"], text=sent["text"], detail=detail,
                           oldLines=[o["line"] for o in olds]))
 
     for p in new:
-        scored = sorted(((_score(p, o), i) for i, o in enumerate(old)), reverse=True)
-        best = scored[0][0] if scored else 0
-        match = mapped(p)
+        explicit = mapped(p)
+        same = identical.get(tuple(s["raw"] for s in p["sentences"]))
+        match = explicit or ([same.popleft()] if same else [])
         if match:
             best = max(_score(p, old[i]) for i in match)
         else:
+            scored = sorted(((_score(p, o), i) for i, o in enumerate(old)), reverse=True)
+            best = scored[0][0] if scored else 0
             match = [i for sc, i in scored[:4] if best >= 0.08 and sc >= max(0.08, 0.6 * best)]
         olds = [old[i] for i in match]
         used.update(match)
         pairs.append(dict(line=p["line"], oldLines=[o["line"] for o in olds], score=round(best, 3),
-                          mapped=bool(mapped(p))))
+                          mapped=bool(explicit)))
         if not olds:
             for s in p["sentences"]:
                 if s["text"]:
@@ -162,7 +166,8 @@ def diff(old_md, new_md, retired=()):
             cited_authors = {authors.get(c.split(":", 1)[0]) for c in s["local"]}
             if s["local"] and named and not named & cited_authors:
                 add("name-vs-cite", s, f"句中学者 {'、'.join(sorted(named))} 不是所引篇目的作者"
-                    f"（{'、'.join(sorted(a for a in cited_authors if a)) or '作者不明'}）：查是否转引或写错", olds)
+                    f"（{'、'.join(sorted(a for a in cited_authors if a)) or '作者不明'}）：查是否转引或写错", olds,
+                    unchanged=any(x["raw"] == s["raw"] for o in olds for x in o["sentences"]))
         for c in CAUSAL:
             if p["text"].count(c) > o_text.count(c):
                 for s in p["sentences"]:
@@ -178,8 +183,6 @@ def diff(old_md, new_md, retired=()):
             add("limits-fewer", p["sentences"][0], f"限定或否定词变少：{'、'.join(fewer)}", olds)
     dropped = [dict(line=o["line"], text=o["text"][:120], cites=sorted(o["cites"]))
                for i, o in enumerate(old) if i not in used and o["cites"]]
-    for r in risks:
-        r["level"] = "high" if r["kind"] in HIGH else "check"
     risks.sort(key=lambda r: (ORDER.index(r["kind"]), r["line"]))
     kinds = Counter(r["kind"] for r in risks)
     return dict(tool="k-diff", kernel=kernel.KERNEL_VERSION, inputSha256=inputs,

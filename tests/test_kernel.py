@@ -69,8 +69,10 @@ class SourceOnlyKernelTest(TestCase):
         doc = kernel.read(self.slug)
         self.assertEqual(doc["pageCount"], 4)
         self.assertEqual(doc["printed"]["offset"], 100)
-        self.assertIn("9.9 cm", kernel.read(self.slug, printed=102)["pages"][0]["text"])
+        page = kernel.read(self.slug, printed=102)["pages"][0]
+        self.assertIn("9.9 cm", page["text"])
         self.assertEqual([h["ref"] for h in kernel.read(self.slug, query="9.9 cm")["hits"]], [f"{self.slug}:p2"])
+        self.assertEqual(kernel.read(self.slug, ref=page["ref"])["pages"], [page])
         self.assertTrue(Path(kernel.read(self.slug, page=2, image=True)["image"]).is_file())
 
     def test_three_levels_stay_separate(self):
@@ -353,6 +355,25 @@ class CarbonRound4Test(CarbonRound3Test):
             out = kernel._render(self.sources / "paper.pdf", "../../../../pwn", 1)
         self.assertTrue(Path(out).resolve().is_relative_to(cache.resolve()))
 
+    def test_page_image_tracks_the_pdf_when_only_the_transcript_is_fingerprinted(self):
+        root = self.readings / "scan"
+        root.mkdir()
+        source = root / "source.md"
+        source.write_text("<!-- pdf-page: 1 -->\nSame text.")
+        pdf = self.sources / "paper.pdf"
+        meta = dict(format="pdf", title="Scan", path_or_url=str(pdf), fingerprint_target="source.md",
+                    fingerprint_strength="strong", source_id="sha256:" + catalog.hash_file(source))
+        (root / "checkpoint.json").write_text(json.dumps(
+            dict(schema_version=2, source=meta, reading_plan=dict(section_order=[]))))
+        first = kernel.read("scan", page=1, image=True)
+        self.assertEqual(first["sourceStatus"], "unverified")
+        for page in (0, -1, 99):
+            with self.subTest(page=page), self.assertRaisesRegex(ValueError, str(page)):
+                kernel.read("scan", page=page, image=True)
+        original = Path(first["image"]).read_bytes()
+        tiny_pdf(pdf, [["A different scan."]])
+        self.assertNotEqual(Path(kernel.read("scan", page=1, image=True)["image"]).read_bytes(), original)
+
 
 class ArchivePathSafetyTest(TestCase):
     def test_symlinked_archive_or_note_outside_the_archive_is_refused(self):
@@ -410,6 +431,19 @@ class ArchiveKernelTest(TestCase):
         src = self.pick(lambda r: r["kind"] == "source")
         row = kernel.read("fx-humanities", ref=src)["refs"][0]
         self.assertEqual((row["ref"], row["layer"]), (f"fx-humanities:{src}", "source"))
+        self.assertEqual(kernel.read("fx-humanities", ref=row["ref"])["refs"], [row])
+        with self.assertRaises(ValueError):
+            kernel.read("fx-humanities", ref=f"other:{src}")
+
+    def test_repeated_citation_is_not_a_missing_source(self):
+        ref = "fx-humanities:" + self.pick(lambda r: r["kind"] == "source")
+        text = f"见原书〔{ref}〕及同一段〔{ref}〕。"
+        report = kernel.verify(text)
+        self.assertEqual(report["summary"]["located"], {"ok": 1, "failed": 0})
+        self.assertEqual(report["status"], "mechanical-ok-support-unreviewed")
+        bad = kernel.verify(text + "另见〔fx-humanities:missing〕。")
+        self.assertEqual(bad["summary"]["located"], {"ok": 1, "failed": 1})
+        self.assertEqual(bad["status"], "mechanical-errors")
 
     def test_quote_found_only_in_notes_is_not_the_authors_words(self):
         key = self.pick(lambda r: r["kind"] == "note" and not r.get("headingOnly") and r.get("layer") != "reader"

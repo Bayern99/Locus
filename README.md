@@ -56,7 +56,15 @@ python3 locus.py k-index
 
 `link` 将项目路径保存在本机，重复运行只保留一条记录。`projects` 列出已接入的目录。`k-index` 列出作品及其编号 `slug`。若原书或档案放在其他目录，可参照[配置示例](locus.example.json)，在 `locus.local.json` 的 `sources` 和 `readings` 中分别指定路径。
 
-一份精读档案包含连续的笔记 `notes.md`、核过的原文转写 `source.md` 和阅读进度 `checkpoint.json`。Agent 续读时据此找回上次读到的位置和待查的问题。详见[精读与续读](.agents/skills/locus/references/reading.md)。
+一份精读档案包含连续的笔记 `notes.md`、核过的原文转写 `source.md` 和阅读进度 `checkpoint.json`。用 `k-index` 列出的档案编号替换 `BOOK_ID`，查看上次记录的续读节号 `next` 和待查问题 `rollingState`。详见[精读与续读](.agents/skills/locus/references/reading.md)。
+
+```sh
+python3 locus.py k-read BOOK_ID
+python3 locus.py k-read BOOK_ID --query 关键词
+python3 locus.py k-read BOOK_ID --ref REF
+```
+
+将搜索结果中完整的 `ref` 值粘贴到 `REF` 处，即可回到对应段落。PDF 搜索也可以这样回到原页。
 
 ## PDF 提取与核对
 
@@ -94,7 +102,7 @@ python3 locus.py k-run check RUN --require edition
 python3 locus.py k-save RUN/70-核证版.md --name paper
 ```
 
-省略 `--html RUN/index.html` 时，`k-export` 只生成 Markdown 和尾注映射，可跳过图文版复验。离线 HTML 将图片和尾注放在同一个文件中，读者可以放大图片、查看出处，再回到原句。
+没有 Pandoc 时，省略 `--html RUN/index.html`，用 `python3 locus.py k-run check RUN` 检查已有稿件和尾注映射。加上 `--require edition` 则需要完整的图文版。离线 HTML 将图片和尾注放在同一个文件中，读者可以放大图片、查看出处，再回到原句。
 
 `k-save` 把成稿和证据快照保存在 Locus 目录的 `palace/personal/saves/`。迁移或删除仓库前，请备份该目录和记录项目路径的 `locus.local.json`。原书、精读档案和导出的阅读版仍保存在研究项目里。`.cache/` 中的索引和页图可以重建。
 

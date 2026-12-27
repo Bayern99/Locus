@@ -339,6 +339,8 @@ def _public(ref_id, slug, row):
 def read(slug, ref=None, page=None, printed=None, section=None, query=None, context=0, limit=20, image=False,
          raw=False):
     catalog.safe_id(slug)
+    if ref and ADDR.fullmatch(ref):
+        ref = ref.removeprefix(slug + ":")
     if slug.startswith("s") and re.fullmatch(r"s[0-9a-f]{10}", slug):
         doc = source_doc(slug)
         n = len(doc["pages"])
@@ -384,24 +386,32 @@ def read(slug, ref=None, page=None, printed=None, section=None, query=None, cont
                 if not r.get("headingOnly") and q in _norm(r["text"])]
         return dict(head, query=query, hits=hits[:limit], total=len(hits))
     if page is not None:
+        if page < 1:
+            raise ValueError(f"PDF 页序从 1 开始，不能读取第 {page} 页")
         rows = [_public(k, slug, r) for k, r in refs.items() if r["kind"] == "source"
                 and page - context <= r.get("page", -10**9) <= page + context]
         secs = [s["id"] for s in work["sections"] if any(lo <= page <= hi for lo, hi in s["pages"])]
         out = dict(head, refs=rows, sections=secs)
         if image:
             original = catalog.Archive(catalog.archive_dirs()[work["archive"]]).original()
-            if not original:
-                raise ValueError("这份档案没有可读的原件，不能出页图")
-            out["image"] = str(_render(safe_path(original), work["sourceId"].removeprefix("sha256:"), page))
+            if not original or work["format"].lower() != "pdf":
+                raise ValueError("这份档案没有 PDF 原件，不能出页图")
+            pdf = safe_path(original)
+            sha = (work["sourceId"].removeprefix("sha256:") if work["sourceStatus"] == "verified-original"
+                   else catalog.hash_file(pdf))
+            out["image"] = str(_render(pdf, sha, page))
         return out
     if section:
         rows = [_public(k, slug, r) for k, r in refs.items() if section in r.get("sectionIds", [])
                 and r["kind"] == "note" and not r.get("headingOnly")]
         return dict(head, section=section, refs=rows)
-    return dict(head, sections=[dict(id=s["id"], title=s["title"], locator=s["locator"], status=s["status"],
-                                     notes=len(s.get("noteIds", [])), boundary=s.get("boundary", ""),
-                                     readPages=s.get("readPages", [])) for s in work["sections"]],
-                counts=dict(Counter(r["kind"] for r in refs.values())), figures=len(work["figures"]))
+    return dict(head, next=work["next"], rollingState=work["rollingState"],
+                sections=[dict(id=s["id"], title=s["title"], locator=s["locator"], status=s["status"],
+                               notes=sum(not refs[k].get("headingOnly") for k in s.get("noteIds", [])),
+                               boundary=s.get("boundary", ""),
+                               readPages=s.get("readPages", [])) for s in work["sections"]],
+                counts=dict(Counter(r["kind"] for r in refs.values() if not r.get("headingOnly"))),
+                figures=len(work["figures"]))
 
 
 def _render(pdf, sha, page):
@@ -411,9 +421,14 @@ def _render(pdf, sha, page):
     if not out.is_file():
         out.parent.mkdir(parents=True, exist_ok=True)
         stem = out.with_name(f".{out.stem}-{uuid.uuid4().hex}")
-        subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "150", "-png", "-singlefile",
-                        str(pdf), str(stem)], check=True, capture_output=True, timeout=120)
-        os.replace(stem.with_suffix(".png"), out)
+        png = stem.with_suffix(".png")
+        try:
+            subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "150", "-png", "-singlefile",
+                            str(pdf), str(stem)], check=True, capture_output=True, timeout=120)
+            os.replace(png, out)
+        except (subprocess.SubprocessError, FileNotFoundError) as exc:
+            png.unlink(missing_ok=True)
+            raise ValueError(f"无法生成 PDF 第 {page} 页图，请检查页序、原件及 pdftoppm 是否可用") from exc
     return out
 
 
@@ -593,7 +608,7 @@ def verify(markdown, mask=(), memo=None):
             quotes.append(dict(text=q, state=state, foundIn=hits, layers=layers))
             if hits and "source" not in layers and voice not in ("note", "reader"):
                 issues.append(f"引号内文字只见于 {'/'.join(layers)} 层，不能当作原作者原话")
-        item = dict(line=row["line"], text=body, voice=voice, cites=addrs, external=external, located=located,
+        item = dict(line=row["line"], text=body, voice=voice, cites=list(cited), external=external, located=located,
                     quotes=quotes,
                     layers={a: cited[a]["layer"] for a in located}, issues=issues,
                     support="unreviewed" if addrs else None)

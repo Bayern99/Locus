@@ -31,6 +31,26 @@ class DiffTest(TestCase):
         res = kdiff.diff(BASE, BASE)
         self.assertEqual([r for r in res["risks"] if r["level"] == "high"], [])
 
+    def test_summary_does_not_borrow_source_words_from_similar_detail(self):
+        lead = "甲架位于第 12 格，乙架位于第 16 格，间隔是 4 格。〔log:s1〕"
+        text = lead + "\n\n## 详读\n\n" + lead.replace("间隔", "换算后的间隔")
+        same = kdiff.diff(text, text)
+        self.assertEqual(same["pairs"][0]["oldLines"], [1])
+        self.assertFalse(same["risks"])
+        changed = kdiff.diff(text, text.replace("换算后的", "测得的"))
+        self.assertIn("source-word-lost", changed["summary"]["risks"])
+        old = lead.replace("间隔", "换算后的间隔") + "\n\n" + lead
+        edited = kdiff.diff(old, old.replace("换算后的", "换算后的两架"))
+        self.assertEqual(edited["pairs"][1]["oldLines"], [3])
+
+    def test_unchanged_attribution_still_prompts_review_but_is_not_new_drift(self):
+        old = "谭惟的测音记录见前表。〔s0123456789:p4〕"
+        res = kdiff.diff(old, old, retired=["前表"])
+        self.assertEqual({r["kind"]: r["level"] for r in res["risks"]},
+                         {"name-vs-cite": "check", "retired": "high"})
+        new = kdiff.diff(old.replace("谭惟", "张克宾"), old)
+        self.assertIn(("name-vs-cite", "high"), [(r["kind"], r["level"]) for r in new["risks"]])
+
     def test_the_three_drifts_found_in_review_are_listed(self):
         new = """方建军把简三录作商角、商羽、羽角、穆。如果不跨简并组，穆会被提前一组，穆才是第十二组。〔s0123456789:p4〕
 

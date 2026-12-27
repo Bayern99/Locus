@@ -140,6 +140,18 @@ class KRunTest(TestCase):
         (d / "index.html").write_text("<p>旧版</p>")
         self.assertFalse(krun.check(d)["ok"])
 
+    @skipUnless(shutil.which("pandoc"), "edition gate needs Pandoc")
+    def test_edition_detects_changed_image_at_same_path(self):
+        d, _ = self.run_dir({krun.DRAFT: self.good + "\n![刻度](scale.png)\n"})
+        image = d / "scale.png"
+        slug = kernel.index()["sources"][0]["slug"]
+        shutil.copyfile(kernel.read(slug, page=1, image=True)["image"], image)
+        self.export(d)
+        (d / "index.html").write_text(khtml.render((d / krun.READING).read_text(), d))
+        self.assertTrue(krun.check(d, require="edition")["ok"])
+        shutil.copyfile(kernel.read(slug, page=2, image=True)["image"], image)
+        self.assertIn(("index.html", "html-stale"), self.kinds(krun.check(d, require="edition")))
+
     def test_fake_diff_and_review_are_not_evidence(self):
         for diff, review in (("{}", "已核对"), ("not json", "同意"),
                              (json.dumps(kdiff.diff(self.good, self.good)), " "),

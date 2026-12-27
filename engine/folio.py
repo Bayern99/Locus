@@ -105,6 +105,7 @@ def _source_state(archive, raw_path, meta):
             raise ValueError("缺少可核对的 source.md 原文转写")
         if hash_file(raw_path) != expected[7:]:
             raise ValueError("原文转写与档案指纹不符，请核对版本")
+        return "unverified" if original else "text-only"
     if not original:
         return "text-only" if raw_path.is_file() else "notes-only"
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", expected) or meta.get("fingerprint_strength") == "weak":
@@ -316,4 +317,5 @@ def _build(work_id, root, _stamp):
     result = dict(identity, sections=sections, chapters=chapters, references=references, figures=figures,
                   curatedRelease=None)
     result["fingerprint"] = digest([REVISION, _fingerprint_view(result)])
+    result.update(next=archive.progress.get("next_section_id"), rollingState=archive.rolling_state)
     return result
